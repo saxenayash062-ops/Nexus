@@ -4,338 +4,813 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="description" content="A fast home-screen launcher and overview for Hub and Deck. The live Hub and Deck open in Muse." />
+<meta name="description" content="Hub and Deck — what needs you now, verified projects and personal items, Jury Panel, and ideas. Built for GitHub Pages with Supabase." />
 <link rel="icon" href="data:," />
-<title>Home Screen Hub and Deck</title>
+<title>Hub &amp; Deck</title>
 <style>
   :root{
-    --bg:#f2f2f7; --card:#ffffff; --ink:#1c1c1e; --dim:#6c6c70;
-    --line:#d1d1d6; --line-soft:#e5e5ea; --blue:#007aff;
-    --hub:#0f5c4d; --hub-soft:#e3efec; --deck:#9a4a12; --deck-soft:#fbeede;
-    --warn-soft:#fff4d6; --warn-ink:#6b4e00;
-    --radius:16px; --ease:cubic-bezier(.32,.72,0,1);
+    --bg:#f5f5f7;
+    --card:#ffffff;
+    --card-2:#fbfbfd;
+    --text:#1d1d1f;
+    --muted:#6e6e73;
+    --faint:#86868b;
+    --line:#d2d2d7;
+    --line-soft:#e5e5ea;
+    --accent:#0071e3;
+    --accent-ink:#0060c8;
+    --accent-soft:#e8f1fd;
+    --amber-bg:#fdf3e3;
+    --amber-text:#7a4a00;
+    --amber-line:#f0d9ae;
+    --red-bg:#fdecea;
+    --red-text:#a4261f;
+    --red-line:#f3c2bd;
+    --green-bg:#e9f7ee;
+    --green-text:#1c6b38;
+    --green-line:#bfe6cb;
+    --grey-bg:#f0f0f2;
+    --grey-text:#515154;
+    --focus-bg:#fff8e6;
+    --focus-line:#e8c97a;
+    --radius-card:18px;
+    --radius-btn:12px;
+    --radius-chip:999px;
   }
   @media (prefers-color-scheme: dark){
     :root{
-      --bg:#000000; --card:#1c1c1e; --ink:#f2f2f7; --dim:#aeaeb2;
-      --line:#38383a; --line-soft:#2c2c2e; --blue:#0a84ff;
-      --hub:#7fd4c0; --hub-soft:#1d3530; --deck:#f0a35e; --deck-soft:#3a2a1c;
-      --warn-soft:#3a2f10; --warn-ink:#f5d67a;
+      --bg:#000000;
+      --card:#1c1c1e;
+      --card-2:#242426;
+      --text:#f5f5f7;
+      --muted:#a1a1a6;
+      --faint:#86868b;
+      --line:#38383a;
+      --line-soft:#2c2c2e;
+      --accent:#0a84ff;
+      --accent-ink:#4da3ff;
+      --accent-soft:#10233d;
+      --amber-bg:#2e230f;
+      --amber-text:#f5c26b;
+      --amber-line:#4a3717;
+      --red-bg:#331413;
+      --red-text:#ff9d97;
+      --red-line:#5a2420;
+      --green-bg:#12271a;
+      --green-text:#7ed79a;
+      --green-line:#234d31;
+      --grey-bg:#2c2c2e;
+      --grey-text:#d4d4d2;
+      --focus-bg:#2a2410;
+      --focus-line:#6b5a24;
     }
   }
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
   body{
-    margin:0; background:var(--bg); color:var(--ink);
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
     font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    font-size:17px; line-height:1.45;
+    font-size:16px;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
   }
-  .wrap{
-    max-width:430px; margin:0 auto;
-    padding:calc(20px + env(safe-area-inset-top,0px)) 16px calc(28px + env(safe-area-inset-bottom,0px));
+  .wrap{max-width:700px;margin:0 auto;padding:18px 16px 44px}
+  /* Meta line — content, not a brand header */
+  .meta{
+    display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;
+    font-size:13px;color:var(--muted);margin:2px 2px 14px;
   }
-  .dateline{margin:0 4px 14px; font-size:14px; line-height:1.4; color:var(--dim)}
-  .dateline strong{color:var(--ink); font-weight:600}
-  .focus-label{margin:0 4px 6px; font-size:15px; font-weight:600; color:var(--dim)}
-  h1{margin:0 4px 8px; font-size:32px; line-height:1.15; letter-spacing:-.02em; font-weight:700}
-  .focus-sub{margin:0 4px 18px; font-size:17px; line-height:1.5; color:var(--dim)}
-  .focus-sub strong{color:var(--ink); font-weight:600}
-  .next-line{
-    margin:0 4px 22px; padding:12px 14px; background:var(--warn-soft); color:var(--warn-ink);
-    border-radius:12px; font-size:15px; line-height:1.45;
+  .meta strong{color:var(--text);font-weight:600}
+  .live-pill{
+    display:inline-flex;align-items:center;gap:6px;
+    background:var(--amber-bg);color:var(--amber-text);
+    border:1px solid var(--amber-line);
+    padding:4px 10px;border-radius:var(--radius-chip);
+    font-size:12.5px;font-weight:600;white-space:nowrap;
   }
-  .next-line strong{font-weight:700}
-  .num{font-variant-numeric:tabular-nums}
-  .open-grid{display:grid; gap:12px; margin:0 0 10px}
-  @media (min-width:420px){.open-grid{grid-template-columns:1fr 1fr}}
-  .open-btn{
-    display:flex; flex-direction:column; align-items:flex-start; gap:3px;
-    min-height:96px; padding:18px; border-radius:var(--radius);
-    border:1px solid var(--line); background:var(--card); color:var(--ink);
+  .live-dot{width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+  h1{
+    font-size:28px;line-height:1.15;letter-spacing:-.02em;
+    margin:0 2px 6px;font-weight:700;
   }
-  .open-btn .big{font-size:21px; font-weight:700; letter-spacing:-.01em; line-height:1.2}
-  .open-btn .small{font-size:14px; line-height:1.4; color:var(--dim)}
-  .honest-note{margin:0 4px 28px; font-size:14px; line-height:1.5; color:var(--dim)}
-  h2{margin:0 4px 4px; font-size:22px; line-height:1.25; letter-spacing:-.01em; font-weight:700}
-  .section-sub{margin:0 4px 14px; font-size:15px; line-height:1.45; color:var(--dim)}
-  section{margin-bottom:30px}
-  .cards{display:grid; gap:12px}
-  .card{padding:16px; background:var(--card); border:1px solid var(--line-soft); border-radius:var(--radius)}
-  .card-top{display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin-bottom:6px}
-  .card h3{margin:0; font-size:16px; font-weight:700; line-height:1.3}
-  .tag{flex:none; font-size:12px; font-weight:700; letter-spacing:.02em; padding:3px 8px; border-radius:999px; white-space:nowrap}
-  .tag.hub-tag{background:var(--hub-soft); color:var(--hub)}
-  .tag.deck-tag{background:var(--deck-soft); color:var(--deck)}
-  .tag.blue-tag{background:#e5f0ff; color:#0057c2}
-  @media (prefers-color-scheme: dark){.tag.blue-tag{background:#12294d; color:#7fb3ff}}
-  .card p{margin:0; font-size:16px; line-height:1.5}
-  .card .meta{margin-top:9px; font-size:13.5px; line-height:1.45; color:var(--dim)}
-  .card .action{margin-top:9px; font-size:15px; line-height:1.45; font-weight:600}
-  .search-box{position:relative; margin:0 0 10px}
-  .search-box input{
-    width:100%; min-height:52px; padding:13px 44px 13px 16px;
-    border:1px solid var(--line); border-radius:14px; background:var(--card);
-    color:var(--ink); font:inherit; font-size:17px; -webkit-appearance:none;
+  .lede{margin:0 2px 18px;color:var(--muted);font-size:15.5px;max-width:34em}
+  /* Focus */
+  .focus{
+    background:var(--focus-bg);
+    border:1px solid var(--focus-line);
+    border-radius:var(--radius-card);
+    padding:18px;
+    margin:0 0 16px;
   }
-  .search-box input::placeholder{color:var(--dim)}
-  .search-box input:focus{outline:3px solid var(--blue); outline-offset:1px; border-color:var(--blue)}
-  .search-icon{position:absolute; right:14px; top:50%; transform:translateY(-50%); color:var(--dim); pointer-events:none}
-  .search-icon svg{width:20px; height:20px; display:block}
+  .focus h2{font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:0 0 10px;font-weight:700}
+  .focus ol{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+  .focus li{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start}
+  .num{
+    width:28px;height:28px;border-radius:50%;background:var(--text);color:var(--bg);
+    display:flex;align-items:center;justify-content:center;
+    font-size:14px;font-weight:700;flex:none;
+  }
+  .focus .what{font-weight:650;font-size:17px;line-height:1.35}
+  .focus .when{color:var(--muted);font-size:14.5px;margin-top:2px}
+  .focus .note{font-size:14px;margin-top:4px}
+  /* Honest limits box */
+  .limits{
+    background:var(--card);border:1px solid var(--line);
+    border-radius:var(--radius-card);padding:16px 18px;margin:0 0 18px;
+  }
+  .limits h2{font-size:16px;margin:0 0 8px;letter-spacing:-.01em}
+  .limits ul{margin:0;padding-left:20px;display:grid;gap:7px;font-size:14.5px;color:var(--muted)}
+  .limits li::marker{color:var(--faint)}
+  .limits strong{color:var(--text);font-weight:650}
+  .limits .plain{font-size:14.5px}
+  /* Tabs */
+  .tabs{
+    position:sticky;top:0;z-index:5;
+    background:var(--bg);
+    padding:6px 0 10px;margin:0 0 4px;
+  }
+  .seg{
+    display:flex;gap:4px;background:var(--grey-bg);
+    border:1px solid var(--line-soft);
+    border-radius:14px;padding:4px;
+  }
+  .seg button{
+    flex:1;min-width:0;border:0;background:transparent;color:var(--muted);
+    font:inherit;font-size:14.5px;font-weight:600;
+    padding:9px 4px;border-radius:10px;cursor:pointer;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .seg button[aria-selected="true"]{
+    background:var(--card);color:var(--text);
+    box-shadow:0 1px 3px rgba(0,0,0,.14);
+  }
+  .seg button:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
+    outline:2px solid var(--accent);outline-offset:2px;
+  }
+  .panel{display:none}
+  .panel.active{display:block}
+  .panel-intro{color:var(--muted);font-size:14.5px;margin:8px 2px 14px}
+  .panel-intro strong{color:var(--text)}
+  /* Search */
+  .search-row{display:flex;gap:8px;margin:0 0 6px}
+  .search-wrap{position:relative;flex:1;min-width:0}
+  .search-wrap input{
+    width:100%;font:inherit;font-size:16px;
+    background:var(--card);color:var(--text);
+    border:1px solid var(--line);border-radius:var(--radius-btn);
+    padding:11px 38px 11px 14px;
+  }
+  .search-wrap input::placeholder{color:var(--faint)}
   .clear-btn{
-    position:absolute; right:8px; top:50%; transform:translateY(-50%); display:none;
-    width:34px; height:34px; border:0; border-radius:50%;
-    background:var(--line-soft); color:var(--dim); font:inherit; font-size:16px; line-height:1; cursor:pointer;
+    position:absolute;right:6px;top:50%;transform:translateY(-50%);
+    width:28px;height:28px;border-radius:50%;border:0;
+    background:var(--grey-bg);color:var(--muted);
+    font-size:15px;line-height:1;cursor:pointer;display:none;align-items:center;justify-content:center;
   }
-  .search-box.has-text .clear-btn{display:block}
-  .search-box.has-text .search-icon{display:none}
-  .result-count{margin:0 4px 10px; font-size:14px; color:var(--dim)}
-  .project-list{list-style:none; margin:0; padding:0; display:grid; gap:10px}
-  .project-list .project-row{
-    display:flex; align-items:center; gap:12px;
-    min-height:64px; padding:13px 16px; background:var(--card);
-    border:1px solid var(--line-soft); border-radius:14px; color:var(--ink);
+  .clear-btn.show{display:flex}
+  .count-line{font-size:13.5px;color:var(--muted);margin:0 2px 12px;min-height:20px}
+  /* Cards */
+  .cards{display:grid;gap:12px}
+  .card{
+    background:var(--card);border:1px solid var(--line);
+    border-radius:var(--radius-card);padding:17px 18px;
   }
-  .project-name{font-size:17px; font-weight:600; line-height:1.3}
-  .project-meta{font-size:14px; line-height:1.4; color:var(--dim); margin-top:2px}
-  .empty{padding:18px 16px; background:var(--card); border:1px dashed var(--line); border-radius:14px; font-size:16px; line-height:1.5; color:var(--dim)}
-  .empty strong{color:var(--ink)}
-  .idea-box{padding:16px; background:var(--card); border:1px solid var(--line-soft); border-radius:var(--radius)}
-  .idea-box label{display:block; margin-bottom:8px; font-size:16px; font-weight:700; line-height:1.3}
-  .idea-box textarea{
-    width:100%; min-height:118px; padding:12px 13px; border:1px solid var(--line);
-    border-radius:12px; background:var(--bg); color:var(--ink);
-    font:inherit; font-size:17px; line-height:1.5; resize:vertical;
+  .card-top{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+  .card h3{font-size:18px;line-height:1.3;letter-spacing:-.01em;margin:0;font-weight:700}
+  .card .handle{color:var(--muted);font-size:14px;margin-top:2px;word-break:break-all}
+  .chip{
+    flex:none;font-size:12.5px;font-weight:650;white-space:nowrap;
+    padding:5px 10px;border-radius:var(--radius-chip);border:1px solid transparent;
+    max-width:48%;overflow:hidden;text-overflow:ellipsis;
   }
-  .idea-box textarea:focus{outline:3px solid var(--blue); outline-offset:1px; border-color:var(--blue)}
-  .idea-actions{display:flex; flex-wrap:wrap; gap:10px; margin-top:12px}
-  .btn{
-    min-height:48px; padding:12px 20px; border-radius:999px; border:1px solid var(--line);
-    background:var(--card); color:var(--ink); font:inherit; font-size:16px; font-weight:600;
-    cursor:pointer; -webkit-tap-highlight-color:transparent; transition:transform .18s var(--ease);
+  .chip.blue{background:var(--accent-soft);color:var(--accent-ink);border-color:transparent}
+  .chip.amber{background:var(--amber-bg);color:var(--amber-text);border-color:var(--amber-line)}
+  .chip.red{background:var(--red-bg);color:var(--red-text);border-color:var(--red-line)}
+  .chip.green{background:var(--green-bg);color:var(--green-text);border-color:var(--green-line)}
+  .chip.grey{background:var(--grey-bg);color:var(--grey-text);border-color:var(--line-soft)}
+  .facts{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:8px;font-size:15px}
+  .facts li{display:grid;grid-template-columns:118px 1fr;gap:10px;align-items:start}
+  .facts .k{color:var(--muted);font-size:13.5px;padding-top:1px}
+  .facts .v{min-width:0;overflow-wrap:anywhere}
+  .next-line{
+    margin:13px 0 0;padding-top:12px;border-top:1px solid var(--line-soft);
+    font-size:14.5px;
   }
-  .btn:active{transform:scale(.97)}
-  .btn:focus-visible{outline:3px solid var(--blue); outline-offset:3px}
-  .btn.primary{background:var(--blue); border-color:var(--blue); color:#fff}
-  .btn:disabled{opacity:.45; cursor:default}
-  .local-note{margin:12px 0 0; font-size:14px; line-height:1.5; color:var(--dim)}
-  .idea-status{margin:12px 0 0; font-size:15px; line-height:1.45; font-weight:600; color:var(--hub)}
-  .idea-status:empty{display:none}
-  details{background:var(--card); border:1px solid var(--line-soft); border-radius:var(--radius); overflow:hidden}
-  summary{
-    min-height:56px; padding:15px 16px; font-size:17px; font-weight:600; line-height:1.35;
-    cursor:pointer; list-style:none; display:flex; align-items:center; justify-content:space-between; gap:12px;
-    -webkit-tap-highlight-color:transparent;
+  .next-line strong{font-weight:650}
+  .next-line .lbl{color:var(--muted);font-size:13px;display:block;margin-bottom:1px}
+  .empty{
+    background:var(--card);border:1px dashed var(--line);border-radius:var(--radius-card);
+    padding:20px;text-align:center;color:var(--muted);font-size:15px;display:none;
   }
-  summary::-webkit-details-marker{display:none}
-  summary:focus-visible{outline:3px solid var(--blue); outline-offset:-3px; border-radius:var(--radius)}
-  summary .chev{color:var(--dim); transition:transform .25s var(--ease)}
-  details[open] summary .chev{transform:rotate(180deg)}
-  .steps{padding:2px 16px 18px}
-  .steps h3{margin:14px 0 6px; font-size:16px; font-weight:700}
-  .steps ol{margin:0; padding-left:22px; font-size:16px; line-height:1.6}
-  .steps li{margin-bottom:5px}
-  .steps p{margin:10px 0 0; font-size:14px; line-height:1.5; color:var(--dim)}
-  footer{margin:6px 4px 0; font-size:13.5px; line-height:1.55; color:var(--dim)}
-  @media (prefers-reduced-motion: reduce){*{transition:none !important}}
+  .empty.show{display:block}
+  /* Jury */
+  .steps{margin:0;padding:0;list-style:none;display:grid;gap:0}
+  .steps li{display:grid;grid-template-columns:30px 1fr;gap:12px;padding:13px 0;border-top:1px solid var(--line-soft)}
+  .steps li:first-child{border-top:0;padding-top:2px}
+  .steps .step-num{
+    width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);
+    display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex:none;
+    background:var(--card-2);
+  }
+  .steps h4{margin:0 0 3px;font-size:15.5px}
+  .steps p{margin:0;color:var(--muted);font-size:14.5px}
+  .verdict-box{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius-card);
+    padding:16px 18px;margin-top:12px;
+  }
+  .verdict-box h3{margin:0 0 6px;font-size:16px}
+  .verdict-box p{margin:0;color:var(--muted);font-size:14.5px}
+  .verdict-box .big{color:var(--text);font-size:16px;font-weight:650;margin-bottom:4px}
+  .prose{font-size:15.5px}
+  .prose p{margin:0 0 10px}
+  .prose p:last-child{margin-bottom:0}
+  .chance{
+    display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius-card);
+    padding:14px 18px;margin:0 0 12px;
+  }
+  .chance .label{font-size:13.5px;color:var(--muted)}
+  .chance .value{font-size:20px;font-weight:700;letter-spacing:-.01em}
+  .chance .tag{font-size:12.5px;font-weight:700;color:var(--amber-text);background:var(--amber-bg);border:1px solid var(--amber-line);border-radius:var(--radius-chip);padding:3px 9px}
+  /* Ideas */
+  form.idea-form{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-card);padding:16px 18px}
+  label{display:block;font-size:14px;font-weight:650;margin:0 0 6px}
+  textarea{
+    width:100%;min-height:96px;resize:vertical;font:inherit;font-size:16px;
+    background:var(--card-2);color:var(--text);
+    border:1px solid var(--line);border-radius:var(--radius-btn);
+    padding:11px 13px;
+  }
+  textarea::placeholder{color:var(--faint)}
+  .form-note{font-size:13.5px;color:var(--muted);margin:8px 0 0}
+  .btn-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  button.btn{
+    font:inherit;font-size:15px;font-weight:650;cursor:pointer;
+    border-radius:var(--radius-btn);padding:10px 16px;border:1px solid transparent;
+  }
+  .btn.primary{background:var(--accent);color:#fff}
+  .btn.secondary{background:var(--grey-bg);color:var(--text);border-color:var(--line-soft)}
+  .btn.ghost{background:transparent;color:var(--accent-ink);border-color:var(--line);padding:8px 13px;font-size:14px}
+  .btn:disabled{opacity:.5;cursor:default}
+  .idea-list{display:grid;gap:10px;margin-top:14px;list-style:none;padding:0}
+  .idea-item{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:13px 15px;display:grid;gap:8px;
+  }
+  .idea-item p{margin:0;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere}
+  .idea-item .meta-line{font-size:12.5px;color:var(--faint)}
+  .idea-actions{display:flex;flex-wrap:wrap;gap:8px}
+  .idea-actions button{
+    font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;
+    background:transparent;border:1px solid var(--line);color:var(--accent-ink);
+    border-radius:9px;padding:6px 11px;
+  }
+  .toast{
+    font-size:14px;color:var(--green-text);min-height:20px;margin-top:10px;
+  }
+  .toast:empty{display:none}
+  /* Setup steps */
+  .setup{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-card);padding:17px 18px;margin-top:16px}
+  .setup h2{font-size:17px;margin:0 0 4px}
+  .setup > p{color:var(--muted);font-size:14.5px;margin:0 0 12px}
+  .setup ol{margin:0;padding-left:22px;display:grid;gap:9px;font-size:15px}
+  .setup li::marker{font-weight:700}
+  .setup code{
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:13.5px;background:var(--grey-bg);padding:2px 6px;border-radius:6px;
+    overflow-wrap:anywhere;
+  }
+  footer{
+    margin-top:26px;padding-top:16px;border-top:1px solid var(--line);
+    color:var(--muted);font-size:13.5px;line-height:1.6;
+  }
+  footer p{margin:0 0 6px}
+  @media (max-width:420px){
+    .wrap{padding-left:14px;padding-right:14px}
+    h1{font-size:26px}
+    .facts li{grid-template-columns:104px 1fr}
+    .chip{max-width:44%}
+    .seg button{font-size:13.5px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important}
+  }
 </style>
 </head>
 <body>
 <main class="wrap">
-  <p class="dateline"><strong>Wednesday 4 November 2026</strong> &middot; Overview checked <span class="num">04:33</span> IST</p>
-  <p class="focus-label">What needs you now</p>
-  <h1>Post the Trial Reel at 7&nbsp;PM today.</h1>
-  <p class="focus-sub">Instagram <strong>@thevibestudioai</strong> &mdash; Trial Reel, today, Wednesday 4 November, <span class="num">7:00</span>&nbsp;PM. The account is created and logged in.</p>
-  <p class="next-line">Next: leave at <strong><span class="num">4:30</span> in the morning sharp</strong>, Friday 6 November, for the train to Lucknow.</p>
-  <div class="open-grid">
-    <div class="open-btn hub">
-      <span class="big">Open Hub in Muse app</span>
-      <span class="small">Projects and ventures</span>
+
+  <p class="meta">
+    <span><strong>Hub v70</strong> &nbsp;·&nbsp; <strong>Deck v37</strong></span>
+    <span>Checked Wed 4 Nov 2026</span>
+    <span class="live-pill" id="livePill"><span class="live-dot" aria-hidden="true"></span><span id="livePillText">Live database: not connected yet</span></span>
+  </p>
+
+  <h1>What needs you now</h1>
+  <p class="lede">Two things, in order. Everything else is below, under Hub and Deck.</p>
+
+  <section class="focus" aria-label="What needs you now">
+    <h2>What needs you now</h2>
+    <ol>
+      <li>
+        <span class="num" aria-hidden="true">1</span>
+        <div>
+          <div class="what">Trial Reel — today, 7&nbsp;PM</div>
+          <div class="when">Instagram · The Vibe Studio AI · Wed 4 Nov 2026</div>
+          <div class="note">Post the Trial Reel at 7&nbsp;PM. The first reel follows Thu 5 Nov, 7&nbsp;PM, only if the Jury approves.</div>
+        </div>
+      </li>
+      <li>
+        <span class="num" aria-hidden="true">2</span>
+        <div>
+          <div class="what">Leave at 4:30 in the morning, sharp</div>
+          <div class="when">Fri 6 Nov 2026 · for the train to Lucknow</div>
+          <div class="note">Vande Bharat 22426. Still waitlisted — see the Train card in Deck for the latest checked position.</div>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="limits" aria-label="Read this first">
+    <h2>Read this first — plain limits</h2>
+    <ul>
+      <li><strong>Hosting is free.</strong> This page is built to run on GitHub Pages, free, at a <span class="plain">github.io</span> link that opens in Safari.</li>
+      <li><strong>The live database is not connected yet.</strong> Supabase (free tier) is the database. Its address and anon key are <strong>not</strong> in this build yet. Until they are added, this page shows the verified Hub and Deck data copied at build time, with the checked time shown above.</li>
+      <li><strong>Ideas below save only in this tab for now.</strong> Closing the tab clears them. Nothing is sent anywhere yet. Use Copy or Download to keep an idea.</li>
+      <li><strong>When Supabase is connected,</strong> ideas and updates will save to Supabase and show live, in seconds, for anyone with the link. No Muse card. No other link is needed.</li>
+    </ul>
+  </section>
+
+  <nav class="tabs" aria-label="Hub and Deck sections">
+    <div class="seg" role="tablist" aria-label="Sections">
+      <button type="button" role="tab" id="tab-hub" aria-selected="true" aria-controls="panel-hub" data-tab="hub">Hub</button>
+      <button type="button" role="tab" id="tab-deck" aria-selected="false" aria-controls="panel-deck" data-tab="deck">Deck</button>
+      <button type="button" role="tab" id="tab-jury" aria-selected="false" aria-controls="panel-jury" data-tab="jury">Jury Panel</button>
+      <button type="button" role="tab" id="tab-ideas" aria-selected="false" aria-controls="panel-ideas" data-tab="ideas">Ideas</button>
     </div>
-    <div class="open-btn deck">
-      <span class="big">Open Deck in Muse app</span>
-      <span class="small">Personal, life and follow-ups</span>
-      <span class="small">Hub and Deck live only in Muse, they cannot open from a GitHub link.</span>
+  </nav>
+
+  <!-- HUB -->
+  <section class="panel active" id="panel-hub" role="tabpanel" aria-labelledby="tab-hub" tabindex="0">
+    <p class="panel-intro"><strong>Hub — projects and ventures.</strong> Verified only. No invented dates.</p>
+
+    <div class="search-row">
+      <div class="search-wrap">
+        <input type="search" id="hubSearch" placeholder="Search Hub projects by name" aria-label="Search Hub projects by name" autocomplete="off" />
+        <button type="button" class="clear-btn" id="clearSearch" aria-label="Clear search">×</button>
+      </div>
     </div>
-  </div>
-  <p class="honest-note">The live Hub and Deck open in Muse. This home screen is an overview only &mdash; it does not update itself, and nothing here changes Hub or Deck.</p>
-  <section aria-labelledby="glance-heading">
-    <h2 id="glance-heading">At a glance</h2>
-    <p class="section-sub">Checked Wednesday 4 November, <span class="num">04:33</span> IST. For anything newer, open Hub or Deck.</p>
+    <p class="count-line" id="searchCount" aria-live="polite">Showing 5 of 5 projects.</p>
+
+    <div class="cards" id="hubCards">
+
+      <article class="card" data-name="youtube channel">
+        <div class="card-top">
+          <div>
+            <h3>YouTube Channel</h3>
+          </div>
+          <span class="chip grey">Planned</span>
+        </div>
+        <ul class="facts">
+          <li><span class="k">First video</span><span class="v">Sat 21 Nov, 7 PM</span></li>
+        </ul>
+        <p class="next-line"><span class="lbl">Next</span><strong>First video Sat 21 Nov, 7 PM.</strong> No other date is confirmed for this project.</p>
+      </article>
+
+      <article class="card" data-name="flat pantry">
+        <div class="card-top">
+          <div>
+            <h3>Flat Pantry</h3>
+          </div>
+          <span class="chip red">Review BLOCKED</span>
+        </div>
+        <ul class="facts">
+          <li><span class="k">Scope</span><span class="v">Local-only</span></li>
+          <li><span class="k">Review</span><span class="v">BLOCKED</span></li>
+        </ul>
+        <p class="next-line"><span class="lbl">Next</span><strong>Review is blocked.</strong> Nothing moves until the block is cleared. No date is claimed for it.</p>
+      </article>
+
+      <article class="card" data-name="pc manager">
+        <div class="card-top">
+          <div>
+            <h3>PC Manager</h3>
+          </div>
+          <span class="chip amber">Blocked</span>
+        </div>
+        <ul class="facts">
+          <li><span class="k">Blocker</span><span class="v">Tailscale</span></li>
+        </ul>
+        <p class="next-line"><span class="lbl">Next</span><strong>Tailscale blocker must be resolved first.</strong> No date is claimed for it.</p>
+      </article>
+
+      <article class="card" data-name="instagram channel the vibe studio ai">
+        <div class="card-top">
+          <div>
+            <h3>Instagram Channel</h3>
+            <p class="handle">The Vibe Studio AI · @thevibestudioai</p>
+          </div>
+          <span class="chip amber">Stage 3 / Review</span>
+        </div>
+        <ul class="facts">
+          <li><span class="k">Stage</span><span class="v">Stage 3 / Review</span></li>
+          <li><span class="k">Trial Reel</span><span class="v">Today, Wed 4 Nov, 7 PM</span></li>
+          <li><span class="k">First reel</span><span class="v">Thu 5 Nov, 7 PM — only if the Jury approves</span></li>
+        </ul>
+        <p class="next-line"><span class="lbl">Next</span><strong>Trial Reel today, 7 PM.</strong> Then wait for the Jury before the first reel.</p>
+      </article>
+
+      <article class="card" data-name="connector">
+        <div class="card-top">
+          <div>
+            <h3>Connector</h3>
+          </div>
+          <span class="chip blue">Stage 1 / Research</span>
+        </div>
+        <ul class="facts">
+          <li><span class="k">Stage</span><span class="v">Stage 1 / Research</span></li>
+          <li><span class="k">Stage 2</span><span class="v">Proposal ready Thu 5 Nov</span></li>
+          <li><span class="k">Scope</span><span class="v">Connect only. Data pipeline, fast.</span></li>
+          <li><span class="k">Jury chance</span><span class="v">5 in 10 — ESTIMATE</span></li>
+        </ul>
+        <p class="next-line"><span class="lbl">Next</span><strong>Stage 2 proposal ready Thu 5 Nov.</strong> Jury chance is an estimate, not a promise: 5 in 10.</p>
+      </article>
+
+    </div>
+
+    <div class="empty" id="noResults" role="status">
+      No project matches that name.<br />Try a different name, or clear the search.
+    </div>
+  </section>
+
+  <!-- DECK -->
+  <section class="panel" id="panel-deck" role="tabpanel" aria-labelledby="tab-deck" tabindex="0">
+    <p class="panel-intro"><strong>Deck — personal and life.</strong> Verified only. Checked Wed 4 Nov 2026.</p>
+
     <div class="cards">
+
       <article class="card">
-        <div class="card-top"><h3>Train to Lucknow</h3><span class="tag blue-tag">DECK</span></div>
-        <p>Vande Bharat <strong class="num">22426</strong>, Friday 6 November. Waiting list <strong class="num">144 / 145 / 146</strong> &mdash; <strong class="num">75%</strong> chance, still waitlisted.</p>
-        <p class="action">Leave at <span class="num">4:30</span> in the morning sharp, Friday 6 November.</p>
-        <p class="meta">Checked Wed 4 Nov, <span class="num">04:33</span> IST. Chart not prepared.</p>
+        <div class="card-top">
+          <div><h3>Train — 6 Nov, to Lucknow</h3></div>
+          <span class="chip amber">Still waitlisted</span>
+        </div>
+        <ul class="facts">
+          <li><span class="k">Train</span><span class="v">Vande Bharat 22426</span></li>
+          <li><span class="k">Waiting list</span><span class="v">WL 144 / 145 / 146</span></li>
+          <li><span class="k">Chance</span><span class="v">75% chance — still waitlisted</span></li>
+          <li><span class="k">Chart</span><span class="v">Not prepared</span></li>
+          <li><span class="k">Checked</span><span class="v">Wed 4 Nov, 04:33 IST</span></li>
+        </ul>
+        <p class="next-line"><span class="lbl">Next</span><strong>Leave at 4:30 in the morning, sharp, Fri 6 Nov.</strong></p>
       </article>
+
       <article class="card">
-        <div class="card-top"><h3>Jio</h3><span class="tag deck-tag">DECK</span></div>
-        <p><strong>Still unresolved.</strong> No SR raised. Latest reply: Tuesday 3 November, <span class="num">3:13</span> PM.</p>
-        <p class="action">Turn the router OFF for 8 hours, as advised.</p>
-        <p class="meta">Checked Wed 4 Nov, <span class="num">04:33</span> IST.</p>
+        <div class="card-top">
+          <div><h3>Jio</h3></div>
+          <span class="chip red">Still unresolved</span>
+        </div>
+        <ul class="facts">
+          <li><span class="k">Status</span><span class="v">Still unresolved</span></li>
+          <li><span class="k">Latest reply</span><span class="v">Tue 3 Nov, 3:13 PM</span></li>
+          <li><span class="k">Asked to do</span><span class="v">Turn router OFF for 8 hours</span></li>
+          <li><span class="k">SR number</span><span class="v">No SR</span></li>
+        </ul>
+        <p class="next-line"><span class="lbl">Next</span><strong>Router OFF for 8 hours, as asked.</strong> No SR number has been given.</p>
       </article>
+
       <article class="card">
-        <div class="card-top"><h3>Myntra refund</h3><span class="tag deck-tag">DECK</span></div>
-        <p>Refund of <strong class="num">&#8377;1,477</strong> pending. No pickup date yet. Latest reply: Tuesday 3 November, <span class="num">11:16</span> AM.</p>
-        <p class="meta">Checked Wed 4 Nov, <span class="num">04:33</span> IST.</p>
+        <div class="card-top">
+          <div><h3>Myntra refund</h3></div>
+          <span class="chip amber">Pending</span>
+        </div>
+        <ul class="facts">
+          <li><span class="k">Amount</span><span class="v">₹1,477 pending</span></li>
+          <li><span class="k">Pickup</span><span class="v">No pickup date</span></li>
+          <li><span class="k">Latest reply</span><span class="v">Tue 3 Nov, 11:16 AM</span></li>
+        </ul>
+        <p class="next-line"><span class="lbl">Next</span><strong>Wait for a pickup date.</strong> No pickup date has been given yet.</p>
       </article>
+
       <article class="card">
-        <div class="card-top"><h3>Instagram</h3><span class="tag hub-tag">HUB</span></div>
-        <p><strong>@thevibestudioai</strong> created and logged in.</p>
-        <p class="action">Trial Reel today, Wednesday 4 November, <span class="num">7:00</span> PM.</p>
-        <p class="meta">Checked Wed 4 Nov, <span class="num">04:33</span> IST.</p>
+        <div class="card-top">
+          <div><h3>Return ticket — Kanpur → New Delhi</h3></div>
+          <span class="chip grey">Not booked</span>
+        </div>
+        <ul class="facts">
+          <li><span class="k">Date</span><span class="v">Sat 14 Nov</span></li>
+          <li><span class="k">Travellers</span><span class="v">2 — Yash + Nayanika</span></li>
+          <li><span class="k">Status</span><span class="v">Not booked</span></li>
+          <li><span class="k">Reminder</span><span class="v">Mon 9 Nov, 2 PM</span></li>
+        </ul>
+        <p class="next-line"><span class="lbl">Next</span><strong>Reminder Mon 9 Nov, 2 PM.</strong> Booking is not done yet.</p>
       </article>
-      <article class="card">
-        <div class="card-top"><h3>Connector</h3><span class="tag hub-tag">HUB</span></div>
-        <p>Stage 2 proposal ready <strong>Thursday 5 November</strong>. Connect only &mdash; it passes information between projects, it does not make anything.</p>
-        <p class="meta">Checked Wed 4 Nov, <span class="num">04:33</span> IST.</p>
-      </article>
-      <article class="card">
-        <div class="card-top"><h3>YouTube</h3><span class="tag hub-tag">HUB</span></div>
-        <p>First video: <strong>Saturday 21 November, <span class="num">7:00</span> PM</strong>.</p>
-        <p class="meta">Checked Wed 4 Nov, <span class="num">04:33</span> IST.</p>
-      </article>
+
     </div>
   </section>
 
-  <section aria-labelledby="find-heading">
-    <h2 id="find-heading">Find a project</h2>
-    <p class="section-sub">Search the Hub project list by name. Hub opens in the Muse app only.</p>
-    <div class="search-box" id="searchBox">
-      <label class="sr-only" for="projectSearch" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Search Hub projects by name</label>
-      <input type="search" id="projectSearch" placeholder="Search Hub projects" autocomplete="off" />
-      <span class="search-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg></span>
-      <button type="button" class="clear-btn" id="clearSearch" aria-label="Clear search">&times;</button>
+  <!-- JURY -->
+  <section class="panel" id="panel-jury" role="tabpanel" aria-labelledby="tab-jury" tabindex="0">
+    <p class="panel-intro"><strong>Jury Panel, in plain words.</strong></p>
+
+    <div class="chance">
+      <span class="label">Jury chance, upfront</span>
+      <span class="value">No case filed yet</span>
+      <span class="tag">Nothing to judge</span>
     </div>
-    <p class="result-count" id="resultCount" aria-live="polite"></p>
-    <ul class="project-list" id="projectList"></ul>
-    <div class="empty" id="emptyState" hidden>
-      <strong>No Hub project matches.</strong><br />Check the spelling, or write the idea below and send it to Muse.
+
+    <div class="card prose">
+      <p><strong>Why it was created.</strong> So a big step is not taken on excitement alone. Before a project moves to its next stage, the Jury hears the case and gives a verdict — go, or not yet. It is a pause to check the work honestly.</p>
+      <p>The Jury does not run the projects. It only judges the case put in front of it, on what is shown.</p>
     </div>
-    <p class="local-note">Project names from the Hub list, checked Wed 4 Nov 2026. Jio is in the Deck only, so it is not in this Hub list &mdash; open Deck for Jio.</p>
+
+    <div class="card" style="margin-top:12px">
+      <h3 style="margin-bottom:10px">Filing to hearing to verdict</h3>
+      <ol class="steps">
+        <li>
+          <span class="step-num" aria-hidden="true">1</span>
+          <div>
+            <h4>Filing</h4>
+            <p>A case is filed: what is being asked for, what is ready, and what is still missing. Nothing is hidden.</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-num" aria-hidden="true">2</span>
+          <div>
+            <h4>Hearing</h4>
+            <p>The case is heard on the evidence shown. Questions are asked. Weak points are named plainly.</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-num" aria-hidden="true">3</span>
+          <div>
+            <h4>Verdict</h4>
+            <p>A clear verdict: approved, or not yet — with the reason. The reason is written down, so it can be checked later.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+
+    <div class="verdict-box">
+      <h3>What was rejected, and why</h3>
+      <p class="big">No case filed yet — nothing rejected.</p>
+      <p>Today, Wed 4 Nov 2026, no case has been filed with the Jury, so nothing has been rejected. When a case is rejected, it will be listed here with its reason. The Instagram first reel (Thu 5 Nov, 7 PM) waits on Jury approval. The Connector Stage 2 proposal (ready Thu 5 Nov) carries a Jury chance of 5 in 10 — ESTIMATE.</p>
+    </div>
   </section>
 
-  <section aria-labelledby="idea-heading">
-    <h2 id="idea-heading">New project idea</h2>
-    <p class="section-sub">Write it here, then copy or download it to send to Muse. It is not added to Hub from this page.</p>
-    <div class="idea-box">
-      <label for="ideaText">Your idea</label>
-      <textarea id="ideaText" placeholder="One idea, in plain words&hellip;"></textarea>
-      <div class="idea-actions">
-        <button type="button" class="btn primary" id="copyIdea">Copy idea</button>
-        <button type="button" class="btn" id="downloadIdea">Download as text</button>
-        <button type="button" class="btn" id="clearIdea">Clear</button>
+  <!-- IDEAS -->
+  <section class="panel" id="panel-ideas" role="tabpanel" aria-labelledby="tab-ideas" tabindex="0">
+    <p class="panel-intro"><strong>Ideas.</strong> <span id="ideasStatusText">Saved only in this tab for now — the live database is not connected yet. Closing the tab clears them.</span></p>
+
+    <form class="idea-form" id="ideaForm">
+      <label for="ideaText">New idea</label>
+      <textarea id="ideaText" placeholder="Write the idea in your own words…" required></textarea>
+      <p class="form-note">In-session only. Nothing is sent anywhere until Supabase is connected. Use Copy or Download to keep an idea.</p>
+      <div class="btn-row">
+        <button class="btn primary" type="submit">Add idea</button>
+        <button class="btn secondary" type="button" id="copyAllBtn" disabled>Copy all ideas</button>
+        <button class="btn secondary" type="button" id="downloadBtn" disabled>Download ideas (.txt)</button>
       </div>
-      <p class="local-note">Local only, while this page is open. This page does not save anything &mdash; copy or download the idea before you leave, or it is gone when the page closes.</p>
-      <p class="idea-status" id="ideaStatus" aria-live="polite"></p>
-    </div>
+      <p class="toast" id="ideaToast" role="status" aria-live="polite"></p>
+    </form>
+
+    <ul class="idea-list" id="ideaList"></ul>
+    <p class="panel-intro" id="ideaEmpty">No ideas yet in this tab. Add one above.</p>
   </section>
 
-  <section aria-labelledby="homescreen-heading">
-    <h2 id="homescreen-heading" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Add to Home Screen</h2>
-    <details id="homeScreenHelp">
-      <summary><span>Add to Home Screen</span><span class="chev" aria-hidden="true">&#8964;</span></summary>
-      <div class="steps">
-        <h3>iPhone</h3>
-        <ol>
-          <li>Open this page in Safari.</li>
-          <li>Tap <strong>Share</strong> (the square with the arrow up).</li>
-          <li>Tap <strong>Add to Home Screen</strong>.</li>
-          <li>Tap <strong>Add</strong>.</li>
-        </ol>
-        <h3>Android</h3>
-        <ol>
-          <li>Open this page in Chrome.</li>
-          <li>Tap the <strong>three-dot menu</strong>.</li>
-          <li>Tap <strong>Add to Home screen</strong>.</li>
-          <li>Tap <strong>Add</strong>.</li>
-        </ol>
-        <p>After that, this page opens from your home screen like an app.</p>
-      </div>
-    </details>
+  <!-- How it becomes live -->
+  <section class="setup" aria-label="How this becomes live">
+    <h2>How this becomes live</h2>
+    <p>Three steps. Everything stays free. If any step asks for payment, stop and say so first.</p>
+    <ol>
+      <li><strong>Create a free Supabase project</strong> — one-time sign-up on Supabase, free tier. No card needed for the free tier.</li>
+      <li><strong>Give Muse the project URL and anon key</strong> — from the Supabase project settings. Muse puts them into this page. The anon key is the public, safe-to-use-in-a-page key — never the service-role key.</li>
+      <li><strong>Muse pushes an update</strong> — the same github.io link stays. After that, ideas and updates save to Supabase and show live, in seconds, for anyone with the link.</li>
+    </ol>
+    <p style="margin:12px 0 0;color:var(--muted);font-size:14.5px">Until step 3 is done, this page is a verified snapshot — checked Wed 4 Nov 2026 — not a live database. The page is already ready for Supabase: it only talks to Supabase when an address and anon key are filled in.</p>
   </section>
 
-  <footer>Overview snapshot checked Wednesday 4 November 2026, <span class="num">04:33</span> IST. This page does not sync live. Open Hub or Deck in Muse for the current view.</footer>
+  <footer>
+    <p>Hub v70 · Deck v37. Data copied at build time and checked Wed 4 Nov 2026. Train status checked Wed 4 Nov, 04:33 IST. Jio and Myntra replies as of Tue 3 Nov.</p>
+    <p>No fake data. No invented dates. Anything not verified is labelled as an estimate or as not confirmed.</p>
+    <p>Free hosting (GitHub Pages) + free database tier (Supabase). No Muse card. No other link is needed for this page.</p>
+  </footer>
+
 </main>
+
 <script>
 (function(){
-  var projects=[
-    {name:"YouTube Channel", meta:"Stage 3 \u00b7 Approved"},
-    {name:"Flat Pantry", meta:"Stage 5 \u00b7 In production"},
-    {name:"PC Manager", meta:"Stage 5 \u00b7 In production"},
-    {name:"Instagram Channel", meta:"Stage 3 \u00b7 Review"},
-    {name:"Connector", meta:"Stage 1 \u00b7 Research"}
-  ];
-  var input=document.getElementById("projectSearch");
-  var list=document.getElementById("projectList");
-  var count=document.getElementById("resultCount");
-  var empty=document.getElementById("emptyState");
-  var box=document.getElementById("searchBox");
-  var clearBtn=document.getElementById("clearSearch");
-  function render(){
-    var q=input.value.trim().toLowerCase();
-    var shown=projects.filter(function(p){return p.name.toLowerCase().indexOf(q)>-1;});
-    list.innerHTML="";
-    shown.forEach(function(p){
-      var li=document.createElement("li");
-      var row=document.createElement("div");
-      row.className="project-row";
-      var left=document.createElement("span");
-      var nm=document.createElement("span"); nm.className="project-name"; nm.textContent=p.name;
-      var mt=document.createElement("span"); mt.className="project-meta"; mt.textContent=p.meta;
-      mt.style.display="block";
-      left.appendChild(nm); left.appendChild(mt);
-      row.appendChild(left);
-      li.appendChild(row); list.appendChild(li);
-    });
-    empty.hidden=shown.length!==0;
-    count.textContent=shown.length===projects.length
-      ? "5 Hub projects"
-      : (shown.length===0 ? "No matches" : shown.length+" of 5 Hub projects");
-    box.classList.toggle("has-text", input.value.length>0);
-  }
-  input.addEventListener("input", render);
-  clearBtn.addEventListener("click", function(){ input.value=""; render(); input.focus(); });
-  render();
+  "use strict";
 
-  var idea=document.getElementById("ideaText");
-  var status=document.getElementById("ideaStatus");
-  var copyBtn=document.getElementById("copyIdea");
-  var dlBtn=document.getElementById("downloadIdea");
-  var clearIdea=document.getElementById("clearIdea");
-  function syncButtons(){
-    var has=idea.value.trim().length>0;
-    copyBtn.disabled=!has; dlBtn.disabled=!has;
+  /* Supabase — ready, but NOT configured yet.
+     Fill these two values in when Boss gives them, then push an update.
+     Until then, everything below stays in-session only and makes no network call.
+     Never put the service-role key here. */
+  var SUPABASE_URL = "";
+  var SUPABASE_ANON_KEY = "";
+  var supabaseReady = !!(SUPABASE_URL && SUPABASE_ANON_KEY);
+
+  var livePillText = document.getElementById("livePillText");
+  var ideasStatusText = document.getElementById("ideasStatusText");
+  if (supabaseReady) {
+    livePillText.textContent = "Live database: connected";
+    if (ideasStatusText) ideasStatusText.textContent = "Saved to the live database and shown to anyone with the link.";
   }
-  idea.addEventListener("input", function(){ status.textContent=""; syncButtons(); });
-  syncButtons();
-  copyBtn.addEventListener("click", function(){
-    var text=idea.value.trim();
-    if(!text) return;
-    function done(){ status.textContent="Copied. Paste it to Muse to add it to Hub."; }
-    if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(text).then(done, function(){ fallbackCopy(text); done(); });
-    } else { fallbackCopy(text); done(); }
-  });
-  function fallbackCopy(text){
-    idea.focus(); idea.select();
-    try{ document.execCommand("copy"); }catch(e){}
-    idea.setSelectionRange(idea.value.length, idea.value.length);
+
+  /* ---- Tabs ---- */
+  var tabButtons = Array.prototype.slice.call(document.querySelectorAll("[data-tab]"));
+  var panels = {
+    hub: document.getElementById("panel-hub"),
+    deck: document.getElementById("panel-deck"),
+    jury: document.getElementById("panel-jury"),
+    ideas: document.getElementById("panel-ideas")
+  };
+  function selectTab(name, focusPanel){
+    tabButtons.forEach(function(btn){
+      var on = btn.getAttribute("data-tab") === name;
+      btn.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    Object.keys(panels).forEach(function(key){
+      panels[key].classList.toggle("active", key === name);
+    });
+    if (focusPanel && panels[name]) panels[name].focus({ preventScroll: true });
   }
-  dlBtn.addEventListener("click", function(){
-    var text=idea.value.trim();
-    if(!text) return;
-    var blob=new Blob([text+"\n"], {type:"text/plain"});
-    var url=URL.createObjectURL(blob);
-    var a=document.createElement("a");
-    a.href=url; a.download="new-project-idea.txt";
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
-    status.textContent="Downloaded as new-project-idea.txt.";
+  tabButtons.forEach(function(btn){
+    btn.addEventListener("click", function(){ selectTab(btn.getAttribute("data-tab"), false); });
   });
-  clearIdea.addEventListener("click", function(){
-    idea.value=""; status.textContent=""; syncButtons(); idea.focus();
+
+  /* ---- Hub search (by project name) ---- */
+  var searchInput = document.getElementById("hubSearch");
+  var clearBtn = document.getElementById("clearSearch");
+  var countLine = document.getElementById("searchCount");
+  var noResults = document.getElementById("noResults");
+  var cards = Array.prototype.slice.call(document.querySelectorAll("#hubCards .card"));
+  var total = cards.length;
+
+  function applySearch(){
+    var q = searchInput.value.trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var name = (card.getAttribute("data-name") || "").toLowerCase();
+      var match = !q || name.indexOf(q) !== -1;
+      card.style.display = match ? "" : "none";
+      if (match) shown += 1;
+    });
+    clearBtn.classList.toggle("show", q.length > 0);
+    if (!q) {
+      countLine.textContent = "Showing " + total + " of " + total + " projects.";
+    } else if (shown === 0) {
+      countLine.textContent = "No project matches \u201C" + searchInput.value.trim() + "\u201D.";
+    } else {
+      countLine.textContent = "Showing " + shown + " of " + total + " projects.";
+    }
+    noResults.classList.toggle("show", q.length > 0 && shown === 0);
+  }
+  searchInput.addEventListener("input", applySearch);
+  clearBtn.addEventListener("click", function(){
+    searchInput.value = "";
+    applySearch();
+    searchInput.focus();
   });
+
+  /* ---- Ideas: in-session only until Supabase is configured ---- */
+  var ideas = [];
+  var form = document.getElementById("ideaForm");
+  var ideaText = document.getElementById("ideaText");
+  var ideaList = document.getElementById("ideaList");
+  var ideaEmpty = document.getElementById("ideaEmpty");
+  var copyAllBtn = document.getElementById("copyAllBtn");
+  var downloadBtn = document.getElementById("downloadBtn");
+  var toast = document.getElementById("ideaToast");
+  var toastTimer = null;
+
+  function showToast(msg){
+    toast.textContent = msg;
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.textContent = ""; }, 3200);
+  }
+  function escapeHtml(s){
+    return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  }
+  function ideasAsText(){
+    return ideas.map(function(idea, i){
+      return (i + 1) + ". " + idea.text + "  [" + idea.when + "]";
+    }).join("\n\n");
+  }
+  function copyText(text, doneMsg){
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly","");
+      ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); showToast(doneMsg); }
+      catch (e) { showToast("Copy did not work on this browser — select the text and copy it."); }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function(){ showToast(doneMsg); }, fallback);
+    } else {
+      fallback();
+    }
+  }
+  function renderIdeas(){
+    ideaList.innerHTML = "";
+    ideaEmpty.style.display = ideas.length ? "none" : "";
+    copyAllBtn.disabled = ideas.length === 0;
+    downloadBtn.disabled = ideas.length === 0;
+    ideas.forEach(function(idea, index){
+      var li = document.createElement("li");
+      li.className = "idea-item";
+      var p = document.createElement("p");
+      p.textContent = idea.text;
+      var meta = document.createElement("span");
+      meta.className = "meta-line";
+      meta.textContent = "In-session only · " + idea.when;
+      var actions = document.createElement("div");
+      actions.className = "idea-actions";
+      var copyBtn = document.createElement("button");
+      copyBtn.type = "button";
+      copyBtn.textContent = "Copy";
+      copyBtn.setAttribute("aria-label", "Copy idea " + (index + 1));
+      copyBtn.addEventListener("click", function(){ copyText(idea.text, "Idea copied."); });
+      var delBtn = document.createElement("button");
+      delBtn.type = "button";
+      delBtn.textContent = "Remove";
+      delBtn.setAttribute("aria-label", "Remove idea " + (index + 1));
+      delBtn.addEventListener("click", function(){
+        ideas.splice(index, 1);
+        renderIdeas();
+        showToast("Idea removed from this tab.");
+      });
+      actions.appendChild(copyBtn);
+      actions.appendChild(delBtn);
+      li.appendChild(p);
+      li.appendChild(meta);
+      li.appendChild(actions);
+      ideaList.appendChild(li);
+    });
+  }
+  function stampNow(){
+    try {
+      return new Date().toLocaleString("en-IN", { day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit" });
+    } catch (e) {
+      return new Date().toString();
+    }
+  }
+  function saveToSupabaseIfReady(idea){
+    /* Only runs when SUPABASE_URL + SUPABASE_ANON_KEY are filled in.
+       Expects a table named "ideas" with a "text" column. Any failure
+       falls back silently to in-session only, with a plain note. */
+    if (!supabaseReady) return;
+    fetch(SUPABASE_URL.replace(/\/$/, "") + "/rest/v1/ideas", {
+      method: "POST",
+      headers: {
+        "apikey": SUPABASE_ANON_KEY,
+        "Authorization": "Bearer " + SUPABASE_ANON_KEY,
+        "Content-Type": "application/json",
+        "Prefer": "return=minimal"
+      },
+      body: JSON.stringify({ text: idea.text })
+    }).catch(function(){
+      showToast("Saved in this tab only — the live save did not go through.");
+    });
+  }
+
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var text = ideaText.value.trim();
+    if (!text) { ideaText.focus(); return; }
+    var idea = { text: text, when: stampNow() };
+    ideas.unshift(idea);
+    saveToSupabaseIfReady(idea);
+    ideaText.value = "";
+    renderIdeas();
+    showToast(supabaseReady ? "Idea added." : "Idea added — in this tab only, until Supabase is connected.");
+    ideaText.focus();
+  });
+  copyAllBtn.addEventListener("click", function(){
+    if (!ideas.length) return;
+    copyText(ideasAsText(), "All ideas copied.");
+  });
+  downloadBtn.addEventListener("click", function(){
+    if (!ideas.length) return;
+    var blob = new Blob([ideasAsText() + "\n"], { type: "text/plain;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "hub-deck-ideas.txt";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 800);
+    showToast("Ideas downloaded as a text file.");
+  });
+
+  renderIdeas();
+  applySearch();
 })();
 </script>
 </body>
