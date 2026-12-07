@@ -159,16 +159,16 @@ html[data-hatch-size="watch_round"] #widgetView{border-radius:50%;align-items:ce
 /* COMING WEEKS + EMAIL */
 .toggle-btn{margin-top:22px;width:100%;display:flex;justify-content:space-between;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 18px;font-weight:700;font-size:14.5px;color:var(--ink);box-shadow:var(--shadow);min-height:52px}
 .weeks-list{margin-top:8px;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
-.duty-row{display:flex;align-items:center;gap:9px;padding:12px 16px;border-top:1px solid var(--line);min-height:48px}
+.duty-row{display:flex;align-items:center;gap:7px;padding:11px 12px;border-top:1px solid var(--line);min-height:46px}
 .duty-row:first-child{border-top:0}
 .duty-row.is-next{background:var(--teal-bg)}
 .duty-row.is-done{opacity:.55}
-.duty-date{font-size:13.5px;font-weight:800;white-space:nowrap;flex:0 0 auto}
-.duty-row .person{flex:0 0 auto;font-size:14px}
-.duty-action{font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.duty-date{font-size:13px;font-weight:800;white-space:nowrap;flex:0 0 auto}
+.duty-row .person{flex:0 0 auto;font-size:13.5px}
+.duty-action{font-size:12.5px;font-weight:600;color:var(--muted);white-space:nowrap;flex:0 1 auto;min-width:0}
 .duty-check{color:var(--green);font-weight:800;flex:0 0 auto}
 .duty-row .week-tag{margin-left:auto;flex:0 0 auto}
-.week-tag{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:3px 9px;white-space:nowrap;background:var(--teal);color:#fff}
+.week-tag{font-size:10.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:3px 8px;white-space:nowrap;background:var(--teal);color:#fff}
 .week-tag.next{background:var(--teal-soft);color:var(--teal-dark)}
 @media(prefers-color-scheme:dark){.week-tag{color:#04201C}.week-tag.next{color:#5EEAD4}}
 .email-row{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;font-weight:600;color:var(--muted);box-shadow:var(--shadow)}
@@ -475,7 +475,7 @@ function render(){
   for(var k=1;k<=4;k++){
     var dwk=mergedWeek(weeks[k]);if(!dwk)continue;
     var oday=addDays(dwk.monday,-1);
-    duties.push({date:oday,label:"🛒 "+fmtDay(oday)+" "+monthShort(oday),name:dwk.groc,action:"order weekly groceries",status:dwk.grocStatus||"Pending"});
+    duties.push({date:oday,label:"🛒 "+fmtDay(oday)+" "+monthShort(oday),name:dwk.groc,action:"order groceries",status:dwk.grocStatus||"Pending"});
     var dsat=addDays(dwk.monday,5),dsun=addDays(dwk.monday,6);
     duties.push({date:dsat,label:"🧹 "+fmtDay(dsun)+" "+monthShort(dsun),name:dwk.bath,action:"bathroom duty",status:dwk.bathStatus||"Pending"});
   }
