@@ -303,9 +303,9 @@ var SHEET_ID="1j_v7xvirHNBPAeEcCOVTAy3wUkxhpjspdD4ofGn2sS4";
 var FORM_URL="https://docs.google.com/forms/d/e/1FAIpQLSeYiPR69NaBSOmgW_NbDe9Ua_agQFNYLP0gue77Mlv8y6O-AA/formResponse";
 var ENTRY={name:"entry.1736632367",action:"entry.1464999599",task:"entry.517100398",value:"entry.770893752"};
 var MENU_FIRST_WEEK=["Pav Bhaji","Soya Sabji","Dahi Tadka and Sabzi","Paneer and Paratha","Egg Curry","Aloo Poori and Kheer"];
-function cls(n){return "p-"+n.toLowerCase()}
+function cls(n){return "p-"+String(n==null?"":n).toLowerCase().replace(/[^a-z0-9-]/g,"")}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
-function personHTML(name){return '<span class="person '+cls(name)+'"><i>'+name.charAt(0)+'</i>'+esc(name)+'</span>'}
+function personHTML(name){name=String(name==null?"":name);return '<span class="person '+cls(name)+'"><i>'+esc(name.charAt(0))+'</i>'+esc(name)+'</span>'}
 function kolkataNow(){var parts=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kolkata",year:"numeric",month:"2-digit",day:"2-digit",weekday:"short",hour:"2-digit",hour12:false}).formatToParts(new Date());var o={};parts.forEach(function(p){o[p.type]=p.value});var d=new Date(Date.UTC(+o.year,+o.month-1,+o.day));var m={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};return{date:d,dow:m[o.weekday],hour:(+o.hour)%24}}
 function mondayOf(d,dow){var diff=(dow+6)%7;var x=new Date(d.getTime());x.setUTCDate(x.getUTCDate()-diff);return x}
 function addDays(d,n){var x=new Date(d.getTime());x.setUTCDate(x.getUTCDate()+n);return x}
@@ -384,8 +384,8 @@ function menuStatus(w){if(!liveLoaded)return{cls:"",text:"Checking…"};var fill
 /* Dish photo by keyword — specific matches first */
 var DISH_IMGS=[
   ["pav bhaji","https://curlytales.com/wp-content/uploads/2023/06/3-2.jpg"],
-  ["paneer paratha","https://b.zmtcdn.com/data/dish_photos/34a/41660aa423a766e6997091258eac334a.jpg"],
-  ["paneer and paratha","https://b.zmtcdn.com/data/dish_photos/34a/41660aa423a766e6997091258eac334a.jpg"],
+  ["paneer paratha","https://serve.swaaad.com/images/kitchen/foodmakermenu/6901e6eacafa805f14e40620/c129487a-8bca-4853-a032-48ca09007499-img.png"],
+  ["paneer and paratha","https://serve.swaaad.com/images/kitchen/foodmakermenu/6901e6eacafa805f14e40620/c129487a-8bca-4853-a032-48ca09007499-img.png"],
   ["soya","https://madhurasrecipe.com/wp-content/uploads/2023/03/Soya-Chunks-4.png"],
   ["dahi","https://www.yellowthyme.com/wp-content/uploads/2025/04/Dahi-Tadka-11-819x1024.jpg"],
   ["palak paneer","https://www.spiceandlife.com/wp-content/uploads/2023/01/palak-paneer-curry-recipe.jpg"],
@@ -406,21 +406,29 @@ function renderFullMenu(w){
   var btn=document.getElementById("fullMenuBtn");
   btn.textContent=fullMenuOpen?"🍽️ Hide menu":"🍽️ View full menu";
   btn.setAttribute("aria-expanded",fullMenuOpen?"true":"false");
-  if(!fullMenuOpen){holder.innerHTML="";return}
-  var html='<div class="full-menu">';
+  holder.innerHTML="";
+  if(!fullMenuOpen)return;
+  var list=document.createElement("div");list.className="full-menu";
   DAYS.forEach(function(d,i){
     var dish=(w.menu&&w.menu[i])?String(w.menu[i]).trim():"";
-    var dateLabel=SHORT[i]+" "+fmt(addDays(w.monday,i));
     var isToday=i===todayIdx;
-    html+='<div class="fm-row'+(isToday?" is-today":"")+'">';
-    if(dish){html+='<span class="fm-pic"><span class="fm-emoji" aria-hidden="true">🍽️</span><img src="'+dishImg(dish)+'" alt="" loading="lazy" onerror="this.remove()"></span>'}
-    else{html+='<span class="fm-pic"><span class="fm-emoji" aria-hidden="true">🍽️</span></span>'}
-    html+='<div class="fm-text"><div class="fm-day">'+dateLabel+(isToday?'<span class="fm-tag">Today</span>':"")+'</div>';
-    html+=dish?'<div class="fm-dish">'+esc(dish)+'</div>':'<div class="fm-dish empty">Not added yet</div>';
-    html+="</div></div>";
+    var row=document.createElement("div");row.className="fm-row"+(isToday?" is-today":"");
+    var pic=document.createElement("span");pic.className="fm-pic";
+    var em=document.createElement("span");em.className="fm-emoji";em.setAttribute("aria-hidden","true");em.textContent="🍽️";pic.appendChild(em);
+    if(dish){var img=document.createElement("img");img.src=dishImg(dish);img.alt="";img.loading="lazy";img.addEventListener("error",function(){img.remove()});pic.appendChild(img)}
+    row.appendChild(pic);
+    var text=document.createElement("div");text.className="fm-text";
+    var day=document.createElement("div");day.className="fm-day";day.textContent=SHORT[i]+" "+fmt(addDays(w.monday,i));
+    if(isToday){var tag=document.createElement("span");tag.className="fm-tag";tag.textContent="Today";day.appendChild(tag)}
+    text.appendChild(day);
+    var dishEl=document.createElement("div");
+    if(dish){dishEl.className="fm-dish";dishEl.textContent=dish}
+    else{dishEl.className="fm-dish empty";dishEl.textContent="Not added yet"}
+    text.appendChild(dishEl);
+    row.appendChild(text);
+    list.appendChild(row);
   });
-  html+="</div>";
-  holder.innerHTML=html;
+  holder.appendChild(list);
 }
 
 function renderMenuCard(){
