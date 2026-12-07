@@ -108,6 +108,22 @@ html[data-hatch-size="watch_round"] #widgetView{border-radius:50%;align-items:ce
 .chip.today{box-shadow:inset 0 0 0 1.5px var(--teal)}
 .chip.today[aria-selected="true"]{box-shadow:none}
 .edit-link{margin-top:14px;background:none;border:0;color:var(--teal);font-weight:700;font-size:14.5px;padding:8px 4px;min-height:44px}
+.menu-btns{display:flex;gap:2px 10px;flex-wrap:wrap;align-items:center}
+.menu-btns .edit-link{margin-top:6px}
+/* Full menu list — compact, one row per day */
+.full-menu{margin-top:4px;border-top:1px solid var(--line)}
+.fm-row{display:flex;align-items:center;gap:12px;min-height:56px;padding:6px 2px;border-bottom:1px solid var(--line)}
+.fm-row:last-child{border-bottom:0}
+.fm-row.is-today{background:var(--teal-bg);border-radius:12px;padding-left:8px;padding-right:8px;margin:0 -8px}
+.fm-pic{position:relative;width:44px;height:44px;border-radius:50%;flex:0 0 auto;overflow:hidden;border:2px solid var(--teal-soft);background:var(--teal-bg);display:grid;place-items:center}
+.fm-pic .fm-emoji{font-size:19px;line-height:1}
+.fm-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%}
+.fm-text{min-width:0;flex:1 1 auto}
+.fm-day{font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:7px}
+.fm-dish{font-size:15px;font-weight:700;color:var(--ink);line-height:1.3}
+.fm-dish.empty{font-weight:600;color:var(--muted)}
+.fm-tag{font-size:10px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;background:var(--teal);color:#fff;border-radius:999px;padding:2px 7px}
+@media(prefers-color-scheme:dark){.fm-tag{color:#04201C}}
 .next-link{display:block;background:none;border:0;color:var(--muted);font-weight:700;font-size:13.5px;padding:6px 4px;min-height:40px}
 .next-link:hover{color:var(--teal)}
 .menu-editor{margin-top:6px;border-top:1px solid var(--line);padding-top:16px}
@@ -225,7 +241,11 @@ footer{margin-top:26px;text-align:center;color:var(--muted);font-size:12px;font-
         <h2 class="dish" id="dishName">—</h2>
         <p class="dish-sub" id="dishSub">—</p>
         <div class="day-chips" id="dayChips" role="tablist" aria-label="Days of the week"></div>
-        <button class="edit-link" type="button" id="menuEditBtn" aria-expanded="false">✏️ Edit menu</button>
+        <div class="menu-btns">
+          <button class="edit-link" type="button" id="fullMenuBtn" aria-expanded="false">🍽️ View full menu</button>
+          <button class="edit-link" type="button" id="menuEditBtn" aria-expanded="false">✏️ Edit menu</button>
+        </div>
+        <div id="fullMenuHolder"></div>
         <button class="next-link" type="button" id="nextMenuBtn" aria-expanded="false" hidden>✏️ Edit next week's menu</button>
         <div id="menuEditorHolder"></div>
         <div id="nextEditorHolder"></div>
@@ -314,8 +334,8 @@ var selected=null;try{selected=localStorage.getItem("flatRotaName")||null}catch(
 if(selected&&PEOPLE.indexOf(selected)===-1)selected=null;
 var showFirst=!selected;
 var selectedDay=todayIdx<6?todayIdx:0;
-var weeksOpen=false, menuOpen=false, nextMenuOpen=false, emailEditing=false, emailDirty=false;
-var taskState={groc:{confirm:false,sending:false,sent:null},bath:{confirm:false,sending:false,sent:null}};
+var weeksOpen=false, menuOpen=false, nextMenuOpen=false, fullMenuOpen=false, emailEditing=false, emailDirty=false;
+var taskState={groc:{confirm:false,sending:false,sent:null,undone:false},bath:{confirm:false,sending:false,sent:null,undone:false},grocNext:{confirm:false,sending:false,sent:null,undone:false}};
 
 var toastTimer=null;function toast(msg){var t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show")},3400)}
 function sendToSheet(name,action,task,value){var b=new URLSearchParams();b.append(ENTRY.name,name||"");b.append(ENTRY.action,action);b.append(ENTRY.task,task||"");b.append(ENTRY.value,value||"");return fetch(FORM_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:b.toString()})}
@@ -326,10 +346,10 @@ PEOPLE.forEach(function(p){var b=document.createElement("button");b.type="button
 document.getElementById("nameChip").addEventListener("click",function(){showFirst=true;render();window.scrollTo(0,0)});
 
 /* Task helpers */
-function taskInfo(prefix){var w=mergedWeek(currentWeekData());if(prefix==="groc")return{taskName:"Groceries",assignee:w.groc,sheetStatus:w.grocStatus||"Pending"};return{taskName:"Bathroom",assignee:w.bath,sheetStatus:w.bathStatus||"Pending"}}
-function effectiveStatus(prefix){var st=taskState[prefix];if(st.sent)return st.sent;return taskInfo(prefix).sheetStatus}
-function doSend(prefix,action){var st=taskState[prefix],info=taskInfo(prefix);st.confirm=false;st.sending=true;render();sendToSheet(selected,action,info.taskName,"").then(function(){st.sending=false;st.sent=action;render();toast(action==="Done"?"✓ "+info.taskName+" done":"✓ Passed to the next person")}).catch(function(){st.sending=false;render();toast("Couldn't send — check connection")})}
-function doUndo(prefix){var st=taskState[prefix],info=taskInfo(prefix);st.sending=true;render();sendToSheet(selected,"Undo",info.taskName,"").then(function(){st.sending=false;st.sent=null;render();toast("Undone ✓")}).catch(function(){st.sending=false;render();toast("Couldn't send")})}
+function taskInfo(prefix){if(prefix==="grocNext"){var nw=mergedWeek(weeks[2]);var oSun=addDays(nw.monday,-1);return{taskName:"GroceriesNext",displayName:"Groceries",assignee:nw.groc,sheetStatus:nw.grocStatus||"Pending",orderDate:oSun,orderLabel:fmtDay(oSun)+" "+monthShort(oSun)}}var w=mergedWeek(currentWeekData());if(prefix==="groc")return{taskName:"Groceries",displayName:"Groceries",assignee:w.groc,sheetStatus:w.grocStatus||"Pending"};return{taskName:"Bathroom",displayName:"Bathroom",assignee:w.bath,sheetStatus:w.bathStatus||"Pending"}}
+function effectiveStatus(prefix){var st=taskState[prefix];if(st.sent)return st.sent;if(st.undone)return"Pending";return taskInfo(prefix).sheetStatus}
+function doSend(prefix,action){var st=taskState[prefix],info=taskInfo(prefix);st.confirm=false;st.undone=false;st.sending=true;render();sendToSheet(selected,action,info.taskName,"").then(function(){st.sending=false;st.sent=action;render();toast(action==="Done"?"✓ "+(info.displayName||info.taskName)+" done":"✓ Passed to the next person")}).catch(function(){st.sending=false;render();toast("Couldn't send — check connection")})}
+function doUndo(prefix){var st=taskState[prefix],info=taskInfo(prefix);st.sending=true;render();sendToSheet(selected,"Undo",info.taskName,"").then(function(){st.sending=false;st.sent=null;st.undone=true;render();toast("Undone ✓")}).catch(function(){st.sending=false;render();toast("Couldn't send")})}
 
 /* Menu editors — built once, anyone can edit on behalf of the week's person */
 function buildEditor(holder,taskLabel,saveLabel){var wrap=document.createElement("div");wrap.className="menu-editor";wrap.hidden=true;var grid=document.createElement("div");grid.className="menu-inputs";var inputs=[],spans=[];DAYS.forEach(function(d,i){var lab=document.createElement("label");var sp=document.createElement("span");sp.textContent=SHORT[i];lab.appendChild(sp);var inp=document.createElement("input");inp.type="text";inp.placeholder="Dish for "+d;inp.setAttribute("aria-label",d+" dish");inp.addEventListener("input",function(){inp.dataset.dirty="1"});lab.appendChild(inp);grid.appendChild(lab);inputs.push(inp);spans.push(sp)});wrap.appendChild(grid);var save=document.createElement("button");save.type="button";save.className="btn-save";save.textContent=saveLabel;wrap.appendChild(save);var note=document.createElement("div");note.className="form-note";wrap.appendChild(note);holder.appendChild(wrap);var ed={wrap:wrap,inputs:inputs,spans:spans,save:save,note:note,taskLabel:taskLabel,saveLabel:saveLabel};save.addEventListener("click",function(){saveMenu(ed)});return ed}
@@ -339,6 +359,7 @@ function saveMenu(ed){var wk=editorWeek(ed);var dishes=ed.inputs.map(function(i)
 var menuEd=buildEditor(document.getElementById("menuEditorHolder"),"Current","Save menu");
 var nextMenuEd=buildEditor(document.getElementById("nextEditorHolder"),"Next","Save next week's menu");
 document.getElementById("menuEditBtn").addEventListener("click",function(){menuOpen=!menuOpen;if(menuOpen)fillEditor(menuEd,mergedWeek(currentWeekData()));render()});
+document.getElementById("fullMenuBtn").addEventListener("click",function(){fullMenuOpen=!fullMenuOpen;render()});
 document.getElementById("nextMenuBtn").addEventListener("click",function(){nextMenuOpen=!nextMenuOpen;if(nextMenuOpen)fillEditor(nextMenuEd,mergedWeek(weeks[2]));render()});
 
 /* Weeks toggle */
@@ -359,6 +380,48 @@ window.addEventListener("focus",function(){loadLive().then(render)});
 /* Menu status: Mon–Fri dishes filled? */
 function menuStatus(w){if(!liveLoaded)return{cls:"",text:"Checking…"};var filled=0;for(var i=0;i<5;i++){if(w.menu&&w.menu[i]&&String(w.menu[i]).trim())filled++}if(filled>=4)return{cls:"set",text:"Menu set"};return{cls:"missing",text:"Menu not added yet"}}
 
+/* Dish photo by keyword — specific matches first */
+var DISH_IMGS=[
+  ["pav bhaji","https://curlytales.com/wp-content/uploads/2023/06/3-2.jpg"],
+  ["paneer paratha","https://b.zmtcdn.com/data/dish_photos/34a/41660aa423a766e6997091258eac334a.jpg"],
+  ["paneer and paratha","https://b.zmtcdn.com/data/dish_photos/34a/41660aa423a766e6997091258eac334a.jpg"],
+  ["soya","https://b.zmtcdn.com/data/dish_photos/22f/655b98e8eba08a8ee5a205f7ab1ef22f.jpg"],
+  ["dahi","https://www.yellowthyme.com/wp-content/uploads/2025/04/Dahi-Tadka-11-819x1024.jpg"],
+  ["palak paneer","https://www.spiceandlife.com/wp-content/uploads/2023/01/palak-paneer-curry-recipe.jpg"],
+  ["paneer","https://www.spiceandlife.com/wp-content/uploads/2023/01/palak-paneer-curry-recipe.jpg"],
+  ["egg","https://rangolicanada.com/wp-content/uploads/2023/12/egg-curry-scaled.jpg"],
+  ["poori","https://i.pinimg.com/originals/b3/e8/75/b3e875cf7e36ef7a50dee5fdf3bc4c93.jpg"],
+  ["puri","https://i.pinimg.com/originals/b3/e8/75/b3e875cf7e36ef7a50dee5fdf3bc4c93.jpg"],
+  ["kheer","https://masalaandchai.com/wp-content/uploads/2021/08/Rice-Kheer-1.jpg"],
+  ["chole","https://staging2.glebekitchen.com/wp-content/uploads/2018/09/cholemasalafrontcrop-768x829.jpg"],
+  ["chana","https://staging2.glebekitchen.com/wp-content/uploads/2018/09/cholemasalafrontcrop-768x829.jpg"],
+  ["dal","https://crownindiancuisine.com.au/wp-content/uploads/2024/02/dal-tadka.jpg"],
+  ["khichdi","https://www.thestatesman.com/wp-content/uploads/2018/08/Khichdi-768x428.jpg"]
+];
+var DISH_IMG_FALLBACK="https://www.pbz.ch/app/uploads/2026/08/Indi.-Thali-1024x682.png";
+function dishImg(name){var n=String(name||"").toLowerCase();for(var i=0;i<DISH_IMGS.length;i++){if(n.indexOf(DISH_IMGS[i][0])!==-1)return DISH_IMGS[i][1]}return DISH_IMG_FALLBACK}
+function renderFullMenu(w){
+  var holder=document.getElementById("fullMenuHolder");
+  var btn=document.getElementById("fullMenuBtn");
+  btn.textContent=fullMenuOpen?"🍽️ Hide menu":"🍽️ View full menu";
+  btn.setAttribute("aria-expanded",fullMenuOpen?"true":"false");
+  if(!fullMenuOpen){holder.innerHTML="";return}
+  var html='<div class="full-menu">';
+  DAYS.forEach(function(d,i){
+    var dish=(w.menu&&w.menu[i])?String(w.menu[i]).trim():"";
+    var dateLabel=SHORT[i]+" "+fmt(addDays(w.monday,i));
+    var isToday=i===todayIdx;
+    html+='<div class="fm-row'+(isToday?" is-today":"")+'">';
+    if(dish){html+='<span class="fm-pic"><span class="fm-emoji" aria-hidden="true">🍽️</span><img src="'+dishImg(dish)+'" alt="" loading="lazy" onerror="this.remove()"></span>'}
+    else{html+='<span class="fm-pic"><span class="fm-emoji" aria-hidden="true">🍽️</span></span>'}
+    html+='<div class="fm-text"><div class="fm-day">'+dateLabel+(isToday?'<span class="fm-tag">Today</span>':"")+'</div>';
+    html+=dish?'<div class="fm-dish">'+esc(dish)+'</div>':'<div class="fm-dish empty">Not added yet</div>';
+    html+="</div></div>";
+  });
+  html+="</div>";
+  holder.innerHTML=html;
+}
+
 function renderMenuCard(){
   var w=mergedWeek(currentWeekData());
   document.getElementById("menuLoading").hidden=liveLoaded;
@@ -376,6 +439,7 @@ function renderMenuCard(){
   if(todayIdx===6){document.getElementById("dishName").textContent="Sunday — rest day";document.getElementById("dishSub").textContent="No dish today · menu restarts Monday"}
   else if(dish){document.getElementById("dishName").textContent=dish;document.getElementById("dishSub").textContent=DAYS[selectedDay]+" · "+fmt(addDays(w.monday,selectedDay))+(selectedDay===todayIdx?" · today":"")}
   else{document.getElementById("dishName").textContent="Not set yet";document.getElementById("dishSub").textContent=DAYS[selectedDay]+" · "+fmt(addDays(w.monday,selectedDay))+" · anyone can add it below"}
+  renderFullMenu(w);
   var eb=document.getElementById("menuEditBtn");eb.textContent=menuOpen?"✏️ Close editor":"✏️ Edit menu";eb.setAttribute("aria-expanded",menuOpen?"true":"false");
   menuEd.wrap.hidden=!menuOpen;
   var next=mergedWeek(weeks[2]);
@@ -432,16 +496,23 @@ function renderBathCard(){
 
 function renderActions(){
   var wrap=document.getElementById("actionRows");var html="";var any=false;
-  ["groc","bath"].forEach(function(prefix){
+  ["groc","bath","grocNext"].forEach(function(prefix){
     var info=taskInfo(prefix);if(!selected||info.assignee!==selected)return;
     var st=taskState[prefix],status=effectiveStatus(prefix);
-    var icon=prefix==="groc"?"🛒":"🧹";
-    var when=prefix==="groc"?"this week":"this weekend";
-    if(st.sending){any=true;html+='<div class="action-row"><span class="a-label">'+icon+" "+info.taskName+'<small>Sending…</small></span></div>'}
+    var isNext=prefix==="grocNext";
+    var icon=prefix==="bath"?"🧹":"🛒";
+    var displayName=info.displayName||info.taskName;
+    var when=prefix==="groc"?"this week":(isNext?"next week":"this weekend");
+    var labelHTML=isNext?icon+" Groceries · order by "+esc(info.orderLabel):icon+" "+displayName+'<small>Your turn · '+when+'</small>';
+    var labelSending=isNext?icon+" Groceries · order by "+esc(info.orderLabel):icon+" "+displayName;
+    if(st.sending){any=true;html+='<div class="action-row"><span class="a-label">'+labelSending+'<small>Sending…</small></span></div>'}
     else if(st.sent){any=true;html+='<div class="action-row"><span class="a-sent">✓ '+(st.sent==="Done"?"Done — sent":"Passed — sent")+'</span><button class="btn-small undo" data-undo="'+prefix+'">Undo</button></div>'}
-    else if(status!=="Pending"){/* already recorded on sheet — nothing pending */}
-    else if(st.confirm){any=true;html+='<div class="action-row"><p class="a-confirm">Away '+when+'? Your '+info.taskName.toLowerCase()+' turn passes to the next person.</p><button class="btn-small yes" data-yes="'+prefix+'">Yes, pass it</button><button class="btn-small no" data-cancel="'+prefix+'">Cancel</button></div>'}
-    else{any=true;html+='<div class="action-row"><span class="a-label">'+icon+" "+info.taskName+'<small>Your turn · '+when+'</small></span><button class="btn-small done" data-done="'+prefix+'">Done</button><button class="btn-small away" data-pass="'+prefix+'">I\'m away</button></div>'}
+    else if(status!=="Pending"){
+      if(isNext){any=true;html+='<div class="action-row"><span class="a-sent">✓ '+(status==="Done"?"Groceries done · order by "+esc(info.orderLabel):"Passed · order by "+esc(info.orderLabel))+'</span><button class="btn-small undo" data-undo="'+prefix+'">Undo</button></div>'}
+      /* other tasks already recorded on sheet — nothing pending */
+    }
+    else if(st.confirm){any=true;var confirmText=isNext?("Away next week? Your groceries turn (order by "+esc(info.orderLabel)+") passes to the next person."):("Away "+when+"? Your "+displayName.toLowerCase()+" turn passes to the next person.");html+='<div class="action-row"><p class="a-confirm">'+confirmText+'</p><button class="btn-small yes" data-yes="'+prefix+'">Yes, pass it</button><button class="btn-small no" data-cancel="'+prefix+'">Cancel</button></div>'}
+    else{any=true;html+='<div class="action-row"><span class="a-label">'+labelHTML+'</span><button class="btn-small done" data-done="'+prefix+'">Done</button><button class="btn-small away" data-pass="'+prefix+'">I\'m away</button></div>'}
   });
   wrap.innerHTML=html;
   document.getElementById("calmLine").hidden=any;
