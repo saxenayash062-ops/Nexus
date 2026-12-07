@@ -41,6 +41,7 @@
   :root{--bg:#09090B;--card:#18181B;--ink:#FAFAF9;--ink2:#D4D4D8;--muted:#A1A1AA;--line:#27272A;--teal:#2DD4BF;--teal-dark:#5EEAD4;--teal-soft:#134E4A;--teal-bg:#0C1F1D;--shadow:0 1px 3px rgba(0,0,0,.4)}
 }
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;font-size:16px;line-height:1.5}
 button{font-family:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--teal);outline-offset:2px;border-radius:8px}
@@ -130,8 +131,8 @@ html[data-hatch-size="watch_round"] #widgetView{border-radius:50%;align-items:ce
 .nothing-card .sub{color:var(--muted);font-weight:600;font-size:14px;margin:6px 0 0}
 
 /* Menu */
-.day-chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:none}.day-chips::-webkit-scrollbar{display:none}
-.chip{flex:0 0 auto;min-width:52px;padding:10px 8px;border-radius:14px;border:1px solid var(--line);background:var(--card);text-align:center;min-height:56px}
+.day-chips{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;padding:4px 2px 12px}
+.chip{min-width:0;padding:10px 2px;border-radius:14px;border:1px solid var(--line);background:var(--card);text-align:center;min-height:56px}
 .chip small{display:block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .chip strong{display:block;font-size:16px;line-height:1;margin-top:2px}
 .chip[aria-selected="true"]{background:var(--teal);border-color:var(--teal);color:#fff}.chip[aria-selected="true"] small{color:rgba(255,255,255,.85)}
@@ -157,8 +158,9 @@ html[data-hatch-size="watch_round"] #widgetView{border-radius:50%;align-items:ce
 .email-row b{color:var(--ink);word-break:break-all}
 .email-form{display:flex;gap:8px;flex-wrap:wrap;width:100%;margin-top:8px}
 .email-form input{flex:1 1 200px;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-weight:600;background:var(--bg);color:var(--ink);min-height:48px}
-.sync-banner{margin-top:12px;background:#FEF3C7;border:1px solid #F59E0B;color:#92400E;border-radius:12px;padding:12px 14px;font-size:13px;font-weight:700;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.sync-banner button{margin-left:auto;background:var(--ink);color:var(--bg);border:0;border-radius:8px;padding:8px 12px;font-weight:800;min-height:40px}
+.sync-banner{margin-top:10px;color:#B45309;font-size:13px;font-weight:600;display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:2px 4px}
+.sync-banner button{background:none;border:0;color:#B45309;font-weight:800;text-decoration:underline;padding:6px;min-height:36px;font-size:13px}
+@media(prefers-color-scheme:dark){.sync-banner,.sync-banner button{color:#FBBF24}}
 
 /* Sticky bar */
 .sticky-bar{position:fixed;left:12px;right:12px;bottom:12px;max-width:616px;margin:0 auto;background:var(--ink);color:var(--bg);border-radius:16px;padding:10px 10px 10px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 12px 32px rgba(0,0,0,.25);z-index:40;transform:translateY(120%);transition:transform .3s cubic-bezier(.22,1,.36,1)}
@@ -300,10 +302,10 @@ function sendToSheet(name,action,task,value){var b=new URLSearchParams();b.appen
 
 /* First visit grid */
 var fvGrid=document.getElementById("fvGrid");
-PEOPLE.forEach(function(p){var b=document.createElement("button");b.type="button";b.className="fv-btn fv-"+p.toLowerCase();b.innerHTML="<i>"+p.charAt(0)+"</i><span>"+p+"</span>";b.addEventListener("click",function(){selected=p;showFirst=false;try{localStorage.setItem("flatRotaName",p)}catch(e){}render();toast("Hi "+p+" 👋")});fvGrid.appendChild(b)});
+PEOPLE.forEach(function(p){var b=document.createElement("button");b.type="button";b.className="fv-btn fv-"+p.toLowerCase();b.innerHTML="<i>"+p.charAt(0)+"</i><span>"+p+"</span>";b.addEventListener("click",function(){selected=p;showFirst=false;try{localStorage.setItem("flatRotaName",p)}catch(e){}render();window.scrollTo(0,0);toast("Hi "+p+" 👋")});fvGrid.appendChild(b)});
 document.getElementById("nameChip").addEventListener("click",function(){showFirst=true;render();window.scrollTo(0,0)});
 
-function taskInfo(prefix){var w=mergedWeek(currentWeekData());if(prefix==="groc")return{taskName:"Groceries",assignee:w.groc,sheetStatus:w.grocStatus||"Pending",deadline:"Order for the cook this week",deadlineSub:"Groceries + set the menu below"};return{taskName:"Bathroom",assignee:w.bath,sheetStatus:w.bathStatus||"Pending",deadline:"Clean by Sunday",deadlineSub:"Saturday or Sunday — your choice"}}
+function taskInfo(prefix){var w=mergedWeek(currentWeekData());if(prefix==="groc")return{taskName:"Groceries",assignee:w.groc,sheetStatus:w.grocStatus||"Pending",deadline:"Order for the cook",deadlineSub:"Groceries + set the menu below"};return{taskName:"Bathroom",assignee:w.bath,sheetStatus:w.bathStatus||"Pending",deadline:"Clean",deadlineSub:"Saturday or Sunday — your choice"}}
 function effectiveStatus(prefix){var st=taskState[prefix];if(st.sent)return st.sent;return taskInfo(prefix).sheetStatus}
 function doSend(prefix,action){var st=taskState[prefix],info=taskInfo(prefix);st.confirm=null;st.sending=true;render();sendToSheet(selected||info.assignee,action,info.taskName,"").then(function(){st.sending=false;st.sent=action;render();toast(action==="Done"?"✓ Sent — "+info.taskName+" done for "+info.assignee:"✓ Sent — "+info.taskName+" passes to next person")}).catch(function(){st.sending=false;render();toast("Couldn't send — check connection")})}
 function requestAction(prefix,action,forOther){var st=taskState[prefix];var needsConfirm=action==="Passed"||forOther;if(needsConfirm){st.confirm=true;st.pendingAction=action;st.forOther=forOther;render()}else{doSend(prefix,action)}}
@@ -313,12 +315,12 @@ function buildEditor(containerId){var wrap=document.createElement("div");wrap.cl
 function fillEditor(ed,wk){ed.inputs.forEach(function(inp,i){if(inp.dataset.dirty)return;inp.value=(wk.menu&&wk.menu[i])?wk.menu[i]:"";ed.spans[i].textContent=SHORT[i]+" • "+fmt(addDays(wk.monday,i))})}
 function saveMenu(ed,wk,label){var dishes=ed.inputs.map(function(i){return i.value.trim()});if(!dishes.some(function(x){return x})){toast("Type at least one dish first");return}ed.save.disabled=true;ed.save.textContent="Sending…";sendToSheet(selected||wk.groc,"Menu","",JSON.stringify(dishes)).then(function(){var k=wk.monday.getTime();if(!liveByMonday[k])liveByMonday[k]={};liveByMonday[k].menu=dishes;ed.inputs.forEach(function(i){delete i.dataset.dirty});ed.note.textContent="Sent ✓ — sheet updates within the hour.";ed.save.disabled=false;ed.save.textContent=label;toast("Menu sent ✓");render()}).catch(function(){ed.save.disabled=false;ed.save.textContent=label;toast("Couldn't send — check connection")})}
 
-/* Sticky bar observer */
-var stickyVisible=false, taskInView=true, pendingStickyPrefix=null;
+/* Sticky bar — shows ONLY when a pending task exists AND its card has been scrolled past (above the viewport) */
+var pendingStickyPrefix=null;
 var stickyBar=document.getElementById("stickyBar");
-function updateSticky(){var show=pendingStickyPrefix&&!taskInView&&!showFirst;stickyBar.classList.toggle("show",!!show);stickyBar.setAttribute("aria-hidden",show?"false":"true")}
-var observer=null;
-if("IntersectionObserver" in window){observer=new IntersectionObserver(function(entries){taskInView=entries[0].isIntersecting;updateSticky()},{threshold:.15})}
+function updateSticky(){var card=document.getElementById("taskCard");var past=false;if(card){past=card.getBoundingClientRect().bottom<0}var show=!!pendingStickyPrefix&&past&&!showFirst;stickyBar.classList.toggle("show",show);stickyBar.setAttribute("aria-hidden",show?"false":"true")}
+window.addEventListener("scroll",updateSticky,{passive:true});
+window.addEventListener("resize",updateSticky);
 document.getElementById("stickyDone").addEventListener("click",function(){if(pendingStickyPrefix)requestAction(pendingStickyPrefix,"Done",false)});
 
 /* Weeks toggle */
@@ -336,7 +338,7 @@ document.getElementById("emailSave").addEventListener("click",function(){if(!sel
 document.addEventListener("visibilitychange",function(){if(!document.hidden)loadLive().then(render)});
 window.addEventListener("focus",function(){loadLive().then(render)});
 
-function daysLeftLabel(prefix){if(prefix==="bath"){var left=7-todayIdx;if(todayIdx===6)return"due today — Sunday";if(left===1)return"by tomorrow";return"in "+left+" days — by Sunday"}return"this week"}
+function daysLeftLabel(prefix){if(prefix==="bath"){var left=6-todayIdx;if(left<=0)return"by Sunday · today";if(left===1)return"by Sunday · tomorrow";return"by Sunday · in "+left+" days"}return"this week"}
 
 function renderTaskCard(){
   var wrap=document.getElementById("yourTaskWrap");var otherWrap=document.getElementById("otherTasks");
@@ -394,9 +396,6 @@ function renderTaskCard(){
   document.querySelectorAll("[data-yes-other]").forEach(function(b){b.addEventListener("click",function(){var p=b.dataset.yesOther;var a=taskState[p].pendingAction||"Done";doSend(p,a)})});
   document.querySelectorAll("[data-undo]").forEach(function(b){b.addEventListener("click",function(){var p=b.dataset.undo;var info=taskInfo(p);taskState[p].sending=true;taskState[p].sent=null;render();sendToSheet(selected||info.assignee,"Undo",info.taskName,"").then(function(){taskState[p].sending=false;render();toast("Undone ✓")}).catch(function(){taskState[p].sending=false;render()})})});
   otherWrap.querySelectorAll("[data-other-done]").forEach(function(b){b.addEventListener("click",function(){requestAction(b.dataset.otherDone,"Done",true)})});
-  /* Sticky observer */
-  var card=document.getElementById("taskCard");
-  if(observer&&card){observer.disconnect();observer.observe(card)}
   if(pendingStickyPrefix){var info2=taskInfo(pendingStickyPrefix);document.getElementById("stickyText").textContent="Your turn: "+info2.taskName}
   updateSticky();
 }
@@ -441,7 +440,7 @@ function render(){
   if(isWidget){/* widget handled below */}
   document.getElementById("firstView").hidden=!showFirst||isWidget;
   document.getElementById("appView").hidden=showFirst||isWidget;
-  if(showFirst)return;
+  if(showFirst){updateSticky();return;}
   var w=mergedWeek(currentWeekData());
   /* Top bar */
   document.getElementById("topDate").textContent=fmtFull(now.date)+" · Week of "+fmt(w.monday);
