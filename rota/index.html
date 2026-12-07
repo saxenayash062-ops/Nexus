@@ -133,6 +133,8 @@ html[data-hatch-size="watch_round"] #widgetView{border-radius:50%;align-items:ce
 .quiet-line{font-size:14.5px;color:var(--muted);font-weight:600;margin:14px 0 0;padding-top:14px;border-top:1px solid var(--line);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .quiet-line + .quiet-line{margin-top:10px;padding-top:10px}
 .quiet-line b{color:var(--ink)}
+#grocLine{flex-wrap:nowrap;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#grocLine .person{flex:0 0 auto}
 .person{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--ink)}
 .person i{width:22px;height:22px;border-radius:50%;display:inline-grid;place-items:center;color:#fff;font-style:normal;font-size:11px;font-weight:800}
 .p-yash i{background:var(--yash-dot)} .p-nayanika i{background:var(--nayanika-dot)} .p-vishal i{background:var(--vishal-dot)} .p-abhishek i{background:var(--abhishek-dot)}
@@ -402,10 +404,10 @@ function renderBathCard(){
   }
   /* Groceries quiet line */
   var gl=document.getElementById("grocLine");
-  if(selected&&cur.groc===selected){gl.innerHTML="🛒 Groceries: <b>your week</b> — order for the cook"}
+  if(selected&&cur.groc===selected){gl.innerHTML="🛒 Groceries: <b>your week</b> — order for cook"}
   else{
     var nextGroc=null;for(var j=2;j<weeks.length;j++){var gw=mergedWeek(weeks[j]);if(gw.groc===selected){nextGroc=gw;break}}
-    gl.innerHTML="🛒 Groceries: "+personHTML(cur.groc)+" this week"+(nextGroc?" · yours <b>"+fmt(nextGroc.monday)+"</b>":"");
+    gl.innerHTML="🛒 Groceries: "+personHTML(cur.groc)+(nextGroc?" · yours <b>"+fmt(nextGroc.monday)+"</b>":"");
   }
 }
 
