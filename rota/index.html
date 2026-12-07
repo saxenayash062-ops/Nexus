@@ -164,6 +164,9 @@ html[data-hatch-size="watch_round"] #widgetView{border-radius:50%;align-items:ce
 .status-pill{display:inline-block;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--line);color:var(--muted);vertical-align:2px;margin-left:4px}
 .status-pill.done{background:var(--teal-soft);color:var(--teal-dark)}
 .nw{white-space:nowrap}
+.note-bar{display:flex;align-items:flex-start;gap:6px;margin-top:12px;background:var(--teal-bg);border:1px solid var(--teal-soft);border-radius:12px;padding:8px 8px 8px 10px}
+.note-bar .note-text{flex:1 1 auto;min-width:0;font-size:13px;line-height:1.45;font-weight:600;color:var(--ink2)}
+.note-dismiss{flex:0 0 auto;width:28px;height:28px;margin:-3px -3px 0 0;border:0;background:transparent;color:var(--muted);font-size:18px;line-height:1;display:grid;place-items:center;border-radius:8px;padding:0}
 
 /* RATINGS — one small plain card: number buttons, last-turn reference, quiet all-scores list */
 .ratings-card{padding:14px 16px}
@@ -275,6 +278,7 @@ footer{margin-top:20px;text-align:center;color:var(--muted);font-size:12px;font-
         <p class="turn-line" id="grocLine"></p>
         <p class="turn-line" id="grocNextLine"></p>
       </div>
+      <div class="note-bar" id="personalNote" hidden></div>
     </section>
 
     <!-- PRIORITY 2: TODAY'S MENU -->
@@ -371,6 +375,7 @@ function currentWeekData(){return weeks[1]}
 
 var liveByMonday={}, sheetEmails={}, liveLoaded=false, liveError=false, scoresData=null;
 var ratingsRows=[], ratingsLoaded=false, rateSending={}, memRates={};
+var notesRows=[];
 function gvizLoad(sheetName){return new Promise(function(resolve){var done=false;function finish(v){if(!done){done=true;resolve(v)}}window.google=window.google||{};window.google.visualization=window.google.visualization||{};window.google.visualization.Query=window.google.visualization.Query||{};window.google.visualization.Query.setResponse=function(r){finish(r)};var s=document.createElement("script");s.src="https://docs.google.com/spreadsheets/d/"+SHEET_ID+"/gviz/tq?tqx=out:json&sheet="+encodeURIComponent(sheetName);s.onerror=function(){finish(null)};document.head.appendChild(s);setTimeout(function(){finish(null)},9000)})}
 function cellVal(row,i){if(!row||!row.c||!row.c[i])return"";var c=row.c[i];return c.v==null?"":String(c.v)}
 function parseGvizDate(v){var m=/Date\((\d+),(\d+),(\d+)/.exec(String(v||""));if(m)return new Date(Date.UTC(+m[1],+m[2],+m[3]));var d=new Date(v);return isNaN(d.getTime())?null:new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()))}
@@ -386,7 +391,30 @@ function ratingAgg(person,type,mondayTime){var sum=0,c=0;for(var i=0;i<ratingsRo
 function isoDay(d){return d.toISOString().slice(0,10)}
 function getMyRate(kind,monday){var k="rate-"+kind+"-"+isoDay(monday),v=null;try{v=localStorage.getItem(k)}catch(e){v=memRates[k]||null}if(!v)return null;try{var o=JSON.parse(v);if(o&&o.by===selected)return o.stars}catch(e){}return null}
 function setMyRate(kind,monday,stars){var k="rate-"+kind+"-"+isoDay(monday),v=JSON.stringify({by:selected,stars:stars});memRates[k]=v;try{localStorage.setItem(k,v)}catch(e){}}
-function refreshLive(){return loadLive().then(function(){return loadScores()}).then(function(){return loadRatings()}).then(render)}
+/* Personal notes — sheet tab "Notes": Person | Message | Date (A1:C50).
+   Only the latest note for the viewer is shown, as one small line in the turns card. */
+function noteHash(s){var h=5381;for(var i=0;i<s.length;i++){h=((h<<5)+h+s.charCodeAt(i))|0}return (h>>>0).toString(36)}
+function noteDismissKey(note){var d=note.dateObj?isoDay(note.dateObj):(note.dateRaw||"");return "note-dismissed-"+d+"-"+noteHash(note.message)}
+function loadNotes(){return gvizLoad("Notes").then(function(resp){var rows=[];if(resp&&resp.table&&resp.table.rows){resp.table.rows.slice(0,50).forEach(function(row,idx){var person=cellVal(row,0).trim();var msg=cellVal(row,1).trim();if(PEOPLE.indexOf(person)===-1||!msg)return;var rawDate=cellVal(row,2).trim();var dObj=parseGvizDate(rawDate);rows.push({person:person,message:msg,dateRaw:rawDate,dateObj:dObj,time:dObj?dObj.getTime():idx})})}notesRows=rows}).catch(function(){})}
+function renderPersonalNote(){
+  var holder=document.getElementById("personalNote");
+  if(!holder)return;
+  holder.innerHTML="";holder.hidden=true;
+  if(!selected||!notesRows.length)return;
+  var mine=notesRows.filter(function(r){return r.person===selected});
+  if(!mine.length)return;
+  mine.sort(function(a,b){return b.time-a.time});
+  var note=mine[0];
+  var key=noteDismissKey(note);
+  var dismissed=false;try{dismissed=localStorage.getItem(key)==="1"}catch(e){}
+  if(dismissed)return;
+  var txt=document.createElement("span");txt.className="note-text";txt.textContent=note.message;
+  var btn=document.createElement("button");btn.type="button";btn.className="note-dismiss";btn.textContent="×";btn.setAttribute("aria-label","Dismiss note");
+  btn.addEventListener("click",function(){try{localStorage.setItem(key,"1")}catch(e){}holder.hidden=true;holder.innerHTML=""});
+  holder.appendChild(txt);holder.appendChild(btn);
+  holder.hidden=false;
+}
+function refreshLive(){return loadLive().then(function(){return loadScores()}).then(function(){return loadRatings()}).then(function(){return loadNotes()}).then(render)}
 
 var selected=null;try{selected=localStorage.getItem("flatRotaName")||null}catch(e){}
 if(selected&&PEOPLE.indexOf(selected)===-1)selected=null;
@@ -754,6 +782,7 @@ function render(){
   renderMenuCard();
   document.getElementById("syncBanner").hidden=!liveError;
   renderBathCard();
+  renderPersonalNote();
   renderRatings();
   renderActions();
   /* Coming duties — chronological single actions; no week ranges anywhere.
