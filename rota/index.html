@@ -656,8 +656,8 @@ function renderBathCard(){
   else if(ordered)tail="ordered ✓, menu not uploaded yet";
   else if(menuDone)tail=gMine?("menu uploaded ✓, please order by "+orderLbl):("menu uploaded ✓, order by "+orderLbl);
   else tail=gMine?("please order by "+orderLbl+" and upload the menu"):("order by "+orderLbl+", menu not uploaded yet");
-  if(gMine)gl.innerHTML="🛒 Groceries: <span class=\"nw\"><b>your turn</b></span> this week — "+esc(tail)+".";
-  else gl.innerHTML="🛒 Groceries: <span class=\"nw\"><b>"+esc(gPerson)+"'s</b></span> turn this week — "+esc(tail)+".";
+  if(gMine)gl.innerHTML="🛒 Groceries: <span class=\"nw\"><b>your turn</b></span> this week — "+esc(tail)+(tail.slice(-1)==="✓"?"":".");
+  else gl.innerHTML="🛒 Groceries: <span class=\"nw\"><b>"+esc(gPerson)+"'s</b></span> turn this week — "+esc(tail)+(tail.slice(-1)==="✓"?"":".");
   /* Next groceries turn — small quiet line */
   var nw=mergedWeek(weeks[2]);
   document.getElementById("grocNextLine").innerHTML="Next groceries turn: <span class=\"nw\"><b>"+esc(nw.groc)+",</b></span> order Sun "+esc(fmt(addDays(nw.monday,-1)))+".";
