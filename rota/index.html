@@ -149,7 +149,8 @@ html[data-hatch-size="watch_round"] #widgetView{border-radius:50%;align-items:ce
 .quiet-line{font-size:14.5px;color:var(--muted);font-weight:600;margin:14px 0 0;padding-top:14px;border-top:1px solid var(--line);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .quiet-line + .quiet-line{margin-top:10px;padding-top:10px}
 .quiet-line b{color:var(--ink)}
-#grocLine{flex-wrap:nowrap;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#grocLine{flex-wrap:nowrap;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:13px;gap:6px}
+#grocLine .person i{width:20px;height:20px;font-size:10px}
 #grocLine .person{flex:0 0 auto}
 .person{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--ink)}
 .person i{width:22px;height:22px;border-radius:50%;display:inline-grid;place-items:center;color:#fff;font-style:normal;font-size:11px;font-weight:800}
@@ -385,11 +386,11 @@ var DISH_IMGS=[
   ["pav bhaji","https://curlytales.com/wp-content/uploads/2023/06/3-2.jpg"],
   ["paneer paratha","https://b.zmtcdn.com/data/dish_photos/34a/41660aa423a766e6997091258eac334a.jpg"],
   ["paneer and paratha","https://b.zmtcdn.com/data/dish_photos/34a/41660aa423a766e6997091258eac334a.jpg"],
-  ["soya","https://b.zmtcdn.com/data/dish_photos/22f/655b98e8eba08a8ee5a205f7ab1ef22f.jpg"],
+  ["soya","https://madhurasrecipe.com/wp-content/uploads/2023/03/Soya-Chunks-4.png"],
   ["dahi","https://www.yellowthyme.com/wp-content/uploads/2025/04/Dahi-Tadka-11-819x1024.jpg"],
   ["palak paneer","https://www.spiceandlife.com/wp-content/uploads/2023/01/palak-paneer-curry-recipe.jpg"],
   ["paneer","https://www.spiceandlife.com/wp-content/uploads/2023/01/palak-paneer-curry-recipe.jpg"],
-  ["egg","https://rangolicanada.com/wp-content/uploads/2023/12/egg-curry-scaled.jpg"],
+  ["egg","https://www.selenarecipes.com/wp-content/uploads/2026/04/rqwnyle7phpy3qjnxy2z.webp"],
   ["poori","https://i.pinimg.com/originals/b3/e8/75/b3e875cf7e36ef7a50dee5fdf3bc4c93.jpg"],
   ["puri","https://i.pinimg.com/originals/b3/e8/75/b3e875cf7e36ef7a50dee5fdf3bc4c93.jpg"],
   ["kheer","https://masalaandchai.com/wp-content/uploads/2021/08/Rice-Kheer-1.jpg"],
@@ -473,7 +474,8 @@ function renderBathCard(){
       big.textContent=weekendLabel(found);
       var dleft=daysUntil(addDays(found.monday,6));
       sub.textContent=dleft<=0?"This weekend":(dleft===1?"In 1 day":"In "+dleft+" days");
-    } else {big.textContent="—";sub.textContent="No upcoming turn in the next few weeks"}
+    } else if(selected&&BATH_CYCLE.indexOf(selected)===-1){big.textContent="No bathroom duty";sub.textContent="You only take groceries + menu turns"}
+    else {big.textContent="—";sub.textContent="No upcoming turn in the next few weeks"}
     other.hidden=false;
     other.innerHTML="This weekend: "+personHTML(cur.bath)+(myStatus==="Passed"&&cur.bath!==selected?" · you passed yours":"");
   }
@@ -484,11 +486,8 @@ function renderBathCard(){
     var nextGroc=null;for(var j=2;j<weeks.length;j++){var gw=mergedWeek(weeks[j]);if(gw.groc===selected){nextGroc=gw;break}}
     var gExtra="";
     if(nextGroc){
-      gExtra=" · yours <b>"+fmt(nextGroc.monday)+"</b>";
-      if(nextGroc.monday.getTime()===weeks[2].monday.getTime()){
-        var oSun=addDays(nextGroc.monday,-1);
-        gExtra+=now.dow===0?" — <b>order today</b>":" — order by <b>"+fmtDay(oSun)+"</b>";
-      }
+      var oSun=addDays(nextGroc.monday,-1);
+      gExtra=" · yours order <b>"+fmtDay(oSun)+" "+monthShort(oSun)+"</b>";
     }
     gl.innerHTML="🛒 Groceries: "+personHTML(cur.groc)+gExtra;
   }
