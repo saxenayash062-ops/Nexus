@@ -159,9 +159,18 @@ html[data-hatch-size="watch_round"] #widgetView{border-radius:50%;align-items:ce
 /* COMING WEEKS + EMAIL */
 .toggle-btn{margin-top:22px;width:100%;display:flex;justify-content:space-between;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 18px;font-weight:700;font-size:14.5px;color:var(--ink);box-shadow:var(--shadow);min-height:52px}
 .weeks-list{margin-top:8px;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
-.week-row{display:flex;justify-content:space-between;gap:12px;padding:13px 16px;border-top:1px solid var(--line);font-size:14px}
-.week-row:first-child{border-top:0}.week-row.current{background:var(--teal-bg)}
-.week-row .wk{font-weight:800;white-space:nowrap}.week-row .who{color:var(--muted);font-weight:600;text-align:right}
+.week-block{padding:14px 16px 15px;border-top:1px solid var(--line)}
+.week-block:first-child{border-top:0}
+.week-block.current{background:var(--teal-bg)}
+.week-head{display:flex;align-items:center;gap:9px;margin-bottom:11px}
+.week-head .wk-dates{font-size:15px;font-weight:800;white-space:nowrap}
+.week-tag{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:3px 9px;white-space:nowrap;background:var(--teal);color:#fff}
+.week-tag.next{background:var(--teal-soft);color:var(--teal-dark)}
+@media(prefers-color-scheme:dark){.week-tag{color:#04201C}.week-tag.next{color:#5EEAD4}}
+.week-line{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:26px}
+.week-line + .week-line{margin-top:7px}
+.week-line .wl-label{font-size:13px;font-weight:700;letter-spacing:.02em;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.week-line .person{flex:0 0 auto;font-size:14.5px}
 .email-row{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;font-weight:600;color:var(--muted);box-shadow:var(--shadow)}
 .email-row b{color:var(--ink);word-break:break-all}
 .text-btn{background:none;border:0;color:var(--teal);font-weight:800;font-size:14px;padding:8px;min-height:44px}
@@ -450,7 +459,7 @@ function render(){
   renderBathCard();
   renderActions();
   /* Weeks list */
-  var wh="";for(var k=1;k<=6;k++){var wk=mergedWeek(weeks[k]);if(!wk)continue;wh+='<div class="week-row'+(k===1?" current":"")+'"><span class="wk">'+fmt(wk.monday)+" – "+fmt(addDays(wk.monday,4))+(k===1?" · Now":"")+'</span><span class="who">🛒 '+esc(wk.groc)+' · 🧹 '+esc(wk.bath)+'</span></div>'}
+  var wh="";for(var k=1;k<=6;k++){var wk=mergedWeek(weeks[k]);if(!wk)continue;var sat=addDays(wk.monday,5),sun=addDays(wk.monday,6);var wknd="Sat "+sat.getUTCDate()+" / Sun "+sun.getUTCDate()+" "+new Intl.DateTimeFormat("en-IN",{timeZone:"UTC",month:"short"}).format(sun);var tag=k===1?'<span class="week-tag">Now</span>':(k===2?'<span class="week-tag next">Next week</span>':"");wh+='<div class="week-block'+(k===1?" current":"")+'"><div class="week-head"><span class="wk-dates">'+fmt(wk.monday)+" – "+fmt(addDays(wk.monday,4))+"</span>"+tag+'</div><div class="week-line"><span class="wl-label">🛒 Groceries + Menu</span>'+personHTML(wk.groc)+'</div><div class="week-line"><span class="wl-label">🧹 Bathroom · '+wknd+"</span>"+personHTML(wk.bath)+"</div></div>"}
   document.getElementById("weeksList").innerHTML=wh;
   /* Email */
   var em=selected?sheetEmails[selected]:"";
