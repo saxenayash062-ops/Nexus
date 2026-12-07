@@ -159,18 +159,18 @@ html[data-hatch-size="watch_round"] #widgetView{border-radius:50%;align-items:ce
 /* COMING WEEKS + EMAIL */
 .toggle-btn{margin-top:22px;width:100%;display:flex;justify-content:space-between;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 18px;font-weight:700;font-size:14.5px;color:var(--ink);box-shadow:var(--shadow);min-height:52px}
 .weeks-list{margin-top:8px;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
-.week-block{padding:14px 16px 15px;border-top:1px solid var(--line)}
-.week-block:first-child{border-top:0}
-.week-block.current{background:var(--teal-bg)}
-.week-head{display:flex;align-items:center;gap:9px;margin-bottom:11px}
-.week-head .wk-dates{font-size:15px;font-weight:800;white-space:nowrap}
+.duty-row{display:flex;align-items:center;gap:9px;padding:12px 16px;border-top:1px solid var(--line);min-height:48px}
+.duty-row:first-child{border-top:0}
+.duty-row.is-next{background:var(--teal-bg)}
+.duty-row.is-done{opacity:.55}
+.duty-date{font-size:13.5px;font-weight:800;white-space:nowrap;flex:0 0 auto}
+.duty-row .person{flex:0 0 auto;font-size:14px}
+.duty-action{font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.duty-check{color:var(--green);font-weight:800;flex:0 0 auto}
+.duty-row .week-tag{margin-left:auto;flex:0 0 auto}
 .week-tag{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:3px 9px;white-space:nowrap;background:var(--teal);color:#fff}
 .week-tag.next{background:var(--teal-soft);color:var(--teal-dark)}
 @media(prefers-color-scheme:dark){.week-tag{color:#04201C}.week-tag.next{color:#5EEAD4}}
-.week-line{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:26px}
-.week-line + .week-line{margin-top:7px}
-.week-line .wl-label{font-size:13px;font-weight:700;letter-spacing:.02em;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.week-line .person{flex:0 0 auto;font-size:14.5px}
 .email-row{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;font-weight:600;color:var(--muted);box-shadow:var(--shadow)}
 .email-row b{color:var(--ink);word-break:break-all}
 .text-btn{background:none;border:0;color:var(--teal);font-weight:800;font-size:14px;padding:8px;min-height:44px}
@@ -250,7 +250,7 @@ footer{margin-top:26px;text-align:center;color:var(--muted);font-size:12px;font-
     </div>
 
     <!-- COMING WEEKS -->
-    <button class="toggle-btn" id="weeksToggle" type="button" aria-expanded="false"><span>Coming weeks</span><span id="weeksChev">▾</span></button>
+    <button class="toggle-btn" id="weeksToggle" type="button" aria-expanded="false"><span>Coming duties</span><span id="weeksChev">▾</span></button>
     <div class="weeks-list" id="weeksList" hidden></div>
 
     <!-- EMAIL -->
@@ -290,6 +290,7 @@ function mondayOf(d,dow){var diff=(dow+6)%7;var x=new Date(d.getTime());x.setUTC
 function addDays(d,n){var x=new Date(d.getTime());x.setUTCDate(x.getUTCDate()+n);return x}
 function fmt(d){return new Intl.DateTimeFormat("en-IN",{timeZone:"UTC",day:"numeric",month:"short"}).format(d)}
 function fmtDay(d){return new Intl.DateTimeFormat("en-IN",{timeZone:"UTC",weekday:"short",day:"numeric"}).format(d)}
+function monthShort(d){return new Intl.DateTimeFormat("en-IN",{timeZone:"UTC",month:"short"}).format(d)}
 function daysUntil(d){return Math.round((d.getTime()-now.date.getTime())/DAYMS)}
 var DAYMS=86400000, ANCHOR_GROC_MON=new Date(Date.UTC(2026,11,7)), ANCHOR_BATH_MON=new Date(Date.UTC(2026,10,30));
 function weeksBetween(a,b){return Math.round((b.getTime()-a.getTime())/(7*DAYMS))}
@@ -383,7 +384,7 @@ function renderMenuCard(){
   nextMenuEd.wrap.hidden=!(showNext&&nextMenuOpen);
 }
 
-function weekendLabel(wk){var sat=addDays(wk.monday,5),sun=addDays(wk.monday,6);return fmtDay(sat)+" / "+fmtDay(sun)+" "+new Intl.DateTimeFormat("en-IN",{timeZone:"UTC",month:"short"}).format(sun)}
+function weekendLabel(wk){var sun=addDays(wk.monday,6);return fmtDay(sun)+" "+monthShort(sun)}
 
 function renderBathCard(){
   var card=document.getElementById("bathCard");
@@ -394,18 +395,19 @@ function renderBathCard(){
   card.classList.toggle("mine",!!mineThisWeek&&myStatus==="Pending");
   if(mineThisWeek){
     big.textContent=weekendLabel(cur);
-    var left=daysUntil(addDays(cur.monday,5));
+    var left=daysUntil(addDays(cur.monday,6));
     if(myStatus==="Done")sub.textContent="This weekend · done ✓";
     else if(left<=0)sub.textContent="This weekend · today";
     else if(left===1)sub.textContent="This weekend · tomorrow";
     else sub.textContent="This weekend · in "+left+" days";
-    other.hidden=true;
+    other.hidden=false;
+    other.textContent="Sat or Sun — your choice";
   } else {
     var found=null;
     for(var k=1;k<weeks.length;k++){if(k===1&&myStatus==="Passed")continue;var mw=mergedWeek(weeks[k]);if(mw.bath===selected){found=mw;break}}
     if(found){
       big.textContent=weekendLabel(found);
-      var dleft=daysUntil(addDays(found.monday,5));
+      var dleft=daysUntil(addDays(found.monday,6));
       sub.textContent=dleft<=0?"This weekend":(dleft===1?"In 1 day":"In "+dleft+" days");
     } else {big.textContent="—";sub.textContent="No upcoming turn in the next few weeks"}
     other.hidden=false;
@@ -416,7 +418,15 @@ function renderBathCard(){
   if(selected&&cur.groc===selected){gl.innerHTML="🛒 Groceries: <b>your week</b> — order for cook"}
   else{
     var nextGroc=null;for(var j=2;j<weeks.length;j++){var gw=mergedWeek(weeks[j]);if(gw.groc===selected){nextGroc=gw;break}}
-    gl.innerHTML="🛒 Groceries: "+personHTML(cur.groc)+(nextGroc?" · yours <b>"+fmt(nextGroc.monday)+"</b>":"");
+    var gExtra="";
+    if(nextGroc){
+      gExtra=" · yours <b>"+fmt(nextGroc.monday)+"</b>";
+      if(nextGroc.monday.getTime()===weeks[2].monday.getTime()){
+        var oSun=addDays(nextGroc.monday,-1);
+        gExtra+=now.dow===0?" — <b>order today</b>":" — order by <b>"+fmtDay(oSun)+"</b>";
+      }
+    }
+    gl.innerHTML="🛒 Groceries: "+personHTML(cur.groc)+gExtra;
   }
 }
 
@@ -458,9 +468,25 @@ function render(){
   document.getElementById("syncBanner").hidden=!liveError;
   renderBathCard();
   renderActions();
-  /* Weeks list */
-  var wh="";for(var k=1;k<=6;k++){var wk=mergedWeek(weeks[k]);if(!wk)continue;var sat=addDays(wk.monday,5),sun=addDays(wk.monday,6);var wknd="Sat "+sat.getUTCDate()+" / Sun "+sun.getUTCDate()+" "+new Intl.DateTimeFormat("en-IN",{timeZone:"UTC",month:"short"}).format(sun);var tag=k===1?'<span class="week-tag">Now</span>':(k===2?'<span class="week-tag next">Next week</span>':"");wh+='<div class="week-block'+(k===1?" current":"")+'"><div class="week-head"><span class="wk-dates">'+fmt(wk.monday)+" – "+fmt(addDays(wk.monday,4))+"</span>"+tag+'</div><div class="week-line"><span class="wl-label">🛒 Groceries + Menu</span>'+personHTML(wk.groc)+'</div><div class="week-line"><span class="wl-label">🧹 Bathroom · '+wknd+"</span>"+personHTML(wk.bath)+"</div></div>"}
-  document.getElementById("weeksList").innerHTML=wh;
+  /* Coming duties — chronological single actions; no week ranges anywhere.
+     Groceries date = the Sunday BEFORE the week starts (order day, so food is in for Monday).
+     Bathroom date = that week's Sat/Sun. */
+  var duties=[];
+  for(var k=1;k<=4;k++){
+    var dwk=mergedWeek(weeks[k]);if(!dwk)continue;
+    var oday=addDays(dwk.monday,-1);
+    duties.push({date:oday,label:"🛒 "+fmtDay(oday)+" "+monthShort(oday),name:dwk.groc,action:"order weekly groceries",status:dwk.grocStatus||"Pending"});
+    var dsat=addDays(dwk.monday,5),dsun=addDays(dwk.monday,6);
+    duties.push({date:dsat,label:"🧹 "+fmtDay(dsun)+" "+monthShort(dsun),name:dwk.bath,action:"bathroom duty",status:dwk.bathStatus||"Pending"});
+  }
+  duties.sort(function(a,b){return a.date.getTime()-b.date.getTime()});
+  var nextDuty=-1;for(var di=0;di<duties.length;di++){if(duties[di].status==="Pending"){nextDuty=di;break}}
+  var dh="";
+  duties.forEach(function(d,di){
+    var done=d.status==="Done"||d.status==="Passed";
+    dh+='<div class="duty-row'+(di===nextDuty?" is-next":"")+(done?" is-done":"")+'"><span class="duty-date">'+d.label+"</span>"+personHTML(d.name)+'<span class="duty-action">'+d.action+"</span>"+(d.status==="Done"?'<span class="duty-check" aria-label="Done">✓</span>':"")+(d.status==="Passed"?'<span class="duty-action">passed</span>':"")+(di===nextDuty?'<span class="week-tag">Next</span>':"")+"</div>";
+  });
+  document.getElementById("weeksList").innerHTML=dh;
   /* Email */
   var em=selected?sheetEmails[selected]:"";
   document.getElementById("emailText").textContent=em||"not set";
