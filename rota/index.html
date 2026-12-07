@@ -32,14 +32,15 @@
   --teal:#0F766E; --teal-dark:#115E59; --teal-soft:#CCFBF1; --teal-bg:#F0FDF9;
   --green:#16A34A; --amber:#D97706; --red:#DC2626;
   --shadow:0 1px 2px rgba(28,25,23,.05),0 10px 30px rgba(28,25,23,.05);
-  --radius:24px;
+  --radius:20px;
+  --gold:#D97706; --star-off:#E7E5E4;
   --yash-bg:#DBEAFE; --yash-tx:#1E40AF; --yash-dot:#2563EB;
   --nayanika-bg:#FCE7F3; --nayanika-tx:#9D174D; --nayanika-dot:#DB2777;
   --vishal-bg:#DCFCE7; --vishal-tx:#166534; --vishal-dot:#16A34A;
   --abhishek-bg:#FFEDD5; --abhishek-tx:#9A3412; --abhishek-dot:#EA580C;
 }
 @media(prefers-color-scheme:dark){
-  :root{--bg:#0C0A09;--card:#1C1917;--ink:#FAFAF9;--ink2:#D6D3D1;--muted:#A8A29E;--line:#292524;--teal:#2DD4BF;--teal-dark:#5EEAD4;--teal-soft:#134E4A;--teal-bg:#0B1F1C;--red:#F87171;--shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.3)}
+  :root{--bg:#0C0A09;--card:#1C1917;--ink:#FAFAF9;--ink2:#D6D3D1;--muted:#A8A29E;--line:#292524;--teal:#2DD4BF;--teal-dark:#5EEAD4;--teal-soft:#134E4A;--teal-bg:#0B1F1C;--red:#F87171;--shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.3);--gold:#F0B90B;--star-off:#3F3A37}
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -73,20 +74,20 @@ html[data-hatch-size="watch_round"] #widgetView{border-radius:50%;align-items:ce
 .fv-yash i{background:var(--yash-dot)} .fv-nayanika i{background:var(--nayanika-dot)} .fv-vishal i{background:var(--vishal-dot)} .fv-abhishek i{background:var(--abhishek-dot)}
 
 /* LAYOUT */
-.wrap{max-width:620px;margin:0 auto;padding:0 16px 48px}
+.wrap{max-width:620px;margin:0 auto;padding:0 14px 40px}
 
 /* GREETING HEADER */
-.greet{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:22px 2px 18px}
-.greet h1{font-size:28px;line-height:1.15;font-weight:800;letter-spacing:-.02em;margin:0}
-.greet p{font-size:15px;color:var(--muted);font-weight:600;margin:4px 0 0}
+.greet{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:16px 2px 12px}
+.greet h1{font-size:26px;line-height:1.15;font-weight:800;letter-spacing:-.02em;margin:0}
+.greet p{font-size:14px;color:var(--muted);font-weight:600;margin:3px 0 0}
 .name-chip{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 12px 5px 5px;font-weight:700;font-size:14px;color:var(--ink);box-shadow:var(--shadow);min-height:44px;flex:0 0 auto;margin-top:2px}
 .name-chip i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font-style:normal;font-size:13px;font-weight:800}
 .name-chip .chev{color:var(--muted);font-size:12px}
 
 /* CARDS */
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
-.card + .card{margin-top:14px}
-.caption{font-size:13px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px}
+.card + .card{margin-top:12px}
+.caption{font-size:12px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
 .caption-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .caption-row .caption{color:var(--teal)}
 
@@ -98,20 +99,20 @@ html[data-hatch-size="watch_round"] #widgetView{border-radius:50%;align-items:ce
 @keyframes dotpulse{0%{box-shadow:0 0 0 0 rgba(217,119,6,.45)}70%{box-shadow:0 0 0 7px rgba(217,119,6,0)}100%{box-shadow:0 0 0 0 rgba(217,119,6,0)}}
 
 /* MENU CARD */
-.dish{font-size:34px;line-height:1.08;font-weight:800;letter-spacing:-.02em;margin:14px 0 4px;text-wrap:balance}
+.dish{font-size:32px;line-height:1.08;font-weight:800;letter-spacing:-.02em;margin:10px 0 3px;text-wrap:balance}
 .dish-sub{font-size:14px;color:var(--muted);font-weight:600;margin:0}
-.day-chips{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:18px}
-.chip{min-width:0;padding:9px 2px;border-radius:14px;border:1px solid var(--line);background:var(--card);text-align:center;min-height:52px;color:var(--ink)}
+.day-chips{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:14px}
+.chip{min-width:0;padding:7px 2px;border-radius:14px;border:1px solid var(--line);background:var(--card);text-align:center;min-height:48px;color:var(--ink)}
 .chip small{display:block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .chip strong{display:block;font-size:16px;line-height:1;margin-top:2px}
 .chip[aria-selected="true"]{background:var(--teal);border-color:var(--teal);color:#fff}.chip[aria-selected="true"] small{color:rgba(255,255,255,.85)}
 .chip.today{box-shadow:inset 0 0 0 1.5px var(--teal)}
 .chip.today[aria-selected="true"]{box-shadow:none}
-.edit-link{margin-top:14px;background:none;border:0;color:var(--teal);font-weight:700;font-size:14.5px;padding:8px 4px;min-height:44px}
+.edit-link{margin-top:8px;background:none;border:0;color:var(--teal);font-weight:700;font-size:15px;padding:8px 4px;min-height:44px}
 .menu-btns{display:flex;gap:2px 10px;flex-wrap:wrap;align-items:center}
 .menu-btns .edit-link{margin-top:6px}
 /* Menu-missing banner — only while that week's menu is blank */
-.miss-banner{margin-top:14px;background:#FEF3C7;border:1px solid #FDE68A;border-radius:16px;padding:14px 16px;color:#92400E}
+.miss-banner{margin-top:12px;background:#FEF3C7;border:1px solid #FDE68A;border-radius:16px;padding:12px 14px;color:#92400E}
 @media(prefers-color-scheme:dark){.miss-banner{background:#422006;border-color:#92400E;color:#FCD34D}}
 .miss-banner p{margin:0;font-size:14.5px;font-weight:700;line-height:1.45}
 .miss-banner .miss-confirm-text{margin-top:8px}
@@ -122,7 +123,7 @@ html[data-hatch-size="watch_round"] #widgetView{border-radius:50%;align-items:ce
 @media(prefers-color-scheme:dark){.miss-btn{background:#1C1917;color:#FCD34D;border-color:#B45309}.miss-btn.primary{background:var(--amber);border-color:var(--amber);color:#fff}.miss-btn.ghost{background:transparent}}
 /* Full menu list — compact, one row per day */
 .full-menu{margin-top:4px;border-top:1px solid var(--line)}
-.fm-row{display:flex;align-items:center;gap:12px;min-height:56px;padding:6px 2px;border-bottom:1px solid var(--line)}
+.fm-row{display:flex;align-items:center;gap:12px;min-height:52px;padding:5px 2px;border-bottom:1px solid var(--line)}
 .fm-row:last-child{border-bottom:0}
 .fm-row.is-today{background:var(--teal-bg);border-radius:12px;padding-left:8px;padding-right:8px;margin:0 -8px}
 .fm-pic{position:relative;width:44px;height:44px;border-radius:50%;flex:0 0 auto;overflow:hidden;border:2px solid var(--teal-soft);background:var(--teal-bg);display:grid;place-items:center}
@@ -153,32 +154,66 @@ html[data-hatch-size="watch_round"] #widgetView{border-radius:50%;align-items:ce
 .sync-note button{background:none;border:0;color:var(--amber);font-weight:800;text-decoration:underline;padding:6px;min-height:36px;font-size:13px}
 
 /* BATHROOM CARD */
-.bath-big{font-size:27px;line-height:1.15;font-weight:800;letter-spacing:-.01em;margin:12px 0 4px}
+.bath-caption{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--teal);margin-top:10px}
+.bath-caption:not([hidden]) + .bath-big{margin-top:3px}
+.bath-big{font-size:30px;line-height:1.12;font-weight:800;letter-spacing:-.01em;margin:8px 0 3px}
 .bath-sub{font-size:15px;font-weight:700;color:var(--teal);margin:0}
 .bath-card.mine{border-color:var(--teal);background:linear-gradient(180deg,var(--teal-bg),var(--card))}
-.quiet-line{font-size:14.5px;color:var(--muted);font-weight:600;margin:14px 0 0;padding-top:14px;border-top:1px solid var(--line);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.quiet-line + .quiet-line{margin-top:10px;padding-top:10px}
+.quiet-line{font-size:15px;line-height:1.45;color:var(--muted);font-weight:600;margin:10px 0 0;padding-top:10px;border-top:1px solid var(--line);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.quiet-line + .quiet-line{margin-top:8px;padding-top:8px}
 .quiet-line b{color:var(--ink)}
-#grocLine,#grocNextLine{font-size:14px;line-height:1.55}
+.nw{white-space:nowrap}
+#grocLine,#grocNextLine{font-size:15px;line-height:1.45}
+#bathOtherLine,#grocLine,#grocNextLine{display:block}
 #grocLine .person i,#grocNextLine .person i{width:20px;height:20px;font-size:10px}
 
-/* RELIABILITY SCORES — compact strip */
-.scores-card{padding:18px 22px}
-.score-info{font-size:13px;color:var(--muted);font-weight:600;margin:6px 0 0;line-height:1.45}
-.scores-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
-@media(max-width:380px){.scores-grid{grid-template-columns:1fr}}
-.score-cell{display:flex;align-items:center;gap:7px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:9px 12px;min-width:0}
-.score-cell.me{border-color:var(--teal);background:var(--teal-bg)}
-.score-cell .person{font-size:14px;min-width:0;overflow:hidden}
-.score-num{margin-left:auto;font-size:17px;font-weight:800;flex:0 0 auto}
-.score-num.good{color:var(--green)} .score-num.mid{color:var(--amber)} .score-num.low{color:var(--red)}
-.score-streak{font-size:12.5px;font-weight:800;color:var(--amber);white-space:nowrap;flex:0 0 auto}
+/* PERSONAL SCORE PILL — premium gradient-border pill under the greeting */
+.my-pill{display:flex;align-items:center;flex-wrap:wrap;gap:5px 9px;border-radius:999px;padding:7px 14px 7px 8px;margin:0 0 12px;font-size:13px;font-weight:600;color:var(--ink2);border:1px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(90deg,var(--teal),var(--gold)) border-box;box-shadow:var(--shadow)}
+.my-pill[hidden]{display:none}
+.mp-ic{width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#D97706,#FBBF24);color:#fff;display:grid;place-items:center;font-size:13px;line-height:1;flex:0 0 auto}
+.mp-seg{white-space:nowrap}
+.mp-seg b{color:var(--ink);font-weight:800}
+.mp-lab{color:var(--muted);font-weight:600}
+.mp-div{width:1px;height:16px;background:var(--line);flex:0 0 auto}
+.mp-txt{font-weight:700;color:var(--ink2)}
+
+/* RATING PROMPTS — one compact card, only when there is something to rate */
+.rate-card{padding:16px}
+.rate-block + .rate-block{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.rate-title{font-size:15px;font-weight:700;margin:0;line-height:1.4}
+.stars{display:flex;gap:2px;margin-top:4px}
+.star-btn{width:44px;height:44px;border:0;background:none;font-size:30px;line-height:1;color:var(--star-off);padding:0;display:grid;place-items:center;transition:transform .12s ease,color .12s ease}
+.star-btn.on{color:var(--gold)}
+.star-btn:active{transform:scale(1.18)}
+.rate-note{font-size:13px;color:var(--muted);font-weight:600;margin:2px 0 0}
+.rate-self{font-size:14.5px;font-weight:600;color:var(--ink2);margin:0;line-height:1.45}
+.rate-self b{color:var(--ink)}
+
+/* RELIABILITY LEADERBOARD — sorted rows, progress bar, rating averages */
+.scores-card{padding:14px 16px;margin-top:12px}
+.score-info{font-size:13px;color:var(--muted);font-weight:600;margin:6px 0 4px;line-height:1.45}
+.lb-row{display:flex;align-items:center;gap:9px;padding:8px;border-top:1px solid var(--line)}
+.lb-row:first-child{border-top:0}
+.lb-row.me{background:var(--teal-bg);box-shadow:inset 3px 0 0 var(--teal);border-radius:10px}
+.lb-rank{font-size:13px;font-weight:800;color:var(--muted);width:14px;text-align:center;flex:0 0 auto}
+.lb-mid{flex:1 1 auto;min-width:0}
+.lb-name{display:flex;align-items:center;gap:6px;font-size:15px;min-width:0}
+.lb-name .person{font-size:15px}
+.lb-trophy{font-size:14px;line-height:1}
+.lb-sub{font-size:12px;color:var(--muted);font-weight:600;margin-top:1px;white-space:nowrap}
+.lb-bar{height:6px;border-radius:99px;background:var(--line);margin-top:5px;overflow:hidden}
+.lb-fill{height:100%;border-radius:99px}
+.lb-right{display:flex;flex-direction:column;align-items:flex-end;flex:0 0 auto;min-width:30px}
+.lb-score{font-size:16px;font-weight:800;line-height:1.15}
+.lb-score.good{color:var(--green)} .lb-score.mid{color:var(--amber)} .lb-score.low{color:var(--red)}
+.lb-streak{font-size:12px;font-weight:800;color:var(--amber);line-height:1.2}
+.lb-week{font-size:12.5px;color:var(--muted);font-weight:600;margin:10px 0 0;padding-top:10px;border-top:1px solid var(--line);line-height:1.45}
 .person{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--ink)}
 .person i{width:22px;height:22px;border-radius:50%;display:inline-grid;place-items:center;color:#fff;font-style:normal;font-size:11px;font-weight:800}
 .p-yash i{background:var(--yash-dot)} .p-nayanika i{background:var(--nayanika-dot)} .p-vishal i{background:var(--vishal-dot)} .p-abhishek i{background:var(--abhishek-dot)}
 
 /* BOTTOM ACTIONS — quiet */
-.actions{margin-top:22px}
+.actions{margin-top:16px}
 .action-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px;box-shadow:var(--shadow)}
 .action-row + .action-row{margin-top:8px}
 .action-row .a-label{font-size:15px;font-weight:700;margin-right:auto;display:flex;align-items:center;gap:8px}
@@ -195,9 +230,9 @@ html[data-hatch-size="watch_round"] #widgetView{border-radius:50%;align-items:ce
 .calm-line{margin:4px 4px 0;font-size:15px;font-weight:700;color:var(--muted)}
 
 /* COMING WEEKS + EMAIL */
-.toggle-btn{margin-top:22px;width:100%;display:flex;justify-content:space-between;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 18px;font-weight:700;font-size:14.5px;color:var(--ink);box-shadow:var(--shadow);min-height:52px}
+.toggle-btn{margin-top:16px;width:100%;display:flex;justify-content:space-between;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px;font-weight:700;font-size:15px;color:var(--ink);box-shadow:var(--shadow);min-height:52px}
 .weeks-list{margin-top:8px;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
-.duty-row{display:flex;align-items:center;gap:7px;padding:11px 12px;border-top:1px solid var(--line);min-height:46px}
+.duty-row{display:flex;align-items:center;gap:7px;padding:10px 12px;border-top:1px solid var(--line);min-height:44px;font-size:15px}
 .duty-row:first-child{border-top:0}
 .duty-row.is-next{background:var(--teal-bg)}
 .duty-row.is-done{opacity:.55}
@@ -209,7 +244,7 @@ html[data-hatch-size="watch_round"] #widgetView{border-radius:50%;align-items:ce
 .week-tag{font-size:10.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:3px 8px;white-space:nowrap;background:var(--teal);color:#fff}
 .week-tag.next{background:var(--teal-soft);color:var(--teal-dark)}
 @media(prefers-color-scheme:dark){.week-tag{color:#04201C}.week-tag.next{color:#5EEAD4}}
-.email-row{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;font-weight:600;color:var(--muted);box-shadow:var(--shadow)}
+.email-row{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:15px;font-weight:600;color:var(--muted);box-shadow:var(--shadow)}
 .email-row b{color:var(--ink);word-break:break-all}
 .text-btn{background:none;border:0;color:var(--teal);font-weight:800;font-size:14px;padding:8px;min-height:44px}
 .email-form{display:flex;gap:8px;flex-wrap:wrap;width:100%;margin-top:8px}
@@ -219,7 +254,7 @@ html[data-hatch-size="watch_round"] #widgetView{border-radius:50%;align-items:ce
 
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:999px;font-weight:700;font-size:14px;box-shadow:0 16px 32px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:calc(100vw - 32px);text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
-footer{margin-top:26px;text-align:center;color:var(--muted);font-size:12px;font-weight:600}
+footer{margin-top:20px;text-align:center;color:var(--muted);font-size:12px;font-weight:600}
 </style>
 </head>
 <body>
@@ -252,9 +287,13 @@ footer{margin-top:26px;text-align:center;color:var(--muted);font-size:12px;font-
   </header>
 
   <main>
+    <!-- PERSONAL SCORE PILL — your own rating averages at a glance -->
+    <div class="my-pill" id="myPill" hidden></div>
+
     <!-- PRIORITY 1: YOUR TURNS (bathroom + groceries) — seen first, never missed -->
     <section class="card bath-card" id="bathCard" aria-label="Your turns">
       <div class="caption">🧹 Your turns</div>
+      <div class="bath-caption" id="bathCaption">Your bathroom turn</div>
       <div class="bath-big" id="bathBig">—</div>
       <p class="bath-sub" id="bathSub">—</p>
       <p class="quiet-line" id="bathOtherLine" hidden></p>
@@ -285,13 +324,19 @@ footer{margin-top:26px;text-align:center;color:var(--muted);font-size:12px;font-
       </div>
     </section>
 
+    <!-- RATING PROMPTS — only when there is a finished job to rate -->
+    <section class="card rate-card" id="rateCard" aria-label="Rate the work" hidden>
+      <div id="rateBlocks"></div>
+    </section>
+
     <div class="sync-note" id="syncBanner" hidden><span>Couldn't load live status — showing rota by date.</span><button type="button" id="retryBtn">Retry</button></div>
 
-    <!-- RELIABILITY SCORES — small strip, hidden quietly if the Scores tab can't load -->
+    <!-- RELIABILITY LEADERBOARD — sorted by score, hidden quietly if the Scores tab can't load -->
     <section class="card scores-card" id="scoresCard" aria-label="Reliability scores" hidden>
-      <span class="caption">⭐ Reliability score</span>
-      <p class="score-info">Doing your turn on time, without reminders or someone else doing it for you.</p>
-      <div class="scores-grid" id="scoresGrid"></div>
+      <span class="caption">⭐ Reliability</span>
+      <p class="score-info">On-time turns, no reminders, no one else doing it for you. 🔥 = on-time streak.</p>
+      <div class="lb-list" id="scoresGrid"></div>
+      <p class="lb-week" id="scoresWeek" hidden></p>
     </section>
 
     <!-- BOTTOM: quiet task actions -->
@@ -354,6 +399,7 @@ var weeks=[];for(var i=-1;i<10;i++)weeks.push(computedWeek(addDays(curMon,i*7)))
 function currentWeekData(){return weeks[1]}
 
 var liveByMonday={}, sheetEmails={}, liveLoaded=false, liveError=false, scoresData=null;
+var ratingsRows=[], ratingsLoaded=false, rateSending={}, memRates={};
 function gvizLoad(sheetName){return new Promise(function(resolve){var done=false;function finish(v){if(!done){done=true;resolve(v)}}window.google=window.google||{};window.google.visualization=window.google.visualization||{};window.google.visualization.Query=window.google.visualization.Query||{};window.google.visualization.Query.setResponse=function(r){finish(r)};var s=document.createElement("script");s.src="https://docs.google.com/spreadsheets/d/"+SHEET_ID+"/gviz/tq?tqx=out:json&sheet="+encodeURIComponent(sheetName);s.onerror=function(){finish(null)};document.head.appendChild(s);setTimeout(function(){finish(null)},9000)})}
 function cellVal(row,i){if(!row||!row.c||!row.c[i])return"";var c=row.c[i];return c.v==null?"":String(c.v)}
 function parseGvizDate(v){var m=/Date\((\d+),(\d+),(\d+)/.exec(String(v||""));if(m)return new Date(Date.UTC(+m[1],+m[2],+m[3]));var d=new Date(v);return isNaN(d.getTime())?null:new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()))}
@@ -362,7 +408,14 @@ function loadLive(){liveError=false;return gvizLoad("Tracker").then(function(res
 function mergedWeek(wk){var live=liveByMonday[wk.monday.getTime()];if(!live)return wk;return{monday:wk.monday,groc:live.groc||wk.groc,grocStatus:live.grocStatus,menu:live.menu||wk.menu,bath:live.bath||wk.bath,bathStatus:live.bathStatus}}
 /* Reliability scores — sheet tab "Scores": Person | score | streak. Quiet no-op if it can't load. */
 function loadScores(){return gvizLoad("Scores").then(function(resp){var found=null;if(resp&&resp.table&&resp.table.rows){resp.table.rows.forEach(function(row){var n=cellVal(row,0).trim();if(PEOPLE.indexOf(n)===-1)return;var sc=parseFloat(cellVal(row,1));if(isNaN(sc))return;var st=parseInt(cellVal(row,2),10);if(!found)found={};found[n]={score:Math.round(sc),streak:isNaN(st)?0:st}})}if(found)scoresData=found}).catch(function(){})}
-function refreshLive(){return loadLive().then(function(){return loadScores()}).then(render)}
+/* Ratings — sheet tab "Ratings": Date | Type (Bathroom/Menu) | Person rated | Rated by | Stars | Week Monday.
+   Only averages are ever shown — never who rated whom. */
+function loadRatings(){return gvizLoad("Ratings").then(function(resp){ratingsRows=[];if(resp&&resp.table&&resp.table.rows){resp.table.rows.forEach(function(row){var type=cellVal(row,1).trim().toLowerCase();var person=cellVal(row,2).trim();var stars=parseFloat(cellVal(row,4));var mon=parseGvizDate(cellVal(row,5));if(PEOPLE.indexOf(person)===-1||isNaN(stars))return;if(type!=="bathroom"&&type!=="menu")return;ratingsRows.push({type:type,person:person,stars:stars,monday:mon?mon.getTime():null})})}ratingsLoaded=true}).catch(function(){ratingsLoaded=true})}
+function ratingAgg(person,type,mondayTime){var sum=0,c=0;for(var i=0;i<ratingsRows.length;i++){var r=ratingsRows[i];if(r.person!==person)continue;if(type&&r.type!==type)continue;if(mondayTime!=null&&r.monday!==mondayTime)continue;sum+=r.stars;c++}return c?{avg:sum/c,count:c}:null}
+function isoDay(d){return d.toISOString().slice(0,10)}
+function getMyRate(kind,monday){var k="rate-"+kind+"-"+isoDay(monday),v=null;try{v=localStorage.getItem(k)}catch(e){v=memRates[k]||null}if(!v)return null;try{var o=JSON.parse(v);if(o&&o.by===selected)return o.stars}catch(e){}return null}
+function setMyRate(kind,monday,stars){var k="rate-"+kind+"-"+isoDay(monday),v=JSON.stringify({by:selected,stars:stars});memRates[k]=v;try{localStorage.setItem(k,v)}catch(e){}}
+function refreshLive(){return loadLive().then(function(){return loadScores()}).then(function(){return loadRatings()}).then(render)}
 
 var selected=null;try{selected=localStorage.getItem("flatRotaName")||null}catch(e){}
 if(selected&&PEOPLE.indexOf(selected)===-1)selected=null;
@@ -561,6 +614,8 @@ function renderBathCard(){
   var myStatus=effectiveStatus("bath");
   var mineThisWeek=selected&&cur.bath===selected&&myStatus!=="Passed";
   var big=document.getElementById("bathBig"),sub=document.getElementById("bathSub"),other=document.getElementById("bathOtherLine");
+  var cap=document.getElementById("bathCaption");
+  if(cap){var inCycle=selected&&BATH_CYCLE.indexOf(selected)!==-1;cap.hidden=!inCycle;if(inCycle)cap.textContent="Your bathroom turn"}
   card.classList.toggle("mine",!!mineThisWeek&&myStatus==="Pending");
   if(mineThisWeek){
     big.textContent=weekendLabel(cur);
@@ -586,8 +641,8 @@ function renderBathCard(){
   if(bathPassed){bathPerson=BATH_CYCLE[mod(BATH_CYCLE.indexOf(cur.bath)+1,3)];bathDone=false}
   var sunLbl=weekendLabel(cur);
   other.hidden=false;
-  if(selected&&bathPerson===selected)other.innerHTML="This weekend it's <b>your turn</b> to clean the bathroom ("+esc(sunLbl)+")."+(bathDone?" Done ✓":"");
-  else other.innerHTML="This weekend it's "+personHTML(bathPerson)+"'s turn to clean the bathroom ("+esc(sunLbl)+")."+(bathDone?" Done ✓":"");
+  if(selected&&bathPerson===selected)other.innerHTML="This weekend it's <span class=\"nw\"><b>your turn</b></span> to clean the bathroom ("+esc(sunLbl)+")."+(bathDone?" Done ✓":"");
+  else other.innerHTML="This weekend it's <span class=\"nw\"><b>"+esc(bathPerson)+"'s</b></span> turn to clean the bathroom ("+esc(sunLbl)+")."+(bathDone?" Done ✓":"");
   /* Groceries line — one full sentence. Menu added counts as menu completed;
      Done on the sheet counts as ordered. Passed hands the turn to the next person. */
   var gl=document.getElementById("grocLine");
@@ -601,25 +656,104 @@ function renderBathCard(){
   else if(ordered)tail="ordered ✓, menu not uploaded yet";
   else if(menuDone)tail=gMine?("menu uploaded ✓, please order by "+orderLbl):("menu uploaded ✓, order by "+orderLbl);
   else tail=gMine?("please order by "+orderLbl+" and upload the menu"):("order by "+orderLbl+", menu not uploaded yet");
-  if(gMine)gl.innerHTML="🛒 Groceries: <b>your turn</b> this week — "+esc(tail)+".";
-  else gl.innerHTML="🛒 Groceries: "+personHTML(gPerson)+"'s turn this week — "+esc(tail)+".";
+  if(gMine)gl.innerHTML="🛒 Groceries: <span class=\"nw\"><b>your turn</b></span> this week — "+esc(tail)+".";
+  else gl.innerHTML="🛒 Groceries: <span class=\"nw\"><b>"+esc(gPerson)+"'s</b></span> turn this week — "+esc(tail)+".";
   /* Next groceries turn — small quiet line */
   var nw=mergedWeek(weeks[2]);
-  document.getElementById("grocNextLine").innerHTML="Next groceries turn: "+personHTML(nw.groc)+", order Sun "+esc(fmt(addDays(nw.monday,-1)))+".";
+  document.getElementById("grocNextLine").innerHTML="Next groceries turn: <span class=\"nw\"><b>"+esc(nw.groc)+",</b></span> order Sun "+esc(fmt(addDays(nw.monday,-1)))+".";
 }
 
 function renderScores(){
   var card=document.getElementById("scoresCard");
   if(!scoresData){card.hidden=true;return}
-  var html="",any=false;
-  PEOPLE.forEach(function(p){
-    var s=scoresData[p];if(!s)return;any=true;
-    var lvl=s.score>=90?"good":(s.score>=70?"mid":"low");
-    html+='<div class="score-cell'+(selected===p?" me":"")+'">'+personHTML(p)+'<span class="score-num '+lvl+'">'+s.score+'</span>'+(s.streak>0?'<span class="score-streak">🔥 '+s.streak+'</span>':"")+"</div>";
+  var rows=PEOPLE.filter(function(p){return !!scoresData[p]}).map(function(p){return{p:p,s:scoresData[p]}});
+  if(!rows.length){card.hidden=true;return}
+  rows.sort(function(a,b){return b.s.score-a.s.score});
+  var html="";
+  rows.forEach(function(r,idx){
+    var s=r.s,lvl=s.score>=90?"good":(s.score>=70?"mid":"low");
+    var grad=lvl==="good"?"linear-gradient(90deg,#16A34A,#4ADE80)":(lvl==="mid"?"linear-gradient(90deg,#D97706,#FBBF24)":"linear-gradient(90deg,#DC2626,#F87171)");
+    var bA=ratingAgg(r.p,"bathroom",null),mA=ratingAgg(r.p,"menu",null);
+    var sub="🧹 ⭐"+(bA?bA.avg.toFixed(1):"—")+" · 🍽️ ⭐"+(mA?mA.avg.toFixed(1):"—");
+    html+='<div class="lb-row'+(selected===r.p?" me":"")+'"><span class="lb-rank">'+(idx+1)+'</span><div class="lb-mid"><div class="lb-name">'+personHTML(r.p)+(idx===0?'<span class="lb-trophy" aria-label="Top score">🏆</span>':"")+'</div><div class="lb-sub">'+sub+'</div><div class="lb-bar"><div class="lb-fill" style="width:'+Math.max(0,Math.min(100,s.score))+'%;background:'+grad+'"></div></div></div><div class="lb-right"><span class="lb-score '+lvl+'">'+s.score+'</span>'+(s.streak>0?'<span class="lb-streak">🔥'+s.streak+'</span>':"")+"</div></div>";
   });
-  if(!any){card.hidden=true;return}
   document.getElementById("scoresGrid").innerHTML=html;
+  var cur=mergedWeek(currentWeekData()),wk=document.getElementById("scoresWeek"),parts=[];
+  var wm=ratingAgg(cur.groc,"menu",cur.monday.getTime());if(wm)parts.push("menu by "+cur.groc+" ⭐"+wm.avg.toFixed(1));
+  var wb=ratingAgg(cur.bath,"bathroom",cur.monday.getTime());if(wb)parts.push("bathroom "+cur.bath+" ⭐"+wb.avg.toFixed(1));
+  wk.hidden=!parts.length;
+  wk.textContent=parts.length?("This week: "+parts.join(" · ")):"";
   card.hidden=false;
+}
+
+/* Personal score pill — the viewer's own rating averages, right under the greeting */
+function renderMyPill(){
+  var el=document.getElementById("myPill");
+  if(!selected||!ratingsLoaded){el.hidden=true;return}
+  var all=ratingAgg(selected,null,null);
+  el.hidden=false;
+  if(!all){el.innerHTML='<span class="mp-ic" aria-hidden="true">★</span><span class="mp-txt">No ratings yet — do your turn well!</span>';return}
+  var b=ratingAgg(selected,"bathroom",null),m=ratingAgg(selected,"menu",null);
+  var h='<span class="mp-ic" aria-hidden="true">★</span><span class="mp-seg"><span class="mp-lab">You</span> <b>'+all.avg.toFixed(1)+'/5</b> <span class="mp-lab">overall</span></span>';
+  if(b)h+='<span class="mp-div"></span><span class="mp-seg">🧹 <b>'+b.avg.toFixed(1)+'/5</b></span>';
+  if(m)h+='<span class="mp-div"></span><span class="mp-seg">🍽️ <b>'+m.avg.toFixed(1)+'/5</b></span>';
+  el.innerHTML=h;
+}
+
+/* Rating prompts — bathroom: most recent Done duty; menu: this week's filled menu.
+   No self-rating; one rating per person per duty/week, changeable by tapping again. */
+function lastDoneBath(){
+  var cur=mergedWeek(currentWeekData());
+  if((cur.bathStatus||"Pending")==="Done")return{person:cur.bath,monday:cur.monday};
+  var prev=mergedWeek(weeks[0]);
+  if((prev.bathStatus||"Pending")==="Done")return{person:prev.bath,monday:prev.monday};
+  return null;
+}
+function wrapRateBlock(el){var d=document.createElement("div");d.className="rate-block";d.appendChild(el);return d}
+function rateSelfLine(html){var p=document.createElement("p");p.className="rate-self";p.innerHTML=html;return wrapRateBlock(p)}
+function ratePromptBlock(cfg){
+  var block=document.createElement("div");block.className="rate-block";
+  var key=cfg.kind+cfg.monday.getTime();
+  var title=document.createElement("p");title.className="rate-title";title.textContent=cfg.title;block.appendChild(title);
+  var stars=document.createElement("div");stars.className="stars";stars.setAttribute("role","group");stars.setAttribute("aria-label","Your rating out of 5");
+  var sh="";for(var i=1;i<=5;i++)sh+='<button type="button" class="star-btn" data-star="'+i+'" aria-label="Rate '+i+' star'+(i>1?"s":"")+'">★</button>';
+  stars.innerHTML=sh;block.appendChild(stars);
+  var note=document.createElement("p");note.className="rate-note";block.appendChild(note);
+  function paint(n){stars.querySelectorAll(".star-btn").forEach(function(b,bi){b.classList.toggle("on",bi<n)})}
+  function syncNote(){var my=getMyRate(cfg.kind,cfg.monday);note.textContent=rateSending[key]?"Saving…":(my?("You rated ⭐"+my+" — tap a star to change"):"Tap a star to rate")}
+  paint(getMyRate(cfg.kind,cfg.monday)||0);syncNote();
+  stars.querySelectorAll(".star-btn").forEach(function(b){
+    b.addEventListener("mouseenter",function(){paint(+b.dataset.star)});
+    b.addEventListener("click",function(){
+      if(rateSending[key])return;
+      var n=+b.dataset.star;rateSending[key]=true;paint(n);syncNote();
+      sendToSheet(selected,"Rate",cfg.task,JSON.stringify({person:cfg.person,stars:n,monday:isoDay(cfg.monday)})).then(function(){rateSending[key]=false;setMyRate(cfg.kind,cfg.monday,n);render();toast("Thanks! Rating saved ⭐")}).catch(function(){rateSending[key]=false;render();toast("Couldn't send — check connection")});
+    });
+  });
+  stars.addEventListener("mouseleave",function(){paint(getMyRate(cfg.kind,cfg.monday)||0)});
+  return block;
+}
+function renderRatings(){
+  var card=document.getElementById("rateCard"),holder=document.getElementById("rateBlocks");
+  holder.innerHTML="";
+  var any=false;
+  if(selected&&liveLoaded){
+    var bd=lastDoneBath();
+    if(bd){
+      if(selected===bd.person){
+        var agg=ratingAgg(bd.person,"bathroom",bd.monday.getTime());
+        if(agg){any=true;holder.appendChild(rateSelfLine("🧹 Your bathroom cleaning <b>⭐ "+agg.avg.toFixed(1)+"</b> ("+agg.count+(agg.count===1?" rating":" ratings")+")"))}
+      } else {any=true;holder.appendChild(ratePromptBlock({kind:"bath",person:bd.person,monday:bd.monday,task:"Bathroom",title:"⭐ Rate how well "+bd.person+" cleaned the bathroom"}))}
+    }
+    var cur=mergedWeek(currentWeekData());
+    if(!menuAllBlank(cur)){
+      if(selected===cur.groc){
+        var magg=ratingAgg(cur.groc,"menu",cur.monday.getTime());
+        if(magg){any=true;holder.appendChild(rateSelfLine("🍽️ Your menu this week <b>⭐ "+magg.avg.toFixed(1)+"</b> ("+magg.count+(magg.count===1?" rating":" ratings")+")"))}
+      } else {any=true;holder.appendChild(ratePromptBlock({kind:"menu",person:cur.groc,monday:cur.monday,task:"Menu",title:"⭐ How is this week's menu by "+cur.groc+"?"}))}
+    }
+  }
+  card.hidden=!any;
 }
 
 function renderActions(){
@@ -666,6 +800,8 @@ function render(){
   renderMenuCard();
   document.getElementById("syncBanner").hidden=!liveError;
   renderBathCard();
+  renderMyPill();
+  renderRatings();
   renderScores();
   renderActions();
   /* Coming duties — chronological single actions; no week ranges anywhere.
