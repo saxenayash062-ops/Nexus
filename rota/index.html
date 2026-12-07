@@ -153,61 +153,33 @@ html[data-hatch-size="watch_round"] #widgetView{border-radius:50%;align-items:ce
 .sync-note{margin-top:10px;color:var(--amber);font-size:13px;font-weight:600;display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:2px 4px}
 .sync-note button{background:none;border:0;color:var(--amber);font-weight:800;text-decoration:underline;padding:6px;min-height:36px;font-size:13px}
 
-/* BATHROOM CARD */
-.bath-caption{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--teal);margin-top:10px}
-.bath-caption:not([hidden]) + .bath-big{margin-top:3px}
-.bath-big{font-size:30px;line-height:1.12;font-weight:800;letter-spacing:-.01em;margin:8px 0 3px}
-.bath-sub{font-size:15px;font-weight:700;color:var(--teal);margin:0}
-.bath-card.mine{border-color:var(--teal);background:linear-gradient(180deg,var(--teal-bg),var(--card))}
-.quiet-line{font-size:15px;line-height:1.45;color:var(--muted);font-weight:600;margin:10px 0 0;padding-top:10px;border-top:1px solid var(--line);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.quiet-line + .quiet-line{margin-top:8px;padding-top:8px}
-.quiet-line b{color:var(--ink)}
+/* TURNS CARD — minimal: two sections with small tinted sub-heading bars */
+.score-pill{font-size:12px;font-weight:700;color:var(--muted);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.turn-sec{margin-top:12px}
+.sec-bar{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--teal-dark);background:var(--teal-bg);border-radius:8px;padding:4px 10px}
+.turn-main{font-size:15px;font-weight:600;color:var(--ink2);margin:9px 2px 0;line-height:1.45}
+.turn-main b{font-size:20px;font-weight:800;color:var(--ink);letter-spacing:-.01em}
+.turn-line{font-size:14px;font-weight:600;color:var(--ink2);margin:5px 2px 0;line-height:1.45}
+.turn-line b{color:var(--ink)}
+.status-pill{display:inline-block;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--line);color:var(--muted);vertical-align:2px;margin-left:4px}
+.status-pill.done{background:var(--teal-soft);color:var(--teal-dark)}
 .nw{white-space:nowrap}
-#grocLine,#grocNextLine{font-size:15px;line-height:1.45}
-#bathOtherLine,#grocLine,#grocNextLine{display:block}
-#grocLine .person i,#grocNextLine .person i{width:20px;height:20px;font-size:10px}
 
-/* PERSONAL SCORE PILL — premium gradient-border pill under the greeting */
-.my-pill{display:flex;align-items:center;flex-wrap:wrap;gap:5px 9px;border-radius:999px;padding:7px 14px 7px 8px;margin:0 0 12px;font-size:13px;font-weight:600;color:var(--ink2);border:1px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(90deg,var(--teal),var(--gold)) border-box;box-shadow:var(--shadow)}
-.my-pill[hidden]{display:none}
-.mp-ic{width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#D97706,#FBBF24);color:#fff;display:grid;place-items:center;font-size:13px;line-height:1;flex:0 0 auto}
-.mp-seg{white-space:nowrap}
-.mp-seg b{color:var(--ink);font-weight:800}
-.mp-lab{color:var(--muted);font-weight:600}
-.mp-div{width:1px;height:16px;background:var(--line);flex:0 0 auto}
-.mp-txt{font-weight:700;color:var(--ink2)}
+/* RATINGS — one small plain card: number buttons, last-turn reference, quiet all-scores list */
+.ratings-card{padding:14px 16px}
+.rate-row{margin-top:10px}
+.rate-row + .rate-row{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.rate-title{font-size:14.5px;font-weight:700;margin:0;line-height:1.4}
+.num-btns{display:flex;gap:6px;margin-top:7px}
+.num-btn{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:15px;font-weight:800;padding:0}
+.num-btn.on{background:var(--teal);border-color:var(--teal);color:#fff}
+@media(prefers-color-scheme:dark){.num-btn.on{color:#04201C}}
+.rate-note{font-size:12.5px;color:var(--muted);font-weight:600;margin:6px 0 0}
+.rate-self{font-size:14px;font-weight:600;color:var(--ink2);margin:6px 0 0;line-height:1.45}
+.ref-line{font-size:12px;color:var(--muted);font-weight:600;margin:5px 0 0}
+.score-line{font-size:13.5px;font-weight:600;color:var(--ink2);padding:7px 0;border-top:1px solid var(--line)}
+.score-line b{color:var(--ink)}
 
-/* RATING PROMPTS — one compact card, only when there is something to rate */
-.rate-card{padding:16px}
-.rate-block + .rate-block{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
-.rate-title{font-size:15px;font-weight:700;margin:0;line-height:1.4}
-.stars{display:flex;gap:2px;margin-top:4px}
-.star-btn{width:44px;height:44px;border:0;background:none;font-size:30px;line-height:1;color:var(--star-off);padding:0;display:grid;place-items:center;transition:transform .12s ease,color .12s ease}
-.star-btn.on{color:var(--gold)}
-.star-btn:active{transform:scale(1.18)}
-.rate-note{font-size:13px;color:var(--muted);font-weight:600;margin:2px 0 0}
-.rate-self{font-size:14.5px;font-weight:600;color:var(--ink2);margin:0;line-height:1.45}
-.rate-self b{color:var(--ink)}
-
-/* RELIABILITY LEADERBOARD — sorted rows, progress bar, rating averages */
-.scores-card{padding:14px 16px;margin-top:12px}
-.score-info{font-size:13px;color:var(--muted);font-weight:600;margin:6px 0 4px;line-height:1.45}
-.lb-row{display:flex;align-items:center;gap:9px;padding:8px;border-top:1px solid var(--line)}
-.lb-row:first-child{border-top:0}
-.lb-row.me{background:var(--teal-bg);box-shadow:inset 3px 0 0 var(--teal);border-radius:10px}
-.lb-rank{font-size:13px;font-weight:800;color:var(--muted);width:14px;text-align:center;flex:0 0 auto}
-.lb-mid{flex:1 1 auto;min-width:0}
-.lb-name{display:flex;align-items:center;gap:6px;font-size:15px;min-width:0}
-.lb-name .person{font-size:15px}
-.lb-trophy{font-size:14px;line-height:1}
-.lb-sub{font-size:12px;color:var(--muted);font-weight:600;margin-top:1px;white-space:nowrap}
-.lb-bar{height:6px;border-radius:99px;background:var(--line);margin-top:5px;overflow:hidden}
-.lb-fill{height:100%;border-radius:99px}
-.lb-right{display:flex;flex-direction:column;align-items:flex-end;flex:0 0 auto;min-width:30px}
-.lb-score{font-size:16px;font-weight:800;line-height:1.15}
-.lb-score.good{color:var(--green)} .lb-score.mid{color:var(--amber)} .lb-score.low{color:var(--red)}
-.lb-streak{font-size:12px;font-weight:800;color:var(--amber);line-height:1.2}
-.lb-week{font-size:12.5px;color:var(--muted);font-weight:600;margin:10px 0 0;padding-top:10px;border-top:1px solid var(--line);line-height:1.45}
 .person{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--ink)}
 .person i{width:22px;height:22px;border-radius:50%;display:inline-grid;place-items:center;color:#fff;font-style:normal;font-size:11px;font-weight:800}
 .p-yash i{background:var(--yash-dot)} .p-nayanika i{background:var(--nayanika-dot)} .p-vishal i{background:var(--vishal-dot)} .p-abhishek i{background:var(--abhishek-dot)}
@@ -260,17 +232,17 @@ footer{margin-top:20px;text-align:center;color:var(--muted);font-size:12px;font-
 <body>
 
 <section id="widgetView" aria-label="Flat Rota widget">
-  <div class="w-title">🏠 Flat Rota</div>
+  <div class="w-title">Flat Rota</div>
   <div class="w-big" id="wDish">—</div>
   <div style="font-size:12px;font-weight:700;opacity:.75" id="wDishSub">Today's dish</div>
-  <div class="w-row"><span>🛒 Groceries</span><span id="wGroc">—</span></div>
-  <div class="w-row"><span>🧹 Bathroom</span><span id="wBath">—</span></div>
+  <div class="w-row"><span>Groceries</span><span id="wGroc">—</span></div>
+  <div class="w-row"><span>Bathroom</span><span id="wBath">—</span></div>
   <div style="font-size:11px;font-weight:700;opacity:.7" id="wWeek">This week</div>
 </section>
 
 <!-- FIRST VISIT: one question only -->
 <section id="firstView" hidden>
-  <div class="fv-eyebrow">🏠 Flat Rota</div>
+  <div class="fv-eyebrow">Flat Rota</div>
   <h1>Who are you?</h1>
   <p>Pick your name once — then it's just your menu and your turns.</p>
   <div class="fv-grid" id="fvGrid" role="group" aria-label="Pick your name"></div>
@@ -287,18 +259,22 @@ footer{margin-top:20px;text-align:center;color:var(--muted);font-size:12px;font-
   </header>
 
   <main>
-    <!-- PERSONAL SCORE PILL — your own rating averages at a glance -->
-    <div class="my-pill" id="myPill" hidden></div>
-
     <!-- PRIORITY 1: YOUR TURNS (bathroom + groceries) — seen first, never missed -->
-    <section class="card bath-card" id="bathCard" aria-label="Your turns">
-      <div class="caption">🧹 Your turns</div>
-      <div class="bath-caption" id="bathCaption">Your bathroom turn</div>
-      <div class="bath-big" id="bathBig">—</div>
-      <p class="bath-sub" id="bathSub">—</p>
-      <p class="quiet-line" id="bathOtherLine" hidden></p>
-      <p class="quiet-line" id="grocLine"></p>
-      <p class="quiet-line" id="grocNextLine"></p>
+    <section class="card" id="bathCard" aria-label="Your turns">
+      <div class="caption-row">
+        <span class="caption">Your turns</span>
+        <span class="score-pill" id="scorePill" hidden></span>
+      </div>
+      <div class="turn-sec">
+        <div class="sec-bar">Bathroom</div>
+        <p class="turn-main" id="bathMain">—</p>
+        <p class="turn-line" id="bathOtherLine" hidden></p>
+      </div>
+      <div class="turn-sec">
+        <div class="sec-bar">Groceries</div>
+        <p class="turn-line" id="grocLine"></p>
+        <p class="turn-line" id="grocNextLine"></p>
+      </div>
     </section>
 
     <!-- PRIORITY 2: TODAY'S MENU -->
@@ -313,31 +289,26 @@ footer{margin-top:20px;text-align:center;color:var(--muted);font-size:12px;font-
         <p class="dish-sub" id="dishSub">—</p>
         <div class="day-chips" id="dayChips" role="tablist" aria-label="Days of the week"></div>
         <div class="menu-btns">
-          <button class="edit-link" type="button" id="fullMenuBtn" aria-expanded="false">🍽️ View full menu</button>
-          <button class="edit-link" type="button" id="menuEditBtn" aria-expanded="false">✏️ Edit menu</button>
+          <button class="edit-link" type="button" id="fullMenuBtn" aria-expanded="false">View full menu</button>
+          <button class="edit-link" type="button" id="menuEditBtn" aria-expanded="false">Edit menu</button>
         </div>
         <div id="menuMissingHolder"></div>
         <div id="fullMenuHolder"></div>
-        <button class="next-link" type="button" id="nextMenuBtn" aria-expanded="false" hidden>✏️ Edit next week's menu</button>
+        <button class="next-link" type="button" id="nextMenuBtn" aria-expanded="false" hidden>Edit next week's menu</button>
         <div id="menuEditorHolder"></div>
         <div id="nextEditorHolder"></div>
       </div>
     </section>
 
-    <!-- RATING PROMPTS — only when there is a finished job to rate -->
-    <section class="card rate-card" id="rateCard" aria-label="Rate the work" hidden>
+    <!-- RATINGS — small and plain: rate the last cleaning and this week's menu -->
+    <section class="card ratings-card" id="ratingsCard" aria-label="Ratings" hidden>
+      <span class="caption">Ratings</span>
       <div id="rateBlocks"></div>
+      <button class="next-link" type="button" id="scoresToggle" aria-expanded="false" hidden>All scores</button>
+      <div id="allScores" hidden></div>
     </section>
 
     <div class="sync-note" id="syncBanner" hidden><span>Couldn't load live status — showing rota by date.</span><button type="button" id="retryBtn">Retry</button></div>
-
-    <!-- RELIABILITY LEADERBOARD — sorted by score, hidden quietly if the Scores tab can't load -->
-    <section class="card scores-card" id="scoresCard" aria-label="Reliability scores" hidden>
-      <span class="caption">⭐ Reliability</span>
-      <p class="score-info">On-time turns, no reminders, no one else doing it for you. 🔥 = on-time streak.</p>
-      <div class="lb-list" id="scoresGrid"></div>
-      <p class="lb-week" id="scoresWeek" hidden></p>
-    </section>
 
     <!-- BOTTOM: quiet task actions -->
     <div class="actions" id="actionsWrap">
@@ -351,7 +322,7 @@ footer{margin-top:20px;text-align:center;color:var(--muted);font-size:12px;font-
 
     <!-- EMAIL -->
     <div class="email-row" id="emailRow">
-      <span>🔔 Reminder email: <b id="emailText">not set</b></span>
+      <span>Reminder email: <b id="emailText">not set</b></span>
       <button class="text-btn" type="button" id="emailEditBtn" style="margin-left:auto">Edit</button>
       <div class="email-form" id="emailForm" hidden>
         <input type="email" id="emailInput" placeholder="you@example.com" autocomplete="email" aria-label="Your email"/>
@@ -421,7 +392,7 @@ var selected=null;try{selected=localStorage.getItem("flatRotaName")||null}catch(
 if(selected&&PEOPLE.indexOf(selected)===-1)selected=null;
 var showFirst=!selected;
 var selectedDay=todayIdx<6?todayIdx:0;
-var weeksOpen=false, menuOpen=false, nextMenuOpen=false, nextForceOpen=false, fullMenuOpen=false, emailEditing=false, emailDirty=false;
+var weeksOpen=false, menuOpen=false, nextMenuOpen=false, nextForceOpen=false, fullMenuOpen=false, emailEditing=false, emailDirty=false, scoresOpen=false;
 var bannerConfirm=false, bannerSending=false, remindSending=false, bannerPassedInfo=null;
 var taskState={groc:{confirm:false,sending:false,sent:null,undone:false},bath:{confirm:false,sending:false,sent:null,undone:false},grocNext:{confirm:false,sending:false,sent:null,undone:false}};
 
@@ -430,13 +401,14 @@ function sendToSheet(name,action,task,value){var b=new URLSearchParams();b.appen
 
 /* First visit grid */
 var fvGrid=document.getElementById("fvGrid");
-PEOPLE.forEach(function(p){var b=document.createElement("button");b.type="button";b.className="fv-btn fv-"+p.toLowerCase();b.innerHTML="<i>"+p.charAt(0)+"</i><span>"+p+"</span>";b.addEventListener("click",function(){selected=p;showFirst=false;try{localStorage.setItem("flatRotaName",p)}catch(e){}render();window.scrollTo(0,0);toast("Hi "+p+" 👋")});fvGrid.appendChild(b)});
+PEOPLE.forEach(function(p){var b=document.createElement("button");b.type="button";b.className="fv-btn fv-"+p.toLowerCase();b.innerHTML="<i>"+p.charAt(0)+"</i><span>"+p+"</span>";b.addEventListener("click",function(){selected=p;showFirst=false;try{localStorage.setItem("flatRotaName",p)}catch(e){}render();window.scrollTo(0,0);toast("Hi "+p)});fvGrid.appendChild(b)});
 document.getElementById("nameChip").addEventListener("click",function(){showFirst=true;render();window.scrollTo(0,0)});
 
 /* Task helpers */
 function taskInfo(prefix){if(prefix==="grocNext"){var nw=mergedWeek(weeks[2]);var oSun=addDays(nw.monday,-1);return{taskName:"GroceriesNext",displayName:"Groceries",assignee:nw.groc,sheetStatus:nw.grocStatus||"Pending",orderDate:oSun,orderLabel:fmtDay(oSun)+" "+monthShort(oSun)}}var w=mergedWeek(currentWeekData());if(prefix==="groc")return{taskName:"Groceries",displayName:"Groceries",assignee:w.groc,sheetStatus:w.grocStatus||"Pending"};return{taskName:"Bathroom",displayName:"Bathroom",assignee:w.bath,sheetStatus:w.bathStatus||"Pending"}}
 function effectiveStatus(prefix){var st=taskState[prefix];if(st.sent)return st.sent;if(st.undone)return"Pending";return taskInfo(prefix).sheetStatus}
-function doSend(prefix,action){var st=taskState[prefix],info=taskInfo(prefix);st.confirm=false;st.undone=false;st.sending=true;render();sendToSheet(selected,action,info.taskName,"").then(function(){st.sending=false;st.sent=action;render();toast(action==="Done"?"✓ "+(info.displayName||info.taskName)+" done":"✓ Passed to the next person")}).catch(function(){st.sending=false;render();toast("Couldn't send — check connection")})}
+function nextAfter(taskName,assignee){if(taskName==="Bathroom")return BATH_CYCLE[mod(BATH_CYCLE.indexOf(assignee)+1,3)];return GROC_CYCLE[mod(GROC_CYCLE.indexOf(assignee)+1,4)]}
+function doSend(prefix,action){var st=taskState[prefix],info=taskInfo(prefix);st.confirm=false;st.undone=false;st.sending=true;render();sendToSheet(selected,action,info.taskName,"").then(function(){st.sending=false;st.sent=action;render();if(action==="Done")toast("✓ "+(info.displayName||info.taskName)+" done");else{var nx=nextAfter(info.taskName,info.assignee);toast("Turn shifted to "+nx+" — reminder will be sent to "+nx)}}).catch(function(){st.sending=false;render();toast("Couldn't send — check connection")})}
 function doUndo(prefix){var st=taskState[prefix],info=taskInfo(prefix);st.sending=true;render();sendToSheet(selected,"Undo",info.taskName,"").then(function(){st.sending=false;st.sent=null;st.undone=true;render();toast("Undone ✓")}).catch(function(){st.sending=false;render();toast("Couldn't send")})}
 
 /* Menu editors — built once, anyone can edit on behalf of the week's person */
@@ -452,6 +424,7 @@ document.getElementById("nextMenuBtn").addEventListener("click",function(){nextM
 
 /* Weeks toggle */
 document.getElementById("weeksToggle").addEventListener("click",function(){weeksOpen=!weeksOpen;document.getElementById("weeksList").hidden=!weeksOpen;this.setAttribute("aria-expanded",weeksOpen?"true":"false");document.getElementById("weeksChev").textContent=weeksOpen?"▴":"▾"});
+document.getElementById("scoresToggle").addEventListener("click",function(){scoresOpen=!scoresOpen;render()});
 document.getElementById("retryBtn").addEventListener("click",function(){liveLoaded=false;render();refreshLive()});
 
 /* Email */
@@ -497,7 +470,7 @@ function renderMissingBanner(){
   }
   var isMe=!!selected&&selected===mc.person;
   var p=document.createElement("p");
-  p.textContent=isMe?"⚠️ Your turn to order groceries — menu not uploaded yet.":"⚠️ "+mc.person+"'s turn to order groceries — menu not uploaded yet. Reminder is being sent.";
+  p.textContent=isMe?"Your turn to order groceries — menu not uploaded yet.":mc.person+"'s turn to order groceries — menu not uploaded yet. Reminder is being sent.";
   box.appendChild(p);
   var btns=document.createElement("div");btns.className="miss-btns";
   if(bannerSending){
@@ -505,19 +478,19 @@ function renderMissingBanner(){
   } else if(bannerConfirm){
     var cp=document.createElement("p");cp.className="miss-confirm-text";cp.textContent=mc.person+" away? Turn passes to next person.";box.appendChild(cp);
     var yes=document.createElement("button");yes.type="button";yes.className="miss-btn primary";yes.textContent="Yes, pass it";
-    yes.addEventListener("click",function(){bannerSending=true;render();sendToSheet(mc.person,"Passed",mc.task,"").then(function(){bannerSending=false;bannerConfirm=false;bannerPassedInfo={key:key};render();toast("✓ Passed to the next person")}).catch(function(){bannerSending=false;render();toast("Couldn't send — check connection")})});
+    yes.addEventListener("click",function(){bannerSending=true;render();sendToSheet(mc.person,"Passed",mc.task,"").then(function(){bannerSending=false;bannerConfirm=false;bannerPassedInfo={key:key};render();var nx=nextAfter(mc.task,mc.person);toast("Turn shifted to "+nx+" — reminder will be sent to "+nx)}).catch(function(){bannerSending=false;render();toast("Couldn't send — check connection")})});
     var no=document.createElement("button");no.type="button";no.className="miss-btn ghost";no.textContent="Cancel";
     no.addEventListener("click",function(){bannerConfirm=false;render()});
     btns.appendChild(yes);btns.appendChild(no);
   } else {
-    var up=document.createElement("button");up.type="button";up.className="miss-btn primary";up.textContent="✏️ Upload menu";
+    var up=document.createElement("button");up.type="button";up.className="miss-btn primary";up.textContent="Upload menu";
     up.addEventListener("click",function(){
       if(mc.which==="A"){menuOpen=true;fillEditor(menuEd,mergedWeek(currentWeekData()));render();menuEd.wrap.scrollIntoView({block:"nearest"})}
       else{nextMenuOpen=true;nextForceOpen=true;fillEditor(nextMenuEd,mergedWeek(weeks[2]));render();nextMenuEd.wrap.scrollIntoView({block:"nearest"})}
     });
     btns.appendChild(up);
     if(!isMe){
-      var rem=document.createElement("button");rem.type="button";rem.className="miss-btn";rem.textContent=remindSending?"Sending…":"🔔 Remind again";rem.disabled=remindSending;
+      var rem=document.createElement("button");rem.type="button";rem.className="miss-btn";rem.textContent=remindSending?"Sending…":"Remind again";rem.disabled=remindSending;
       rem.addEventListener("click",function(){remindSending=true;render();sendToSheet(selected,"Remind",mc.menuTask,mc.person).then(function(){remindSending=false;render();toast("Reminder sent ✓")}).catch(function(){remindSending=false;render();toast("Couldn't send — check connection")})});
       btns.appendChild(rem);
     }
@@ -552,7 +525,7 @@ function dishImg(name){var n=String(name||"").toLowerCase();for(var i=0;i<DISH_I
 function renderFullMenu(w){
   var holder=document.getElementById("fullMenuHolder");
   var btn=document.getElementById("fullMenuBtn");
-  btn.textContent=fullMenuOpen?"🍽️ Hide menu":"🍽️ View full menu";
+  btn.textContent=fullMenuOpen?"Hide menu":"View full menu";
   btn.setAttribute("aria-expanded",fullMenuOpen?"true":"false");
   holder.innerHTML="";
   if(!fullMenuOpen)return;
@@ -562,7 +535,6 @@ function renderFullMenu(w){
     var isToday=i===todayIdx;
     var row=document.createElement("div");row.className="fm-row"+(isToday?" is-today":"");
     var pic=document.createElement("span");pic.className="fm-pic";
-    var em=document.createElement("span");em.className="fm-emoji";em.setAttribute("aria-hidden","true");em.textContent="🍽️";pic.appendChild(em);
     if(dish){var img=document.createElement("img");img.src=dishImg(dish);img.alt="";img.loading="lazy";img.addEventListener("error",function(){img.remove()});pic.appendChild(img)}
     row.appendChild(pic);
     var text=document.createElement("div");text.className="fm-text";
@@ -597,54 +569,53 @@ function renderMenuCard(){
   else if(dish){document.getElementById("dishName").textContent=dish;document.getElementById("dishSub").textContent=DAYS[selectedDay]+" · "+fmt(addDays(w.monday,selectedDay))+(selectedDay===todayIdx?" · today":"")}
   else{document.getElementById("dishName").textContent="Not set yet";document.getElementById("dishSub").textContent=DAYS[selectedDay]+" · "+fmt(addDays(w.monday,selectedDay))+" · anyone can add it below"}
   renderFullMenu(w);
-  var eb=document.getElementById("menuEditBtn");eb.textContent=menuOpen?"✏️ Close editor":"✏️ Edit menu";eb.setAttribute("aria-expanded",menuOpen?"true":"false");
+  var eb=document.getElementById("menuEditBtn");eb.textContent=menuOpen?"Close editor":"Edit menu";eb.setAttribute("aria-expanded",menuOpen?"true":"false");
   menuEd.wrap.hidden=!menuOpen;
   var next=mergedWeek(weeks[2]);
   var showNext=selected&&selected===next.groc;
-  var nb=document.getElementById("nextMenuBtn");nb.hidden=!showNext;nb.textContent=nextMenuOpen?"✏️ Close next week's editor":"✏️ Edit next week's menu";nb.setAttribute("aria-expanded",nextMenuOpen?"true":"false");
+  var nb=document.getElementById("nextMenuBtn");nb.hidden=!showNext;nb.textContent=nextMenuOpen?"Close next week's editor":"Edit next week's menu";nb.setAttribute("aria-expanded",nextMenuOpen?"true":"false");
   nextMenuEd.wrap.hidden=!(nextMenuOpen&&(showNext||nextForceOpen));
   renderMissingBanner();
 }
 
 function weekendLabel(wk){var sun=addDays(wk.monday,6);return fmtDay(sun)+" "+monthShort(sun)}
 
+function statusPill(status){
+  if(status==="Done")return '<span class="status-pill done">Done</span>';
+  if(status==="Passed")return '<span class="status-pill">Passed</span>';
+  return '<span class="status-pill">Pending</span>';
+}
 function renderBathCard(){
-  var card=document.getElementById("bathCard");
   var cur=mergedWeek(currentWeekData());
-  var myStatus=effectiveStatus("bath");
-  var mineThisWeek=selected&&cur.bath===selected&&myStatus!=="Passed";
-  var big=document.getElementById("bathBig"),sub=document.getElementById("bathSub"),other=document.getElementById("bathOtherLine");
-  var cap=document.getElementById("bathCaption");
-  if(cap){var inCycle=selected&&BATH_CYCLE.indexOf(selected)!==-1;cap.hidden=!inCycle;if(inCycle)cap.textContent="Your bathroom turn"}
-  card.classList.toggle("mine",!!mineThisWeek&&myStatus==="Pending");
-  if(mineThisWeek){
-    big.textContent=weekendLabel(cur);
-    var left=daysUntil(addDays(cur.monday,6));
-    if(myStatus==="Done")sub.textContent="This weekend · done ✓";
-    else if(left<=0)sub.textContent="This weekend · today";
-    else if(left===1)sub.textContent="This weekend · tomorrow";
-    else sub.textContent="This weekend · in "+left+" days";
-  } else {
-    var found=null;
-    for(var k=1;k<weeks.length;k++){if(k===1&&myStatus==="Passed")continue;var mw=mergedWeek(weeks[k]);if(mw.bath===selected){found=mw;break}}
-    if(found){
-      big.textContent=weekendLabel(found);
-      var dleft=daysUntil(addDays(found.monday,6));
-      sub.textContent=dleft<=0?"This weekend":(dleft===1?"In 1 day":"In "+dleft+" days");
-    } else if(selected&&BATH_CYCLE.indexOf(selected)===-1){big.textContent="No bathroom duty";sub.textContent="You only take groceries + menu turns"}
-    else {big.textContent="—";sub.textContent="No upcoming turn in the next few weeks"}
-  }
-  /* Bathroom line — one full sentence, plain words, from this weekend's row.
-     If the duty was passed, it now belongs to the next person in the cycle. */
-  var bathPerson=cur.bath, bathDone=(myStatus==="Done"&&cur.bath===selected)||((cur.bathStatus||"Pending")==="Done");
-  var bathPassed=((cur.bathStatus||"Pending")==="Passed")||(myStatus==="Passed"&&cur.bath===selected);
-  if(bathPassed){bathPerson=BATH_CYCLE[mod(BATH_CYCLE.indexOf(cur.bath)+1,3)];bathDone=false}
+  /* Small plain pill in the card header — the viewer's own score, text only */
+  var pill=document.getElementById("scorePill");
+  if(selected&&scoresData&&scoresData[selected]){pill.hidden=false;pill.textContent="Score "+scoresData[selected].score+" · Streak "+scoresData[selected].streak}
+  else{pill.hidden=true;pill.textContent=""}
+  /* This weekend's bathroom duty, after any pass is applied */
+  var myBath=effectiveStatus("bath");
+  var bathPerson=cur.bath, bathStatus=cur.bathStatus||"Pending";
+  if(selected&&cur.bath===selected)bathStatus=myBath;
+  if(bathStatus==="Passed"){bathPerson=BATH_CYCLE[mod(BATH_CYCLE.indexOf(cur.bath)+1,3)];bathStatus="Pending"}
   var sunLbl=weekendLabel(cur);
-  other.hidden=false;
-  if(selected&&bathPerson===selected)other.innerHTML="This weekend it's <span class=\"nw\"><b>your turn</b></span> to clean the bathroom ("+esc(sunLbl)+")."+(bathDone?" Done ✓":"");
-  else other.innerHTML="This weekend it's <span class=\"nw\"><b>"+esc(bathPerson)+"'s</b></span> turn to clean the bathroom ("+esc(sunLbl)+")."+(bathDone?" Done ✓":"");
-  /* Groceries line — one full sentence. Menu added counts as menu completed;
-     Done on the sheet counts as ordered. Passed hands the turn to the next person. */
+  var main=document.getElementById("bathMain"),other=document.getElementById("bathOtherLine");
+  if(selected&&BATH_CYCLE.indexOf(selected)===-1){
+    main.textContent="No bathroom duty — groceries and menu only.";
+  } else if(selected){
+    var found=null;
+    for(var k=1;k<weeks.length;k++){
+      var mw=mergedWeek(weeks[k]);if(mw.bath!==selected)continue;
+      if(k===1&&myBath==="Passed")continue;
+      found=mw;break;
+    }
+    if(found){
+      var d=daysUntil(addDays(found.monday,6));
+      var when=d<=0?"this weekend":(d===1?"tomorrow":"in "+d+" days");
+      main.innerHTML="Your turn: <b>"+esc(weekendLabel(found))+"</b> · "+when+(found.monday.getTime()===cur.monday.getTime()?" "+statusPill(myBath):"");
+    } else main.textContent="No bathroom turn coming up.";
+  }
+  if(selected&&bathPerson===selected){other.hidden=true;other.innerHTML=""}
+  else{other.hidden=false;other.innerHTML="This weekend: <b>"+esc(bathPerson)+"</b> ("+esc(sunLbl)+") "+statusPill(bathStatus)}
+  /* Groceries — plain words, small status pill */
   var gl=document.getElementById("grocLine");
   var gStatus=effectiveStatus("groc"), gPerson=cur.groc;
   if(gStatus==="Passed"){gPerson=GROC_CYCLE[mod(GROC_CYCLE.indexOf(cur.groc)+1,4)];gStatus="Pending"}
@@ -652,108 +623,92 @@ function renderBathCard(){
   var menuDone=filled>=4, ordered=gStatus==="Done", gMine=!!selected&&gPerson===selected;
   var orderLbl="Sun "+fmt(addDays(cur.monday,-1));
   var tail;
-  if(ordered&&menuDone)tail="ordered ✓ and menu completed ✓";
-  else if(ordered)tail="ordered ✓, menu not uploaded yet";
-  else if(menuDone)tail=gMine?("menu uploaded ✓, please order by "+orderLbl):("menu uploaded ✓, order by "+orderLbl);
+  if(ordered&&menuDone)tail="ordered, menu done";
+  else if(ordered)tail="ordered, menu not uploaded yet";
+  else if(menuDone)tail="menu uploaded, order by "+orderLbl;
   else tail=gMine?("please order by "+orderLbl+" and upload the menu"):("order by "+orderLbl+", menu not uploaded yet");
-  if(gMine)gl.innerHTML="🛒 Groceries: <span class=\"nw\"><b>your turn</b></span> this week — "+esc(tail)+(tail.slice(-1)==="✓"?"":".");
-  else gl.innerHTML="🛒 Groceries: <span class=\"nw\"><b>"+esc(gPerson)+"'s</b></span> turn this week — "+esc(tail)+(tail.slice(-1)==="✓"?"":".");
-  /* Next groceries turn — small quiet line */
+  gl.innerHTML=(gMine?"Your turn this week":esc(gPerson)+"'s turn this week")+" — "+esc(tail)+" "+statusPill(ordered?"Done":"Pending");
   var nw=mergedWeek(weeks[2]);
-  document.getElementById("grocNextLine").innerHTML="Next groceries turn: <span class=\"nw\"><b>"+esc(nw.groc)+",</b></span> order Sun "+esc(fmt(addDays(nw.monday,-1)))+".";
+  document.getElementById("grocNextLine").innerHTML="Next: <b>"+esc(nw.groc)+"</b>, order Sun "+esc(fmt(addDays(nw.monday,-1)))+".";
 }
 
-function renderScores(){
-  var card=document.getElementById("scoresCard");
-  if(!scoresData){card.hidden=true;return}
-  var rows=PEOPLE.filter(function(p){return !!scoresData[p]}).map(function(p){return{p:p,s:scoresData[p]}});
-  if(!rows.length){card.hidden=true;return}
-  rows.sort(function(a,b){return b.s.score-a.s.score});
-  var html="";
-  rows.forEach(function(r,idx){
-    var s=r.s,lvl=s.score>=90?"good":(s.score>=70?"mid":"low");
-    var grad=lvl==="good"?"linear-gradient(90deg,#16A34A,#4ADE80)":(lvl==="mid"?"linear-gradient(90deg,#D97706,#FBBF24)":"linear-gradient(90deg,#DC2626,#F87171)");
-    var bA=ratingAgg(r.p,"bathroom",null),mA=ratingAgg(r.p,"menu",null);
-    var sub="🧹 ⭐"+(bA?bA.avg.toFixed(1):"—")+" · 🍽️ ⭐"+(mA?mA.avg.toFixed(1):"—");
-    html+='<div class="lb-row'+(selected===r.p?" me":"")+'"><span class="lb-rank">'+(idx+1)+'</span><div class="lb-mid"><div class="lb-name">'+personHTML(r.p)+(idx===0?'<span class="lb-trophy" aria-label="Top score">🏆</span>':"")+'</div><div class="lb-sub">'+sub+'</div><div class="lb-bar"><div class="lb-fill" style="width:'+Math.max(0,Math.min(100,s.score))+'%;background:'+grad+'"></div></div></div><div class="lb-right"><span class="lb-score '+lvl+'">'+s.score+'</span>'+(s.streak>0?'<span class="lb-streak">🔥'+s.streak+'</span>':"")+"</div></div>";
-  });
-  document.getElementById("scoresGrid").innerHTML=html;
-  var cur=mergedWeek(currentWeekData()),wk=document.getElementById("scoresWeek"),parts=[];
-  var wm=ratingAgg(cur.groc,"menu",cur.monday.getTime());if(wm)parts.push("menu by "+cur.groc+" ⭐"+wm.avg.toFixed(1));
-  var wb=ratingAgg(cur.bath,"bathroom",cur.monday.getTime());if(wb)parts.push("bathroom "+cur.bath+" ⭐"+wb.avg.toFixed(1));
-  wk.hidden=!parts.length;
-  wk.textContent=parts.length?("This week: "+parts.join(" · ")):"";
-  card.hidden=false;
+/* Ratings — one small plain card. Bathroom: most recent Done duty, with a
+   cycle fallback so last Sunday's cleaning is rateable even when that week
+   has no Tracker row. Menu: this week's menu. Averages only, never who
+   rated. "Last turn" line = that person's average on their previous
+   duty/week, so they can see it on their next turn. */
+function lastTurnAgg(person,type,beforeTime){
+  var best=null;
+  for(var i=0;i<ratingsRows.length;i++){var r=ratingsRows[i];if(r.person!==person||r.type!==type||r.monday==null)continue;if(beforeTime!=null&&r.monday>=beforeTime)continue;if(best===null||r.monday>best)best=r.monday}
+  return best===null?null:ratingAgg(person,type,best);
 }
-
-/* Personal score pill — the viewer's own rating averages, right under the greeting */
-function renderMyPill(){
-  var el=document.getElementById("myPill");
-  if(!selected||!ratingsLoaded){el.hidden=true;return}
-  var all=ratingAgg(selected,null,null);
-  el.hidden=false;
-  if(!all){el.innerHTML='<span class="mp-ic" aria-hidden="true">★</span><span class="mp-txt">No ratings yet — do your turn well!</span>';return}
-  var b=ratingAgg(selected,"bathroom",null),m=ratingAgg(selected,"menu",null);
-  var h='<span class="mp-ic" aria-hidden="true">★</span><span class="mp-seg"><span class="mp-lab">You</span> <b>'+all.avg.toFixed(1)+'/5</b> <span class="mp-lab">overall</span></span>';
-  if(b)h+='<span class="mp-div"></span><span class="mp-seg">🧹 <b>'+b.avg.toFixed(1)+'/5</b></span>';
-  if(m)h+='<span class="mp-div"></span><span class="mp-seg">🍽️ <b>'+m.avg.toFixed(1)+'/5</b></span>';
-  el.innerHTML=h;
-}
-
-/* Rating prompts — bathroom: most recent Done duty; menu: this week's filled menu.
-   No self-rating; one rating per person per duty/week, changeable by tapping again. */
-function lastDoneBath(){
+function bathDutyToRate(){
   var cur=mergedWeek(currentWeekData());
   if((cur.bathStatus||"Pending")==="Done")return{person:cur.bath,monday:cur.monday};
   var prev=mergedWeek(weeks[0]);
   if((prev.bathStatus||"Pending")==="Done")return{person:prev.bath,monday:prev.monday};
-  return null;
+  var idx=BATH_CYCLE.indexOf(cur.bath);
+  if(idx===-1)return null;
+  return{person:BATH_CYCLE[mod(idx-1,3)],monday:addDays(cur.monday,-7)};
 }
-function wrapRateBlock(el){var d=document.createElement("div");d.className="rate-block";d.appendChild(el);return d}
-function rateSelfLine(html){var p=document.createElement("p");p.className="rate-self";p.innerHTML=html;return wrapRateBlock(p)}
-function ratePromptBlock(cfg){
-  var block=document.createElement("div");block.className="rate-block";
+function rateRow(cfg){
+  var row=document.createElement("div");row.className="rate-row";
+  var title=document.createElement("p");title.className="rate-title";title.textContent=cfg.title;row.appendChild(title);
   var key=cfg.kind+cfg.monday.getTime();
-  var title=document.createElement("p");title.className="rate-title";title.textContent=cfg.title;block.appendChild(title);
-  var stars=document.createElement("div");stars.className="stars";stars.setAttribute("role","group");stars.setAttribute("aria-label","Your rating out of 5");
-  var sh="";for(var i=1;i<=5;i++)sh+='<button type="button" class="star-btn" data-star="'+i+'" aria-label="Rate '+i+' star'+(i>1?"s":"")+'">★</button>';
-  stars.innerHTML=sh;block.appendChild(stars);
-  var note=document.createElement("p");note.className="rate-note";block.appendChild(note);
-  function paint(n){stars.querySelectorAll(".star-btn").forEach(function(b,bi){b.classList.toggle("on",bi<n)})}
-  function syncNote(){var my=getMyRate(cfg.kind,cfg.monday);note.textContent=rateSending[key]?"Saving…":(my?("You rated ⭐"+my+" — tap a star to change"):"Tap a star to rate")}
-  paint(getMyRate(cfg.kind,cfg.monday)||0);syncNote();
-  stars.querySelectorAll(".star-btn").forEach(function(b){
-    b.addEventListener("mouseenter",function(){paint(+b.dataset.star)});
-    b.addEventListener("click",function(){
-      if(rateSending[key])return;
-      var n=+b.dataset.star;rateSending[key]=true;paint(n);syncNote();
-      sendToSheet(selected,"Rate",cfg.task,JSON.stringify({person:cfg.person,stars:n,monday:isoDay(cfg.monday)})).then(function(){rateSending[key]=false;setMyRate(cfg.kind,cfg.monday,n);render();toast("Thanks! Rating saved ⭐")}).catch(function(){rateSending[key]=false;render();toast("Couldn't send — check connection")});
-    });
-  });
-  stars.addEventListener("mouseleave",function(){paint(getMyRate(cfg.kind,cfg.monday)||0)});
-  return block;
+  if(selected===cfg.person){
+    var agg=ratingAgg(cfg.person,cfg.type,cfg.monday.getTime());
+    var self=document.createElement("p");self.className="rate-self";
+    self.textContent=agg?(cfg.selfLabel+" "+agg.avg.toFixed(1)+"/5 average ("+agg.count+(agg.count===1?" rating":" ratings")+")"):(cfg.selfLabel+" not rated yet");
+    row.appendChild(self);
+  } else {
+    var mine=getMyRate(cfg.kind,cfg.monday);
+    var btns=document.createElement("div");btns.className="num-btns";btns.setAttribute("role","group");btns.setAttribute("aria-label","Rate "+cfg.person+" out of 5");
+    for(var n=1;n<=5;n++){
+      (function(num){
+        var b=document.createElement("button");b.type="button";b.className="num-btn"+(mine===num?" on":"");b.textContent=num;b.setAttribute("aria-label","Rate "+num+" of 5");
+        b.addEventListener("click",function(){
+          if(rateSending[key])return;
+          rateSending[key]=true;
+          btns.querySelectorAll(".num-btn").forEach(function(x){x.classList.toggle("on",+x.textContent===num)});
+          sendToSheet(selected,"Rate",cfg.task,JSON.stringify({person:cfg.person,stars:num,monday:isoDay(cfg.monday)})).then(function(){rateSending[key]=false;setMyRate(cfg.kind,cfg.monday,num);render();toast("Rating saved")}).catch(function(){rateSending[key]=false;render();toast("Couldn't send — check connection")});
+        });
+        btns.appendChild(b);
+      })(n);
+    }
+    row.appendChild(btns);
+    if(mine){var note=document.createElement("p");note.className="rate-note";note.textContent="You rated "+mine+"/5 — tap a number to change it";row.appendChild(note)}
+  }
+  var last=lastTurnAgg(cfg.person,cfg.type,cfg.monday.getTime());
+  if(last){var ref=document.createElement("p");ref.className="ref-line";ref.textContent="Last turn: "+last.avg.toFixed(1)+"/5";row.appendChild(ref)}
+  return row;
 }
 function renderRatings(){
-  var card=document.getElementById("rateCard"),holder=document.getElementById("rateBlocks");
+  var card=document.getElementById("ratingsCard"),holder=document.getElementById("rateBlocks");
   holder.innerHTML="";
   var any=false;
   if(selected&&liveLoaded){
-    var bd=lastDoneBath();
-    if(bd){
-      if(selected===bd.person){
-        var agg=ratingAgg(bd.person,"bathroom",bd.monday.getTime());
-        if(agg){any=true;holder.appendChild(rateSelfLine("🧹 Your bathroom cleaning <b>⭐ "+agg.avg.toFixed(1)+"</b> ("+agg.count+(agg.count===1?" rating":" ratings")+")"))}
-      } else {any=true;holder.appendChild(ratePromptBlock({kind:"bath",person:bd.person,monday:bd.monday,task:"Bathroom",title:"⭐ Rate how well "+bd.person+" cleaned the bathroom"}))}
-    }
+    var bd=bathDutyToRate();
+    if(bd){any=true;holder.appendChild(rateRow({kind:"bath",type:"bathroom",person:bd.person,monday:bd.monday,task:"Bathroom",title:"Bathroom cleaning by "+bd.person,selfLabel:"Your last cleaning:"}))}
     var cur=mergedWeek(currentWeekData());
-    if(!menuAllBlank(cur)){
-      if(selected===cur.groc){
-        var magg=ratingAgg(cur.groc,"menu",cur.monday.getTime());
-        if(magg){any=true;holder.appendChild(rateSelfLine("🍽️ Your menu this week <b>⭐ "+magg.avg.toFixed(1)+"</b> ("+magg.count+(magg.count===1?" rating":" ratings")+")"))}
-      } else {any=true;holder.appendChild(ratePromptBlock({kind:"menu",person:cur.groc,monday:cur.monday,task:"Menu",title:"⭐ How is this week's menu by "+cur.groc+"?"}))}
-    }
+    if(!menuAllBlank(cur)){any=true;holder.appendChild(rateRow({kind:"menu",type:"menu",person:cur.groc,monday:cur.monday,task:"Menu",title:"This week's menu by "+cur.groc,selfLabel:"Your menu this week:"}))}
   }
-  card.hidden=!any;
+  var tog=document.getElementById("scoresToggle"),box=document.getElementById("allScores");
+  var hasScores=!!(scoresData&&PEOPLE.some(function(p){return !!scoresData[p]}));
+  tog.hidden=!(any||hasScores);
+  tog.textContent=scoresOpen?"Hide scores":"All scores";
+  tog.setAttribute("aria-expanded",scoresOpen?"true":"false");
+  box.hidden=!scoresOpen;
+  if(scoresOpen){
+    box.innerHTML=PEOPLE.map(function(p){
+      var rest=[];
+      if(scoresData&&scoresData[p])rest.push("Score "+scoresData[p].score);
+      var b=ratingAgg(p,"bathroom",null),m=ratingAgg(p,"menu",null);
+      rest.push("Bathroom "+(b?b.avg.toFixed(1)+"/5":"—"));
+      rest.push("Menu "+(m?m.avg.toFixed(1)+"/5":"—"));
+      return '<div class="score-line"><b>'+esc(p)+"</b> — "+esc(rest.join(" · "))+"</div>";
+    }).join("");
+  } else box.innerHTML="";
+  card.hidden=!(any||hasScores);
 }
 
 function renderActions(){
@@ -762,11 +717,10 @@ function renderActions(){
     var info=taskInfo(prefix);if(!selected||info.assignee!==selected)return;
     var st=taskState[prefix],status=effectiveStatus(prefix);
     var isNext=prefix==="grocNext";
-    var icon=prefix==="bath"?"🧹":"🛒";
     var displayName=info.displayName||info.taskName;
     var when=prefix==="groc"?"this week":(isNext?"next week":"this weekend");
-    var labelHTML=isNext?icon+" Groceries · order by "+esc(info.orderLabel):icon+" "+displayName+'<small>Your turn · '+when+'</small>';
-    var labelSending=isNext?icon+" Groceries · order by "+esc(info.orderLabel):icon+" "+displayName;
+    var labelHTML=isNext?"Groceries · order by "+esc(info.orderLabel):displayName+'<small>Your turn · '+when+'</small>';
+    var labelSending=isNext?"Groceries · order by "+esc(info.orderLabel):displayName;
     if(st.sending){any=true;html+='<div class="action-row"><span class="a-label">'+labelSending+'<small>Sending…</small></span></div>'}
     else if(st.sent){any=true;html+='<div class="action-row"><span class="a-sent">✓ '+(st.sent==="Done"?"Done — sent":"Passed — sent")+'</span><button class="btn-small undo" data-undo="'+prefix+'">Undo</button></div>'}
     else if(status!=="Pending"){
@@ -800,9 +754,7 @@ function render(){
   renderMenuCard();
   document.getElementById("syncBanner").hidden=!liveError;
   renderBathCard();
-  renderMyPill();
   renderRatings();
-  renderScores();
   renderActions();
   /* Coming duties — chronological single actions; no week ranges anywhere.
      Groceries date = the Sunday BEFORE the week starts (order day, so food is in for Monday).
@@ -811,9 +763,9 @@ function render(){
   for(var k=1;k<=4;k++){
     var dwk=mergedWeek(weeks[k]);if(!dwk)continue;
     var oday=addDays(dwk.monday,-1);
-    duties.push({date:oday,label:"🛒 "+fmtDay(oday)+" "+monthShort(oday),name:dwk.groc,action:"order groceries",status:dwk.grocStatus||"Pending"});
+    duties.push({date:oday,label:fmtDay(oday)+" "+monthShort(oday),name:dwk.groc,action:"order groceries",status:dwk.grocStatus||"Pending"});
     var dsat=addDays(dwk.monday,5),dsun=addDays(dwk.monday,6);
-    duties.push({date:dsat,label:"🧹 "+fmtDay(dsun)+" "+monthShort(dsun),name:dwk.bath,action:"bathroom duty",status:dwk.bathStatus||"Pending"});
+    duties.push({date:dsat,label:fmtDay(dsun)+" "+monthShort(dsun),name:dwk.bath,action:"bathroom duty",status:dwk.bathStatus||"Pending"});
   }
   duties.sort(function(a,b){return a.date.getTime()-b.date.getTime()});
   var nextDuty=-1;for(var di=0;di<duties.length;di++){if(duties[di].status==="Pending"){nextDuty=di;break}}
