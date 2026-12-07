@@ -28,26 +28,41 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#FAFAF8; --card:#FFFFFF; --ink:#1C1917; --ink2:#44403C; --muted:#78716C; --line:#E7E5E4;
-  --teal:#0F766E; --teal-dark:#115E59; --teal-soft:#CCFBF1; --teal-bg:#F0FDF9;
+  --bg:#FAF7F3; --card:#FFFFFF; --ink:#1D1A16; --ink2:#4A443E; --muted:#7D766C; --line:#EAE3DA;
+  --teal:#0F766E; --teal-dark:#115E59; --teal-soft:#CCFBF1; --teal-bg:#F0F9F7;
+  --tile-bg:rgba(15,118,110,.055);
   --green:#16A34A; --amber:#D97706; --red:#DC2626;
-  --shadow:0 1px 2px rgba(28,25,23,.05),0 10px 30px rgba(28,25,23,.05);
-  --radius:20px;
-  --gold:#D97706; --star-off:#E7E5E4;
+  --shadow:0 1px 2px rgba(29,26,22,.05),0 6px 16px rgba(29,26,22,.05),0 20px 40px rgba(29,26,22,.06);
+  --shadow-sm:0 1px 2px rgba(29,26,22,.05),0 4px 10px rgba(29,26,22,.05);
+  --radius:24px;
+  --skel-mid:#F3EFE9;
   --yash-bg:#DBEAFE; --yash-tx:#1E40AF; --yash-dot:#2563EB;
   --nayanika-bg:#FCE7F3; --nayanika-tx:#9D174D; --nayanika-dot:#DB2777;
   --vishal-bg:#DCFCE7; --vishal-tx:#166534; --vishal-dot:#16A34A;
   --abhishek-bg:#FFEDD5; --abhishek-tx:#9A3412; --abhishek-dot:#EA580C;
 }
 @media(prefers-color-scheme:dark){
-  :root{--bg:#0C0A09;--card:#1C1917;--ink:#FAFAF9;--ink2:#D6D3D1;--muted:#A8A29E;--line:#292524;--teal:#2DD4BF;--teal-dark:#5EEAD4;--teal-soft:#134E4A;--teal-bg:#0B1F1C;--red:#F87171;--shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.3);--gold:#F0B90B;--star-off:#3F3A37}
+  :root{--bg:#0D0F12;--card:#16181D;--ink:#F4F3F1;--ink2:#C7C9CD;--muted:#9BA1A8;--line:rgba(255,255,255,.09);--teal:#2DD4BF;--teal-dark:#5EEAD4;--teal-soft:#134E4A;--teal-bg:#0E201D;--tile-bg:rgba(45,212,191,.06);--red:#F87171;--shadow:0 1px 2px rgba(0,0,0,.55),0 8px 20px rgba(0,0,0,.4),0 24px 48px rgba(0,0,0,.35);--shadow-sm:0 1px 2px rgba(0,0,0,.5),0 4px 10px rgba(0,0,0,.35);--skel-mid:#22252B}
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;font-size:16px;line-height:1.5}
+body{margin:0;background-color:var(--bg);background-image:radial-gradient(640px 320px at 50% -120px,rgba(15,118,110,.10),rgba(15,118,110,0) 70%);background-repeat:no-repeat;color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;font-size:16px;line-height:1.5}
+@media(prefers-color-scheme:dark){body{background-image:radial-gradient(640px 320px at 50% -120px,rgba(45,212,191,.09),rgba(45,212,191,0) 70%)}}
 button{font-family:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--teal);outline-offset:2px;border-radius:8px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Entrance motion — cards fade + rise, staggered */
+@keyframes riseIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.greet{animation:riseIn .5s cubic-bezier(.22,1,.36,1) both}
+main>section,main>.actions,main>.toggle-btn,main>.weeks-list,main>.email-row{animation:riseIn .55s cubic-bezier(.22,1,.36,1) both}
+main>*:nth-child(2){animation-delay:60ms}
+main>*:nth-child(3){animation-delay:120ms}
+main>*:nth-child(4){animation-delay:180ms}
+main>*:nth-child(5){animation-delay:240ms}
+main>*:nth-child(6){animation-delay:300ms}
+main>*:nth-child(7){animation-delay:360ms}
+main>*:nth-child(8){animation-delay:420ms}
 
 /* WIDGET */
 #widgetView{display:none}
@@ -68,7 +83,7 @@ html[data-hatch-size="watch_round"] #widgetView{border-radius:50%;align-items:ce
 #firstView p{font-size:16px;color:var(--muted);text-align:center;margin:0 auto 32px;max-width:340px;line-height:1.5;font-weight:500}
 .fv-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .fv-btn{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px 16px;display:flex;flex-direction:column;align-items:center;gap:12px;box-shadow:var(--shadow);min-height:132px;justify-content:center;transition:transform .15s cubic-bezier(.22,1,.36,1),border-color .15s}
-.fv-btn:active{transform:scale(.98)} .fv-btn:hover{border-color:var(--teal)}
+.fv-btn:active{transform:scale(.97)} .fv-btn:hover{border-color:var(--teal)}
 .fv-btn i{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff;font-style:normal;font-size:22px;font-weight:800}
 .fv-btn span{font-size:18px;font-weight:700}
 .fv-yash i{background:var(--yash-dot)} .fv-nayanika i{background:var(--nayanika-dot)} .fv-vishal i{background:var(--vishal-dot)} .fv-abhishek i{background:var(--abhishek-dot)}
@@ -77,19 +92,19 @@ html[data-hatch-size="watch_round"] #widgetView{border-radius:50%;align-items:ce
 .wrap{max-width:620px;margin:0 auto;padding:0 14px 40px}
 
 /* GREETING HEADER */
-.greet{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:16px 2px 12px}
+.greet{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:18px 2px 14px}
 .greet h1{font-size:26px;line-height:1.15;font-weight:800;letter-spacing:-.02em;margin:0}
 .greet p{font-size:14px;color:var(--muted);font-weight:600;margin:3px 0 0}
-.name-chip{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 12px 5px 5px;font-weight:700;font-size:14px;color:var(--ink);box-shadow:var(--shadow);min-height:44px;flex:0 0 auto;margin-top:2px}
-.name-chip i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font-style:normal;font-size:13px;font-weight:800}
+.name-chip{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 12px 5px 5px;font-weight:700;font-size:14px;color:var(--ink);box-shadow:var(--shadow-sm);min-height:44px;flex:0 0 auto;margin-top:2px;transition:transform .15s cubic-bezier(.22,1,.36,1)}
+.name-chip:active{transform:scale(.96)}
+.name-chip i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font-style:normal;font-size:13px;font-weight:800;box-shadow:0 0 0 2px var(--card),0 0 0 3.5px var(--line)}
 .name-chip .chev{color:var(--muted);font-size:12px}
 
 /* CARDS */
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px}
-.card + .card{margin-top:12px}
-.caption{font-size:12px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
-.caption-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.caption-row .caption{color:var(--teal)}
+main>section+section{margin-top:12px}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.card-title{font-size:15px;font-weight:700;letter-spacing:-.01em;color:var(--ink)}
 
 /* Live status dot */
 .menu-status{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;color:var(--muted);white-space:nowrap}
@@ -98,36 +113,70 @@ html[data-hatch-size="watch_round"] #widgetView{border-radius:50%;align-items:ce
 .live-dot.missing{background:var(--amber);animation:dotpulse 1.8s ease-out infinite}
 @keyframes dotpulse{0%{box-shadow:0 0 0 0 rgba(217,119,6,.45)}70%{box-shadow:0 0 0 7px rgba(217,119,6,0)}100%{box-shadow:0 0 0 0 rgba(217,119,6,0)}}
 
+/* TURNS — two elegant tappable tiles */
+.score-pill{font-size:12px;font-weight:700;color:var(--muted);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.tile{display:flex;gap:12px;align-items:flex-start;background:var(--tile-bg);border-radius:16px;padding:12px;cursor:pointer;transition:transform .15s cubic-bezier(.22,1,.36,1)}
+.tile + .tile{margin-top:10px}
+.tile:active{transform:scale(.99)}
+.tile-ic{width:40px;height:40px;border-radius:50%;background:var(--card);display:grid;place-items:center;flex:0 0 auto;box-shadow:var(--shadow-sm);color:var(--teal)}
+.tile-ic svg{width:22px;height:22px;display:block}
+.tile-body{flex:1 1 auto;min-width:0}
+.tile-label{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.tile-main{font-size:16px;font-weight:700;color:var(--ink);margin:1px 0 0;line-height:1.3;letter-spacing:-.01em}
+.tile-sub{font-size:13px;font-weight:600;color:var(--muted);margin:2px 0 0;line-height:1.4}
+.tile-detail{font-size:13.5px;font-weight:600;color:var(--ink2);line-height:1.5;margin:0;max-height:0;opacity:0;overflow:hidden;transition:max-height .25s ease,opacity .2s ease,margin .25s ease}
+.tile.open .tile-detail{max-height:130px;opacity:1;margin-top:6px}
+.tile-side{display:flex;flex-direction:column;align-items:flex-end;gap:7px;flex:0 0 auto}
+.tile-side-row{display:flex;align-items:center;gap:5px}
+.tile-avatar{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font-style:normal;font-size:11px;font-weight:800}
+.tile-chev{color:var(--muted);font-size:11px;display:inline-block;transition:transform .2s ease}
+.tile.open .tile-chev{transform:rotate(180deg)}
+.status-pill{display:inline-block;font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;white-space:nowrap;background:var(--line);color:var(--muted)}
+.status-pill.done{background:var(--teal-soft);color:var(--teal-dark)}
+.status-pill.pending{background:rgba(217,119,6,.14);color:#92400E}
+@media(prefers-color-scheme:dark){.status-pill.pending{color:#FBBF24}}
+.note-bar{display:flex;align-items:flex-start;gap:6px;margin-top:12px;background:var(--teal-bg);border:1px solid var(--teal-soft);border-radius:12px;padding:8px 8px 8px 10px}
+.note-bar .note-text{flex:1 1 auto;min-width:0;font-size:13px;line-height:1.45;font-weight:600;color:var(--ink2)}
+.note-dismiss{flex:0 0 auto;width:28px;height:28px;margin:-3px -3px 0 0;border:0;background:transparent;color:var(--muted);font-size:18px;line-height:1;display:grid;place-items:center;border-radius:8px;padding:0}
+
 /* MENU CARD */
-.dish{font-size:32px;line-height:1.08;font-weight:800;letter-spacing:-.02em;margin:10px 0 3px;text-wrap:balance}
+.dish-row{display:flex;gap:14px;align-items:flex-start;justify-content:space-between}
+.dish-text{min-width:0;flex:1 1 auto}
+.dish{font-size:30px;line-height:1.08;font-weight:800;letter-spacing:-.02em;margin:2px 0 3px;text-wrap:balance}
 .dish-sub{font-size:14px;color:var(--muted);font-weight:600;margin:0}
+.dish-pic{position:relative;width:64px;height:64px;border-radius:50%;flex:0 0 auto;overflow:hidden;border:2px solid var(--teal-soft);background:var(--tile-bg);display:grid;place-items:center;box-shadow:var(--shadow-sm)}
+.dish-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%}
 .day-chips{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:14px}
-.chip{min-width:0;padding:7px 2px;border-radius:14px;border:1px solid var(--line);background:var(--card);text-align:center;min-height:48px;color:var(--ink)}
+.chip{min-width:0;padding:7px 2px;border-radius:999px;border:1px solid var(--line);background:var(--card);text-align:center;min-height:50px;color:var(--ink);transition:transform .15s cubic-bezier(.22,1,.36,1),background .2s ease,border-color .2s ease}
+.chip:active{transform:scale(.95)}
 .chip small{display:block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .chip strong{display:block;font-size:16px;line-height:1;margin-top:2px}
-.chip[aria-selected="true"]{background:var(--teal);border-color:var(--teal);color:#fff}.chip[aria-selected="true"] small{color:rgba(255,255,255,.85)}
+.chip[aria-selected="true"]{background:var(--teal);border-color:var(--teal);color:#fff;box-shadow:0 6px 14px rgba(15,118,110,.28)}
+.chip[aria-selected="true"] small{color:rgba(255,255,255,.85)}
 .chip.today{box-shadow:inset 0 0 0 1.5px var(--teal)}
-.chip.today[aria-selected="true"]{box-shadow:none}
-.edit-link{margin-top:8px;background:none;border:0;color:var(--teal);font-weight:700;font-size:15px;padding:8px 4px;min-height:44px}
-.menu-btns{display:flex;gap:2px 10px;flex-wrap:wrap;align-items:center}
-.menu-btns .edit-link{margin-top:6px}
+.chip.today[aria-selected="true"]{box-shadow:0 6px 14px rgba(15,118,110,.28)}
+.menu-btns{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.pill-btn{display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--teal-dark);font-weight:700;font-size:14px;transition:transform .15s cubic-bezier(.22,1,.36,1),border-color .15s}
+.pill-btn:hover{border-color:var(--teal)}
+.pill-btn:active{transform:scale(.97)}
+.pill-btn svg{width:15px;height:15px;display:block;flex:0 0 auto}
 /* Menu-missing banner — only while that week's menu is blank */
 .miss-banner{margin-top:12px;background:#FEF3C7;border:1px solid #FDE68A;border-radius:16px;padding:12px 14px;color:#92400E}
 @media(prefers-color-scheme:dark){.miss-banner{background:#422006;border-color:#92400E;color:#FCD34D}}
 .miss-banner p{margin:0;font-size:14.5px;font-weight:700;line-height:1.45}
 .miss-banner .miss-confirm-text{margin-top:8px}
 .miss-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.miss-btn{min-height:40px;border-radius:999px;padding:6px 14px;font-weight:800;font-size:13.5px;border:1px solid #D97706;background:#fff;color:#92400E}
+.miss-btn{min-height:40px;border-radius:999px;padding:6px 14px;font-weight:800;font-size:13.5px;border:1px solid #D97706;background:#fff;color:#92400E;transition:transform .15s}
+.miss-btn:active{transform:scale(.97)}
 .miss-btn.primary{background:var(--amber);border-color:var(--amber);color:#fff}
 .miss-btn.ghost{background:transparent}
 @media(prefers-color-scheme:dark){.miss-btn{background:#1C1917;color:#FCD34D;border-color:#B45309}.miss-btn.primary{background:var(--amber);border-color:var(--amber);color:#fff}.miss-btn.ghost{background:transparent}}
 /* Full menu list — compact, one row per day */
-.full-menu{margin-top:4px;border-top:1px solid var(--line)}
+.full-menu{margin-top:10px;border-top:1px solid var(--line)}
 .fm-row{display:flex;align-items:center;gap:12px;min-height:52px;padding:5px 2px;border-bottom:1px solid var(--line)}
 .fm-row:last-child{border-bottom:0}
 .fm-row.is-today{background:var(--teal-bg);border-radius:12px;padding-left:8px;padding-right:8px;margin:0 -8px}
 .fm-pic{position:relative;width:44px;height:44px;border-radius:50%;flex:0 0 auto;overflow:hidden;border:2px solid var(--teal-soft);background:var(--teal-bg);display:grid;place-items:center}
-.fm-pic .fm-emoji{font-size:19px;line-height:1}
 .fm-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%}
 .fm-text{min-width:0;flex:1 1 auto}
 .fm-day{font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:7px}
@@ -141,45 +190,33 @@ html[data-hatch-size="watch_round"] #widgetView{border-radius:50%;align-items:ce
 .menu-inputs{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:520px){.menu-inputs{grid-template-columns:1fr}}
 .menu-inputs label{font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
 .menu-inputs input{width:100%;margin-top:6px;padding:12px;border:1px solid var(--line);border-radius:12px;font:inherit;font-size:15px;font-weight:600;background:var(--bg);color:var(--ink);min-height:48px;text-transform:none;letter-spacing:0}
-.btn-save{margin-top:12px;width:100%;min-height:50px;border:0;border-radius:14px;background:var(--teal);color:#fff;font-weight:800;font-size:15px}
+.btn-save{margin-top:12px;width:100%;min-height:50px;border:0;border-radius:14px;background:var(--teal);color:#fff;font-weight:800;font-size:15px;transition:transform .15s}
+.btn-save:active{transform:scale(.98)}
 @media(prefers-color-scheme:dark){.btn-save{color:#04201C}}
 .form-note{font-size:13px;color:var(--muted);font-weight:600;margin-top:8px}
 
 /* Skeleton */
-.skel{border-radius:10px;background:linear-gradient(90deg,var(--line) 25%,#f5f5f4 50%,var(--line) 75%);background-size:200% 100%;animation:shimmer 1.2s infinite}
-@media(prefers-color-scheme:dark){.skel{background:linear-gradient(90deg,#292524 25%,#44403C 50%,#292524 75%);background-size:200% 100%}}
+.skel{border-radius:10px;background:linear-gradient(90deg,var(--line) 25%,var(--skel-mid) 50%,var(--line) 75%);background-size:200% 100%;animation:shimmer 1.2s infinite}
 @keyframes shimmer{to{background-position:-200% 0}}
 
 .sync-note{margin-top:10px;color:var(--amber);font-size:13px;font-weight:600;display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:2px 4px}
 .sync-note button{background:none;border:0;color:var(--amber);font-weight:800;text-decoration:underline;padding:6px;min-height:36px;font-size:13px}
 
-/* TURNS CARD — minimal: two sections with small tinted sub-heading bars */
-.score-pill{font-size:12px;font-weight:700;color:var(--muted);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px 10px;white-space:nowrap}
-.turn-sec{margin-top:12px}
-.sec-bar{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--teal-dark);background:var(--teal-bg);border-radius:8px;padding:4px 10px}
-.turn-main{font-size:15px;font-weight:600;color:var(--ink2);margin:9px 2px 0;line-height:1.45}
-.turn-main b{font-size:20px;font-weight:800;color:var(--ink);letter-spacing:-.01em}
-.turn-line{font-size:14px;font-weight:600;color:var(--ink2);margin:5px 2px 0;line-height:1.45}
-.turn-line b{color:var(--ink)}
-.status-pill{display:inline-block;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--line);color:var(--muted);vertical-align:2px;margin-left:4px}
-.status-pill.done{background:var(--teal-soft);color:var(--teal-dark)}
-.nw{white-space:nowrap}
-.note-bar{display:flex;align-items:flex-start;gap:6px;margin-top:12px;background:var(--teal-bg);border:1px solid var(--teal-soft);border-radius:12px;padding:8px 8px 8px 10px}
-.note-bar .note-text{flex:1 1 auto;min-width:0;font-size:13px;line-height:1.45;font-weight:600;color:var(--ink2)}
-.note-dismiss{flex:0 0 auto;width:28px;height:28px;margin:-3px -3px 0 0;border:0;background:transparent;color:var(--muted);font-size:18px;line-height:1;display:grid;place-items:center;border-radius:8px;padding:0}
-
-/* RATINGS — one small plain card: number buttons, last-turn reference, quiet all-scores list */
-.ratings-card{padding:14px 16px}
-.rate-row{margin-top:10px}
+/* RATINGS — one small plain card: segmented 1–5 control, last-turn reference, quiet all-scores list */
+.rate-row{margin-top:2px}
 .rate-row + .rate-row{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
-.rate-title{font-size:14.5px;font-weight:700;margin:0;line-height:1.4}
-.num-btns{display:flex;gap:6px;margin-top:7px}
-.num-btn{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:15px;font-weight:800;padding:0}
-.num-btn.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.rate-title{font-size:15px;font-weight:700;margin:0;line-height:1.4}
+.num-btns{display:inline-flex;margin-top:8px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg)}
+.num-btn{width:44px;height:42px;border:0;border-left:1px solid var(--line);background:transparent;color:var(--ink);font-size:15px;font-weight:800;padding:0;transition:background-color .18s ease,color .18s ease}
+.num-btn:first-child{border-left:0}
+.num-btn.on{background:var(--teal);color:#fff}
 @media(prefers-color-scheme:dark){.num-btn.on{color:#04201C}}
 .rate-note{font-size:12.5px;color:var(--muted);font-weight:600;margin:6px 0 0}
 .rate-self{font-size:14px;font-weight:600;color:var(--ink2);margin:6px 0 0;line-height:1.45}
 .ref-line{font-size:12px;color:var(--muted);font-weight:600;margin:5px 0 0}
+.scores-toggle{display:flex;align-items:center;gap:6px;background:none;border:0;color:var(--teal);font-weight:700;font-size:14px;padding:10px 2px 0;min-height:40px}
+.st-chev{display:inline-block;font-size:11px;transition:transform .2s ease}
+.scores-toggle[aria-expanded="true"] .st-chev{transform:rotate(180deg)}
 .score-line{font-size:13.5px;font-weight:600;color:var(--ink2);padding:7px 0;border-top:1px solid var(--line)}
 .score-line b{color:var(--ink)}
 
@@ -187,13 +224,14 @@ html[data-hatch-size="watch_round"] #widgetView{border-radius:50%;align-items:ce
 .person i{width:22px;height:22px;border-radius:50%;display:inline-grid;place-items:center;color:#fff;font-style:normal;font-size:11px;font-weight:800}
 .p-yash i{background:var(--yash-dot)} .p-nayanika i{background:var(--nayanika-dot)} .p-vishal i{background:var(--vishal-dot)} .p-abhishek i{background:var(--abhishek-dot)}
 
-/* BOTTOM ACTIONS — quiet */
-.actions{margin-top:16px}
+/* BOTTOM ACTIONS — quiet cards */
+.actions{margin-top:12px}
 .action-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px;box-shadow:var(--shadow)}
 .action-row + .action-row{margin-top:8px}
 .action-row .a-label{font-size:15px;font-weight:700;margin-right:auto;display:flex;align-items:center;gap:8px}
 .action-row .a-label small{display:block;font-size:12.5px;color:var(--muted);font-weight:600}
-.btn-small{min-height:44px;border-radius:12px;padding:0 18px;font-weight:800;font-size:14px;border:0}
+.btn-small{min-height:44px;border-radius:12px;padding:0 18px;font-weight:800;font-size:14px;border:0;transition:transform .15s cubic-bezier(.22,1,.36,1)}
+.btn-small:active{transform:scale(.96)}
 .btn-small.done{background:var(--teal);color:#fff}
 @media(prefers-color-scheme:dark){.btn-small.done{color:#04201C}}
 .btn-small.away{background:transparent;border:1px solid var(--line);color:var(--muted);font-weight:700}
@@ -205,8 +243,11 @@ html[data-hatch-size="watch_round"] #widgetView{border-radius:50%;align-items:ce
 .calm-line{margin:4px 4px 0;font-size:15px;font-weight:700;color:var(--muted)}
 
 /* COMING WEEKS + EMAIL */
-.toggle-btn{margin-top:16px;width:100%;display:flex;justify-content:space-between;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px;font-weight:700;font-size:15px;color:var(--ink);box-shadow:var(--shadow);min-height:52px}
-.weeks-list{margin-top:8px;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.toggle-btn{margin-top:12px;width:100%;display:flex;justify-content:space-between;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px;font-weight:700;font-size:15px;color:var(--ink);box-shadow:var(--shadow);min-height:52px;transition:transform .15s cubic-bezier(.22,1,.36,1)}
+.toggle-btn:active{transform:scale(.99)}
+#weeksChev{display:inline-block;transition:transform .2s ease}
+.toggle-btn[aria-expanded="true"] #weeksChev{transform:rotate(180deg)}
+.weeks-list{margin-top:8px;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
 .duty-row{display:flex;align-items:center;gap:7px;padding:10px 12px;border-top:1px solid var(--line);min-height:44px;font-size:15px}
 .duty-row:first-child{border-top:0}
 .duty-row.is-next{background:var(--teal-bg)}
@@ -264,37 +305,59 @@ footer{margin-top:20px;text-align:center;color:var(--muted);font-size:12px;font-
   <main>
     <!-- PRIORITY 1: YOUR TURNS (bathroom + groceries) — seen first, never missed -->
     <section class="card" id="bathCard" aria-label="Your turns">
-      <div class="caption-row">
-        <span class="caption">Your turns</span>
+      <div class="card-head">
+        <span class="card-title">Your turns</span>
         <span class="score-pill" id="scorePill" hidden></span>
       </div>
-      <div class="turn-sec">
-        <div class="sec-bar">Bathroom</div>
-        <p class="turn-main" id="bathMain">—</p>
-        <p class="turn-line" id="bathOtherLine" hidden></p>
+      <div class="tile" id="bathTile" role="button" tabindex="0" aria-expanded="false" aria-label="Bathroom turn — tap for details">
+        <span class="tile-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6 6.5 3.5a1.5 1.5 0 0 0-1-.5C4.7 3 4 3.7 4 4.5V17a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><path d="M2 12h20"/><path d="M10 5 8 7"/><path d="M7 19v2"/><path d="M17 19v2"/></svg></span>
+        <div class="tile-body">
+          <span class="tile-label">Bathroom</span>
+          <p class="tile-main" id="bathMain">—</p>
+          <p class="tile-sub" id="bathSub"></p>
+          <p class="tile-detail" id="bathDetail"></p>
+        </div>
+        <span class="tile-side">
+          <span id="bathPill"></span>
+          <span class="tile-side-row"><i class="tile-avatar" id="bathAvatar"></i><span class="tile-chev" aria-hidden="true">▾</span></span>
+        </span>
       </div>
-      <div class="turn-sec">
-        <div class="sec-bar">Groceries</div>
-        <p class="turn-line" id="grocLine"></p>
-        <p class="turn-line" id="grocNextLine"></p>
+      <div class="tile" id="grocTile" role="button" tabindex="0" aria-expanded="false" aria-label="Groceries turn — tap for details">
+        <span class="tile-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg></span>
+        <div class="tile-body">
+          <span class="tile-label">Groceries</span>
+          <p class="tile-main" id="grocMain">—</p>
+          <p class="tile-sub" id="grocSub"></p>
+          <p class="tile-sub" id="grocSub2"></p>
+          <p class="tile-detail" id="grocDetail"></p>
+        </div>
+        <span class="tile-side">
+          <span id="grocPill"></span>
+          <span class="tile-side-row"><i class="tile-avatar" id="grocAvatar"></i><span class="tile-chev" aria-hidden="true">▾</span></span>
+        </span>
       </div>
       <div class="note-bar" id="personalNote" hidden></div>
     </section>
 
     <!-- PRIORITY 2: TODAY'S MENU -->
     <section class="card" aria-label="Today's menu">
-      <div class="caption-row">
-        <span class="caption">Today's menu</span>
+      <div class="card-head">
+        <span class="card-title">Today's menu</span>
         <span class="menu-status"><span class="live-dot" id="menuDot"></span><span id="menuStatusText">Checking…</span></span>
       </div>
-      <div id="menuLoading"><div class="skel" style="height:38px;width:65%;margin-top:14px"></div><div class="skel" style="height:15px;width:45%;margin-top:10px"></div></div>
+      <div id="menuLoading"><div class="skel" style="height:38px;width:65%;margin-top:2px"></div><div class="skel" style="height:15px;width:45%;margin-top:10px"></div></div>
       <div id="menuContent" hidden>
-        <h2 class="dish" id="dishName">—</h2>
-        <p class="dish-sub" id="dishSub">—</p>
+        <div class="dish-row" id="dishRow">
+          <div class="dish-text">
+            <h2 class="dish" id="dishName">—</h2>
+            <p class="dish-sub" id="dishSub">—</p>
+          </div>
+          <span class="dish-pic" id="dishPic" hidden></span>
+        </div>
         <div class="day-chips" id="dayChips" role="tablist" aria-label="Days of the week"></div>
         <div class="menu-btns">
-          <button class="edit-link" type="button" id="fullMenuBtn" aria-expanded="false">View full menu</button>
-          <button class="edit-link" type="button" id="menuEditBtn" aria-expanded="false">Edit menu</button>
+          <button class="pill-btn" type="button" id="fullMenuBtn" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg><span id="fullMenuBtnLabel">View full menu</span></button>
+          <button class="pill-btn" type="button" id="menuEditBtn" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg><span id="menuEditBtnLabel">Edit menu</span></button>
         </div>
         <div id="menuMissingHolder"></div>
         <div id="fullMenuHolder"></div>
@@ -305,10 +368,12 @@ footer{margin-top:20px;text-align:center;color:var(--muted);font-size:12px;font-
     </section>
 
     <!-- RATINGS — small and plain: rate the last cleaning and this week's menu -->
-    <section class="card ratings-card" id="ratingsCard" aria-label="Ratings" hidden>
-      <span class="caption">Ratings</span>
+    <section class="card" id="ratingsCard" aria-label="Ratings" hidden>
+      <div class="card-head" style="margin-bottom:4px">
+        <span class="card-title">Ratings</span>
+      </div>
       <div id="rateBlocks"></div>
-      <button class="next-link" type="button" id="scoresToggle" aria-expanded="false" hidden>All scores</button>
+      <button class="scores-toggle" type="button" id="scoresToggle" aria-expanded="false" hidden><span id="scoresToggleLabel">All scores</span><span class="st-chev" aria-hidden="true">▾</span></button>
       <div id="allScores" hidden></div>
     </section>
 
@@ -422,6 +487,7 @@ var showFirst=!selected;
 var selectedDay=todayIdx<6?todayIdx:0;
 var weeksOpen=false, menuOpen=false, nextMenuOpen=false, nextForceOpen=false, fullMenuOpen=false, emailEditing=false, emailDirty=false, scoresOpen=false;
 var bannerConfirm=false, bannerSending=false, remindSending=false, bannerPassedInfo=null;
+var lastDishDay=-1;
 var taskState={groc:{confirm:false,sending:false,sent:null,undone:false},bath:{confirm:false,sending:false,sent:null,undone:false},grocNext:{confirm:false,sending:false,sent:null,undone:false}};
 
 var toastTimer=null;function toast(msg){var t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show")},3400)}
@@ -451,7 +517,9 @@ document.getElementById("fullMenuBtn").addEventListener("click",function(){fullM
 document.getElementById("nextMenuBtn").addEventListener("click",function(){nextMenuOpen=!nextMenuOpen;if(nextMenuOpen)fillEditor(nextMenuEd,mergedWeek(weeks[2]));render()});
 
 /* Weeks toggle */
-document.getElementById("weeksToggle").addEventListener("click",function(){weeksOpen=!weeksOpen;document.getElementById("weeksList").hidden=!weeksOpen;this.setAttribute("aria-expanded",weeksOpen?"true":"false");document.getElementById("weeksChev").textContent=weeksOpen?"▴":"▾"});
+document.getElementById("weeksToggle").addEventListener("click",function(){weeksOpen=!weeksOpen;document.getElementById("weeksList").hidden=!weeksOpen;this.setAttribute("aria-expanded",weeksOpen?"true":"false")});
+/* Turn tiles — tap (or Enter/Space) expands the full-sentence detail */
+["bathTile","grocTile"].forEach(function(id){var t=document.getElementById(id);if(!t)return;function tog(){var open=t.classList.toggle("open");t.setAttribute("aria-expanded",open?"true":"false")}t.addEventListener("click",tog);t.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();tog()}})});
 document.getElementById("scoresToggle").addEventListener("click",function(){scoresOpen=!scoresOpen;render()});
 document.getElementById("retryBtn").addEventListener("click",function(){liveLoaded=false;render();refreshLive()});
 
@@ -553,7 +621,7 @@ function dishImg(name){var n=String(name||"").toLowerCase();for(var i=0;i<DISH_I
 function renderFullMenu(w){
   var holder=document.getElementById("fullMenuHolder");
   var btn=document.getElementById("fullMenuBtn");
-  btn.textContent=fullMenuOpen?"Hide menu":"View full menu";
+  document.getElementById("fullMenuBtnLabel").textContent=fullMenuOpen?"Hide menu":"View full menu";
   btn.setAttribute("aria-expanded",fullMenuOpen?"true":"false");
   holder.innerHTML="";
   if(!fullMenuOpen)return;
@@ -587,6 +655,7 @@ function renderMenuCard(){
   var dot=document.getElementById("menuDot");dot.className="live-dot"+(st.cls?" "+st.cls:"");
   document.getElementById("menuStatusText").textContent=st.text;
   if(!liveLoaded)return;
+  if(selectedDay!==lastDishDay){lastDishDay=selectedDay;var dr=document.getElementById("dishRow");if(dr&&dr.animate&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches)dr.animate([{opacity:.3,transform:"translateY(3px)"},{opacity:1,transform:"none"}],{duration:220,easing:"ease-out"})}
   var chips=document.getElementById("dayChips");var html="";
   DAYS.forEach(function(d,i){html+='<button type="button" role="tab" class="chip'+(i===todayIdx?" today":"")+'" data-day="'+i+'" aria-selected="'+(selectedDay===i?"true":"false")+'"><small>'+SHORT[i]+'</small><strong>'+addDays(w.monday,i).getUTCDate()+'</strong></button>'});
   chips.innerHTML=html;
@@ -596,8 +665,11 @@ function renderMenuCard(){
   if(todayIdx===6){document.getElementById("dishName").textContent="Sunday — rest day";document.getElementById("dishSub").textContent="No dish today · menu restarts Monday"}
   else if(dish){document.getElementById("dishName").textContent=dish;document.getElementById("dishSub").textContent=DAYS[selectedDay]+" · "+fmt(addDays(w.monday,selectedDay))+(selectedDay===todayIdx?" · today":"")}
   else{document.getElementById("dishName").textContent="Not set yet";document.getElementById("dishSub").textContent=DAYS[selectedDay]+" · "+fmt(addDays(w.monday,selectedDay))+" · anyone can add it below"}
+  var pic=document.getElementById("dishPic");
+  if(todayIdx!==6&&dish){pic.hidden=false;pic.innerHTML="";var pim=document.createElement("img");pim.src=dishImg(dish);pim.alt="";pim.addEventListener("error",function(){pim.remove()});pic.appendChild(pim)}
+  else{pic.hidden=true;pic.innerHTML=""}
   renderFullMenu(w);
-  var eb=document.getElementById("menuEditBtn");eb.textContent=menuOpen?"Close editor":"Edit menu";eb.setAttribute("aria-expanded",menuOpen?"true":"false");
+  var eb=document.getElementById("menuEditBtn");document.getElementById("menuEditBtnLabel").textContent=menuOpen?"Close editor":"Edit menu";eb.setAttribute("aria-expanded",menuOpen?"true":"false");
   menuEd.wrap.hidden=!menuOpen;
   var next=mergedWeek(weeks[2]);
   var showNext=selected&&selected===next.groc;
@@ -610,24 +682,34 @@ function weekendLabel(wk){var sun=addDays(wk.monday,6);return fmtDay(sun)+" "+mo
 
 function statusPill(status){
   if(status==="Done")return '<span class="status-pill done">Done</span>';
-  if(status==="Passed")return '<span class="status-pill">Passed</span>';
-  return '<span class="status-pill">Pending</span>';
+  if(status==="Passed")return '<span class="status-pill passed">Passed</span>';
+  return '<span class="status-pill pending">Pending</span>';
 }
+function setTileAvatar(el,name){if(!el)return;el.textContent=name?name.charAt(0):"";el.style.background=name?("var(--"+name.toLowerCase()+"-dot)"):"transparent";el.style.display=name?"grid":"none"}
 function renderBathCard(){
   var cur=mergedWeek(currentWeekData());
   /* Small plain pill in the card header — the viewer's own score, text only */
   var pill=document.getElementById("scorePill");
   if(selected&&scoresData&&scoresData[selected]){pill.hidden=false;pill.textContent="Score "+scoresData[selected].score+" · Streak "+scoresData[selected].streak}
   else{pill.hidden=true;pill.textContent=""}
-  /* This weekend's bathroom duty, after any pass is applied */
+  /* Bathroom tile — this weekend's duty (after any pass) drives the pill and
+     avatar on the right; the main line is the viewer's own next turn. */
   var myBath=effectiveStatus("bath");
   var bathPerson=cur.bath, bathStatus=cur.bathStatus||"Pending";
   if(selected&&cur.bath===selected)bathStatus=myBath;
   if(bathStatus==="Passed"){bathPerson=BATH_CYCLE[mod(BATH_CYCLE.indexOf(cur.bath)+1,3)];bathStatus="Pending"}
   var sunLbl=weekendLabel(cur);
-  var main=document.getElementById("bathMain"),other=document.getElementById("bathOtherLine");
+  document.getElementById("bathPill").innerHTML=statusPill(bathStatus);
+  setTileAvatar(document.getElementById("bathAvatar"),bathPerson);
+  var bMain=document.getElementById("bathMain"),bSub=document.getElementById("bathSub"),bDet=document.getElementById("bathDetail");
   if(selected&&BATH_CYCLE.indexOf(selected)===-1){
-    main.textContent="No bathroom duty — groceries and menu only.";
+    bMain.textContent="No bathroom duty";
+    bSub.textContent="This weekend: "+bathPerson+" · "+sunLbl;
+    bDet.textContent="Bathroom duty rotates between Yash, Abhishek and Vishal. This weekend it's "+bathPerson+"'s turn to clean the bathroom ("+sunLbl+"). You take groceries and menu turns only.";
+  } else if(selected&&bathPerson===selected){
+    bMain.textContent=sunLbl;
+    bSub.textContent="Your turn this weekend";
+    bDet.textContent="This weekend it's your turn to clean the bathroom — "+sunLbl+". Tap Done below once it's done.";
   } else if(selected){
     var found=null;
     for(var k=1;k<weeks.length;k++){
@@ -638,13 +720,20 @@ function renderBathCard(){
     if(found){
       var d=daysUntil(addDays(found.monday,6));
       var when=d<=0?"this weekend":(d===1?"tomorrow":"in "+d+" days");
-      main.innerHTML="Your turn: <b>"+esc(weekendLabel(found))+"</b> · "+when+(found.monday.getTime()===cur.monday.getTime()?" "+statusPill(myBath):"");
-    } else main.textContent="No bathroom turn coming up.";
+      bMain.textContent=weekendLabel(found);
+      bSub.textContent="Your turn · "+when+" · This weekend: "+bathPerson;
+      bDet.textContent="This weekend it's "+bathPerson+"'s turn to clean the bathroom ("+sunLbl+"). Your next turn is "+weekendLabel(found)+".";
+    } else {
+      bMain.textContent=sunLbl;
+      bSub.textContent="This weekend: "+bathPerson;
+      bDet.textContent="This weekend it's "+bathPerson+"'s turn to clean the bathroom ("+sunLbl+").";
+    }
+  } else {
+    bMain.textContent=sunLbl;
+    bSub.textContent="This weekend: "+bathPerson;
+    bDet.textContent="This weekend it's "+bathPerson+"'s turn to clean the bathroom ("+sunLbl+").";
   }
-  if(selected&&bathPerson===selected){other.hidden=true;other.innerHTML=""}
-  else{other.hidden=false;other.innerHTML="This weekend: <b>"+esc(bathPerson)+"</b> ("+esc(sunLbl)+") "+statusPill(bathStatus)}
-  /* Groceries — plain words, small status pill */
-  var gl=document.getElementById("grocLine");
+  /* Groceries tile — plain words, small status pill */
   var gStatus=effectiveStatus("groc"), gPerson=cur.groc;
   if(gStatus==="Passed"){gPerson=GROC_CYCLE[mod(GROC_CYCLE.indexOf(cur.groc)+1,4)];gStatus="Pending"}
   var filled=0;for(var fi=0;fi<5;fi++){if(cur.menu&&cur.menu[fi]&&String(cur.menu[fi]).trim())filled++}
@@ -655,9 +744,13 @@ function renderBathCard(){
   else if(ordered)tail="ordered, menu not uploaded yet";
   else if(menuDone)tail="menu uploaded, order by "+orderLbl;
   else tail=gMine?("please order by "+orderLbl+" and upload the menu"):("order by "+orderLbl+", menu not uploaded yet");
-  gl.innerHTML=(gMine?"Your turn this week":esc(gPerson)+"'s turn this week")+" — "+esc(tail)+" "+statusPill(ordered?"Done":"Pending");
   var nw=mergedWeek(weeks[2]);
-  document.getElementById("grocNextLine").innerHTML="Next: <b>"+esc(nw.groc)+"</b>, order Sun "+esc(fmt(addDays(nw.monday,-1)))+".";
+  document.getElementById("grocMain").textContent=gMine?"Your week":gPerson+"'s week";
+  document.getElementById("grocSub").textContent=tail.charAt(0).toUpperCase()+tail.slice(1);
+  document.getElementById("grocSub2").textContent="Next: "+nw.groc+", order Sun "+fmt(addDays(nw.monday,-1))+".";
+  document.getElementById("grocPill").innerHTML=statusPill(ordered?"Done":"Pending");
+  setTileAvatar(document.getElementById("grocAvatar"),gPerson);
+  document.getElementById("grocDetail").textContent=(gMine?"It's your turn to order groceries this week and upload the menu for the cook. ":"This week it's "+gPerson+"'s turn to order groceries and upload the menu for the cook. ")+(ordered&&menuDone?"Groceries are ordered and the menu is completed.":ordered?"Groceries are ordered — the menu is not uploaded yet.":menuDone?"The menu is uploaded — groceries are to be ordered by "+orderLbl+".":"Groceries are to be ordered by "+orderLbl+" and the menu is not uploaded yet.")+" Next week it's "+nw.groc+"'s turn — order by Sun "+fmt(addDays(nw.monday,-1))+".";
 }
 
 /* Ratings — one small plain card. Bathroom: most recent Done duty, with a
@@ -723,7 +816,7 @@ function renderRatings(){
   var tog=document.getElementById("scoresToggle"),box=document.getElementById("allScores");
   var hasScores=!!(scoresData&&PEOPLE.some(function(p){return !!scoresData[p]}));
   tog.hidden=!(any||hasScores);
-  tog.textContent=scoresOpen?"Hide scores":"All scores";
+  document.getElementById("scoresToggleLabel").textContent=scoresOpen?"Hide scores":"All scores";
   tog.setAttribute("aria-expanded",scoresOpen?"true":"false");
   box.hidden=!scoresOpen;
   if(scoresOpen){
