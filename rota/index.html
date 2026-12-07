@@ -115,7 +115,7 @@ main>section+section{margin-top:12px}
 
 /* TURNS — two elegant tappable tiles */
 .score-pill{font-size:12px;font-weight:700;color:var(--muted);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px 10px;white-space:nowrap}
-.tile{display:flex;gap:12px;align-items:flex-start;background:var(--tile-bg);border-radius:16px;padding:12px;cursor:pointer;transition:transform .15s cubic-bezier(.22,1,.36,1)}
+.tile{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;background:var(--tile-bg);border-radius:16px;padding:12px;cursor:pointer;transition:transform .15s cubic-bezier(.22,1,.36,1)}
 .tile + .tile{margin-top:10px}
 .tile:active{transform:scale(.99)}
 .tile-ic{width:40px;height:40px;border-radius:50%;background:var(--card);display:grid;place-items:center;flex:0 0 auto;box-shadow:var(--shadow-sm);color:var(--teal)}
@@ -124,8 +124,9 @@ main>section+section{margin-top:12px}
 .tile-label{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .tile-main{font-size:16px;font-weight:700;color:var(--ink);margin:1px 0 0;line-height:1.3;letter-spacing:-.01em}
 .tile-sub{font-size:13px;font-weight:600;color:var(--muted);margin:2px 0 0;line-height:1.4}
-.tile-detail{font-size:13.5px;font-weight:600;color:var(--ink2);line-height:1.5;margin:0;max-height:0;opacity:0;overflow:hidden;transition:max-height .25s ease,opacity .2s ease,margin .25s ease}
-.tile.open .tile-detail{max-height:130px;opacity:1;margin-top:6px}
+.tile-detail-wrap{flex:0 0 100%;min-width:0;display:grid;grid-template-rows:0fr;margin-top:0;transition:grid-template-rows .28s ease,margin-top .28s ease}
+.tile-detail{font-size:13.5px;font-weight:600;color:var(--ink2);line-height:1.45;margin:0;overflow:hidden;min-height:0}
+.tile.open .tile-detail-wrap{grid-template-rows:1fr;margin-top:6px}
 .tile-side{display:flex;flex-direction:column;align-items:flex-end;gap:7px;flex:0 0 auto}
 .tile-side-row{display:flex;align-items:center;gap:5px}
 .tile-avatar{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font-style:normal;font-size:11px;font-weight:800}
@@ -315,12 +316,12 @@ footer{margin-top:20px;text-align:center;color:var(--muted);font-size:12px;font-
           <span class="tile-label">Bathroom</span>
           <p class="tile-main" id="bathMain">—</p>
           <p class="tile-sub" id="bathSub"></p>
-          <p class="tile-detail" id="bathDetail"></p>
         </div>
         <span class="tile-side">
           <span id="bathPill"></span>
           <span class="tile-side-row"><i class="tile-avatar" id="bathAvatar"></i><span class="tile-chev" aria-hidden="true">▾</span></span>
         </span>
+        <div class="tile-detail-wrap"><p class="tile-detail" id="bathDetail"></p></div>
       </div>
       <div class="tile" id="grocTile" role="button" tabindex="0" aria-expanded="false" aria-label="Groceries turn — tap for details">
         <span class="tile-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg></span>
@@ -329,12 +330,12 @@ footer{margin-top:20px;text-align:center;color:var(--muted);font-size:12px;font-
           <p class="tile-main" id="grocMain">—</p>
           <p class="tile-sub" id="grocSub"></p>
           <p class="tile-sub" id="grocSub2"></p>
-          <p class="tile-detail" id="grocDetail"></p>
         </div>
         <span class="tile-side">
           <span id="grocPill"></span>
           <span class="tile-side-row"><i class="tile-avatar" id="grocAvatar"></i><span class="tile-chev" aria-hidden="true">▾</span></span>
         </span>
+        <div class="tile-detail-wrap"><p class="tile-detail" id="grocDetail"></p></div>
       </div>
       <div class="note-bar" id="personalNote" hidden></div>
     </section>
@@ -705,11 +706,11 @@ function renderBathCard(){
   if(selected&&BATH_CYCLE.indexOf(selected)===-1){
     bMain.textContent="No bathroom duty";
     bSub.textContent="This weekend: "+bathPerson+" · "+sunLbl;
-    bDet.textContent="Bathroom duty rotates between Yash, Abhishek and Vishal. This weekend it's "+bathPerson+"'s turn to clean the bathroom ("+sunLbl+"). You take groceries and menu turns only.";
+    bDet.textContent="This weekend it's "+bathPerson+"'s turn to clean the bathroom ("+sunLbl+").";
   } else if(selected&&bathPerson===selected){
     bMain.textContent=sunLbl;
     bSub.textContent="Your turn this weekend";
-    bDet.textContent="This weekend it's your turn to clean the bathroom — "+sunLbl+". Tap Done below once it's done.";
+    bDet.textContent="Your turn to clean the bathroom this weekend ("+sunLbl+"). Tap Done below when finished.";
   } else if(selected){
     var found=null;
     for(var k=1;k<weeks.length;k++){
@@ -750,7 +751,12 @@ function renderBathCard(){
   document.getElementById("grocSub2").textContent="Next: "+nw.groc+", order Sun "+fmt(addDays(nw.monday,-1))+".";
   document.getElementById("grocPill").innerHTML=statusPill(ordered?"Done":"Pending");
   setTileAvatar(document.getElementById("grocAvatar"),gPerson);
-  document.getElementById("grocDetail").textContent=(gMine?"It's your turn to order groceries this week and upload the menu for the cook. ":"This week it's "+gPerson+"'s turn to order groceries and upload the menu for the cook. ")+(ordered&&menuDone?"Groceries are ordered and the menu is completed.":ordered?"Groceries are ordered — the menu is not uploaded yet.":menuDone?"The menu is uploaded — groceries are to be ordered by "+orderLbl+".":"Groceries are to be ordered by "+orderLbl+" and the menu is not uploaded yet.")+" Next week it's "+nw.groc+"'s turn — order by Sun "+fmt(addDays(nw.monday,-1))+".";
+  var gDetStatus;
+  if(ordered&&menuDone)gDetStatus="Ordered and menu completed.";
+  else if(ordered)gDetStatus="Ordered — menu not uploaded yet.";
+  else if(menuDone)gDetStatus="Menu uploaded — order by "+orderLbl+".";
+  else gDetStatus=(gMine?"Please order by ":"Order by ")+orderLbl+(gMine?" and upload the menu.":" — menu not uploaded yet.");
+  document.getElementById("grocDetail").textContent=gDetStatus+" Next: "+nw.groc+", order Sun "+fmt(addDays(nw.monday,-1))+".";
 }
 
 /* Ratings — one small plain card. Bathroom: most recent Done duty, with a
