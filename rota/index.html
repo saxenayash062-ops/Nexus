@@ -66,7 +66,7 @@ main>*:nth-child(8){animation-delay:420ms}
 
 /* WIDGET */
 #widgetView{display:none}
-html[data-hatch-view="widget"] #appView,html[data-hatch-view="widget"] #firstView,html[data-hatch-view="widget"] .toast{display:none!important}
+html[data-hatch-view="widget"] #appView,html[data-hatch-view="widget"] #firstView,html[data-hatch-view="widget"] .toast,html[data-hatch-view="widget"] #profileView,html[data-hatch-view="widget"] .drawer,html[data-hatch-view="widget"] .scrim{display:none!important}
 html[data-hatch-view="widget"] #widgetView{display:flex;flex-direction:column;gap:5px;padding:10px;height:100vh;overflow:hidden;background:transparent;border-radius:18px}
 .w-title{font-weight:800;font-size:14px}.w-big{font-size:24px;font-weight:800;line-height:1.1}
 .w-row{display:flex;justify-content:space-between;gap:8px;font-size:12px;font-weight:700;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px 10px;color:var(--ink)}
@@ -273,6 +273,66 @@ main>section+section{margin-top:12px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:999px;font-weight:700;font-size:14px;box-shadow:0 16px 32px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:calc(100vw - 32px);text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 footer{margin-top:20px;text-align:center;color:var(--muted);font-size:12px;font-weight:600}
+
+/* HEADER ACTIONS + HAMBURGER */
+.head-actions{display:flex;align-items:flex-start;gap:8px;flex:0 0 auto}
+.icon-btn{width:44px;height:44px;border-radius:50%;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow-sm);display:grid;place-items:center;color:var(--ink);flex:0 0 auto;margin-top:2px;padding:0;transition:transform .15s cubic-bezier(.22,1,.36,1)}
+.icon-btn:active{transform:scale(.94)}
+.icon-btn svg{width:20px;height:20px;display:block}
+
+/* DRAWER (hamburger menu) */
+.scrim{position:fixed;inset:0;background:rgba(15,12,9,.38);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .25s ease;z-index:70}
+.scrim.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100dvh;width:min(302px,85vw);background:var(--card);border-left:1px solid var(--line);z-index:71;transform:translateX(106%);visibility:hidden;transition:transform .32s cubic-bezier(.22,1,.36,1),visibility 0s linear .32s;box-shadow:-18px 0 44px rgba(0,0,0,.16);display:flex;flex-direction:column;padding:16px 16px 24px;overflow-y:auto}
+.drawer.open{transform:none;visibility:visible;transition:transform .32s cubic-bezier(.22,1,.36,1)}
+.drawer-head{display:flex;align-items:center;gap:12px;padding:4px 2px 16px;border-bottom:1px solid var(--line)}
+.drawer-avatar{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:19px;font-weight:800;flex:0 0 auto}
+.drawer-who{min-width:0;flex:1 1 auto}
+.drawer-name{font-size:17px;font-weight:800;line-height:1.2}
+.drawer .score-pill{display:inline-block;margin-top:5px}
+.drawer-close{margin-top:0}
+.drawer-items{margin-top:8px;display:flex;flex-direction:column}
+.drawer-item{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;border-radius:14px;padding:10px 8px;font-size:15.5px;font-weight:700;color:var(--ink);text-align:left;min-height:54px}
+.drawer-item:hover{background:var(--tile-bg)}
+.drawer-item:active{transform:scale(.99)}
+.d-ic{width:38px;height:38px;border-radius:50%;background:var(--tile-bg);display:grid;place-items:center;color:var(--teal);flex:0 0 auto}
+.d-ic svg{width:19px;height:19px;display:block}
+.d-label{flex:1 1 auto;min-width:0}
+.d-sub{display:block;font-size:12.5px;font-weight:600;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.d-chev{color:var(--muted);font-size:13px;flex:0 0 auto}
+
+/* PROFILE VIEW */
+#profileView{position:fixed;inset:0;background:var(--bg);z-index:60;overflow-y:auto;overscroll-behavior:contain;animation:riseIn .3s cubic-bezier(.22,1,.36,1) both}
+.pv-inner{max-width:620px;margin:0 auto;padding:0 14px 44px}
+.pv-head{position:sticky;top:0;background:var(--bg);display:flex;align-items:center;gap:10px;padding:14px 0 10px;z-index:2}
+.pv-back{margin-top:0}
+.pv-title{font-size:19px;font-weight:800;letter-spacing:-.01em}
+.p-card{margin-top:12px}
+.p-head-card{display:flex;gap:14px;align-items:center;margin-top:2px}
+.p-avatar{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:24px;font-weight:800;flex:0 0 auto}
+.p-name{font-size:21px;font-weight:800;line-height:1.15;letter-spacing:-.01em}
+.p-line{font-size:13px;font-weight:600;color:var(--muted);margin-top:3px;line-height:1.45}
+.p-total{font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.p-total-label{font-size:12.5px;font-weight:700;color:var(--muted);margin-top:2px}
+.bill-list{margin-top:6px}
+.bill-row{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap;padding:10px 0;border-top:1px solid var(--line)}
+.bill-list>.bill-row:first-child{border-top:0;padding-top:4px}
+.bill-row.tappable{cursor:pointer}
+.bill-main{flex:1 1 auto;min-width:0}
+.bill-name{font-size:15px;font-weight:700;line-height:1.3}
+.bill-meta{font-size:12.5px;font-weight:600;color:var(--muted);margin-top:1px;line-height:1.45}
+.bill-side{display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex:0 0 auto}
+.bill-share{font-size:15.5px;font-weight:800;white-space:nowrap}
+.bill-share.pending-amt{font-size:13px;color:var(--amber)}
+.bill-confirm{flex:1 1 100%;display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--teal-bg);border:1px solid var(--teal-soft);border-radius:12px;padding:10px}
+.bill-confirm p{flex:1 1 100%;margin:0;font-size:14px;font-weight:700}
+.due-chip{font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap}
+.due-chip.soon{color:var(--amber)}
+.due-chip.over{color:var(--red)}
+.dep-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:6px 0;font-size:15px;font-weight:600}
+.dep-row b{font-weight:800;white-space:nowrap}
+.p-empty{font-size:14px;font-weight:600;color:var(--muted);margin:4px 0}
+.toast{z-index:80}
 </style>
 </head>
 <body>
@@ -301,7 +361,10 @@ footer{margin-top:20px;text-align:center;color:var(--muted);font-size:12px;font-
       <h1 id="greetTitle">Hello</h1>
       <p id="greetDate">—</p>
     </div>
-    <button class="name-chip" id="nameChip" type="button" aria-label="Change person"><i id="chipAvatar">?</i><span id="chipName">Hi</span><span class="chev">▾</span></button>
+    <div class="head-actions">
+      <button class="name-chip" id="nameChip" type="button" aria-label="Change person"><i id="chipAvatar">?</i><span id="chipName">Hi</span><span class="chev">▾</span></button>
+      <button class="icon-btn" id="menuBtn" type="button" aria-label="Open menu" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
+    </div>
   </header>
 
   <main>
@@ -410,6 +473,35 @@ footer{margin-top:20px;text-align:center;color:var(--muted);font-size:12px;font-
   <footer>DLF Phase 3 flat — Yash, Abhishek, Vishal &amp; Nayanika</footer>
 </div>
 
+<!-- HAMBURGER DRAWER -->
+<div class="scrim" id="drawerScrim"></div>
+<aside class="drawer" id="drawer" aria-label="Menu" aria-hidden="true">
+  <div class="drawer-head">
+    <span class="drawer-avatar" id="drawerAvatar">?</span>
+    <div class="drawer-who">
+      <div class="drawer-name" id="drawerName">—</div>
+      <span class="score-pill" id="drawerScore" hidden></span>
+    </div>
+    <button class="icon-btn drawer-close" id="drawerClose" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+  </div>
+  <nav class="drawer-items">
+    <button class="drawer-item" id="miProfile" type="button"><span class="d-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span class="d-label">My profile<span class="d-sub">Rent, deposits &amp; bills</span></span><span class="d-chev" aria-hidden="true">›</span></button>
+    <button class="drawer-item" id="miEmail" type="button"><span class="d-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="m22 6-10 7L2 6"/></svg></span><span class="d-label">Reminder email<span class="d-sub" id="miEmailSub">Not set</span></span><span class="d-chev" aria-hidden="true">›</span></button>
+    <button class="drawer-item" id="miSwitch" type="button"><span class="d-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m17 1 4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="m7 23-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></span><span class="d-label">Switch person<span class="d-sub">View as someone else</span></span><span class="d-chev" aria-hidden="true">›</span></button>
+  </nav>
+</aside>
+
+<!-- PROFILE VIEW -->
+<div id="profileView" hidden>
+  <div class="pv-inner">
+    <header class="pv-head">
+      <button class="icon-btn pv-back" id="pvBack" type="button" aria-label="Back to dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg></button>
+      <span class="pv-title">Profile</span>
+    </header>
+    <div id="profileBody"></div>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -485,7 +577,165 @@ function renderPersonalNote(){
   holder.appendChild(txt);holder.appendChild(btn);
   holder.hidden=false;
 }
-function refreshLive(){return loadLive().then(function(){return loadScores()}).then(function(){return loadRatings()}).then(function(){return loadNotes()}).then(render)}
+function refreshLive(){return loadLive().then(function(){return loadScores()}).then(function(){return loadRatings()}).then(function(){return loadNotes()}).then(function(){return loadMoney()}).then(render)}
+
+/* Money — sheet tab "Money": Item | Amount | Split among (comma names) | Due day | Note.
+   Sheet tab "Payments": Person | Item | Month (YYYY-MM) | Paid date.
+   Falls back to the flat's known amounts when the Money tab is missing or empty. */
+var MONEY_SEED=[
+  {item:"Rent",amount:15000,split:["Yash","Abhishek","Vishal"],dueDay:1,note:""},
+  {item:"Electricity",amount:0,split:["Yash","Abhishek","Vishal"],dueDay:10,note:"Update amount when bill comes"},
+  {item:"Cook",amount:3000,split:["Yash","Nayanika","Vishal","Abhishek"],dueDay:5,note:""},
+  {item:"House maid",amount:800,split:["Yash","Nayanika","Vishal","Abhishek"],dueDay:5,note:""},
+  {item:"RO water purifier",amount:500,split:["Yash","Nayanika","Vishal","Abhishek"],dueDay:5,note:""},
+  {item:"Washing machine rent",amount:550,split:["Yash","Nayanika","Vishal","Abhishek"],dueDay:5,note:""},
+  {item:"WiFi",amount:800,split:["Yash"],dueDay:1,note:"Paid by Yash, reimbursed by his office"},
+  {item:"Deposit",amount:0,split:["Yash","Abhishek","Vishal"],dueDay:0,note:""}
+];
+var moneyItems=null, paymentsRows=[], moneyLoaded=false, paidOptimistic={}, billConfirmKey=null, profileMonthKey="", profileOpen=false, drawerOpen=false;
+function loadMoney(){
+  return gvizLoad("Money").then(function(resp){
+    var items=[];
+    if(resp&&resp.table&&resp.table.rows){
+      resp.table.rows.forEach(function(row){
+        var name=cellVal(row,0).trim();if(!name)return;
+        var amt=parseFloat(String(cellVal(row,1)).replace(/[^0-9.\-]/g,""));if(isNaN(amt))amt=0;
+        var split=cellVal(row,2).split(",").map(function(s){return s.trim()}).filter(function(s){return PEOPLE.indexOf(s)!==-1});
+        var due=parseInt(cellVal(row,3),10);
+        items.push({item:name,amount:amt,split:split.length?split:PEOPLE.slice(),dueDay:isNaN(due)?0:due,note:cellVal(row,4).trim()});
+      });
+    }
+    moneyItems=items.length?items:MONEY_SEED.slice();
+    return gvizLoad("Payments");
+  }).then(function(resp){
+    paymentsRows=[];
+    if(resp&&resp.table&&resp.table.rows){
+      resp.table.rows.forEach(function(row){
+        var p=cellVal(row,0).trim(),it=cellVal(row,1).trim(),mo=cellVal(row,2).trim();
+        if(PEOPLE.indexOf(p)===-1||!it||!/^\d{4}-\d{2}$/.test(mo))return;
+        paymentsRows.push({person:p,item:it,month:mo});
+      });
+    }
+    moneyLoaded=true;
+  }).catch(function(){if(!moneyItems)moneyItems=MONEY_SEED.slice();moneyLoaded=true});
+}
+function inr(n){var neg=n<0;var a=Math.abs(n);var s=a.toLocaleString("en-IN",{minimumFractionDigits:(a%1!==0)?2:0,maximumFractionDigits:2});return(neg?"-₹":"₹")+s}
+function isDepositItem(it){return /deposit/i.test(it.item)}
+function monthKeyOf(d){return d.getUTCFullYear()+"-"+("0"+(d.getUTCMonth()+1)).slice(-2)}
+function dueDateIn(item,ref){var y=ref.getUTCFullYear(),m=ref.getUTCMonth();var last=new Date(Date.UTC(y,m+1,0)).getUTCDate();var day=Math.min(Math.max(item.dueDay||1,1),last);return new Date(Date.UTC(y,m,day))}
+function billPaid(person,itemName,mk){if(paidOptimistic[person+"|"+itemName+"|"+mk])return true;for(var i=0;i<paymentsRows.length;i++){var r=paymentsRows[i];if(r.person===person&&r.item===itemName&&r.month===mk)return true}return false}
+function shareOf(it){return it.split.length?it.amount/it.split.length:0}
+
+/* Drawer */
+var drawerEl=document.getElementById("drawer"), scrimEl=document.getElementById("drawerScrim");
+function setDrawer(open){
+  drawerOpen=open;
+  drawerEl.classList.toggle("open",open);
+  scrimEl.classList.toggle("open",open);
+  drawerEl.setAttribute("aria-hidden",open?"false":"true");
+  document.getElementById("menuBtn").setAttribute("aria-expanded",open?"true":"false");
+  if(open){
+    document.getElementById("drawerName").textContent=selected||"Hi";
+    var av=document.getElementById("drawerAvatar");av.textContent=selected?selected.charAt(0):"?";av.style.background=selected?("var(--"+selected.toLowerCase()+"-dot)"):"var(--teal)";
+    var ds=document.getElementById("drawerScore");
+    if(selected&&scoresData&&scoresData[selected]){ds.hidden=false;ds.textContent="Score "+scoresData[selected].score+" · Streak "+scoresData[selected].streak}else{ds.hidden=true;ds.textContent=""}
+    document.getElementById("miEmailSub").textContent=(selected&&sheetEmails[selected])?sheetEmails[selected]:"Not set";
+  }
+}
+document.getElementById("menuBtn").addEventListener("click",function(){setDrawer(true)});
+document.getElementById("drawerClose").addEventListener("click",function(){setDrawer(false)});
+scrimEl.addEventListener("click",function(){setDrawer(false)});
+document.getElementById("miProfile").addEventListener("click",function(){setDrawer(false);openProfile()});
+document.getElementById("miEmail").addEventListener("click",function(){setDrawer(false);emailEditing=true;render();var row=document.getElementById("emailRow");if(row)row.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(function(){try{emailInput.focus({preventScroll:true})}catch(e){}},400)});
+document.getElementById("miSwitch").addEventListener("click",function(){setDrawer(false);closeProfile();showFirst=true;render();window.scrollTo(0,0)});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){if(drawerOpen)setDrawer(false);else if(profileOpen)closeProfile()}});
+
+/* Profile view */
+function openProfile(){if(!selected)return;profileOpen=true;var pv=document.getElementById("profileView");pv.hidden=false;pv.scrollTop=0;renderProfile()}
+function closeProfile(){profileOpen=false;document.getElementById("profileView").hidden=true}
+document.getElementById("pvBack").addEventListener("click",closeProfile);
+function billRowHTML(it,mk){
+  var share=shareOf(it), due=dueDateIn(it,now.date), paid=billPaid(selected,it.item,mk);
+  var key=it.item+"|"+mk, tappable=!paid&&it.amount>0;
+  var h='<div class="bill-row'+(tappable?" tappable":"")+'"'+(tappable?' data-bill-row="'+esc(it.item)+'"':"")+'>';
+  h+='<div class="bill-main"><div class="bill-name">'+esc(it.item)+'</div><div class="bill-meta">'+inr(it.amount)+' ÷ '+it.split.length+' · Due '+fmt(due)+'</div>';
+  if(it.note)h+='<div class="bill-meta">'+esc(it.note)+'</div>';
+  h+='</div><div class="bill-side">';
+  if(it.amount>0)h+='<span class="bill-share">'+inr(share)+'</span><span class="status-pill '+(paid?"done":"pending")+'">'+(paid?"Paid":"Pending")+'</span>';
+  else h+='<span class="bill-share pending-amt">Bill pending</span>';
+  h+='</div>';
+  if(billConfirmKey===key&&tappable){
+    h+='<div class="bill-confirm"><p>Mark '+esc(it.item)+' paid?</p><button class="btn-small yes" type="button" data-bill-yes="'+esc(it.item)+'">Yes, paid</button><button class="btn-small no" type="button" data-bill-no="1">Cancel</button></div>';
+  }
+  h+='</div>';
+  return h;
+}
+function renderProfile(){
+  var body=document.getElementById("profileBody");
+  if(!profileOpen||!selected||!body)return;
+  var items=moneyItems||MONEY_SEED;
+  var monthly=items.filter(function(it){return !isDepositItem(it)&&it.split.indexOf(selected)!==-1});
+  var mk=monthKeyOf(now.date);profileMonthKey=mk;
+  var monthName=new Intl.DateTimeFormat("en-IN",{timeZone:"UTC",month:"long",year:"numeric"}).format(now.date);
+  var total=0;monthly.forEach(function(it){total+=shareOf(it)});
+  var html="";
+  /* 1. Header */
+  var sc=scoresData&&scoresData[selected]?scoresData[selected]:null;
+  var bAgg=ratingAgg(selected,"bathroom",null), mAgg=ratingAgg(selected,"menu",null);
+  html+='<section class="card p-head-card"><span class="p-avatar" style="background:var(--'+selected.toLowerCase()+'-dot)">'+esc(selected.charAt(0))+'</span><div style="min-width:0"><div class="p-name">'+esc(selected)+'</div><div class="p-line">'+(sc?("Score "+sc.score+" · Streak "+sc.streak):"Score —")+'</div><div class="p-line">Bathroom '+(bAgg?bAgg.avg.toFixed(1)+"/5":"—")+' · Menu '+(mAgg?mAgg.avg.toFixed(1)+"/5":"—")+'</div></div></section>';
+  /* 2. This month */
+  html+='<section class="card p-card"><div class="card-head" style="margin-bottom:8px"><span class="card-title">This month</span><span class="menu-status">'+esc(monthName)+'</span></div>';
+  html+='<div class="p-total">'+inr(total)+'</div><div class="p-total-label">Your share this month</div>';
+  html+='<div class="bill-list">';
+  monthly.forEach(function(it){html+=billRowHTML(it,mk)});
+  html+='</div></section>';
+  /* 3. Deposits */
+  var deps=items.filter(isDepositItem);
+  html+='<section class="card p-card"><div class="card-head" style="margin-bottom:4px"><span class="card-title">Deposits</span></div>';
+  if(!deps.length)html+='<p class="p-empty">No deposit added yet.</p>';
+  deps.forEach(function(it){
+    if(it.amount>0){
+      html+='<div class="dep-row"><span>Total deposit</span><b>'+inr(it.amount)+'</b></div>';
+      if(it.split.indexOf(selected)!==-1)html+='<div class="dep-row"><span>Your share</span><b>'+inr(shareOf(it))+'</b></div>';
+      else html+='<p class="p-empty">You are not part of this deposit.</p>';
+      html+='<div class="bill-meta">Split between '+esc(it.split.join(", "))+'</div>';
+    } else {
+      html+='<p class="p-empty">Deposit amount not added yet.</p>';
+    }
+  });
+  html+='</section>';
+  /* 4. Upcoming bills — next 30 days, viewer's items only, sorted by due date */
+  var ups=[];
+  monthly.forEach(function(it){
+    if(it.amount<=0)return;
+    var due=dueDateIn(it,now.date), mk2=monthKeyOf(due), paid=billPaid(selected,it.item,mk2), dl=daysUntil(due);
+    if(dl<0&&paid){due=dueDateIn(it,addDays(now.date,32));mk2=monthKeyOf(due);paid=billPaid(selected,it.item,mk2);dl=daysUntil(due)}
+    if(dl>30)return;
+    ups.push({it:it,due:due,dl:dl,paid:paid,share:shareOf(it)});
+  });
+  ups.sort(function(a,b){return a.due.getTime()-b.due.getTime()});
+  html+='<section class="card p-card"><div class="card-head" style="margin-bottom:4px"><span class="card-title">Upcoming bills</span><span class="menu-status">Next 30 days</span></div>';
+  if(!ups.length)html+='<p class="p-empty">Nothing due in the next 30 days.</p>';
+  else{
+    html+='<div class="bill-list">';
+    ups.forEach(function(u){
+      var chipCls=u.dl<0?"over":(u.dl<=2?"soon":"");
+      var ad=Math.abs(u.dl);
+      var chipTxt=u.dl<0?("Overdue by "+ad+(ad===1?" day":" days")):(u.dl===0?"Due today":(u.dl===1?"Due tomorrow":"In "+u.dl+" days"));
+      html+='<div class="bill-row"><div class="bill-main"><div class="bill-name">'+esc(u.it.item)+'</div><div class="bill-meta">Due '+fmtDay(u.due)+' '+monthShort(u.due)+'</div></div><div class="bill-side"><span class="bill-share">'+inr(u.share)+'</span>'+(u.paid?'<span class="status-pill done">Paid</span>':'<span class="due-chip '+chipCls+'">'+chipTxt+'</span>')+'</div></div>';
+    });
+    html+='</div>';
+  }
+  html+='</section>';
+  body.innerHTML=html;
+  body.querySelectorAll("[data-bill-row]").forEach(function(r){r.addEventListener("click",function(e){if(e.target&&e.target.closest&&e.target.closest("button"))return;billConfirmKey=r.dataset.billRow+"|"+profileMonthKey;renderProfile()})});
+  body.querySelectorAll("[data-bill-yes]").forEach(function(b){b.addEventListener("click",function(){
+    var item=b.dataset.billYes, key=selected+"|"+item+"|"+profileMonthKey;
+    paidOptimistic[key]=true;billConfirmKey=null;renderProfile();
+    sendToSheet(selected,"BillPaid",item,profileMonthKey).then(function(){toast("Marked paid ✓ — updates within the hour")}).catch(function(){delete paidOptimistic[key];renderProfile();toast("Couldn't send — check connection")});
+  })});
+  body.querySelectorAll("[data-bill-no]").forEach(function(b){b.addEventListener("click",function(){billConfirmKey=null;renderProfile()})});
+}
 
 var selected=null;try{selected=localStorage.getItem("flatRotaName")||null}catch(e){}
 if(selected&&PEOPLE.indexOf(selected)===-1)selected=null;
@@ -921,6 +1171,7 @@ function render(){
   document.getElementById("wDish").textContent=todayIdx===6?"Sunday — rest day":(todayDish||"Menu not set yet");
   document.getElementById("wGroc").textContent=w.groc;document.getElementById("wBath").textContent=w.bath;
   document.getElementById("wWeek").textContent="Week of "+fmt(w.monday);
+  if(profileOpen)renderProfile();
 }
 render();
 refreshLive();
