@@ -1,0 +1,780 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Flat Rota</title>
+<script id="hatch-space-target">
+    (() => {
+      const params = new URLSearchParams(location.hash.slice(1));
+      const root = document.documentElement;
+      if (params.get("hatch_target") === "tv") root.dataset.hatchTarget = "tv";
+      const widget = params.get("hatch_view") === "widget";
+      root.dataset.hatchView = widget ? "widget" : "app";
+      if (widget) {
+        root.dataset.hatchWidget = params.get("hatch_widget") || "default";
+        root.dataset.hatchInstance = params.get("hatch_instance") || "";
+        const sizes = ["small", "medium", "large", "watch", "watch_round"];
+        root.dataset.hatchSize = sizes.includes(params.get("hatch_size")) ? params.get("hatch_size") : "small";
+        const style = document.createElement("style");
+        style.textContent = 'html[data-hatch-view="widget"], html[data-hatch-view="widget"] body { background: transparent; }';
+        document.head.prepend(style);
+      }
+    })();
+  </script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Fraunces:opsz,wght@9..144,700;9..144,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFF9F0; --card:#ffffff; --ink:#232946; --ink2:#3a3f5c; --muted:#6b7280;
+  --teal:#0F766E; --teal-dark:#0b5e57; --teal-soft:#e6f4f1;
+  --line:#f0e6d8;
+  --shadow:0 10px 30px rgba(35,41,70,.08), 0 2px 8px rgba(35,41,70,.06);
+  --radius:20px;
+  --yash-bg:#dbeafe; --yash-tx:#1e40af; --yash-dot:#2563eb;
+  --nayanika-bg:#fce7f3; --nayanika-tx:#9d174d; --nayanika-dot:#db2777;
+  --vishal-bg:#dcfce7; --vishal-tx:#166534; --vishal-dot:#16a34a;
+  --abhishek-bg:#ffedd5; --abhishek-tx:#9a3412; --abhishek-dot:#ea580c;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#171923; --card:#232635; --ink:#f3f1ea; --ink2:#d6d8e6; --muted:#a6a9bd; --line:#34374d; --teal-soft:#123c38; --shadow:0 10px 30px rgba(0,0,0,.35); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+button,[role="button"],select,summary{ min-height:44px }
+button{font-family:inherit;cursor:pointer}
+a{color:var(--teal)}
+
+/* ---------- WIDGET ---------- */
+#widgetView{display:none}
+html[data-hatch-view="widget"] #appView{display:none}
+html[data-hatch-view="widget"] #widgetView{display:flex;flex-direction:column;gap:6px;padding:10px;height:100vh;overflow:hidden;background:var(--bg);border-radius:18px}
+html[data-hatch-view="widget"][data-hatch-size="small"] #widgetView{justify-content:center;text-align:center;padding:8px;gap:4px}
+html[data-hatch-view="widget"][data-hatch-size="medium"] #widgetView{justify-content:center;padding:10px 12px;gap:5px}
+.w-title{font-weight:800;font-size:15px}
+.w-big{font-family:"Fraunces",serif;font-size:26px;font-weight:800;line-height:1.05}
+.w-row{display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:700;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+html[data-hatch-size="small"] .w-title{font-size:12px}
+html[data-hatch-size="small"] .w-big{font-size:19px}
+html[data-hatch-size="small"] .w-row{flex-direction:column;gap:1px;padding:5px 8px;font-size:11px;border-radius:9px;text-align:center}
+html[data-hatch-size="small"] #wDishSub{display:none}
+html[data-hatch-size="small"] #wWeek{font-size:10px!important}
+html[data-hatch-size="medium"] .w-title{font-size:13px}
+html[data-hatch-size="medium"] .w-big{font-size:21px}
+html[data-hatch-size="medium"] .w-row{padding:6px 10px;font-size:12px;border-radius:10px}
+html[data-hatch-size="medium"] #wDishSub{display:none}
+html[data-hatch-size="watch"] #widgetView, html[data-hatch-size="watch_round"] #widgetView{background:#000;color:#fff}
+html[data-hatch-size="watch_round"] #widgetView{border-radius:50%;align-items:center;justify-content:center;text-align:center;padding:22px}
+
+/* ---------- APP ---------- */
+.wrap{max-width:880px;margin:0 auto;padding:0 16px 40px}
+.hero{background:var(--ink);color:#fff;border-radius:0 0 28px 28px;margin:0 -16px;padding:22px 20px 26px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle at 35% 35%, rgba(45,212,191,.55), rgba(45,212,191,0) 68%)}
+.hero::before{content:"";position:absolute;left:-30px;bottom:-70px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle at 40% 40%, rgba(251,191,36,.35), rgba(251,191,36,0) 70%)}
+.hero-top{display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative;z-index:1}
+.brand{display:flex;align-items:center;gap:12px}
+.house{width:52px;height:52px;border-radius:16px;background:#fff;color:var(--ink);display:grid;place-items:center;font-size:26px;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.brand h1{margin:0;font-family:"Fraunces",serif;font-size:28px;line-height:1;letter-spacing:-.02em}
+.brand p{margin:4px 0 0;color:#c7cbe0;font-size:13px;font-weight:600}
+.live{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);padding:7px 10px;border-radius:999px;font-size:12px;font-weight:800;white-space:nowrap}
+.dotlive{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 0 0 rgba(52,211,153,.6);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 7px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+.hero-week{position:relative;z-index:1;margin-top:18px;display:flex;flex-wrap:wrap;gap:10px;align-items:end;justify-content:space-between}
+.hero-week .dates{font-size:22px;font-weight:800;line-height:1.15}
+.hero-week .dates span{display:block;font-size:13px;color:#c7cbe0;font-weight:700;margin-top:3px}
+.hero-stats{display:flex;gap:8px;flex-wrap:wrap}
+.stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:9px 11px;min-width:86px}
+.stat b{display:block;font-size:15px}
+.stat span{font-size:11px;color:#c7cbe0;font-weight:700}
+
+.section{margin-top:22px}
+.section h2{margin:0 0 4px;font-size:18px;letter-spacing:-.02em}
+.section .sub{margin:0 0 12px;color:var(--muted);font-size:13.5px;line-height:1.45;font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
+.fade{animation:rise .5s ease both}
+.fade:nth-child(2){animation-delay:.05s}.fade:nth-child(3){animation-delay:.1s}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+
+/* person chips */
+.person{display:inline-flex;align-items:center;gap:7px;padding:6px 11px 6px 7px;border-radius:999px;font-weight:800;font-size:13.5px;border:1px solid transparent}
+.person i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;color:#fff;font-style:normal;font-size:11px;font-weight:900}
+.p-yash{background:var(--yash-bg);color:var(--yash-tx)} .p-yash i{background:var(--yash-dot)}
+.p-nayanika{background:var(--nayanika-bg);color:var(--nayanika-tx)} .p-nayanika i{background:var(--nayanika-dot)}
+.p-vishal{background:var(--vishal-bg);color:var(--vishal-tx)} .p-vishal i{background:var(--vishal-dot)}
+.p-abhishek{background:var(--abhishek-bg);color:var(--abhishek-tx)} .p-abhishek i{background:var(--abhishek-dot)}
+@media (prefers-color-scheme: dark){ .p-yash,.p-nayanika,.p-vishal,.p-abhishek{filter:brightness(1.05)} }
+
+/* picker */
+.picker{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(min-width:640px){.picker{grid-template-columns:repeat(4,1fr)}}
+.pick{border:2px solid var(--line);background:var(--card);border-radius:16px;padding:12px;display:flex;align-items:center;gap:10px;text-align:left;font-weight:800;font-size:15px;color:var(--ink);transition:transform .12s, border-color .12s, box-shadow .12s}
+.pick:active{transform:scale(.98)}
+.pick i{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font-style:normal;font-size:13px;flex:0 0 auto}
+.pick small{display:block;font-size:11px;color:var(--muted);font-weight:700}
+.pick[aria-pressed="true"]{border-color:var(--teal);box-shadow:0 0 0 4px var(--teal-soft)}
+.pick-yash i{background:var(--yash-dot)} .pick-nayanika i{background:var(--nayanika-dot)} .pick-vishal i{background:var(--vishal-dot)} .pick-abhishek i{background:var(--abhishek-dot)}
+
+/* task cards */
+.grid2{display:grid;gap:14px}
+@media(min-width:700px){.grid2{grid-template-columns:1fr 1fr}}
+.task{position:relative;overflow:hidden}
+.task.mine{border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-soft), var(--shadow)}
+.task-label{font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
+.task h3{margin:6px 0 2px;font-size:21px;line-height:1.15}
+.task p{margin:0;color:var(--muted);font-size:13.5px;font-weight:600;line-height:1.45}
+.task .who{margin-top:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.you-tag{font-size:11px;font-weight:900;background:var(--teal);color:#fff;padding:4px 8px;border-radius:999px;letter-spacing:.03em}
+.actions{display:flex;gap:10px;margin-top:16px}
+.btn{flex:1;border:0;border-radius:14px;padding:13px 12px;font-weight:900;font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .12s, background .12s;min-height:52px;text-decoration:none;text-align:center}
+.btn:active{transform:scale(.98)}
+.btn-sheet{background:var(--teal);color:#fff;box-shadow:0 8px 18px rgba(15,118,110,.28)}
+.btn-sheet:hover{background:var(--teal-dark)}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-dark:hover{opacity:.92}
+.hint{margin-top:10px;font-size:12px;color:var(--muted);font-weight:600;line-height:1.5}
+
+/* today dish */
+.dish-hero{background:linear-gradient(135deg,#fff7ed,#fff);border-color:#fed7aa}
+@media (prefers-color-scheme: dark){.dish-hero{background:var(--card)}}
+.dish-big{font-family:"Fraunces",serif;font-size:34px;line-height:1.05;margin:8px 0 6px;letter-spacing:-.02em}
+.dish-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+
+/* menu grid */
+.menu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:640px){.menu-grid{grid-template-columns:repeat(3,1fr)}}
+.day{border:1.5px solid var(--line);border-radius:16px;padding:12px;background:var(--card)}
+.day.today{border-color:var(--teal);background:var(--teal-soft);box-shadow:0 0 0 3px rgba(15,118,110,.12)}
+.day .dow{font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;align-items:center}
+.day.today .dow{color:var(--teal)}
+.today-tag{font-size:10px;background:var(--teal);color:#fff;padding:3px 7px;border-radius:999px;letter-spacing:.04em}
+.day .dish{margin-top:7px;font-weight:800;font-size:15px;line-height:1.3;min-height:20px}
+.menu-note{text-align:left}
+.menu-note h3{margin:0 0 6px;font-size:19px}
+.menu-note p{margin:0 0 14px;color:var(--muted);font-size:13.5px;font-weight:600;line-height:1.5}
+.menu-note .btn{max-width:340px}
+
+/* next + table */
+.next-row{display:grid;gap:12px}
+@media(min-width:640px){.next-row{grid-template-columns:1fr 1fr}}
+.next-box{border:1.5px solid var(--line);border-radius:16px;padding:14px}
+.next-box span{display:block;font-size:11px;font-weight:900;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.table-wrap{overflow:hidden;border:1px solid var(--line);border-radius:16px}
+table{width:100%;border-collapse:collapse;background:var(--card);font-size:14px}
+th{text-align:left;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);padding:12px;background:rgba(0,0,0,.02)}
+td{padding:12px;border-top:1px solid var(--line);vertical-align:middle;font-weight:700}
+tr.current td{background:var(--teal-soft)}
+.weekcell{font-weight:800;white-space:nowrap}
+.weekcell small{display:block;color:var(--muted);font-weight:700;font-size:11px}
+@media(max-width:560px){ th:nth-child(1),td:nth-child(1){white-space:normal} .person{font-size:12.5px;padding:5px 8px 5px 5px} .person i{width:20px;height:20px} }
+
+/* status pills + live actions */
+.status-row{display:flex;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:900;padding:5px 11px;border-radius:999px;letter-spacing:.03em}
+.pill::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.pill-done{background:#dcfce7;color:#166534}
+.pill-pending{background:#fef3c7;color:#92400e}
+.pill-passed{background:#e5e7eb;color:#4b5563}
+@media (prefers-color-scheme: dark){.pill-done{background:#14532d;color:#bbf7d0}.pill-pending{background:#451a03;color:#fde68a}.pill-passed{background:#374151;color:#d1d5db}}
+.btn-done{background:var(--teal);color:#fff;box-shadow:0 8px 18px rgba(15,118,110,.28)}
+.btn-done:hover{background:var(--teal-dark)}
+.btn-pass{background:transparent;color:var(--ink2);border:2px solid var(--line)}
+.btn-pass:hover{border-color:var(--muted)}
+.btn[disabled]{opacity:.65;cursor:default;box-shadow:none}
+.btn.sent{animation:pop .35s ease}
+@keyframes pop{40%{transform:scale(1.04)}}
+.sent-note{font-size:12px;color:var(--teal);font-weight:800}
+
+/* menu editor + email form */
+.menu-toggle{width:100%;background:none;border:0;color:var(--ink);font-weight:900;font-size:16px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 0;min-height:44px;text-align:left}
+.menu-toggle .chev{color:var(--muted);transition:transform .2s}
+.menu-toggle[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.menu-inputs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 14px}
+@media(max-width:520px){.menu-inputs{grid-template-columns:1fr}}
+.menu-inputs label{font-size:11px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:block}
+.menu-inputs input,.email-row input{width:100%;margin-top:5px;padding:12px;border:1.5px solid var(--line);border-radius:12px;font:inherit;font-size:15px;font-weight:600;background:var(--bg);color:var(--ink);min-height:48px}
+.menu-inputs input:focus,.email-row input:focus{outline:2px solid var(--teal);outline-offset:1px;border-color:var(--teal)}
+.email-row{display:flex;gap:10px;flex-wrap:wrap}
+.email-row input{flex:1 1 220px;margin-top:0}
+.email-row .btn{flex:0 1 180px}
+
+.toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:12px 16px;border-radius:999px;font-weight:800;font-size:14px;box-shadow:0 16px 32px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:calc(100vw - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+footer{margin-top:26px}
+.how{display:grid;gap:10px}
+@media(min-width:640px){.how{grid-template-columns:repeat(3,1fr)}}
+.how div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.how b{display:block;margin-bottom:5px}
+.how p{margin:0;color:var(--muted);font-size:13px;line-height:1.5;font-weight:600}
+.small{font-size:12px;color:var(--muted);font-weight:600;line-height:1.5}
+</style>
+</head>
+<body>
+
+<!-- WIDGET -->
+<section id="widgetView" aria-label="Flat Rota widget">
+  <div class="w-title">🏠 Flat Rota</div>
+  <div class="w-big" id="wDish">—</div>
+  <div style="font-size:12px;font-weight:700;opacity:.75" id="wDishSub">Today's dish</div>
+  <div class="w-row"><span>🛒 Groceries</span><span id="wGroc">—</span></div>
+  <div class="w-row"><span>🧹 Bathroom</span><span id="wBath">—</span></div>
+  <div style="font-size:11px;font-weight:700;opacity:.7" id="wWeek">This week</div>
+</section>
+
+<!-- APP -->
+<div id="appView" class="wrap">
+  <header class="hero">
+    <div class="hero-top">
+      <div class="brand">
+        <div class="house" aria-hidden="true">🏠</div>
+        <div>
+          <h1>Flat Rota</h1>
+          <p>Bathroom • Groceries • Menu</p>
+        </div>
+      </div>
+      <div class="live"><span class="dotlive"></span> WEEKLY ROTA</div>
+    </div>
+    <div class="hero-week">
+      <div class="dates"><span id="heroWeekLabel">This week</span><span id="heroDates">Loading week…</span></div>
+      <div class="hero-stats" aria-label="This week at a glance">
+        <div class="stat"><span>Groceries</span><b id="heroGroc">—</b></div>
+        <div class="stat"><span>Bathroom</span><b id="heroBath">—</b></div>
+        <div class="stat"><span>Today</span><b id="heroToday">—</b></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- WHO ARE YOU -->
+    <section class="section fade" aria-labelledby="whoH">
+      <h2 id="whoH">Who are you?</h2>
+      <p class="sub">Tap your name once. This phone will remember you, and your turn gets highlighted below.</p>
+      <div class="picker" id="picker" role="group" aria-label="Pick your name"></div>
+    </section>
+
+    <!-- THIS WEEK -->
+    <section class="section" aria-labelledby="weekH">
+      <h2 id="weekH">This week — at a glance</h2>
+      <p class="sub">Everything for this week in one place. Tap Done right here when you've finished — it saves to the sheet and reminders stop.</p>
+      <div class="grid2">
+        <article class="card task fade" id="grocCard">
+          <div class="task-label">🛒 Groceries + Menu</div>
+          <h3>Groceries for the cook</h3>
+          <p>Order for the week &amp; share the Mon–Fri menu.</p>
+          <div class="who" id="grocWho"></div>
+          <div class="status-row"><span class="pill pill-pending" id="grocStatus">Pending</span><span class="sent-note" id="grocSent"></span></div>
+          <div class="actions">
+            <button class="btn btn-done" type="button" id="grocDone">✓ Done</button>
+            <button class="btn btn-pass" type="button" id="grocPass">Passed → next</button>
+          </div>
+          <div class="hint">Tap Done when finished — it saves straight to the sheet, no sign-in. Away this week? Tap Passed and the turn goes to the next person.</div>
+        </article>
+
+        <article class="card task fade" id="bathCard">
+          <div class="task-label">🧹 Bathroom</div>
+          <h3>Bathroom cleaning</h3>
+          <p id="bathWhen">Saturday or Sunday — your choice.</p>
+          <div class="who" id="bathWho"></div>
+          <div class="status-row"><span class="pill pill-pending" id="bathStatus">Pending</span><span class="sent-note" id="bathSent"></span></div>
+          <div class="actions">
+            <button class="btn btn-done" type="button" id="bathDone">✓ Done</button>
+            <button class="btn btn-pass" type="button" id="bathPass">Passed → next</button>
+          </div>
+          <div class="hint">Done it on Sat or Sun? Tap Done — it saves to the sheet and reminders stop.</div>
+        </article>
+      </div>
+
+      <article class="card dish-hero fade" style="margin-top:14px">
+        <div class="task-label">🍽️ Today's dish</div>
+        <div class="dish-big" id="todayDish">—</div>
+        <div class="dish-meta">
+          <span id="todayBy"></span>
+          <span class="small" id="todayDayLabel"></span>
+        </div>
+      </article>
+    </section>
+
+    <!-- MENU -->
+    <section class="section" aria-labelledby="menuH">
+      <h2 id="menuH">This week's menu</h2>
+      <p class="sub" id="menuSub">Monday to Saturday. Today is highlighted — no need to ask in the group.</p>
+      <div id="menuArea"></div>
+      <div class="card" style="margin-top:14px">
+        <button class="menu-toggle" type="button" id="menuToggle" aria-expanded="false" aria-controls="menuFormWrap"><span>✏️ Set this week's menu</span><span class="chev" aria-hidden="true">▾</span></button>
+        <div id="menuFormWrap" hidden>
+          <p class="sub" style="margin:8px 0 0">Groceries person: type the week's dishes once, Mon–Sat, and save. It goes straight to the sheet — everyone sees it here.</p>
+          <div class="menu-inputs" id="menuInputs"></div>
+          <div class="actions" style="margin-top:0">
+            <button class="btn btn-sheet" type="button" id="menuSave">Save menu</button>
+          </div>
+          <div class="hint" id="menuSaveNote"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEXT WEEK -->
+    <section class="section" aria-labelledby="nextH">
+      <h2 id="nextH">Next week</h2>
+      <p class="sub" id="nextDates">—</p>
+      <div class="card">
+        <div class="next-row">
+          <div class="next-box"><span>🛒 Groceries + Menu</span><div id="nextGroc"></div></div>
+          <div class="next-box"><span>🧹 Bathroom</span><div id="nextBath"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- UPCOMING -->
+    <section class="section" aria-labelledby="upH">
+      <h2 id="upH">Upcoming rota</h2>
+      <p class="sub">The next 6 weeks, so nobody has to guess.</p>
+      <div class="table-wrap">
+        <table aria-label="Upcoming rota">
+          <thead><tr><th>Week</th><th>Groceries</th><th>Bathroom</th></tr></thead>
+          <tbody id="rotaBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- EMAIL -->
+    <section class="section" aria-labelledby="emailH">
+      <h2 id="emailH">Reminder email</h2>
+      <div class="card menu-note">
+        <h3>🔔 Get reminded until you tap Done ✓</h3>
+        <p>Save your email here — it goes straight to the sheet, no sign-in. You'll keep getting a reminder for your pending task until it's ticked Done — and if you tap Passed, the turn moves to the next person automatically.</p>
+        <div class="email-row">
+          <input type="email" id="emailInput" inputmode="email" autocomplete="email" placeholder="you@example.com" aria-label="Your email address" />
+          <button class="btn btn-dark" type="button" id="emailSave">Save email</button>
+        </div>
+        <div class="hint" id="emailNote">Pick your name at the top first, then save your email. You can update it here any time.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <h2 style="font-size:17px;margin:0 0 10px">How it works</h2>
+    <div class="how">
+      <div><b>👀 Check your turn here</b><p>Open this page any time — it always shows this week's groceries and bathroom turns, today's dish, and the weeks ahead, worked out automatically by date.</p></div>
+      <div><b>✓ Tap Done right here</b><p>Finished your task? Tap Done on this page — it saves to the sheet behind the scenes, no sign-in, no opening the sheet. Away that week? Tap Passed and the turn goes to the next person.</p></div>
+      <div><b>🔔 Reminders</b><p>Reminders keep coming until your task is ticked Done. Tapping Done here is what stops them — so tap the moment you're done.</p></div>
+    </div>
+    <p class="small" style="margin-top:14px;text-align:center">Flat Rota • Check your turn here — tap Done here when finished.</p>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  var PEOPLE = ["Yash","Nayanika","Vishal","Abhishek"];
+  var GROC_CYCLE = ["Yash","Nayanika","Vishal","Abhishek"];
+  var BATH_CYCLE = ["Yash","Abhishek","Vishal"];
+  var DAYS = ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  var SHORT = ["Mon","Tue","Wed","Thu","Fri","Sat"];
+  var SHEET_ID = "1j_v7xvirHNBPAeEcCOVTAy3wUkxhpjspdD4ofGn2sS4";
+  var SHEET_URL = "https://docs.google.com/spreadsheets/d/"+SHEET_ID+"/edit";
+  var FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSeYiPR69NaBSOmgW_NbDe9Ua_agQFNYLP0gue77Mlv8y6O-AA/formResponse";
+  var ENTRY = { name:"entry.1736632367", action:"entry.1464999599", task:"entry.517100398", value:"entry.770893752" };
+  var MENU_FIRST_WEEK = ["Pav Bhaji","Soya Sabji","Dahi Tadka and Sabzi","Paneer and Paratha","Egg Curry","Aloo Poori and Kheer"];
+
+  function cls(name){ return "p-" + name.toLowerCase(); }
+  function initial(name){ return name.charAt(0); }
+  function personChip(name){
+    return '<span class="person '+cls(name)+'"><i>'+initial(name)+'</i>'+name+'</span>';
+  }
+  function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+
+  /* ---- Dates in Asia/Kolkata ---- */
+  function kolkataNow(){
+    var parts = new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kolkata",year:"numeric",month:"2-digit",day:"2-digit",weekday:"short"}).formatToParts(new Date());
+    var o={}; parts.forEach(function(p){o[p.type]=p.value;});
+    var d = new Date(Date.UTC(+o.year, +o.month-1, +o.day));
+    var dowMap={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};
+    return { date:d, dow:dowMap[o.weekday] };
+  }
+  function mondayOf(d, dow){ var diff = (dow+6)%7; var m=new Date(d.getTime()); m.setUTCDate(m.getUTCDate()-diff); return m; }
+  function addDays(d,n){ var x=new Date(d.getTime()); x.setUTCDate(x.getUTCDate()+n); return x; }
+  function fmt(d){ return new Intl.DateTimeFormat("en-IN",{timeZone:"UTC",day:"numeric",month:"short"}).format(d); }
+  function fmtFull(d){ return new Intl.DateTimeFormat("en-IN",{timeZone:"UTC",day:"numeric",month:"short",year:"numeric"}).format(d); }
+  var DAYMS = 86400000;
+  var ANCHOR_GROC_MON = new Date(Date.UTC(2026,11,7));   // Mon 7 Dec 2026 = Yash groceries
+  var ANCHOR_BATH_MON = new Date(Date.UTC(2026,10,30));  // week of Mon 30 Nov 2026 -> weekend Sat 5 / Sun 6 Dec = Yash bathroom
+  function weeksBetween(a,b){ return Math.round((b.getTime()-a.getTime())/(7*DAYMS)); }
+  function mod(n,m){ return ((n%m)+m)%m; }
+  function grocFor(mon){ return GROC_CYCLE[mod(weeksBetween(ANCHOR_GROC_MON, mon),4)]; }
+  function bathFor(mon){ return BATH_CYCLE[mod(weeksBetween(ANCHOR_BATH_MON, mon),3)]; }
+
+  var now = kolkataNow();
+  var curMon = mondayOf(now.date, now.dow);
+  var isMenuWeek = weeksBetween(ANCHOR_GROC_MON, curMon)===0; // Mon 7 – Sat 12 Dec 2026
+
+  function computedWeek(mon){
+    var first = weeksBetween(ANCHOR_GROC_MON, mon)===0;
+    return {
+      monday: mon,
+      groc: grocFor(mon),
+      menu: first ? MENU_FIRST_WEEK.slice() : null,
+      bathDates: fmt(addDays(mon,5))+" / "+fmt(addDays(mon,6)),
+      bath: bathFor(mon)
+    };
+  }
+
+  var weeks = [];
+  for(var i=-1;i<10;i++){ weeks.push(computedWeek(addDays(curMon, i*7))); }
+
+  /* ---- Live sheet data (gviz JSONP: script tag, no CORS issue) ---- */
+  var liveByMonday = {};   // mondayTime -> {groc,grocStatus,menu,bath,bathStatus,bathDates}
+  var sheetEmails = {};    // name -> email
+  var liveLoaded = false;
+
+  function gvizLoad(sheetName){
+    return new Promise(function(resolve){
+      var done = false;
+      function finish(v){ if(!done){ done = true; resolve(v); } }
+      window.google = window.google || {};
+      window.google.visualization = window.google.visualization || {};
+      window.google.visualization.Query = window.google.visualization.Query || {};
+      window.google.visualization.Query.setResponse = function(resp){ finish(resp); };
+      var s = document.createElement("script");
+      s.src = "https://docs.google.com/spreadsheets/d/"+SHEET_ID+"/gviz/tq?tqx=out:json&sheet="+encodeURIComponent(sheetName);
+      s.onerror = function(){ finish(null); };
+      document.head.appendChild(s);
+      setTimeout(function(){ finish(null); }, 9000);
+    });
+  }
+  function cellVal(row, i){
+    if(!row || !row.c || !row.c[i]) return "";
+    var c = row.c[i];
+    if(c.v == null) return "";
+    return String(c.v);
+  }
+  function parseGvizDate(v){
+    var m = /Date\((\d+),(\d+),(\d+)/.exec(String(v||""));
+    if(m) return new Date(Date.UTC(+m[1], +m[2], +m[3]));
+    var d = new Date(v);
+    return isNaN(d.getTime()) ? null : new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+  }
+  function normStatus(s){
+    s = String(s||"").trim().toLowerCase();
+    if(s === "done") return "Done";
+    if(s === "passed") return "Passed";
+    return "Pending";
+  }
+  function loadLive(){
+    return gvizLoad("Tracker").then(function(resp){
+      if(resp && resp.table && resp.table.rows){
+        resp.table.rows.forEach(function(row, idx){
+          var mon = parseGvizDate(cellVal(row, 12));
+          if(!mon && idx < 12) mon = addDays(ANCHOR_GROC_MON, idx*7);
+          if(!mon) return;
+          var menu = [];
+          for(var d = 0; d < 6; d++){ var dish = cellVal(row, 3 + d).trim(); if(dish) menu.push(dish); else menu.push(""); }
+          liveByMonday[mon.getTime()] = {
+            groc: cellVal(row, 1).trim(),
+            grocStatus: normStatus(cellVal(row, 2)),
+            menu: menu.some(function(x){ return x; }) ? menu : null,
+            bathDates: cellVal(row, 9).trim(),
+            bath: cellVal(row, 10).trim(),
+            bathStatus: normStatus(cellVal(row, 11))
+          };
+        });
+      }
+      return gvizLoad("🏠 Flat Rota");
+    }).then(function(resp){
+      if(resp && resp.table && resp.table.rows){
+        resp.table.rows.forEach(function(row){
+          var name = cellVal(row, 0).trim();
+          var email = cellVal(row, 2).trim();
+          if(PEOPLE.indexOf(name) !== -1 && email.indexOf("@") !== -1) sheetEmails[name] = email;
+        });
+      }
+      liveLoaded = true;
+    }).catch(function(){ liveLoaded = false; });
+  }
+  function mergedWeek(wk){
+    var live = liveByMonday[wk.monday.getTime()];
+    if(!live) return wk;
+    var out = {
+      monday: wk.monday,
+      groc: live.groc || wk.groc,
+      grocStatus: live.grocStatus,
+      menu: live.menu || wk.menu,
+      bath: live.bath || wk.bath,
+      bathStatus: live.bathStatus,
+      bathDates: live.bathDates || wk.bathDates
+    };
+    return out;
+  }
+
+  var selected = null;
+  try{ selected = localStorage.getItem("flatRotaName") || null; }catch(e){}
+  if(selected && PEOPLE.indexOf(selected)===-1) selected=null;
+
+  /* ---- Toast ---- */
+  var toastTimer=null;
+  function toast(msg){
+    var t=document.getElementById("toast"); t.innerHTML=msg; t.classList.add("show");
+    clearTimeout(toastTimer); toastTimer=setTimeout(function(){ t.classList.remove("show"); }, 3200);
+  }
+
+  /* ---- Render picker ---- */
+  var picker = document.getElementById("picker");
+  PEOPLE.forEach(function(p){
+    var b=document.createElement("button");
+    b.type="button"; b.className="pick pick-"+p.toLowerCase(); b.setAttribute("aria-pressed", selected===p ? "true":"false");
+    b.innerHTML = "<i>"+initial(p)+"</i><span>"+p+"<small>"+(selected===p?"That's you ✓":"Tap to select")+"</small></span>";
+    b.addEventListener("click", function(){
+      selected=p;
+      try{ localStorage.setItem("flatRotaName", p); }catch(e){}
+      renderPicker(); render();
+      toast("Hi "+p+" 👋 Your turn is highlighted below.");
+    });
+    b.dataset.name=p;
+    picker.appendChild(b);
+  });
+  function renderPicker(){
+    Array.prototype.forEach.call(picker.children, function(b){
+      var p=b.dataset.name, on = selected===p;
+      b.setAttribute("aria-pressed", on?"true":"false");
+      b.querySelector("small").textContent = on ? "That's you ✓" : "Tap to select";
+    });
+  }
+
+  var todayIdx = (now.dow+6)%7; // Mon=0 ... Sun=6
+
+  function currentWeekData(){ return weeks[1]; }
+
+  var sentState = { groc: null, bath: null };
+  var emailDirty = false;
+  var menuDirty = false;
+  var menuOpen = false, menuAuto = true;
+
+  function setPill(id, status){
+    var el = document.getElementById(id);
+    if(!el) return;
+    if(!status){ el.style.display = "none"; return; }
+    el.style.display = "";
+    el.className = "pill pill-" + status.toLowerCase();
+    el.textContent = status === "Done" ? "Done ✓" : (status === "Passed" ? "Passed" : "Pending");
+  }
+  function applyTaskUI(prefix, sheetStatus){
+    var status = sentState[prefix] || sheetStatus || null;
+    setPill(prefix + "Status", status);
+    var d = document.getElementById(prefix + "Done"), p = document.getElementById(prefix + "Pass");
+    var sentEl = document.getElementById(prefix + "Sent");
+    if(!d || !p) return;
+    if(sentState[prefix]){
+      d.disabled = true; p.disabled = true;
+      sentEl.textContent = "Sent ✓ — updates in a bit";
+      if(sentState[prefix] === "Done"){ d.textContent = "✓ Done — sent"; p.textContent = "Passed → next"; }
+      else { p.textContent = "Passed — sent ✓"; d.textContent = "✓ Done"; }
+    } else if(status === "Done"){
+      d.disabled = true; p.disabled = true; sentEl.textContent = "";
+      d.textContent = "✓ Done"; p.textContent = "Passed → next";
+    } else if(status === "Passed"){
+      d.disabled = true; p.disabled = true; sentEl.textContent = "";
+      p.textContent = "Passed ✓"; d.textContent = "✓ Done";
+    } else {
+      d.disabled = false; p.disabled = false; sentEl.textContent = "";
+      d.textContent = "✓ Done"; p.textContent = "Passed → next";
+    }
+  }
+
+  function render(){
+    var w = mergedWeek(currentWeekData());
+    var next = mergedWeek(weeks[2]);
+    var hasMenu = !!(w.menu && w.menu.length);
+    var todayDish = (hasMenu && todayIdx<6) ? (w.menu[todayIdx]||"") : "";
+
+    // Hero
+    document.getElementById("heroWeekLabel").textContent = "Week of " + fmtFull(w.monday);
+    document.getElementById("heroDates").textContent = "Mon "+fmt(w.monday)+" – Fri "+fmt(addDays(w.monday,4))+" • Bathroom "+w.bathDates;
+    document.getElementById("heroGroc").textContent = w.groc;
+    document.getElementById("heroBath").textContent = w.bath;
+    document.getElementById("heroToday").textContent = todayIdx===6 ? "Sunday" : (todayDish || "Not set");
+
+    // Tasks
+    document.getElementById("grocWho").innerHTML = personChip(w.groc) + (selected===w.groc ? '<span class="you-tag">THAT\'S YOU</span>' : '');
+    document.getElementById("bathWho").innerHTML = personChip(w.bath) + (selected===w.bath ? '<span class="you-tag">THAT\'S YOU</span>' : '');
+    document.getElementById("grocCard").classList.toggle("mine", selected===w.groc);
+    document.getElementById("bathCard").classList.toggle("mine", selected===w.bath);
+    applyTaskUI("groc", w.grocStatus);
+    applyTaskUI("bath", w.bathStatus);
+    document.getElementById("bathWhen").textContent = "This weekend: Sat "+fmt(addDays(w.monday,5))+" or Sun "+fmt(addDays(w.monday,6))+" — your choice.";
+
+    // Today dish
+    var dishEl = document.getElementById("todayDish");
+    var dayLabel = document.getElementById("todayDayLabel");
+    if(todayIdx===6){
+      dishEl.textContent = "Sunday — rest day";
+      dayLabel.textContent = "No dish on the menu today.";
+    } else if(hasMenu){
+      dishEl.textContent = todayDish || "Not set yet";
+      dayLabel.textContent = DAYS[todayIdx]+" • "+fmt(addDays(w.monday,todayIdx));
+    } else {
+      dishEl.textContent = "Menu not set yet";
+      dayLabel.textContent = DAYS[todayIdx]+" • "+fmt(addDays(w.monday,todayIdx))+" — the groceries person can add it in the menu editor below.";
+    }
+    document.getElementById("todayBy").innerHTML = personChip(w.groc);
+
+    // Menu section
+    var area = document.getElementById("menuArea");
+    var sub = document.getElementById("menuSub");
+    if(hasMenu){
+      sub.textContent = "Monday to Saturday. Today is highlighted — no need to ask in the group.";
+      var html = '<div class="menu-grid">';
+      DAYS.forEach(function(d,i){
+        html += '<div class="day'+(i===todayIdx?" today":"")+'"><div class="dow"><span>'+SHORT[i]+' • '+fmt(addDays(w.monday,i))+'</span>'+(i===todayIdx?'<span class="today-tag">Today</span>':'')+'</div><div class="dish">'+esc(w.menu[i]||"Not set")+'</div></div>';
+      });
+      html += '</div>';
+      area.innerHTML = html;
+    } else {
+      sub.textContent = "Each week's menu is added by that week's groceries person.";
+      area.innerHTML = '<div class="card menu-note"><h3>📋 Menu not set yet</h3><p>'+esc(w.groc)+' is on groceries this week — they can add the Mon–Sat dishes in the menu editor just below. It saves to the sheet and shows up here for everyone.</p></div>';
+    }
+
+    // Menu editor: auto-open for this week's groceries person; fill unless being typed in
+    if(menuAuto) menuOpen = !!(selected && selected === w.groc);
+    applyMenuOpen();
+    if(!menuDirty){
+      for(var mi = 0; mi < 6; mi++){
+        menuInputs[mi].value = (w.menu && w.menu[mi]) ? w.menu[mi] : "";
+        menuDateEls[mi].textContent = SHORT[mi] + " • " + fmt(addDays(w.monday, mi));
+      }
+    }
+
+    // Next week
+    document.getElementById("nextDates").textContent = "Mon "+fmt(next.monday)+" – Fri "+fmt(addDays(next.monday,4))+" • Bathroom "+next.bathDates;
+    document.getElementById("nextGroc").innerHTML = personChip(next.groc);
+    document.getElementById("nextBath").innerHTML = personChip(next.bath);
+
+    // Upcoming table: current + next 5 = 6 weeks
+    var tb = document.getElementById("rotaBody"); tb.innerHTML="";
+    for(var k=1;k<=6;k++){
+      var wk = mergedWeek(weeks[k]); if(!wk) continue;
+      var tr=document.createElement("tr"); if(k===1) tr.className="current";
+      tr.innerHTML = '<td class="weekcell">'+fmt(wk.monday)+' – '+fmt(addDays(wk.monday,4))+'<small>'+(k===1?"This week":(k===2?"Next week":""))+'</small></td><td>'+personChip(wk.groc)+'</td><td>'+personChip(wk.bath)+'</td>';
+      tb.appendChild(tr);
+    }
+
+    // Email prefill from sheet
+    var emailInput = document.getElementById("emailInput");
+    var emailNote = document.getElementById("emailNote");
+    if(emailInput && emailNote){
+      if(selected && !emailDirty){
+        if(sheetEmails[selected]){
+          emailInput.value = sheetEmails[selected];
+          emailNote.textContent = "Your saved email is shown — change it and tap Save to update.";
+        } else {
+          emailInput.value = "";
+          emailNote.textContent = "No email saved for " + selected + " yet — add yours and tap Save.";
+        }
+      } else if(!selected){
+        emailNote.textContent = "Pick your name at the top first, then save your email. You can update it here any time.";
+      }
+    }
+
+    // Widget
+    document.getElementById("wDish").textContent = todayIdx===6 ? "Sunday — rest day" : (todayDish || "Menu not set yet");
+    document.getElementById("wGroc").textContent = w.groc;
+    document.getElementById("wBath").textContent = w.bath;
+    document.getElementById("wWeek").textContent = "Week of "+fmt(w.monday);
+  }
+
+  /* ---- Actions: Google Form bridge -> sheet (no sign-in) ---- */
+  function sendToSheet(name, action, task, value){
+    var body = new URLSearchParams();
+    body.append(ENTRY.name, name || "");
+    body.append(ENTRY.action, action);
+    body.append(ENTRY.task, task || "");
+    body.append(ENTRY.value, value || "");
+    try{
+      fetch(FORM_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: body.toString() }).catch(function(){});
+    }catch(e){}
+  }
+
+  function taskTap(task, action){
+    var w = mergedWeek(currentWeekData());
+    var person = task === "Groceries" ? w.groc : w.bath;
+    var prefix = task === "Groceries" ? "groc" : "bath";
+    sendToSheet(selected || person, action, task, "");
+    sentState[prefix] = action;
+    applyTaskUI(prefix, null);
+    var btn = document.getElementById(prefix + (action === "Done" ? "Done" : "Pass"));
+    if(btn) btn.classList.add("sent");
+    toast(action === "Done" ? "✓ Saved — " + task + " marked Done for " + person + "." : "Passed ✓ — " + task + " turn moves to the next person.");
+  }
+  document.getElementById("grocDone").addEventListener("click", function(){ taskTap("Groceries", "Done"); });
+  document.getElementById("grocPass").addEventListener("click", function(){ taskTap("Groceries", "Passed"); });
+  document.getElementById("bathDone").addEventListener("click", function(){ taskTap("Bathroom", "Done"); });
+  document.getElementById("bathPass").addEventListener("click", function(){ taskTap("Bathroom", "Passed"); });
+
+  /* ---- Menu editor ---- */
+  var menuInputs = [], menuDateEls = [];
+  var menuInputsWrap = document.getElementById("menuInputs");
+  DAYS.forEach(function(d, i){
+    var lab = document.createElement("label");
+    var span = document.createElement("span");
+    span.textContent = SHORT[i];
+    lab.appendChild(span);
+    var inp = document.createElement("input");
+    inp.type = "text";
+    inp.placeholder = "Dish for " + d;
+    inp.setAttribute("aria-label", d + " dish");
+    inp.addEventListener("input", function(){ menuDirty = true; });
+    lab.appendChild(inp);
+    menuInputsWrap.appendChild(lab);
+    menuInputs.push(inp); menuDateEls.push(span);
+  });
+  var menuToggle = document.getElementById("menuToggle");
+  var menuFormWrap = document.getElementById("menuFormWrap");
+  function applyMenuOpen(){
+    menuFormWrap.hidden = !menuOpen;
+    menuToggle.setAttribute("aria-expanded", menuOpen ? "true" : "false");
+  }
+  menuToggle.addEventListener("click", function(){ menuOpen = !menuOpen; menuAuto = false; applyMenuOpen(); });
+  document.getElementById("menuSave").addEventListener("click", function(){
+    var dishes = menuInputs.map(function(i){ return i.value.trim(); });
+    if(!dishes.some(function(x){ return x; })){ toast("Type at least one dish first 🍽️"); return; }
+    var w = mergedWeek(currentWeekData());
+    sendToSheet(selected || w.groc, "Menu", "", JSON.stringify(dishes));
+    var key = w.monday.getTime();
+    if(!liveByMonday[key]) liveByMonday[key] = {};
+    liveByMonday[key].menu = dishes;
+    menuDirty = false;
+    var btn = this;
+    btn.disabled = true; btn.classList.add("sent"); btn.textContent = "✓ Sent — updates in a bit";
+    document.getElementById("menuSaveNote").textContent = "Menu sent ✓ — it shows here for everyone in a bit.";
+    toast("🍽️ Menu saved ✓");
+    setTimeout(function(){ btn.disabled = false; btn.classList.remove("sent"); btn.textContent = "Save menu"; }, 5000);
+    render();
+  });
+
+  /* ---- Reminder email ---- */
+  var emailInputEl = document.getElementById("emailInput");
+  emailInputEl.addEventListener("input", function(){ emailDirty = true; });
+  document.getElementById("emailSave").addEventListener("click", function(){
+    if(!selected){ toast("Tap your name at the top first 👆"); return; }
+    var v = emailInputEl.value.trim();
+    if(v.indexOf("@") === -1 || v.indexOf(".") === -1){ toast("That email doesn't look right — check it once."); return; }
+    sendToSheet(selected, "Email", "", v);
+    sheetEmails[selected] = v; emailDirty = false;
+    var btn = this;
+    btn.disabled = true; btn.classList.add("sent"); btn.textContent = "✓ Sent";
+    document.getElementById("emailNote").textContent = "Saved ✓ — reminders will go to " + v + ". Sheet updates in a bit.";
+    toast("🔔 Email saved for " + selected + " ✓");
+    setTimeout(function(){ btn.disabled = false; btn.classList.remove("sent"); btn.textContent = "Save email"; }, 5000);
+  });
+
+  renderPicker();
+  render();
+  loadLive().then(function(){ render(); });
+})();
+</script>
+</body>
+</html>
