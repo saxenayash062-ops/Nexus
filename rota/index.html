@@ -115,7 +115,8 @@ main>section+section{margin-top:12px}
 
 /* TURNS — two elegant tappable tiles */
 .score-pill{font-size:12px;font-weight:700;color:var(--muted);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px 10px;white-space:nowrap}
-.tile{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;background:var(--tile-bg);border-radius:16px;padding:12px;cursor:pointer;transition:transform .15s cubic-bezier(.22,1,.36,1)}
+.tile{display:flex;flex-direction:column;background:var(--tile-bg);border-radius:16px;padding:12px;cursor:pointer;transition:transform .15s cubic-bezier(.22,1,.36,1)}
+.tile-row{display:flex;gap:12px;align-items:flex-start;width:100%;min-width:0}
 .tile + .tile{margin-top:10px}
 .tile:active{transform:scale(.99)}
 .tile-ic{width:40px;height:40px;border-radius:50%;background:var(--card);display:grid;place-items:center;flex:0 0 auto;box-shadow:var(--shadow-sm);color:var(--teal)}
@@ -124,7 +125,7 @@ main>section+section{margin-top:12px}
 .tile-label{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .tile-main{font-size:16px;font-weight:700;color:var(--ink);margin:1px 0 0;line-height:1.3;letter-spacing:-.01em}
 .tile-sub{font-size:13px;font-weight:600;color:var(--muted);margin:2px 0 0;line-height:1.4}
-.tile-detail-wrap{flex:0 0 100%;min-width:0;display:grid;grid-template-rows:0fr;margin-top:0;transition:grid-template-rows .28s ease,margin-top .28s ease}
+.tile-detail-wrap{width:100%;min-width:0;display:grid;grid-template-rows:0fr;margin-top:0;transition:grid-template-rows .28s ease,margin-top .28s ease}
 .tile-detail{font-size:13.5px;font-weight:600;color:var(--ink2);line-height:1.45;margin:0;overflow:hidden;min-height:0}
 .tile.open .tile-detail-wrap{grid-template-rows:1fr;margin-top:6px}
 .tile-side{display:flex;flex-direction:column;align-items:flex-end;gap:7px;flex:0 0 auto}
@@ -311,6 +312,7 @@ footer{margin-top:20px;text-align:center;color:var(--muted);font-size:12px;font-
         <span class="score-pill" id="scorePill" hidden></span>
       </div>
       <div class="tile" id="bathTile" role="button" tabindex="0" aria-expanded="false" aria-label="Bathroom turn — tap for details">
+        <div class="tile-row">
         <span class="tile-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6 6.5 3.5a1.5 1.5 0 0 0-1-.5C4.7 3 4 3.7 4 4.5V17a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><path d="M2 12h20"/><path d="M10 5 8 7"/><path d="M7 19v2"/><path d="M17 19v2"/></svg></span>
         <div class="tile-body">
           <span class="tile-label">Bathroom</span>
@@ -321,9 +323,11 @@ footer{margin-top:20px;text-align:center;color:var(--muted);font-size:12px;font-
           <span id="bathPill"></span>
           <span class="tile-side-row"><i class="tile-avatar" id="bathAvatar"></i><span class="tile-chev" aria-hidden="true">▾</span></span>
         </span>
+        </div>
         <div class="tile-detail-wrap"><p class="tile-detail" id="bathDetail"></p></div>
       </div>
       <div class="tile" id="grocTile" role="button" tabindex="0" aria-expanded="false" aria-label="Groceries turn — tap for details">
+        <div class="tile-row">
         <span class="tile-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg></span>
         <div class="tile-body">
           <span class="tile-label">Groceries</span>
@@ -335,6 +339,7 @@ footer{margin-top:20px;text-align:center;color:var(--muted);font-size:12px;font-
           <span id="grocPill"></span>
           <span class="tile-side-row"><i class="tile-avatar" id="grocAvatar"></i><span class="tile-chev" aria-hidden="true">▾</span></span>
         </span>
+        </div>
         <div class="tile-detail-wrap"><p class="tile-detail" id="grocDetail"></p></div>
       </div>
       <div class="note-bar" id="personalNote" hidden></div>
