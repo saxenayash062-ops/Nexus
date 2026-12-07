@@ -30,7 +30,7 @@
 :root{
   --bg:#FAFAF8; --card:#FFFFFF; --ink:#1C1917; --ink2:#44403C; --muted:#78716C; --line:#E7E5E4;
   --teal:#0F766E; --teal-dark:#115E59; --teal-soft:#CCFBF1; --teal-bg:#F0FDF9;
-  --green:#16A34A; --amber:#D97706;
+  --green:#16A34A; --amber:#D97706; --red:#DC2626;
   --shadow:0 1px 2px rgba(28,25,23,.05),0 10px 30px rgba(28,25,23,.05);
   --radius:24px;
   --yash-bg:#DBEAFE; --yash-tx:#1E40AF; --yash-dot:#2563EB;
@@ -39,7 +39,7 @@
   --abhishek-bg:#FFEDD5; --abhishek-tx:#9A3412; --abhishek-dot:#EA580C;
 }
 @media(prefers-color-scheme:dark){
-  :root{--bg:#0C0A09;--card:#1C1917;--ink:#FAFAF9;--ink2:#D6D3D1;--muted:#A8A29E;--line:#292524;--teal:#2DD4BF;--teal-dark:#5EEAD4;--teal-soft:#134E4A;--teal-bg:#0B1F1C;--shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.3)}
+  :root{--bg:#0C0A09;--card:#1C1917;--ink:#FAFAF9;--ink2:#D6D3D1;--muted:#A8A29E;--line:#292524;--teal:#2DD4BF;--teal-dark:#5EEAD4;--teal-soft:#134E4A;--teal-bg:#0B1F1C;--red:#F87171;--shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.3)}
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -159,9 +159,20 @@ html[data-hatch-size="watch_round"] #widgetView{border-radius:50%;align-items:ce
 .quiet-line{font-size:14.5px;color:var(--muted);font-weight:600;margin:14px 0 0;padding-top:14px;border-top:1px solid var(--line);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .quiet-line + .quiet-line{margin-top:10px;padding-top:10px}
 .quiet-line b{color:var(--ink)}
-#grocLine{flex-wrap:nowrap;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:13px;gap:6px}
-#grocLine .person i{width:20px;height:20px;font-size:10px}
-#grocLine .person{flex:0 0 auto}
+#grocLine,#grocNextLine{font-size:14px;line-height:1.55}
+#grocLine .person i,#grocNextLine .person i{width:20px;height:20px;font-size:10px}
+
+/* RELIABILITY SCORES — compact strip */
+.scores-card{padding:18px 22px}
+.score-info{font-size:13px;color:var(--muted);font-weight:600;margin:6px 0 0;line-height:1.45}
+.scores-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+@media(max-width:380px){.scores-grid{grid-template-columns:1fr}}
+.score-cell{display:flex;align-items:center;gap:7px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:9px 12px;min-width:0}
+.score-cell.me{border-color:var(--teal);background:var(--teal-bg)}
+.score-cell .person{font-size:14px;min-width:0;overflow:hidden}
+.score-num{margin-left:auto;font-size:17px;font-weight:800;flex:0 0 auto}
+.score-num.good{color:var(--green)} .score-num.mid{color:var(--amber)} .score-num.low{color:var(--red)}
+.score-streak{font-size:12.5px;font-weight:800;color:var(--amber);white-space:nowrap;flex:0 0 auto}
 .person{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--ink)}
 .person i{width:22px;height:22px;border-radius:50%;display:inline-grid;place-items:center;color:#fff;font-style:normal;font-size:11px;font-weight:800}
 .p-yash i{background:var(--yash-dot)} .p-nayanika i{background:var(--nayanika-dot)} .p-vishal i{background:var(--vishal-dot)} .p-abhishek i{background:var(--abhishek-dot)}
@@ -241,7 +252,17 @@ footer{margin-top:26px;text-align:center;color:var(--muted);font-size:12px;font-
   </header>
 
   <main>
-    <!-- PRIORITY 1: TODAY'S MENU -->
+    <!-- PRIORITY 1: YOUR TURNS (bathroom + groceries) — seen first, never missed -->
+    <section class="card bath-card" id="bathCard" aria-label="Your turns">
+      <div class="caption">🧹 Your turns</div>
+      <div class="bath-big" id="bathBig">—</div>
+      <p class="bath-sub" id="bathSub">—</p>
+      <p class="quiet-line" id="bathOtherLine" hidden></p>
+      <p class="quiet-line" id="grocLine"></p>
+      <p class="quiet-line" id="grocNextLine"></p>
+    </section>
+
+    <!-- PRIORITY 2: TODAY'S MENU -->
     <section class="card" aria-label="Today's menu">
       <div class="caption-row">
         <span class="caption">Today's menu</span>
@@ -266,13 +287,11 @@ footer{margin-top:26px;text-align:center;color:var(--muted);font-size:12px;font-
 
     <div class="sync-note" id="syncBanner" hidden><span>Couldn't load live status — showing rota by date.</span><button type="button" id="retryBtn">Retry</button></div>
 
-    <!-- PRIORITY 2: YOUR BATHROOM TURN -->
-    <section class="card bath-card" id="bathCard" aria-label="Your bathroom turn">
-      <div class="caption">🧹 Your bathroom turn</div>
-      <div class="bath-big" id="bathBig">—</div>
-      <p class="bath-sub" id="bathSub">—</p>
-      <p class="quiet-line" id="bathOtherLine" hidden></p>
-      <p class="quiet-line" id="grocLine"></p>
+    <!-- RELIABILITY SCORES — small strip, hidden quietly if the Scores tab can't load -->
+    <section class="card scores-card" id="scoresCard" aria-label="Reliability scores" hidden>
+      <span class="caption">⭐ Reliability score</span>
+      <p class="score-info">Doing your turn on time, without reminders or someone else doing it for you.</p>
+      <div class="scores-grid" id="scoresGrid"></div>
     </section>
 
     <!-- BOTTOM: quiet task actions -->
@@ -334,13 +353,16 @@ function computedWeek(mon){var first=weeksBetween(ANCHOR_GROC_MON,mon)===0;retur
 var weeks=[];for(var i=-1;i<10;i++)weeks.push(computedWeek(addDays(curMon,i*7)));
 function currentWeekData(){return weeks[1]}
 
-var liveByMonday={}, sheetEmails={}, liveLoaded=false, liveError=false;
+var liveByMonday={}, sheetEmails={}, liveLoaded=false, liveError=false, scoresData=null;
 function gvizLoad(sheetName){return new Promise(function(resolve){var done=false;function finish(v){if(!done){done=true;resolve(v)}}window.google=window.google||{};window.google.visualization=window.google.visualization||{};window.google.visualization.Query=window.google.visualization.Query||{};window.google.visualization.Query.setResponse=function(r){finish(r)};var s=document.createElement("script");s.src="https://docs.google.com/spreadsheets/d/"+SHEET_ID+"/gviz/tq?tqx=out:json&sheet="+encodeURIComponent(sheetName);s.onerror=function(){finish(null)};document.head.appendChild(s);setTimeout(function(){finish(null)},9000)})}
 function cellVal(row,i){if(!row||!row.c||!row.c[i])return"";var c=row.c[i];return c.v==null?"":String(c.v)}
 function parseGvizDate(v){var m=/Date\((\d+),(\d+),(\d+)/.exec(String(v||""));if(m)return new Date(Date.UTC(+m[1],+m[2],+m[3]));var d=new Date(v);return isNaN(d.getTime())?null:new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()))}
 function normStatus(s){s=String(s||"").trim().toLowerCase();if(s==="done")return"Done";if(s==="passed")return"Passed";return"Pending"}
 function loadLive(){liveError=false;return gvizLoad("Tracker").then(function(resp){if(resp&&resp.table&&resp.table.rows){resp.table.rows.forEach(function(row,idx){var mon=parseGvizDate(cellVal(row,12));if(!mon&&idx<12)mon=addDays(ANCHOR_GROC_MON,idx*7);if(!mon)return;var menu=[];for(var d=0;d<6;d++){menu.push(cellVal(row,3+d).trim())}liveByMonday[mon.getTime()]={groc:cellVal(row,1).trim(),grocStatus:normStatus(cellVal(row,2)),menu:menu.some(function(x){return x})?menu:null,bath:cellVal(row,10).trim(),bathStatus:normStatus(cellVal(row,11))}})}else{liveError=true}return gvizLoad("🏠 Flat Rota")}).then(function(resp){if(resp&&resp.table&&resp.table.rows){resp.table.rows.forEach(function(row){var n=cellVal(row,0).trim(),e=cellVal(row,2).trim();if(PEOPLE.indexOf(n)!==-1&&e.indexOf("@")!==-1)sheetEmails[n]=e})}liveLoaded=true}).catch(function(){liveError=true;liveLoaded=true})}
 function mergedWeek(wk){var live=liveByMonday[wk.monday.getTime()];if(!live)return wk;return{monday:wk.monday,groc:live.groc||wk.groc,grocStatus:live.grocStatus,menu:live.menu||wk.menu,bath:live.bath||wk.bath,bathStatus:live.bathStatus}}
+/* Reliability scores — sheet tab "Scores": Person | score | streak. Quiet no-op if it can't load. */
+function loadScores(){return gvizLoad("Scores").then(function(resp){var found=null;if(resp&&resp.table&&resp.table.rows){resp.table.rows.forEach(function(row){var n=cellVal(row,0).trim();if(PEOPLE.indexOf(n)===-1)return;var sc=parseFloat(cellVal(row,1));if(isNaN(sc))return;var st=parseInt(cellVal(row,2),10);if(!found)found={};found[n]={score:Math.round(sc),streak:isNaN(st)?0:st}})}if(found)scoresData=found}).catch(function(){})}
+function refreshLive(){return loadLive().then(function(){return loadScores()}).then(render)}
 
 var selected=null;try{selected=localStorage.getItem("flatRotaName")||null}catch(e){}
 if(selected&&PEOPLE.indexOf(selected)===-1)selected=null;
@@ -377,7 +399,7 @@ document.getElementById("nextMenuBtn").addEventListener("click",function(){nextM
 
 /* Weeks toggle */
 document.getElementById("weeksToggle").addEventListener("click",function(){weeksOpen=!weeksOpen;document.getElementById("weeksList").hidden=!weeksOpen;this.setAttribute("aria-expanded",weeksOpen?"true":"false");document.getElementById("weeksChev").textContent=weeksOpen?"▴":"▾"});
-document.getElementById("retryBtn").addEventListener("click",function(){liveLoaded=false;render();loadLive().then(render)});
+document.getElementById("retryBtn").addEventListener("click",function(){liveLoaded=false;render();refreshLive()});
 
 /* Email */
 var emailInput=document.getElementById("emailInput");
@@ -387,8 +409,8 @@ document.getElementById("emailCancel").addEventListener("click",function(){email
 document.getElementById("emailSave").addEventListener("click",function(){if(!selected){toast("Pick your name first");return}var v=emailInput.value.trim();if(v.indexOf("@")===-1||v.indexOf(".")===-1){toast("That email doesn't look right");return}var btn=this;btn.disabled=true;btn.textContent="Sending…";sendToSheet(selected,"Email","",v).then(function(){sheetEmails[selected]=v;emailDirty=false;emailEditing=false;btn.disabled=false;btn.textContent="Save";document.getElementById("emailNote").hidden=false;document.getElementById("emailNote").textContent="Sent ✓ — sheet updates within the hour.";toast("Reminder email saved ✓");render()}).catch(function(){btn.disabled=false;btn.textContent="Save";toast("Couldn't send")})});
 
 /* Auto re-check on focus */
-document.addEventListener("visibilitychange",function(){if(!document.hidden)loadLive().then(render)});
-window.addEventListener("focus",function(){loadLive().then(render)});
+document.addEventListener("visibilitychange",function(){if(!document.hidden)refreshLive()});
+window.addEventListener("focus",function(){refreshLive()});
 
 /* Menu status: Mon–Fri dishes filled? */
 function menuStatus(w){if(!liveLoaded)return{cls:"",text:"Checking…"};var filled=0;for(var i=0;i<5;i++){if(w.menu&&w.menu[i]&&String(w.menu[i]).trim())filled++}if(filled>=4)return{cls:"set",text:"Menu set"};return{cls:"missing",text:"Menu not added yet"}}
@@ -547,8 +569,6 @@ function renderBathCard(){
     else if(left<=0)sub.textContent="This weekend · today";
     else if(left===1)sub.textContent="This weekend · tomorrow";
     else sub.textContent="This weekend · in "+left+" days";
-    other.hidden=false;
-    other.textContent="Sat or Sun — your choice";
   } else {
     var found=null;
     for(var k=1;k<weeks.length;k++){if(k===1&&myStatus==="Passed")continue;var mw=mergedWeek(weeks[k]);if(mw.bath===selected){found=mw;break}}
@@ -558,21 +578,48 @@ function renderBathCard(){
       sub.textContent=dleft<=0?"This weekend":(dleft===1?"In 1 day":"In "+dleft+" days");
     } else if(selected&&BATH_CYCLE.indexOf(selected)===-1){big.textContent="No bathroom duty";sub.textContent="You only take groceries + menu turns"}
     else {big.textContent="—";sub.textContent="No upcoming turn in the next few weeks"}
-    other.hidden=false;
-    other.innerHTML="This weekend: "+personHTML(cur.bath)+(myStatus==="Passed"&&cur.bath!==selected?" · you passed yours":"");
   }
-  /* Groceries quiet line */
+  /* Bathroom line — one full sentence, plain words, from this weekend's row.
+     If the duty was passed, it now belongs to the next person in the cycle. */
+  var bathPerson=cur.bath, bathDone=(myStatus==="Done"&&cur.bath===selected)||((cur.bathStatus||"Pending")==="Done");
+  var bathPassed=((cur.bathStatus||"Pending")==="Passed")||(myStatus==="Passed"&&cur.bath===selected);
+  if(bathPassed){bathPerson=BATH_CYCLE[mod(BATH_CYCLE.indexOf(cur.bath)+1,3)];bathDone=false}
+  var sunLbl=weekendLabel(cur);
+  other.hidden=false;
+  if(selected&&bathPerson===selected)other.innerHTML="This weekend it's <b>your turn</b> to clean the bathroom ("+esc(sunLbl)+")."+(bathDone?" Done ✓":"");
+  else other.innerHTML="This weekend it's "+personHTML(bathPerson)+"'s turn to clean the bathroom ("+esc(sunLbl)+")."+(bathDone?" Done ✓":"");
+  /* Groceries line — one full sentence. Menu added counts as menu completed;
+     Done on the sheet counts as ordered. Passed hands the turn to the next person. */
   var gl=document.getElementById("grocLine");
-  if(selected&&cur.groc===selected){gl.innerHTML="🛒 Groceries: <b>your week</b> — order for cook"}
-  else{
-    var nextGroc=null;for(var j=2;j<weeks.length;j++){var gw=mergedWeek(weeks[j]);if(gw.groc===selected){nextGroc=gw;break}}
-    var gExtra="";
-    if(nextGroc){
-      var oSun=addDays(nextGroc.monday,-1);
-      gExtra=" · yours order <b>"+fmtDay(oSun)+" "+monthShort(oSun)+"</b>";
-    }
-    gl.innerHTML="🛒 Groceries: "+personHTML(cur.groc)+gExtra;
-  }
+  var gStatus=effectiveStatus("groc"), gPerson=cur.groc;
+  if(gStatus==="Passed"){gPerson=GROC_CYCLE[mod(GROC_CYCLE.indexOf(cur.groc)+1,4)];gStatus="Pending"}
+  var filled=0;for(var fi=0;fi<5;fi++){if(cur.menu&&cur.menu[fi]&&String(cur.menu[fi]).trim())filled++}
+  var menuDone=filled>=4, ordered=gStatus==="Done", gMine=!!selected&&gPerson===selected;
+  var orderLbl="Sun "+fmt(addDays(cur.monday,-1));
+  var tail;
+  if(ordered&&menuDone)tail="ordered ✓ and menu completed ✓";
+  else if(ordered)tail="ordered ✓, menu not uploaded yet";
+  else if(menuDone)tail=gMine?("menu uploaded ✓, please order by "+orderLbl):("menu uploaded ✓, order by "+orderLbl);
+  else tail=gMine?("please order by "+orderLbl+" and upload the menu"):("order by "+orderLbl+", menu not uploaded yet");
+  if(gMine)gl.innerHTML="🛒 Groceries: <b>your turn</b> this week — "+esc(tail)+".";
+  else gl.innerHTML="🛒 Groceries: "+personHTML(gPerson)+"'s turn this week — "+esc(tail)+".";
+  /* Next groceries turn — small quiet line */
+  var nw=mergedWeek(weeks[2]);
+  document.getElementById("grocNextLine").innerHTML="Next groceries turn: "+personHTML(nw.groc)+", order Sun "+esc(fmt(addDays(nw.monday,-1)))+".";
+}
+
+function renderScores(){
+  var card=document.getElementById("scoresCard");
+  if(!scoresData){card.hidden=true;return}
+  var html="",any=false;
+  PEOPLE.forEach(function(p){
+    var s=scoresData[p];if(!s)return;any=true;
+    var lvl=s.score>=90?"good":(s.score>=70?"mid":"low");
+    html+='<div class="score-cell'+(selected===p?" me":"")+'">'+personHTML(p)+'<span class="score-num '+lvl+'">'+s.score+'</span>'+(s.streak>0?'<span class="score-streak">🔥 '+s.streak+'</span>':"")+"</div>";
+  });
+  if(!any){card.hidden=true;return}
+  document.getElementById("scoresGrid").innerHTML=html;
+  card.hidden=false;
 }
 
 function renderActions(){
@@ -619,6 +666,7 @@ function render(){
   renderMenuCard();
   document.getElementById("syncBanner").hidden=!liveError;
   renderBathCard();
+  renderScores();
   renderActions();
   /* Coming duties — chronological single actions; no week ranges anywhere.
      Groceries date = the Sunday BEFORE the week starts (order day, so food is in for Monday).
@@ -654,7 +702,7 @@ function render(){
   document.getElementById("wWeek").textContent="Week of "+fmt(w.monday);
 }
 render();
-loadLive().then(render);
+refreshLive();
 })();
 </script>
 </body>
