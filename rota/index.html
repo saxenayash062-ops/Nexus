@@ -71,7 +71,7 @@ html[data-hatch-view="widget"] #widgetView{display:flex;flex-direction:column;ga
 .w-title{font-weight:800;font-size:14px}.w-big{font-size:24px;font-weight:800;line-height:1.1}
 .w-row{display:flex;justify-content:space-between;gap:8px;font-size:12px;font-weight:700;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px 10px;color:var(--ink)}
 html[data-hatch-size="small"] #widgetView{justify-content:center;text-align:center;padding:6px;gap:3px}
-html[data-hatch-size="small"] .w-title{font-size:11px} html[data-hatch-size="small"] .w-big{font-size:17px;line-height:1.05} html[data-hatch-size="small"] .w-row{flex-direction:column;gap:0;padding:4px 6px;font-size:11px;border-radius:8px;text-align:center} html[data-hatch-size="small"] #wDishSub{display:none} html[data-hatch-size="small"] #wWeek{font-size:10px!important}
+html[data-hatch-size="small"] .w-title{font-size:11px} html[data-hatch-size="small"] .w-big{font-size:17px;line-height:1.05} html[data-hatch-size="small"] .w-row{flex-direction:column;gap:0;padding:4px 6px;font-size:11px;border-radius:8px;text-align:center} html[data-hatch-size="small"] #wDishSub{display:none} html[data-hatch-size="small"] #wWeek{font-size:11px!important}
 html[data-hatch-size="medium"] #widgetView{justify-content:center;padding:8px 10px;gap:4px} html[data-hatch-size="medium"] .w-title{font-size:12px} html[data-hatch-size="medium"] .w-big{font-size:20px} html[data-hatch-size="medium"] .w-row{padding:5px 9px;font-size:12px} html[data-hatch-size="medium"] #wDishSub{display:none}
 html[data-hatch-size="watch"] #widgetView,html[data-hatch-size="watch_round"] #widgetView{background:#000;color:#fff}
 html[data-hatch-size="watch_round"] #widgetView{border-radius:50%;align-items:center;justify-content:center;text-align:center;padding:22px}
@@ -204,23 +204,52 @@ main>section+section{margin-top:12px}
 .sync-note{margin-top:10px;color:var(--amber);font-size:13px;font-weight:600;display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:2px 4px}
 .sync-note button{background:none;border:0;color:var(--amber);font-weight:800;text-decoration:underline;padding:6px;min-height:36px;font-size:13px}
 
-/* RATINGS — one small plain card: segmented 1–5 control, last-turn reference, quiet all-scores list */
-.rate-row{margin-top:2px}
-.rate-row + .rate-row{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
-.rate-title{font-size:15px;font-weight:700;margin:0;line-height:1.4}
-.num-btns{display:inline-flex;margin-top:8px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg)}
-.num-btn{width:44px;height:42px;border:0;border-left:1px solid var(--line);background:transparent;color:var(--ink);font-size:15px;font-weight:800;padding:0;transition:background-color .18s ease,color .18s ease}
-.num-btn:first-child{border-left:0}
-.num-btn.on{background:var(--teal);color:#fff}
-@media(prefers-color-scheme:dark){.num-btn.on{color:#04201C}}
-.rate-note{font-size:12.5px;color:var(--muted);font-weight:600;margin:6px 0 0}
-.rate-self{font-size:14px;font-weight:600;color:var(--ink2);margin:6px 0 0;line-height:1.45}
-.ref-line{font-size:12px;color:var(--muted);font-weight:600;margin:5px 0 0}
-.scores-toggle{display:flex;align-items:center;gap:6px;background:none;border:0;color:var(--teal);font-weight:700;font-size:14px;padding:10px 2px 0;min-height:40px}
-.st-chev{display:inline-block;font-size:11px;transition:transform .2s ease}
+/* RATINGS — premium, simple, instantly understood */
+.ratings-intro{font-size:13.5px;line-height:1.5;color:var(--muted);font-weight:600;margin:2px 0 0}
+.rate-row{margin-top:16px;padding:16px;background:var(--tile-bg);border-radius:18px}
+.rate-row:first-child{margin-top:14px}
+.rate-head{display:flex;align-items:center;gap:10px}
+.rate-ic{width:36px;height:36px;border-radius:50%;background:var(--card);display:grid;place-items:center;flex:0 0 auto;box-shadow:var(--shadow-sm);color:var(--teal)}
+.rate-ic svg{width:19px;height:19px;display:block}
+.rate-q-wrap{flex:1 1 auto;min-width:0}
+.rate-question{font-size:15px;font-weight:700;line-height:1.35;color:var(--ink);margin:0;letter-spacing:-.01em}
+.rate-avatar{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#fff;font-style:normal;font-size:13px;font-weight:800;flex:0 0 auto;box-shadow:0 0 0 2px var(--card)}
+.num-btns{display:flex;margin-top:14px;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card);padding:3px;gap:3px;box-shadow:var(--shadow-sm)}
+.num-btn{flex:1 1 0;height:44px;border:0;border-radius:999px;background:transparent;color:var(--ink2);font-size:16px;font-weight:800;padding:0;transition:background .18s ease,color .18s ease,transform .12s ease;line-height:1}
+.num-btn:active{transform:scale(.96)}
+.num-btn.on{background:var(--teal);color:#fff;box-shadow:0 4px 12px rgba(15,118,110,.28)}
+@media(prefers-color-scheme:dark){.num-btn.on{color:#04201C;box-shadow:0 4px 12px rgba(45,212,191,.22)}}
+.rate-selected-label{font-size:13px;font-weight:700;color:var(--teal-dark);text-align:center;margin:8px 0 0;min-height:18px}
+@media(prefers-color-scheme:dark){.rate-selected-label{color:var(--teal)}}
+.rate-note{font-size:12.5px;color:var(--muted);font-weight:600;margin:6px 0 0;text-align:center}
+.avg-line{font-size:13px;color:var(--muted);font-weight:600;margin:10px 0 0;line-height:1.45;display:flex;align-items:center;gap:6px}
+.avg-line::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--teal);flex:0 0 auto;opacity:.7}
+.avg-line strong{color:var(--ink);font-weight:800}
+.rate-self-box{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.rate-self{font-size:14px;font-weight:600;color:var(--ink2);margin:0;line-height:1.5}
+.rate-self strong{color:var(--ink);font-weight:800}
+.ref-line{font-size:12px;color:var(--muted);font-weight:600;margin:6px 0 0}
+.scores-area{margin-top:16px;border-top:1px solid var(--line);padding-top:6px}
+.scores-toggle{display:flex;align-items:center;gap:6px;background:none;border:0;color:var(--ink2);font-weight:700;font-size:13.5px;padding:10px 2px 4px;min-height:40px;width:100%;text-align:left}
+.scores-toggle:hover{color:var(--teal)}
+.st-chev{display:inline-block;font-size:11px;transition:transform .2s ease;margin-left:auto;color:var(--muted)}
 .scores-toggle[aria-expanded="true"] .st-chev{transform:rotate(180deg)}
-.score-line{font-size:13.5px;font-weight:600;color:var(--ink2);padding:7px 0;border-top:1px solid var(--line)}
+.score-explain{font-size:13.5px;line-height:1.55;color:var(--ink2);font-weight:600;margin:6px 0 0}
+.score-line{font-size:14px;font-weight:600;color:var(--ink2);padding:9px 0;border-top:1px solid var(--line);display:flex;align-items:center;gap:8px}
+.score-line:first-child{border-top:0;margin-top:8px}
 .score-line b{color:var(--ink)}
+.score-line .s-avatar{width:24px;height:24px;border-radius:50%;display:inline-grid;place-items:center;color:#fff;font-style:normal;font-size:11px;font-weight:800;flex:0 0 auto}
+.score-line .s-val{margin-left:auto;font-weight:800;color:var(--ink);font-size:14px}
+.coming-pill{font-size:11px;font-weight:800;letter-spacing:.02em;background:var(--teal-soft);color:var(--teal-dark);border-radius:999px;padding:4px 9px;white-space:nowrap;flex:0 0 auto}
+@media(prefers-color-scheme:dark){.coming-pill{color:#5EEAD4}}
+/* Profile — Coming soon placeholder */
+.cs-wrap{display:flex;flex-direction:column;align-items:center;text-align:center;padding:36px 20px 28px}
+.cs-avatar{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:32px;font-weight:800;box-shadow:var(--shadow);margin-bottom:16px}
+.cs-name{font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.15;margin:0}
+.cs-title{font-size:17px;font-weight:700;color:var(--ink);margin:18px 0 0;line-height:1.3}
+.cs-sub{font-size:14.5px;line-height:1.55;color:var(--muted);font-weight:600;margin:8px 0 0;max-width:280px}
+.cs-pill{margin-top:18px;display:inline-flex;align-items:center;gap:7px;background:var(--teal-bg);border:1px solid var(--teal-soft);color:var(--teal-dark);font-size:12.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:7px 14px}
+@media(prefers-color-scheme:dark){.cs-pill{color:#5EEAD4}}
 
 .person{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--ink)}
 .person i{width:22px;height:22px;border-radius:50%;display:inline-grid;place-items:center;color:#fff;font-style:normal;font-size:11px;font-weight:800}
@@ -301,8 +330,14 @@ footer{margin-top:20px;text-align:center;color:var(--muted);font-size:12px;font-
 .d-sub{display:block;font-size:12.5px;font-weight:600;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .d-chev{color:var(--muted);font-size:13px;flex:0 0 auto}
 
-/* PROFILE VIEW */
-#profileView{position:fixed;inset:0;background:var(--bg);z-index:60;overflow-y:auto;overscroll-behavior:contain;animation:riseIn .3s cubic-bezier(.22,1,.36,1) both}
+/* PROFILE VIEW — its own full-screen view: when open, the dashboard is
+   removed from layout entirely (not just covered), so nothing from the
+   dashboard (ratings, actions, coming duties, email, footer) can show
+   under or after the profile. The page scrolls naturally through
+   header → This month → Deposits → Upcoming bills. */
+#profileView{background:var(--bg);min-height:100dvh;animation:riseIn .3s cubic-bezier(.22,1,.36,1) both}
+body.profile-open #appView,body.profile-open #firstView{display:none!important}
+.bill-row.wifi-row{border-top:1px dashed var(--line);flex-wrap:nowrap}
 .pv-inner{max-width:620px;margin:0 auto;padding:0 14px 44px}
 .pv-head{position:sticky;top:0;background:var(--bg);display:flex;align-items:center;gap:10px;padding:14px 0 10px;z-index:2}
 .pv-back{margin-top:0}
@@ -372,7 +407,6 @@ footer{margin-top:20px;text-align:center;color:var(--muted);font-size:12px;font-
     <section class="card" id="bathCard" aria-label="Your turns">
       <div class="card-head">
         <span class="card-title">Your turns</span>
-        <span class="score-pill" id="scorePill" hidden></span>
       </div>
       <div class="tile" id="bathTile" role="button" tabindex="0" aria-expanded="false" aria-label="Bathroom turn — tap for details">
         <div class="tile-row">
@@ -436,14 +470,17 @@ footer{margin-top:20px;text-align:center;color:var(--muted);font-size:12px;font-
       </div>
     </section>
 
-    <!-- RATINGS — small and plain: rate the last cleaning and this week's menu -->
+    <!-- RATINGS — simple, elegant, premium -->
     <section class="card" id="ratingsCard" aria-label="Ratings" hidden>
-      <div class="card-head" style="margin-bottom:4px">
+      <div class="card-head" style="margin-bottom:2px">
         <span class="card-title">Ratings</span>
       </div>
+      <p class="ratings-intro">Rate the last bathroom cleaning and this week's menu. 1 is poor, 5 is excellent.</p>
       <div id="rateBlocks"></div>
-      <button class="scores-toggle" type="button" id="scoresToggle" aria-expanded="false" hidden><span id="scoresToggleLabel">All scores</span><span class="st-chev" aria-hidden="true">▾</span></button>
-      <div id="allScores" hidden></div>
+      <div class="scores-area" id="scoresArea" hidden>
+        <button class="scores-toggle" type="button" id="scoresToggle" aria-expanded="false"><span id="scoresToggleLabel">What is reliability score?</span><span class="st-chev" aria-hidden="true">▾</span></button>
+        <div id="allScores" hidden></div>
+      </div>
     </section>
 
     <div class="sync-note" id="syncBanner" hidden><span>Couldn't load live status — showing rota by date.</span><button type="button" id="retryBtn">Retry</button></div>
@@ -480,12 +517,11 @@ footer{margin-top:20px;text-align:center;color:var(--muted);font-size:12px;font-
     <span class="drawer-avatar" id="drawerAvatar">?</span>
     <div class="drawer-who">
       <div class="drawer-name" id="drawerName">—</div>
-      <span class="score-pill" id="drawerScore" hidden></span>
     </div>
     <button class="icon-btn drawer-close" id="drawerClose" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
   </div>
   <nav class="drawer-items">
-    <button class="drawer-item" id="miProfile" type="button"><span class="d-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span class="d-label">My profile<span class="d-sub">Rent, deposits &amp; bills</span></span><span class="d-chev" aria-hidden="true">›</span></button>
+    <button class="drawer-item" id="miProfile" type="button"><span class="d-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span class="d-label">My profile<span class="d-sub">Coming soon</span></span><span class="coming-pill">Coming soon</span></button>
     <button class="drawer-item" id="miEmail" type="button"><span class="d-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="m22 6-10 7L2 6"/></svg></span><span class="d-label">Reminder email<span class="d-sub" id="miEmailSub">Not set</span></span><span class="d-chev" aria-hidden="true">›</span></button>
     <button class="drawer-item" id="miSwitch" type="button"><span class="d-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m17 1 4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="m7 23-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></span><span class="d-label">Switch person<span class="d-sub">View as someone else</span></span><span class="d-chev" aria-hidden="true">›</span></button>
   </nav>
@@ -637,8 +673,6 @@ function setDrawer(open){
   if(open){
     document.getElementById("drawerName").textContent=selected||"Hi";
     var av=document.getElementById("drawerAvatar");av.textContent=selected?selected.charAt(0):"?";av.style.background=selected?("var(--"+selected.toLowerCase()+"-dot)"):"var(--teal)";
-    var ds=document.getElementById("drawerScore");
-    if(selected&&scoresData&&scoresData[selected]){ds.hidden=false;ds.textContent="Score "+scoresData[selected].score+" · Streak "+scoresData[selected].streak}else{ds.hidden=true;ds.textContent=""}
     document.getElementById("miEmailSub").textContent=(selected&&sheetEmails[selected])?sheetEmails[selected]:"Not set";
   }
 }
@@ -651,8 +685,8 @@ document.getElementById("miSwitch").addEventListener("click",function(){setDrawe
 document.addEventListener("keydown",function(e){if(e.key==="Escape"){if(drawerOpen)setDrawer(false);else if(profileOpen)closeProfile()}});
 
 /* Profile view */
-function openProfile(){if(!selected)return;profileOpen=true;var pv=document.getElementById("profileView");pv.hidden=false;pv.scrollTop=0;renderProfile()}
-function closeProfile(){profileOpen=false;document.getElementById("profileView").hidden=true}
+function openProfile(){if(!selected)return;profileOpen=true;document.body.classList.add("profile-open");var pv=document.getElementById("profileView");pv.hidden=false;renderProfile();window.scrollTo(0,0)}
+function closeProfile(){profileOpen=false;document.body.classList.remove("profile-open");document.getElementById("profileView").hidden=true;window.scrollTo(0,0)}
 document.getElementById("pvBack").addEventListener("click",closeProfile);
 function billRowHTML(it,mk){
   var share=shareOf(it), due=dueDateIn(it,now.date), paid=billPaid(selected,it.item,mk);
@@ -673,68 +707,17 @@ function billRowHTML(it,mk){
 function renderProfile(){
   var body=document.getElementById("profileBody");
   if(!profileOpen||!selected||!body)return;
-  var items=moneyItems||MONEY_SEED;
-  var monthly=items.filter(function(it){return !isDepositItem(it)&&it.split.indexOf(selected)!==-1});
-  var mk=monthKeyOf(now.date);profileMonthKey=mk;
-  var monthName=new Intl.DateTimeFormat("en-IN",{timeZone:"UTC",month:"long",year:"numeric"}).format(now.date);
-  var total=0;monthly.forEach(function(it){total+=shareOf(it)});
+  /* Profile is paused — Coming soon placeholder only. Money/Payments code
+     stays dormant below and is never rendered until full info is given. */
   var html="";
-  /* 1. Header */
-  var sc=scoresData&&scoresData[selected]?scoresData[selected]:null;
-  var bAgg=ratingAgg(selected,"bathroom",null), mAgg=ratingAgg(selected,"menu",null);
-  html+='<section class="card p-head-card"><span class="p-avatar" style="background:var(--'+selected.toLowerCase()+'-dot)">'+esc(selected.charAt(0))+'</span><div style="min-width:0"><div class="p-name">'+esc(selected)+'</div><div class="p-line">'+(sc?("Score "+sc.score+" · Streak "+sc.streak):"Score —")+'</div><div class="p-line">Bathroom '+(bAgg?bAgg.avg.toFixed(1)+"/5":"—")+' · Menu '+(mAgg?mAgg.avg.toFixed(1)+"/5":"—")+'</div></div></section>';
-  /* 2. This month */
-  html+='<section class="card p-card"><div class="card-head" style="margin-bottom:8px"><span class="card-title">This month</span><span class="menu-status">'+esc(monthName)+'</span></div>';
-  html+='<div class="p-total">'+inr(total)+'</div><div class="p-total-label">Your share this month</div>';
-  html+='<div class="bill-list">';
-  monthly.forEach(function(it){html+=billRowHTML(it,mk)});
+  html+='<section class="card"><div class="cs-wrap">';
+  html+='<span class="cs-avatar" style="background:var(--'+selected.toLowerCase()+'-dot)">'+esc(selected.charAt(0))+'</span>';
+  html+='<h2 class="cs-name">'+esc(selected)+'</h2>';
+  html+='<p class="cs-title">My profile — Coming soon</p>';
+  html+='<p class="cs-sub">Rent, deposits and bills will show here soon.</p>';
+  html+='<span class="cs-pill">Coming soon</span>';
   html+='</div></section>';
-  /* 3. Deposits */
-  var deps=items.filter(isDepositItem);
-  html+='<section class="card p-card"><div class="card-head" style="margin-bottom:4px"><span class="card-title">Deposits</span></div>';
-  if(!deps.length)html+='<p class="p-empty">No deposit added yet.</p>';
-  deps.forEach(function(it){
-    if(it.amount>0){
-      html+='<div class="dep-row"><span>Total deposit</span><b>'+inr(it.amount)+'</b></div>';
-      if(it.split.indexOf(selected)!==-1)html+='<div class="dep-row"><span>Your share</span><b>'+inr(shareOf(it))+'</b></div>';
-      else html+='<p class="p-empty">You are not part of this deposit.</p>';
-      html+='<div class="bill-meta">Split between '+esc(it.split.join(", "))+'</div>';
-    } else {
-      html+='<p class="p-empty">Deposit amount not added yet.</p>';
-    }
-  });
-  html+='</section>';
-  /* 4. Upcoming bills — next 30 days, viewer's items only, sorted by due date */
-  var ups=[];
-  monthly.forEach(function(it){
-    if(it.amount<=0)return;
-    var due=dueDateIn(it,now.date), mk2=monthKeyOf(due), paid=billPaid(selected,it.item,mk2), dl=daysUntil(due);
-    if(dl<0&&paid){due=dueDateIn(it,addDays(now.date,32));mk2=monthKeyOf(due);paid=billPaid(selected,it.item,mk2);dl=daysUntil(due)}
-    if(dl>30)return;
-    ups.push({it:it,due:due,dl:dl,paid:paid,share:shareOf(it)});
-  });
-  ups.sort(function(a,b){return a.due.getTime()-b.due.getTime()});
-  html+='<section class="card p-card"><div class="card-head" style="margin-bottom:4px"><span class="card-title">Upcoming bills</span><span class="menu-status">Next 30 days</span></div>';
-  if(!ups.length)html+='<p class="p-empty">Nothing due in the next 30 days.</p>';
-  else{
-    html+='<div class="bill-list">';
-    ups.forEach(function(u){
-      var chipCls=u.dl<0?"over":(u.dl<=2?"soon":"");
-      var ad=Math.abs(u.dl);
-      var chipTxt=u.dl<0?("Overdue by "+ad+(ad===1?" day":" days")):(u.dl===0?"Due today":(u.dl===1?"Due tomorrow":"In "+u.dl+" days"));
-      html+='<div class="bill-row"><div class="bill-main"><div class="bill-name">'+esc(u.it.item)+'</div><div class="bill-meta">Due '+fmtDay(u.due)+' '+monthShort(u.due)+'</div></div><div class="bill-side"><span class="bill-share">'+inr(u.share)+'</span>'+(u.paid?'<span class="status-pill done">Paid</span>':'<span class="due-chip '+chipCls+'">'+chipTxt+'</span>')+'</div></div>';
-    });
-    html+='</div>';
-  }
-  html+='</section>';
   body.innerHTML=html;
-  body.querySelectorAll("[data-bill-row]").forEach(function(r){r.addEventListener("click",function(e){if(e.target&&e.target.closest&&e.target.closest("button"))return;billConfirmKey=r.dataset.billRow+"|"+profileMonthKey;renderProfile()})});
-  body.querySelectorAll("[data-bill-yes]").forEach(function(b){b.addEventListener("click",function(){
-    var item=b.dataset.billYes, key=selected+"|"+item+"|"+profileMonthKey;
-    paidOptimistic[key]=true;billConfirmKey=null;renderProfile();
-    sendToSheet(selected,"BillPaid",item,profileMonthKey).then(function(){toast("Marked paid ✓ — updates within the hour")}).catch(function(){delete paidOptimistic[key];renderProfile();toast("Couldn't send — check connection")});
-  })});
-  body.querySelectorAll("[data-bill-no]").forEach(function(b){b.addEventListener("click",function(){billConfirmKey=null;renderProfile()})});
 }
 
 var selected=null;try{selected=localStorage.getItem("flatRotaName")||null}catch(e){}
@@ -944,10 +927,6 @@ function statusPill(status){
 function setTileAvatar(el,name){if(!el)return;el.textContent=name?name.charAt(0):"";el.style.background=name?("var(--"+name.toLowerCase()+"-dot)"):"transparent";el.style.display=name?"grid":"none"}
 function renderBathCard(){
   var cur=mergedWeek(currentWeekData());
-  /* Small plain pill in the card header — the viewer's own score, text only */
-  var pill=document.getElementById("scorePill");
-  if(selected&&scoresData&&scoresData[selected]){pill.hidden=false;pill.textContent="Score "+scoresData[selected].score+" · Streak "+scoresData[selected].streak}
-  else{pill.hidden=true;pill.textContent=""}
   /* Bathroom tile — this weekend's duty (after any pass) drives the pill and
      avatar on the right; the main line is the viewer's own next turn. */
   var myBath=effectiveStatus("bath");
@@ -1033,35 +1012,52 @@ function bathDutyToRate(){
   if(idx===-1)return null;
   return{person:BATH_CYCLE[mod(idx-1,3)],monday:addDays(cur.monday,-7)};
 }
+var RATE_LABELS={1:"Poor",2:"Okay",3:"Good",4:"Very good",5:"Excellent"};
+var ICON_BATH='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6 6.5 3.5a1.5 1.5 0 0 0-1-.5C4.7 3 4 3.7 4 4.5V17a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><path d="M2 12h20"/><path d="M10 5 8 7"/><path d="M7 19v2"/><path d="M17 19v2"/></svg>';
+var ICON_MENU='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>';
 function rateRow(cfg){
   var row=document.createElement("div");row.className="rate-row";
-  var title=document.createElement("p");title.className="rate-title";title.textContent=cfg.title;row.appendChild(title);
+  /* Head: icon + full-sentence question + avatar */
+  var head=document.createElement("div");head.className="rate-head";
+  var ic=document.createElement("span");ic.className="rate-ic";ic.setAttribute("aria-hidden","true");ic.innerHTML=cfg.icon;head.appendChild(ic);
+  var qw=document.createElement("div");qw.className="rate-q-wrap";
+  var q=document.createElement("p");q.className="rate-question";q.textContent=cfg.question;qw.appendChild(q);head.appendChild(qw);
+  var av=document.createElement("i");av.className="rate-avatar";av.textContent=cfg.person.charAt(0);av.style.background="var(--"+cfg.person.toLowerCase()+"-dot)";head.appendChild(av);
+  row.appendChild(head);
   var key=cfg.kind+cfg.monday.getTime();
+  var agg=ratingAgg(cfg.person,cfg.type,cfg.monday.getTime());
   if(selected===cfg.person){
-    var agg=ratingAgg(cfg.person,cfg.type,cfg.monday.getTime());
+    var box=document.createElement("div");box.className="rate-self-box";
     var self=document.createElement("p");self.className="rate-self";
-    self.textContent=agg?(cfg.selfLabel+" "+agg.avg.toFixed(1)+"/5 average ("+agg.count+(agg.count===1?" rating":" ratings")+")"):(cfg.selfLabel+" not rated yet");
-    row.appendChild(self);
+    if(agg){self.innerHTML="Your average: <strong>"+agg.avg.toFixed(1)+" out of 5</strong> — flatmates rate you here"}
+    else{self.innerHTML="Your average: <strong>No ratings yet</strong> — flatmates rate you here"}
+    box.appendChild(self);row.appendChild(box);
   } else {
     var mine=getMyRate(cfg.kind,cfg.monday);
     var btns=document.createElement("div");btns.className="num-btns";btns.setAttribute("role","group");btns.setAttribute("aria-label","Rate "+cfg.person+" out of 5");
+    var selLabel=document.createElement("p");selLabel.className="rate-selected-label";selLabel.setAttribute("aria-live","polite");
+    if(mine)selLabel.textContent=RATE_LABELS[mine];
     for(var n=1;n<=5;n++){
       (function(num){
-        var b=document.createElement("button");b.type="button";b.className="num-btn"+(mine===num?" on":"");b.textContent=num;b.setAttribute("aria-label","Rate "+num+" of 5");
+        var b=document.createElement("button");b.type="button";b.className="num-btn"+(mine===num?" on":"");b.textContent=num;b.setAttribute("aria-label",num+" — "+RATE_LABELS[num]);b.setAttribute("aria-pressed",mine===num?"true":"false");
         b.addEventListener("click",function(){
           if(rateSending[key])return;
           rateSending[key]=true;
-          btns.querySelectorAll(".num-btn").forEach(function(x){x.classList.toggle("on",+x.textContent===num)});
-          sendToSheet(selected,"Rate",cfg.task,JSON.stringify({person:cfg.person,stars:num,monday:isoDay(cfg.monday)})).then(function(){rateSending[key]=false;setMyRate(cfg.kind,cfg.monday,num);render();toast("Rating saved")}).catch(function(){rateSending[key]=false;render();toast("Couldn't send — check connection")});
+          btns.querySelectorAll(".num-btn").forEach(function(x){var on=+x.textContent===num;x.classList.toggle("on",on);x.setAttribute("aria-pressed",on?"true":"false")});
+          selLabel.textContent=RATE_LABELS[num];
+          sendToSheet(selected,"Rate",cfg.task,JSON.stringify({person:cfg.person,stars:num,monday:isoDay(cfg.monday)})).then(function(){rateSending[key]=false;setMyRate(cfg.kind,cfg.monday,num);render();toast("Rating saved ✓")}).catch(function(){rateSending[key]=false;render();toast("Couldn't send — check connection")});
         });
         btns.appendChild(b);
       })(n);
     }
     row.appendChild(btns);
-    if(mine){var note=document.createElement("p");note.className="rate-note";note.textContent="You rated "+mine+"/5 — tap a number to change it";row.appendChild(note)}
+    row.appendChild(selLabel);
+    if(mine){var note=document.createElement("p");note.className="rate-note";note.textContent="Tap a number to change your rating";row.appendChild(note)}
+    var avg=document.createElement("p");avg.className="avg-line";
+    if(agg){avg.innerHTML="Average rating: <strong>"+agg.avg.toFixed(1)+" out of 5</strong>"}
+    else{avg.textContent="No ratings yet"}
+    row.appendChild(avg);
   }
-  var last=lastTurnAgg(cfg.person,cfg.type,cfg.monday.getTime());
-  if(last){var ref=document.createElement("p");ref.className="ref-line";ref.textContent="Last turn: "+last.avg.toFixed(1)+"/5";row.appendChild(ref)}
   return row;
 }
 function renderRatings(){
@@ -1070,26 +1066,25 @@ function renderRatings(){
   var any=false;
   if(selected&&liveLoaded){
     var bd=bathDutyToRate();
-    if(bd){any=true;holder.appendChild(rateRow({kind:"bath",type:"bathroom",person:bd.person,monday:bd.monday,task:"Bathroom",title:"Bathroom cleaning by "+bd.person,selfLabel:"Your last cleaning:"}))}
+    if(bd){any=true;holder.appendChild(rateRow({kind:"bath",type:"bathroom",person:bd.person,monday:bd.monday,task:"Bathroom",icon:ICON_BATH,question:"How was "+bd.person+"'s bathroom cleaning?"}))}
     var cur=mergedWeek(currentWeekData());
-    if(!menuAllBlank(cur)){any=true;holder.appendChild(rateRow({kind:"menu",type:"menu",person:cur.groc,monday:cur.monday,task:"Menu",title:"This week's menu by "+cur.groc,selfLabel:"Your menu this week:"}))}
+    if(!menuAllBlank(cur)){any=true;holder.appendChild(rateRow({kind:"menu",type:"menu",person:cur.groc,monday:cur.monday,task:"Menu",icon:ICON_MENU,question:"How was "+cur.groc+"'s menu this week?"}))}
   }
-  var tog=document.getElementById("scoresToggle"),box=document.getElementById("allScores");
+  var area=document.getElementById("scoresArea"),tog=document.getElementById("scoresToggle"),box=document.getElementById("allScores");
   var hasScores=!!(scoresData&&PEOPLE.some(function(p){return !!scoresData[p]}));
-  tog.hidden=!(any||hasScores);
-  document.getElementById("scoresToggleLabel").textContent=scoresOpen?"Hide scores":"All scores";
-  tog.setAttribute("aria-expanded",scoresOpen?"true":"false");
-  box.hidden=!scoresOpen;
-  if(scoresOpen){
-    box.innerHTML=PEOPLE.map(function(p){
-      var rest=[];
-      if(scoresData&&scoresData[p])rest.push("Score "+scoresData[p].score);
-      var b=ratingAgg(p,"bathroom",null),m=ratingAgg(p,"menu",null);
-      rest.push("Bathroom "+(b?b.avg.toFixed(1)+"/5":"—"));
-      rest.push("Menu "+(m?m.avg.toFixed(1)+"/5":"—"));
-      return '<div class="score-line"><b>'+esc(p)+"</b> — "+esc(rest.join(" · "))+"</div>";
-    }).join("");
-  } else box.innerHTML="";
+  if(area)area.hidden=!hasScores;
+  if(tog)tog.setAttribute("aria-expanded",scoresOpen?"true":"false");
+  if(box){
+    box.hidden=!scoresOpen;
+    if(scoresOpen&&hasScores){
+      var html='<p class="score-explain">Score shows who does their turn on time. 100 is best. It goes up when you finish on time, down if you pass or miss.</p>';
+      html+=PEOPLE.map(function(p){
+        var sc=scoresData&&scoresData[p]?scoresData[p].score:"—";
+        return '<div class="score-line"><i class="s-avatar" style="background:var(--'+p.toLowerCase()+'-dot)">'+esc(p.charAt(0))+'</i><b>'+esc(p)+'</b><span class="s-val">'+esc(String(sc))+'</span></div>';
+      }).join("");
+      box.innerHTML=html;
+    } else box.innerHTML="";
+  }
   card.hidden=!(any||hasScores);
 }
 
