@@ -439,6 +439,7 @@ body.profile-open #appView,body.profile-open #firstView{display:none!important}
         </div>
         <div class="tile-detail-wrap"><p class="tile-detail" id="grocDetail"></p></div>
       </div>
+      <div id="bathForgotHolder"></div>
       <div class="note-bar" id="personalNote" hidden></div>
     </section>
 
@@ -578,17 +579,18 @@ var notesRows=[];
 function gvizLoad(sheetName){return new Promise(function(resolve){var done=false;function finish(v){if(!done){done=true;resolve(v)}}window.google=window.google||{};window.google.visualization=window.google.visualization||{};window.google.visualization.Query=window.google.visualization.Query||{};window.google.visualization.Query.setResponse=function(r){finish(r)};var s=document.createElement("script");s.src="https://docs.google.com/spreadsheets/d/"+SHEET_ID+"/gviz/tq?tqx=out:json&sheet="+encodeURIComponent(sheetName);s.onerror=function(){finish(null)};document.head.appendChild(s);setTimeout(function(){finish(null)},9000)})}
 function cellVal(row,i){if(!row||!row.c||!row.c[i])return"";var c=row.c[i];return c.v==null?"":String(c.v)}
 function parseGvizDate(v){var m=/Date\((\d+),(\d+),(\d+)/.exec(String(v||""));if(m)return new Date(Date.UTC(+m[1],+m[2],+m[3]));var d=new Date(v);return isNaN(d.getTime())?null:new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()))}
-function normStatus(s){s=String(s||"").trim().toLowerCase();if(s==="done")return"Done";if(s==="passed")return"Passed";return"Pending"}
+function normStatus(s){s=String(s||"").trim().toLowerCase();if(s==="done")return"Done";if(s==="passed")return"Passed";if(s==="missed")return"Missed";return"Pending"}
 function loadLive(){liveError=false;return gvizLoad("Tracker").then(function(resp){if(resp&&resp.table&&resp.table.rows){resp.table.rows.forEach(function(row,idx){var mon=parseGvizDate(cellVal(row,12));if(!mon&&idx<12)mon=addDays(ANCHOR_GROC_MON,idx*7);if(!mon)return;var menu=[];for(var d=0;d<6;d++){menu.push(cellVal(row,3+d).trim())}liveByMonday[mon.getTime()]={groc:cellVal(row,1).trim(),grocStatus:normStatus(cellVal(row,2)),menu:menu.some(function(x){return x})?menu:null,bath:cellVal(row,10).trim(),bathStatus:normStatus(cellVal(row,11))}})}else{liveError=true}return gvizLoad("🏠 Flat Rota")}).then(function(resp){if(resp&&resp.table&&resp.table.rows){resp.table.rows.forEach(function(row){var n=cellVal(row,0).trim(),e=cellVal(row,2).trim();if(PEOPLE.indexOf(n)!==-1&&e.indexOf("@")!==-1)sheetEmails[n]=e})}liveLoaded=true}).catch(function(){liveError=true;liveLoaded=true})}
 function mergedWeek(wk){var live=liveByMonday[wk.monday.getTime()];if(!live)return wk;return{monday:wk.monday,groc:live.groc||wk.groc,grocStatus:live.grocStatus,menu:live.menu||wk.menu,bath:live.bath||wk.bath,bathStatus:live.bathStatus}}
 /* Reliability scores — sheet tab "Scores": Person | score | streak. Quiet no-op if it can't load. */
 function loadScores(){return gvizLoad("Scores").then(function(resp){var found=null;if(resp&&resp.table&&resp.table.rows){resp.table.rows.forEach(function(row){var n=cellVal(row,0).trim();if(PEOPLE.indexOf(n)===-1)return;var sc=parseFloat(cellVal(row,1));if(isNaN(sc))return;var st=parseInt(cellVal(row,2),10);if(!found)found={};found[n]={score:Math.round(sc),streak:isNaN(st)?0:st}})}if(found)scoresData=found}).catch(function(){})}
 /* Ratings — sheet tab "Ratings": Date | Type (Bathroom/Menu) | Person rated | Rated by | Stars | Week Monday.
    Only averages are ever shown — never who rated whom. */
-function loadRatings(){return gvizLoad("Ratings").then(function(resp){ratingsRows=[];if(resp&&resp.table&&resp.table.rows){resp.table.rows.forEach(function(row){var type=cellVal(row,1).trim().toLowerCase();var person=cellVal(row,2).trim();var stars=parseFloat(cellVal(row,4));var mon=parseGvizDate(cellVal(row,5));if(PEOPLE.indexOf(person)===-1||isNaN(stars))return;if(type!=="bathroom"&&type!=="menu")return;ratingsRows.push({type:type,person:person,stars:stars,monday:mon?mon.getTime():null})})}ratingsLoaded=true}).catch(function(){ratingsLoaded=true})}
+function loadRatings(){return gvizLoad("Ratings").then(function(resp){ratingsRows=[];if(resp&&resp.table&&resp.table.rows){resp.table.rows.forEach(function(row){var type=cellVal(row,1).trim().toLowerCase();var person=cellVal(row,2).trim();var stars=parseFloat(cellVal(row,4));var mon=parseGvizDate(cellVal(row,5));if(PEOPLE.indexOf(person)===-1||isNaN(stars))return;if(type!=="bathroom"&&type!=="menu")return;ratingsRows.push({type:type,person:person,rater:cellVal(row,3).trim(),stars:stars,monday:mon?mon.getTime():null})})}ratingsLoaded=true}).catch(function(){ratingsLoaded=true})}
 function ratingAgg(person,type,mondayTime){var sum=0,c=0;for(var i=0;i<ratingsRows.length;i++){var r=ratingsRows[i];if(r.person!==person)continue;if(type&&r.type!==type)continue;if(mondayTime!=null&&r.monday!==mondayTime)continue;sum+=r.stars;c++}return c?{avg:sum/c,count:c}:null}
 function isoDay(d){return d.toISOString().slice(0,10)}
 function getMyRate(kind,monday){var k="rate-"+kind+"-"+isoDay(monday),v=null;try{v=localStorage.getItem(k)}catch(e){v=memRates[k]||null}if(!v)return null;try{var o=JSON.parse(v);if(o&&o.by===selected)return o.stars}catch(e){}return null}
+function hasRated(kind,person,type,monday){if(getMyRate(kind,monday))return true;for(var i=0;i<ratingsRows.length;i++){var r=ratingsRows[i];if(r.rater===selected&&r.person===person&&r.type===type&&r.monday===monday.getTime())return true}return false}
 function setMyRate(kind,monday,stars){var k="rate-"+kind+"-"+isoDay(monday),v=JSON.stringify({by:selected,stars:stars});memRates[k]=v;try{localStorage.setItem(k,v)}catch(e){}}
 /* Personal notes — sheet tab "Notes": Person | Message | Date (A1:C50).
    Only the latest note for the viewer is shown, as one small line in the turns card. */
@@ -726,6 +728,7 @@ var showFirst=!selected;
 var selectedDay=todayIdx<6?todayIdx:0;
 var weeksOpen=false, menuOpen=false, nextMenuOpen=false, nextForceOpen=false, fullMenuOpen=false, emailEditing=false, emailDirty=false, scoresOpen=false;
 var bannerConfirm=false, bannerSending=false, remindSending=false, bannerPassedInfo=null;
+var forgotConfirm=false, forgotSending=false, forgotSentKey=null;
 var lastDishDay=-1;
 var taskState={groc:{confirm:false,sending:false,sent:null,undone:false},bath:{confirm:false,sending:false,sent:null,undone:false},grocNext:{confirm:false,sending:false,sent:null,undone:false}};
 
@@ -922,6 +925,7 @@ function weekendLabel(wk){var sun=addDays(wk.monday,6);return fmtDay(sun)+" "+mo
 function statusPill(status){
   if(status==="Done")return '<span class="status-pill done">Done</span>';
   if(status==="Passed")return '<span class="status-pill passed">Passed</span>';
+  if(status==="Missed")return '<span class="status-pill passed">Missed</span>';
   return '<span class="status-pill pending">Pending</span>';
 }
 function setTileAvatar(el,name){if(!el)return;el.textContent=name?name.charAt(0):"";el.style.background=name?("var(--"+name.toLowerCase()+"-dot)"):"transparent";el.style.display=name?"grid":"none"}
@@ -968,6 +972,7 @@ function renderBathCard(){
     bSub.textContent="This weekend: "+bathPerson;
     bDet.textContent="This weekend it's "+bathPerson+"'s turn to clean the bathroom ("+sunLbl+").";
   }
+  bDet.textContent+=" If this duty is missed, "+bathPerson+" will do it again next Sunday.";
   /* Groceries tile — plain words, small status pill */
   var gStatus=effectiveStatus("groc"), gPerson=cur.groc;
   if(gStatus==="Passed"){gPerson=GROC_CYCLE[mod(GROC_CYCLE.indexOf(cur.groc)+1,4)];gStatus="Pending"}
@@ -993,6 +998,61 @@ function renderBathCard(){
   document.getElementById("grocDetail").textContent=gDetStatus+" Next: "+nw.groc+", order Sun "+fmt(addDays(nw.monday,-1))+".";
 }
 
+
+/* Bathroom forgot rule: if last Sunday's duty is still Pending, anyone can
+   mark "he forgot" — that person repeats the duty next Sunday and later
+   bathroom turns shift by one week (applied by the hourly processor). */
+function missedBathDuty(){
+  if(!selected||!liveLoaded)return null;
+  var prev=mergedWeek(weeks[0]), cur=mergedWeek(currentWeekData());
+  if(!prev||!liveByMonday[prev.monday.getTime()])return null;
+  if(BATH_CYCLE.indexOf(prev.bath)===-1)return null;
+  if((prev.bathStatus||"Pending")!=="Pending")return null;
+  return{person:prev.bath,monday:prev.monday,sun:addDays(prev.monday,6),nextSun:addDays(cur.monday,6)};
+}
+function renderForgotBanner(){
+  var holder=document.getElementById("bathForgotHolder");
+  if(!holder)return;
+  holder.innerHTML="";
+  var md=missedBathDuty();
+  if(!md){forgotConfirm=false;return}
+  var key=md.person+"|"+isoDay(md.monday);
+  var sunLbl=fmtDay(md.sun)+" "+monthShort(md.sun);
+  var nextLbl=fmtDay(md.nextSun)+" "+monthShort(md.nextSun);
+  var box=document.createElement("div");box.className="miss-banner";
+  var p=document.createElement("p");
+  if(forgotSentKey===key){
+    p.textContent="\u2713 Marked forgot \u2014 "+md.person+"'s bathroom duty is again on "+nextLbl+". Sheet updates within the hour.";
+    box.appendChild(p);
+    var btns0=document.createElement("div");btns0.className="miss-btns";
+    var undo=document.createElement("button");undo.type="button";undo.className="miss-btn ghost";undo.textContent="Undo";
+    undo.addEventListener("click",function(){undo.disabled=true;sendToSheet(selected,"Undo","BathroomForgot",JSON.stringify({person:md.person,monday:isoDay(md.monday)})).then(function(){forgotSentKey=null;render();toast("Undone \u2713")}).catch(function(){undo.disabled=false;toast("Couldn't send \u2014 check connection")})});
+    btns0.appendChild(undo);box.appendChild(btns0);holder.appendChild(box);return;
+  }
+  p.textContent=md.person+"'s bathroom duty was "+sunLbl+" and it is still pending. If "+(selected===md.person?"you":md.person)+" forgot, mark it here \u2014 the duty repeats on "+nextLbl+".";
+  box.appendChild(p);
+  var btns=document.createElement("div");btns.className="miss-btns";
+  if(forgotSending){
+    var sb=document.createElement("button");sb.type="button";sb.className="miss-btn";sb.disabled=true;sb.textContent="Sending\u2026";btns.appendChild(sb);
+  } else if(forgotConfirm){
+    var cp=document.createElement("p");cp.className="miss-confirm-text";
+    cp.textContent="Mark "+md.person+" forgot? Bathroom duty will be "+md.person+" again on "+nextLbl+", and later turns shift by one week.";
+    box.appendChild(cp);
+    var yes=document.createElement("button");yes.type="button";yes.className="miss-btn primary";yes.textContent="Yes, repeat next Sunday";
+    yes.addEventListener("click",function(){forgotSending=true;render();sendToSheet(selected,"Forgot","Bathroom",JSON.stringify({person:md.person,monday:isoDay(md.monday)})).then(function(){forgotSending=false;forgotConfirm=false;forgotSentKey=key;render();toast(md.person+" repeats bathroom duty on "+nextLbl)}).catch(function(){forgotSending=false;render();toast("Couldn't send \u2014 check connection")})});
+    var no=document.createElement("button");no.type="button";no.className="miss-btn ghost";no.textContent="Cancel";
+    no.addEventListener("click",function(){forgotConfirm=false;render()});
+    btns.appendChild(yes);btns.appendChild(no);
+  } else {
+    var fb=document.createElement("button");fb.type="button";fb.className="miss-btn primary";
+    fb.textContent=(selected===md.person?"I forgot":"He forgot")+" \u2014 repeat next Sunday";
+    fb.addEventListener("click",function(){forgotConfirm=true;render()});
+    btns.appendChild(fb);
+  }
+  box.appendChild(btns);
+  holder.appendChild(box);
+}
+
 /* Ratings — one small plain card. Bathroom: most recent Done duty, with a
    cycle fallback so last Sunday's cleaning is rateable even when that week
    has no Tracker row. Menu: this week's menu. Averages only, never who
@@ -1008,6 +1068,7 @@ function bathDutyToRate(){
   if((cur.bathStatus||"Pending")==="Done")return{person:cur.bath,monday:cur.monday};
   var prev=mergedWeek(weeks[0]);
   if((prev.bathStatus||"Pending")==="Done")return{person:prev.bath,monday:prev.monday};
+  if((prev.bathStatus||"Pending")==="Missed"){var pi=BATH_CYCLE.indexOf(prev.bath);if(pi!==-1)return{person:BATH_CYCLE[mod(pi-1,3)],monday:addDays(prev.monday,-7)}}
   var idx=BATH_CYCLE.indexOf(cur.bath);
   if(idx===-1)return null;
   return{person:BATH_CYCLE[mod(idx-1,3)],monday:addDays(cur.monday,-7)};
@@ -1066,9 +1127,9 @@ function renderRatings(){
   var any=false;
   if(selected&&liveLoaded){
     var bd=bathDutyToRate();
-    if(bd){any=true;holder.appendChild(rateRow({kind:"bath",type:"bathroom",person:bd.person,monday:bd.monday,task:"Bathroom",icon:ICON_BATH,question:"How was "+bd.person+"'s bathroom cleaning?"}))}
+    if(bd&&(selected===bd.person||!hasRated("bath",bd.person,"bathroom",bd.monday))){any=true;holder.appendChild(rateRow({kind:"bath",type:"bathroom",person:bd.person,monday:bd.monday,task:"Bathroom",icon:ICON_BATH,question:"How was "+bd.person+"'s bathroom cleaning?"}))}
     var cur=mergedWeek(currentWeekData());
-    if(!menuAllBlank(cur)){any=true;holder.appendChild(rateRow({kind:"menu",type:"menu",person:cur.groc,monday:cur.monday,task:"Menu",icon:ICON_MENU,question:"How was "+cur.groc+"'s menu this week?"}))}
+    if(!menuAllBlank(cur)&&(selected===cur.groc||!hasRated("menu",cur.groc,"menu",cur.monday))){any=true;holder.appendChild(rateRow({kind:"menu",type:"menu",person:cur.groc,monday:cur.monday,task:"Menu",icon:ICON_MENU,question:"How was "+cur.groc+"'s menu this week?"}))}
   }
   var area=document.getElementById("scoresArea"),tog=document.getElementById("scoresToggle"),box=document.getElementById("allScores");
   var hasScores=!!(scoresData&&PEOPLE.some(function(p){return !!scoresData[p]}));
@@ -1131,6 +1192,7 @@ function render(){
   renderMenuCard();
   document.getElementById("syncBanner").hidden=!liveError;
   renderBathCard();
+  renderForgotBanner();
   renderPersonalNote();
   renderRatings();
   renderActions();
@@ -1149,7 +1211,7 @@ function render(){
   var nextDuty=-1;for(var di=0;di<duties.length;di++){if(duties[di].status==="Pending"){nextDuty=di;break}}
   var dh="";
   duties.forEach(function(d,di){
-    var done=d.status==="Done"||d.status==="Passed";
+    var done=d.status==="Done"||d.status==="Passed"||d.status==="Missed";
     dh+='<div class="duty-row'+(di===nextDuty?" is-next":"")+(done?" is-done":"")+'"><span class="duty-date">'+d.label+"</span>"+personHTML(d.name)+'<span class="duty-action">'+d.action+"</span>"+(d.status==="Done"?'<span class="duty-check" aria-label="Done">✓</span>':"")+(d.status==="Passed"?'<span class="duty-action">passed</span>':"")+(di===nextDuty?'<span class="week-tag">Next</span>':"")+"</div>";
   });
   document.getElementById("weeksList").innerHTML=dh;
