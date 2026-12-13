@@ -757,7 +757,8 @@ var selectedDay=todayIdx<6?todayIdx:0;
 var weeksOpen=false, menuOpen=false, nextMenuOpen=false, nextForceOpen=false, fullMenuOpen=false, emailEditing=false, emailDirty=false, scoresOpen=false;
 var bannerConfirm=false, bannerSending=false, remindSending=false, bannerPassedInfo=null;
 var forgotConfirm=false, forgotSending=false, forgotSentKey=null;
-var reschedOpen=false, reschedSending=false;
+var reschedOpen=false, reschedSending=false, reschedTarget=null;
+var behalfConfirm=false, behalfSending=false, behalfSentKey=null;
 var lastDishDay=-1;
 var taskState={groc:{confirm:false,sending:false,sent:null,undone:false},bath:{confirm:false,sending:false,sent:null,undone:false},grocNext:{confirm:false,sending:false,sent:null,undone:false}};
 
@@ -1180,6 +1181,15 @@ function renderRatings(){
   card.hidden=!(any||hasScores);
 }
 
+function bathActionTarget(){
+  var prev=mergedWeek(weeks[0]);
+  if(prev&&liveByMonday[prev.monday.getTime()]&&(prev.bathStatus||"Pending")==="Pending"&&BATH_CYCLE.indexOf(prev.bath)!==-1)
+    return{person:prev.bath,monday:prev.monday,date:bathDutyDate(prev)};
+  var cur=mergedWeek(currentWeekData());
+  if(cur&&(cur.bathStatus||"Pending")==="Pending"&&BATH_CYCLE.indexOf(cur.bath)!==-1)
+    return{person:cur.bath,monday:cur.monday,date:bathDutyDate(cur)};
+  return null;
+}
 function renderActions(){
   var wrap=document.getElementById("actionRows");var html="";var any=false;
   ["groc","bath","grocNext"].forEach(function(prefix){
@@ -1200,6 +1210,24 @@ function renderActions(){
     else{any=true;html+='<div class="action-row"><span class="a-label">'+labelHTML+'</span><button class="btn-small done" data-done="'+prefix+'">Done</button><button class="btn-small away" data-pass="'+prefix+'">I\'m away</button>'+(prefix==="bath"?'<button class="btn-small away" data-resched="1">Change date</button>':"")+'</div>';
       if(prefix==="bath"&&reschedOpen){var curW=mergedWeek(currentWeekData());var curD=bathDutyDate(curW);html+='<div class="action-row"><div class="resched-box"><p>Not well, or cleaned early? Pick your date \u2014 bathroom duty moves to that day (up to 3 days before or after Sunday).</p><input type="date" id="reschedDate" value="'+isoDay(curD)+'" min="'+isoDay(addDays(curW.monday,3))+'" max="'+isoDay(addDays(curW.monday,9))+'" aria-label="Bathroom duty date"/><button class="btn-small yes" data-resched-save="1">'+(reschedSending?"Sending\u2026":"Save date")+'</button><button class="btn-small no" data-resched-cancel="1">Cancel</button></div></div>'}}
   });
+  /* Anyone can mark the bathroom duty done on behalf of the duty person,
+     or extend/change their date (e.g. Abhishek is unwell / not checking). */
+  var bt=bathActionTarget();
+  if(selected&&bt&&bt.person!==selected){
+    any=true;
+    var bkey=bt.person+"|"+isoDay(bt.monday);
+    var blbl=fmtDay(bt.date)+" "+monthShort(bt.date);
+    if(behalfSentKey===bkey){
+      html+='<div class="action-row"><span class="a-sent">\u2713 '+esc(bt.person)+'\'s bathroom duty marked done \u2014 sent</span><button class="btn-small undo" data-behalf-undo="1">Undo</button></div>';
+    } else if(behalfConfirm){
+      html+='<div class="action-row"><p class="a-confirm">Mark '+esc(bt.person)+'\'s bathroom duty ('+blbl+') done?</p><button class="btn-small yes" data-behalf-yes="1">'+(behalfSending?"Sending\u2026":"Yes, done")+'</button><button class="btn-small no" data-behalf-cancel="1">Cancel</button></div>';
+    } else {
+      html+='<div class="action-row"><span class="a-label">Bathroom<small>'+esc(bt.person)+'\'s duty \u00b7 '+blbl+'</small></span><button class="btn-small done" data-behalf-done="1">Mark done for '+esc(bt.person)+'</button><button class="btn-small away" data-behalf-resched="1">Extend date</button></div>';
+      if(reschedOpen&&reschedTarget&&reschedTarget.monday.getTime()===bt.monday.getTime()){
+        html+='<div class="action-row"><div class="resched-box"><p>Extend '+esc(bt.person)+'\'s bathroom duty \u2014 pick the new date (up to 3 days before or after Sunday).</p><input type="date" id="reschedDate" value="'+isoDay(bt.date)+'" min="'+isoDay(addDays(bt.monday,3))+'" max="'+isoDay(addDays(bt.monday,9))+'" aria-label="Bathroom duty date"/><button class="btn-small yes" data-resched-save="1">'+(reschedSending?"Sending\u2026":"Save date")+'</button><button class="btn-small no" data-resched-cancel="1">Cancel</button></div></div>';
+      }
+    }
+  }
   wrap.innerHTML=html;
   document.getElementById("calmLine").hidden=any;
   wrap.querySelectorAll("[data-done]").forEach(function(b){b.addEventListener("click",function(){doSend(b.dataset.done,"Done")})});
@@ -1207,9 +1235,14 @@ function renderActions(){
   wrap.querySelectorAll("[data-cancel]").forEach(function(b){b.addEventListener("click",function(){taskState[b.dataset.cancel].confirm=false;render()})});
   wrap.querySelectorAll("[data-yes]").forEach(function(b){b.addEventListener("click",function(){doSend(b.dataset.yes,"Passed")})});
   wrap.querySelectorAll("[data-undo]").forEach(function(b){b.addEventListener("click",function(){doUndo(b.dataset.undo)})});
-  wrap.querySelectorAll("[data-resched]").forEach(function(b){b.addEventListener("click",function(){reschedOpen=!reschedOpen;render()})});
+  wrap.querySelectorAll("[data-resched]").forEach(function(b){b.addEventListener("click",function(){var cw=mergedWeek(currentWeekData());reschedTarget={person:selected,monday:cw.monday};reschedOpen=!reschedOpen;render()})});
+  wrap.querySelectorAll("[data-behalf-done]").forEach(function(b){b.addEventListener("click",function(){behalfConfirm=true;render()})});
+  wrap.querySelectorAll("[data-behalf-cancel]").forEach(function(b){b.addEventListener("click",function(){behalfConfirm=false;render()})});
+  wrap.querySelectorAll("[data-behalf-resched]").forEach(function(b){b.addEventListener("click",function(){var t=bathActionTarget();if(t)reschedTarget={person:t.person,monday:t.monday};reschedOpen=!reschedOpen;render()})});
+  wrap.querySelectorAll("[data-behalf-yes]").forEach(function(b){b.addEventListener("click",function(){var t=bathActionTarget();if(!t)return;behalfSending=true;render();sendToSheet(selected,"Done","Bathroom",JSON.stringify({person:t.person,monday:isoDay(t.monday)})).then(function(){behalfSending=false;behalfConfirm=false;behalfSentKey=t.person+"|"+isoDay(t.monday);render();toast("\u2713 "+t.person+"'s bathroom duty done")}).catch(function(){behalfSending=false;render();toast("Couldn't send \u2014 check connection")})})});
+  wrap.querySelectorAll("[data-behalf-undo]").forEach(function(b){b.addEventListener("click",function(){var t=bathActionTarget();if(!t)return;b.disabled=true;sendToSheet(selected,"Undo","Bathroom",JSON.stringify({person:t.person,monday:isoDay(t.monday)})).then(function(){behalfSentKey=null;render();toast("Undone \u2713")}).catch(function(){b.disabled=false;toast("Couldn't send")})})});
   wrap.querySelectorAll("[data-resched-cancel]").forEach(function(b){b.addEventListener("click",function(){reschedOpen=false;render()})});
-  wrap.querySelectorAll("[data-resched-save]").forEach(function(b){b.addEventListener("click",function(){var inp=document.getElementById("reschedDate");if(!inp||!inp.value){toast("Pick a date first");return}var curW=mergedWeek(currentWeekData());reschedSending=true;render();sendToSheet(selected,"Reschedule","Bathroom",JSON.stringify({person:selected,monday:isoDay(curW.monday),date:inp.value})).then(function(){reschedSending=false;reschedOpen=false;var k=curW.monday.getTime();if(!liveByMonday[k])liveByMonday[k]={};liveByMonday[k].bathDate=parseGvizDate(inp.value);render();toast("Bathroom duty moved to "+inp.value+" \u2713")}).catch(function(){reschedSending=false;render();toast("Couldn't send \u2014 check connection")})})});
+  wrap.querySelectorAll("[data-resched-save]").forEach(function(b){b.addEventListener("click",function(){var inp=document.getElementById("reschedDate");if(!inp||!inp.value){toast("Pick a date first");return}var curW=mergedWeek(currentWeekData());var rt=reschedTarget||{person:selected,monday:curW.monday};reschedSending=true;render();sendToSheet(selected,"Reschedule","Bathroom",JSON.stringify({person:rt.person,monday:isoDay(rt.monday),date:inp.value})).then(function(){reschedSending=false;reschedOpen=false;var k=rt.monday.getTime();if(!liveByMonday[k])liveByMonday[k]={};liveByMonday[k].bathDate=parseGvizDate(inp.value);render();toast("Bathroom duty moved to "+inp.value+" \u2713")}).catch(function(){reschedSending=false;render();toast("Couldn't send \u2014 check connection")})})});
 }
 
 function render(){
