@@ -759,6 +759,7 @@ var bannerConfirm=false, bannerSending=false, remindSending=false, bannerPassedI
 var forgotConfirm=false, forgotSending=false, forgotSentKey=null;
 var reschedOpen=false, reschedSending=false, reschedTarget=null;
 var behalfConfirm=false, behalfSending=false, behalfSentKey=null;
+var bathRemindSentKey=null, bathPassConfirm=false, bathPassSending=false, bathPassSentKey=null;
 var lastDishDay=-1;
 var taskState={groc:{confirm:false,sending:false,sent:null,undone:false},bath:{confirm:false,sending:false,sent:null,undone:false},grocNext:{confirm:false,sending:false,sent:null,undone:false}};
 
@@ -1061,25 +1062,33 @@ function renderForgotBanner(){
     undo.addEventListener("click",function(){undo.disabled=true;sendToSheet(selected,"Undo","BathroomForgot",JSON.stringify({person:md.person,monday:isoDay(md.monday)})).then(function(){forgotSentKey=null;render();toast("Undone \u2713")}).catch(function(){undo.disabled=false;toast("Couldn't send \u2014 check connection")})});
     btns0.appendChild(undo);box.appendChild(btns0);holder.appendChild(box);return;
   }
-  p.textContent=md.person+"'s bathroom duty was "+sunLbl+" and it is still pending. If "+(selected===md.person?"you":md.person)+" forgot, mark it here \u2014 the duty repeats on "+nextLbl+".";
+  if(selected===md.person){
+    p.textContent="Your bathroom duty was "+sunLbl+" and it is still pending. Mark duty done below, or extend the date if you need more time.";
+    box.appendChild(p);holder.appendChild(box);return;
+  }
+  p.textContent=md.person+" has still not cleaned the bathroom \u2014 duty was "+sunLbl+". Remind "+md.person+", or if "+md.person+" is away, pass the duty to the next person.";
   box.appendChild(p);
   var btns=document.createElement("div");btns.className="miss-btns";
-  if(forgotSending){
-    var sb=document.createElement("button");sb.type="button";sb.className="miss-btn";sb.disabled=true;sb.textContent="Sending\u2026";btns.appendChild(sb);
-  } else if(forgotConfirm){
+  if(bathPassSentKey===key){
+    p.textContent="\u2713 Passed \u2014 bathroom duty goes to the next person. Sheet updates within the hour.";
+  } else if(bathPassConfirm){
     var cp=document.createElement("p");cp.className="miss-confirm-text";
-    cp.textContent="Mark "+md.person+" forgot? Bathroom duty will be "+md.person+" again on "+nextLbl+", and later turns shift by one week.";
+    cp.textContent="Pass "+md.person+"'s bathroom duty to the next person? Only do this if "+md.person+" is away.";
     box.appendChild(cp);
-    var yes=document.createElement("button");yes.type="button";yes.className="miss-btn primary";yes.textContent="Yes, repeat next Sunday";
-    yes.addEventListener("click",function(){forgotSending=true;render();sendToSheet(selected,"Forgot","Bathroom",JSON.stringify({person:md.person,monday:isoDay(md.monday)})).then(function(){forgotSending=false;forgotConfirm=false;forgotSentKey=key;render();toast(md.person+" repeats bathroom duty on "+nextLbl)}).catch(function(){forgotSending=false;render();toast("Couldn't send \u2014 check connection")})});
+    var yes=document.createElement("button");yes.type="button";yes.className="miss-btn primary";yes.textContent=bathPassSending?"Sending\u2026":"Yes, pass to next";
+    yes.addEventListener("click",function(){bathPassSending=true;render();sendToSheet(selected,"Passed","Bathroom",JSON.stringify({person:md.person,monday:isoDay(md.monday)})).then(function(){bathPassSending=false;bathPassConfirm=false;bathPassSentKey=key;render();toast("Duty passed to next person \u2713")}).catch(function(){bathPassSending=false;render();toast("Couldn't send \u2014 check connection")})});
     var no=document.createElement("button");no.type="button";no.className="miss-btn ghost";no.textContent="Cancel";
-    no.addEventListener("click",function(){forgotConfirm=false;render()});
+    no.addEventListener("click",function(){bathPassConfirm=false;render()});
     btns.appendChild(yes);btns.appendChild(no);
   } else {
-    var fb=document.createElement("button");fb.type="button";fb.className="miss-btn primary";
-    fb.textContent=(selected===md.person?"I forgot":"He forgot")+" \u2014 repeat next Sunday";
-    fb.addEventListener("click",function(){forgotConfirm=true;render()});
-    btns.appendChild(fb);
+    var rb=document.createElement("button");rb.type="button";rb.className="miss-btn primary";
+    rb.textContent=bathRemindSentKey===key?"Reminder sent \u2713":"Remind "+md.person;
+    rb.disabled=bathRemindSentKey===key;
+    rb.addEventListener("click",function(){rb.disabled=true;rb.textContent="Sending\u2026";sendToSheet(selected,"Remind","Bathroom",JSON.stringify({person:md.person,monday:isoDay(md.monday)})).then(function(){bathRemindSentKey=key;render();toast("Reminder sent to "+md.person)}).catch(function(){render();toast("Couldn't send \u2014 check connection")})});
+    var pb=document.createElement("button");pb.type="button";pb.className="miss-btn ghost";
+    pb.textContent="He is away \u2014 pass to next";
+    pb.addEventListener("click",function(){bathPassConfirm=true;render()});
+    btns.appendChild(rb);btns.appendChild(pb);
   }
   box.appendChild(btns);
   holder.appendChild(box);
@@ -1207,24 +1216,26 @@ function renderActions(){
       /* other tasks already recorded on sheet — nothing pending */
     }
     else if(st.confirm){any=true;var confirmText=isNext?("Away next week? Your groceries turn (order by "+esc(info.orderLabel)+") passes to the next person."):("Away "+when+"? Your "+displayName.toLowerCase()+" turn passes to the next person.");html+='<div class="action-row"><p class="a-confirm">'+confirmText+'</p><button class="btn-small yes" data-yes="'+prefix+'">Yes, pass it</button><button class="btn-small no" data-cancel="'+prefix+'">Cancel</button></div>'}
-    else{any=true;html+='<div class="action-row"><span class="a-label">'+labelHTML+'</span><button class="btn-small done" data-done="'+prefix+'">Done</button><button class="btn-small away" data-pass="'+prefix+'">I\'m away</button>'+(prefix==="bath"?'<button class="btn-small away" data-resched="1">Change date</button>':"")+'</div>';
+    else{any=true;html+='<div class="action-row"><span class="a-label">'+labelHTML+'</span><button class="btn-small done" data-done="'+prefix+'">Done</button><button class="btn-small away" data-pass="'+prefix+'">I\'m away</button>'+(prefix==="bath"?'<button class="btn-small away" data-resched="1">Extend date</button>':"")+'</div>';
       if(prefix==="bath"&&reschedOpen){var curW=mergedWeek(currentWeekData());var curD=bathDutyDate(curW);html+='<div class="action-row"><div class="resched-box"><p>Not well, or cleaned early? Pick your date \u2014 bathroom duty moves to that day (up to 3 days before or after Sunday).</p><input type="date" id="reschedDate" value="'+isoDay(curD)+'" min="'+isoDay(addDays(curW.monday,3))+'" max="'+isoDay(addDays(curW.monday,9))+'" aria-label="Bathroom duty date"/><button class="btn-small yes" data-resched-save="1">'+(reschedSending?"Sending\u2026":"Save date")+'</button><button class="btn-small no" data-resched-cancel="1">Cancel</button></div></div>'}}
   });
-  /* Anyone can mark the bathroom duty done on behalf of the duty person,
-     or extend/change their date (e.g. Abhishek is unwell / not checking). */
+  /* Duty person's own pending duty (incl. last Sunday still pending):
+     only they see Mark duty done / I'm away / Extend date. Extending
+     moves only their date; the next person's Sunday stays the same. */
   var bt=bathActionTarget();
-  if(selected&&bt&&bt.person!==selected){
+  var curMon=mergedWeek(currentWeekData()).monday.getTime();
+  if(selected&&bt&&bt.person===selected&&bt.monday.getTime()!==curMon){
     any=true;
     var bkey=bt.person+"|"+isoDay(bt.monday);
     var blbl=fmtDay(bt.date)+" "+monthShort(bt.date);
     if(behalfSentKey===bkey){
-      html+='<div class="action-row"><span class="a-sent">\u2713 '+esc(bt.person)+'\'s bathroom duty marked done \u2014 sent</span><button class="btn-small undo" data-behalf-undo="1">Undo</button></div>';
+      html+='<div class="action-row"><span class="a-sent">\u2713 Bathroom duty done \u2014 sent</span><button class="btn-small undo" data-ownbath-undo="1">Undo</button></div>';
     } else if(behalfConfirm){
-      html+='<div class="action-row"><p class="a-confirm">Mark '+esc(bt.person)+'\'s bathroom duty ('+blbl+') done?</p><button class="btn-small yes" data-behalf-yes="1">'+(behalfSending?"Sending\u2026":"Yes, done")+'</button><button class="btn-small no" data-behalf-cancel="1">Cancel</button></div>';
+      html+='<div class="action-row"><p class="a-confirm">Away? Your bathroom duty ('+blbl+') passes to the next person.</p><button class="btn-small yes" data-ownbath-pass-yes="1">'+(behalfSending?"Sending\u2026":"Yes, pass it")+'</button><button class="btn-small no" data-ownbath-cancel="1">Cancel</button></div>';
     } else {
-      html+='<div class="action-row"><span class="a-label">Bathroom<small>'+esc(bt.person)+'\'s duty \u00b7 '+blbl+'</small></span><button class="btn-small done" data-behalf-done="1">Mark done for '+esc(bt.person)+'</button><button class="btn-small away" data-behalf-resched="1">Extend date</button></div>';
+      html+='<div class="action-row"><span class="a-label">Bathroom<small>Your duty \u00b7 '+blbl+'</small></span><button class="btn-small done" data-ownbath-done="1">Mark duty done</button><button class="btn-small away" data-ownbath-pass="1">I\'m away</button><button class="btn-small away" data-ownbath-resched="1">Extend date</button></div>';
       if(reschedOpen&&reschedTarget&&reschedTarget.monday.getTime()===bt.monday.getTime()){
-        html+='<div class="action-row"><div class="resched-box"><p>Extend '+esc(bt.person)+'\'s bathroom duty \u2014 pick the new date (up to 3 days before or after Sunday).</p><input type="date" id="reschedDate" value="'+isoDay(bt.date)+'" min="'+isoDay(addDays(bt.monday,3))+'" max="'+isoDay(addDays(bt.monday,9))+'" aria-label="Bathroom duty date"/><button class="btn-small yes" data-resched-save="1">'+(reschedSending?"Sending\u2026":"Save date")+'</button><button class="btn-small no" data-resched-cancel="1">Cancel</button></div></div>';
+        html+='<div class="action-row"><div class="resched-box"><p>Extend your bathroom duty \u2014 pick the new date, like Monday (up to 3 days after Sunday). The next person\'s Sunday stays the same.</p><input type="date" id="reschedDate" value="'+isoDay(bt.date)+'" min="'+isoDay(addDays(bt.monday,3))+'" max="'+isoDay(addDays(bt.monday,9))+'" aria-label="Bathroom duty date"/><button class="btn-small yes" data-resched-save="1">'+(reschedSending?"Sending\u2026":"Save date")+'</button><button class="btn-small no" data-resched-cancel="1">Cancel</button></div></div>';
       }
     }
   }
@@ -1236,11 +1247,12 @@ function renderActions(){
   wrap.querySelectorAll("[data-yes]").forEach(function(b){b.addEventListener("click",function(){doSend(b.dataset.yes,"Passed")})});
   wrap.querySelectorAll("[data-undo]").forEach(function(b){b.addEventListener("click",function(){doUndo(b.dataset.undo)})});
   wrap.querySelectorAll("[data-resched]").forEach(function(b){b.addEventListener("click",function(){var cw=mergedWeek(currentWeekData());reschedTarget={person:selected,monday:cw.monday};reschedOpen=!reschedOpen;render()})});
-  wrap.querySelectorAll("[data-behalf-done]").forEach(function(b){b.addEventListener("click",function(){behalfConfirm=true;render()})});
-  wrap.querySelectorAll("[data-behalf-cancel]").forEach(function(b){b.addEventListener("click",function(){behalfConfirm=false;render()})});
-  wrap.querySelectorAll("[data-behalf-resched]").forEach(function(b){b.addEventListener("click",function(){var t=bathActionTarget();if(t)reschedTarget={person:t.person,monday:t.monday};reschedOpen=!reschedOpen;render()})});
-  wrap.querySelectorAll("[data-behalf-yes]").forEach(function(b){b.addEventListener("click",function(){var t=bathActionTarget();if(!t)return;behalfSending=true;render();sendToSheet(selected,"Done","Bathroom",JSON.stringify({person:t.person,monday:isoDay(t.monday)})).then(function(){behalfSending=false;behalfConfirm=false;behalfSentKey=t.person+"|"+isoDay(t.monday);render();toast("\u2713 "+t.person+"'s bathroom duty done")}).catch(function(){behalfSending=false;render();toast("Couldn't send \u2014 check connection")})})});
-  wrap.querySelectorAll("[data-behalf-undo]").forEach(function(b){b.addEventListener("click",function(){var t=bathActionTarget();if(!t)return;b.disabled=true;sendToSheet(selected,"Undo","Bathroom",JSON.stringify({person:t.person,monday:isoDay(t.monday)})).then(function(){behalfSentKey=null;render();toast("Undone \u2713")}).catch(function(){b.disabled=false;toast("Couldn't send")})})});
+  wrap.querySelectorAll("[data-ownbath-done]").forEach(function(b){b.addEventListener("click",function(){var t=bathActionTarget();if(!t)return;behalfSending=true;render();sendToSheet(selected,"Done","Bathroom",JSON.stringify({person:t.person,monday:isoDay(t.monday)})).then(function(){behalfSending=false;behalfSentKey=t.person+"|"+isoDay(t.monday);render();toast("\u2713 Bathroom duty done")}).catch(function(){behalfSending=false;render();toast("Couldn't send \u2014 check connection")})})});
+  wrap.querySelectorAll("[data-ownbath-pass]").forEach(function(b){b.addEventListener("click",function(){behalfConfirm=true;render()})});
+  wrap.querySelectorAll("[data-ownbath-cancel]").forEach(function(b){b.addEventListener("click",function(){behalfConfirm=false;render()})});
+  wrap.querySelectorAll("[data-ownbath-pass-yes]").forEach(function(b){b.addEventListener("click",function(){var t=bathActionTarget();if(!t)return;behalfSending=true;render();sendToSheet(selected,"Passed","Bathroom",JSON.stringify({person:t.person,monday:isoDay(t.monday)})).then(function(){behalfSending=false;behalfConfirm=false;behalfSentKey=t.person+"|"+isoDay(t.monday);render();toast("Passed to next person \u2713")}).catch(function(){behalfSending=false;render();toast("Couldn't send \u2014 check connection")})})});
+  wrap.querySelectorAll("[data-ownbath-resched]").forEach(function(b){b.addEventListener("click",function(){var t=bathActionTarget();if(t)reschedTarget={person:t.person,monday:t.monday};reschedOpen=!reschedOpen;render()})});
+  wrap.querySelectorAll("[data-ownbath-undo]").forEach(function(b){b.addEventListener("click",function(){var t=bathActionTarget();if(!t)return;b.disabled=true;sendToSheet(selected,"Undo","Bathroom",JSON.stringify({person:t.person,monday:isoDay(t.monday)})).then(function(){behalfSentKey=null;render();toast("Undone \u2713")}).catch(function(){b.disabled=false;toast("Couldn't send")})})});
   wrap.querySelectorAll("[data-resched-cancel]").forEach(function(b){b.addEventListener("click",function(){reschedOpen=false;render()})});
   wrap.querySelectorAll("[data-resched-save]").forEach(function(b){b.addEventListener("click",function(){var inp=document.getElementById("reschedDate");if(!inp||!inp.value){toast("Pick a date first");return}var curW=mergedWeek(currentWeekData());var rt=reschedTarget||{person:selected,monday:curW.monday};reschedSending=true;render();sendToSheet(selected,"Reschedule","Bathroom",JSON.stringify({person:rt.person,monday:isoDay(rt.monday),date:inp.value})).then(function(){reschedSending=false;reschedOpen=false;var k=rt.monday.getTime();if(!liveByMonday[k])liveByMonday[k]={};liveByMonday[k].bathDate=parseGvizDate(inp.value);render();toast("Bathroom duty moved to "+inp.value+" \u2713")}).catch(function(){reschedSending=false;render();toast("Couldn't send \u2014 check connection")})})});
 }
