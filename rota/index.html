@@ -529,7 +529,7 @@ html[data-festival] .btn-small.done,html[data-festival] .miss-btn.primary{backgr
       <div class="card-head" style="margin-bottom:2px">
         <span class="card-title">Ratings</span>
       </div>
-      <p class="ratings-intro">Rate the last bathroom cleaning and this week's menu. 1 is poor, 5 is excellent.</p>
+      <p class="ratings-intro">Ratings appear here after a duty is done. 1 is poor, 5 is excellent.</p>
       <div id="rateBlocks"></div>
 
     </section>
@@ -631,7 +631,7 @@ function gvizLoad(sheetName){return new Promise(function(resolve){var done=false
 function cellVal(row,i){if(!row||!row.c||!row.c[i])return"";var c=row.c[i];return c.v==null?"":String(c.v)}
 function parseGvizDate(v){var m=/Date\((\d+),(\d+),(\d+)/.exec(String(v||""));if(m)return new Date(Date.UTC(+m[1],+m[2],+m[3]));var d=new Date(v);return isNaN(d.getTime())?null:new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()))}
 function normStatus(s){s=String(s||"").trim().toLowerCase();if(s==="done")return"Done";if(s==="passed")return"Passed";if(s==="missed")return"Missed";return"Pending"}
-function loadLive(){liveError=false;return gvizLoad("Tracker").then(function(resp){if(resp&&resp.table&&resp.table.rows){resp.table.rows.forEach(function(row,idx){var mon=parseGvizDate(cellVal(row,12));if(!mon&&idx<12)mon=addDays(ANCHOR_GROC_MON,idx*7);if(!mon)return;var menu=[];for(var d=0;d<6;d++){menu.push(cellVal(row,3+d).trim())}liveByMonday[mon.getTime()]={groc:cellVal(row,1).trim(),grocStatus:normStatus(cellVal(row,2)),menu:menu.some(function(x){return x})?menu:null,bath:cellVal(row,10).trim(),bathStatus:normStatus(cellVal(row,11)),bathDate:parseGvizDate(cellVal(row,13))}})}else{liveError=true}return gvizLoad("🏠 Flat Rota")}).then(function(resp){if(resp&&resp.table&&resp.table.rows){resp.table.rows.forEach(function(row){var n=cellVal(row,0).trim(),e=cellVal(row,2).trim();if(PEOPLE.indexOf(n)!==-1&&e.indexOf("@")!==-1)sheetEmails[n]=e})}liveLoaded=true}).catch(function(){liveError=true;liveLoaded=true})}
+function loadLive(){liveError=false;return gvizLoad("Tracker").then(function(resp){if(resp&&resp.table&&resp.table.rows){resp.table.rows.forEach(function(row,idx){var mon=parseGvizDate(cellVal(row,12));if(!mon&&idx<12)mon=addDays(ANCHOR_GROC_MON,idx*7);if(!mon)return;var menu=[];for(var d=0;d<6;d++){menu.push(cellVal(row,3+d).trim())}var gp=cellVal(row,1).trim(),bp=cellVal(row,10).trim();if(PEOPLE.indexOf(gp)===-1&&BATH_CYCLE.indexOf(bp)===-1)return;liveByMonday[mon.getTime()]={groc:PEOPLE.indexOf(gp)!==-1?gp:"",grocStatus:normStatus(cellVal(row,2)),menu:menu.some(function(x){return x})?menu:null,bath:BATH_CYCLE.indexOf(bp)!==-1?bp:"",bathStatus:normStatus(cellVal(row,11)),bathDate:parseGvizDate(cellVal(row,13))}})}else{liveError=true}return gvizLoad("🏠 Flat Rota")}).then(function(resp){if(resp&&resp.table&&resp.table.rows){resp.table.rows.forEach(function(row){var n=cellVal(row,0).trim(),e=cellVal(row,2).trim();if(PEOPLE.indexOf(n)!==-1&&e.indexOf("@")!==-1)sheetEmails[n]=e})}liveLoaded=true}).catch(function(){liveError=true;liveLoaded=true})}
 function mergedWeek(wk){var live=liveByMonday[wk.monday.getTime()];if(!live)return wk;return{monday:wk.monday,groc:live.groc||wk.groc,grocStatus:live.grocStatus,menu:live.menu||wk.menu,bath:live.bath||wk.bath,bathStatus:live.bathStatus,bathDate:live.bathDate||null}}
 /* Reliability scores — sheet tab "Scores": Person | score | streak. Quiet no-op if it can't load. */
 function loadScores(){return gvizLoad("Scores").then(function(resp){var found=null;if(resp&&resp.table&&resp.table.rows){resp.table.rows.forEach(function(row){var n=cellVal(row,0).trim();if(PEOPLE.indexOf(n)===-1)return;var sc=parseFloat(cellVal(row,1));if(isNaN(sc))return;var st=parseInt(cellVal(row,2),10);if(!found)found={};found[n]={score:Math.round(sc),streak:isNaN(st)?0:st}})}if(found)scoresData=found}).catch(function(){})}
@@ -811,7 +811,7 @@ function renderHistory(){
   if(!rates.length)html+='<p class="hist-empty">No ratings yet. Ratings given in the app will appear here.</p>';
   rates.forEach(function(r){
     var what=r.type==="bathroom"?"bathroom cleaning":"menu";
-    var when=r.monday?("Week of "+fmtDay(new Date(r.monday))+" "+monthShort(new Date(r.monday))):"";
+    var rDate=r.monday?new Date(r.monday+(r.type==="bathroom"?6*DAYMS:0)):null;var when=rDate?((r.type==="bathroom"?"Duty ":"Week of ")+fmtDay(rDate)+" "+monthShort(rDate)):"";
     var rater=r.rater&&PEOPLE.indexOf(r.rater)!==-1?r.rater:r.person;
     html+=histItem(rater,esc(rater)+" rated "+esc(r.person),what.charAt(0).toUpperCase()+what.slice(1)+(when?" · "+when:""),'<span class="h-score">'+r.stars+'/5</span>');
   });
@@ -1236,11 +1236,13 @@ function renderRatings(){
   var any=false;
   if(selected&&liveLoaded){
     var bd=bathDutyToRate();
+    var bdDate=bd?addDays(bd.monday,6):null;
+    var bdFresh=bd&&now.date.getTime()<=bdDate.getTime()+2*DAYMS;
     if(rateThanks.bath){any=true;var th=document.createElement("p");th.className="avg-line";th.style.padding="6px 2px";th.textContent="Thanks for your rating \u2014 we will share it with "+rateThanks.bath+".";holder.appendChild(th)}
-    else if(bd&&(selected===bd.person||!hasRated("bath",bd.person,"bathroom",bd.monday))){any=true;holder.appendChild(rateRow({kind:"bath",type:"bathroom",person:bd.person,monday:bd.monday,task:"Bathroom",icon:ICON_BATH,question:"How was "+bd.person+"'s bathroom cleaning?"}))}
+    else if(bdFresh&&(selected===bd.person||!hasRated("bath",bd.person,"bathroom",bd.monday))){any=true;holder.appendChild(rateRow({kind:"bath",type:"bathroom",person:bd.person,monday:bd.monday,task:"Bathroom",icon:ICON_BATH,question:selected===bd.person?"Your bathroom cleaning":"How was "+bd.person+"'s bathroom cleaning?"}))}
     var cur=mergedWeek(currentWeekData());
     if(rateThanks.menu){any=true;var th2=document.createElement("p");th2.className="avg-line";th2.style.padding="6px 2px";th2.textContent="Thanks for your rating \u2014 we will share it with "+rateThanks.menu+".";holder.appendChild(th2)}
-    else if(!menuAllBlank(cur)&&(selected===cur.groc||!hasRated("menu",cur.groc,"menu",cur.monday))){any=true;holder.appendChild(rateRow({kind:"menu",type:"menu",person:cur.groc,monday:cur.monday,task:"Menu",icon:ICON_MENU,question:"How was "+cur.groc+"'s menu this week?"}))}
+    else if(PEOPLE.indexOf(cur.groc)!==-1&&!menuAllBlank(cur)&&(selected===cur.groc||!hasRated("menu",cur.groc,"menu",cur.monday))){any=true;holder.appendChild(rateRow({kind:"menu",type:"menu",person:cur.groc,monday:cur.monday,task:"Menu",icon:ICON_MENU,question:selected===cur.groc?"Your menu this week":"How was "+cur.groc+"'s menu this week?"}))}
   }
   card.hidden=!any;
 }
