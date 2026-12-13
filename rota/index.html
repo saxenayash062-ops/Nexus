@@ -625,7 +625,7 @@ var weeks=[];for(var i=-1;i<10;i++)weeks.push(computedWeek(addDays(curMon,i*7)))
 function currentWeekData(){return weeks[1]}
 
 var liveByMonday={}, sheetEmails={}, liveLoaded=false, liveError=false, scoresData=null;
-var ratingsRows=[], ratingsLoaded=false, rateSending={}, memRates={};
+var ratingsRows=[], ratingsLoaded=false, rateSending={}, memRates={}, rateThanks={};
 var notesRows=[];
 function gvizLoad(sheetName){return new Promise(function(resolve){var done=false;function finish(v){if(!done){done=true;resolve(v)}}window.google=window.google||{};window.google.visualization=window.google.visualization||{};window.google.visualization.Query=window.google.visualization.Query||{};window.google.visualization.Query.setResponse=function(r){finish(r)};var s=document.createElement("script");s.src="https://docs.google.com/spreadsheets/d/"+SHEET_ID+"/gviz/tq?tqx=out:json&sheet="+encodeURIComponent(sheetName);s.onerror=function(){finish(null)};document.head.appendChild(s);setTimeout(function(){finish(null)},9000)})}
 function cellVal(row,i){if(!row||!row.c||!row.c[i])return"";var c=row.c[i];return c.v==null?"":String(c.v)}
@@ -1172,14 +1172,15 @@ function lastTurnAgg(person,type,beforeTime){
   return best===null?null:ratingAgg(person,type,best);
 }
 function bathDutyToRate(){
-  var cur=mergedWeek(currentWeekData());
-  if((cur.bathStatus||"Pending")==="Done")return{person:cur.bath,monday:cur.monday};
-  var prev=mergedWeek(weeks[0]);
-  if((prev.bathStatus||"Pending")==="Done")return{person:prev.bath,monday:prev.monday};
-  if((prev.bathStatus||"Pending")==="Missed"){var pi=BATH_CYCLE.indexOf(prev.bath);if(pi!==-1)return{person:BATH_CYCLE[mod(pi-1,3)],monday:addDays(prev.monday,-7)}}
-  var idx=BATH_CYCLE.indexOf(cur.bath);
-  if(idx===-1)return null;
-  return{person:BATH_CYCLE[mod(idx-1,3)],monday:addDays(cur.monday,-7)};
+  /* Only a duty marked Done can be rated. */
+  var best=null;
+  for(var k=0;k<weeks.length;k++){
+    var wk=mergedWeek(weeks[k]);
+    if(!liveByMonday[wk.monday.getTime()])continue;
+    if((wk.bathStatus||"Pending")==="Done"&&BATH_CYCLE.indexOf(wk.bath)!==-1)best={person:wk.bath,monday:wk.monday};
+  }
+  if(best)return best;
+  return{person:"Yash",monday:new Date(Date.UTC(2026,11,7))};
 }
 var RATE_LABELS={1:"Poor",2:"Okay",3:"Good",4:"Very good",5:"Excellent"};
 var ICON_BATH='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6 6.5 3.5a1.5 1.5 0 0 0-1-.5C4.7 3 4 3.7 4 4.5V17a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><path d="M2 12h20"/><path d="M10 5 8 7"/><path d="M7 19v2"/><path d="M17 19v2"/></svg>';
@@ -1214,7 +1215,7 @@ function rateRow(cfg){
           rateSending[key]=true;
           btns.querySelectorAll(".num-btn").forEach(function(x){var on=+x.textContent===num;x.classList.toggle("on",on);x.setAttribute("aria-pressed",on?"true":"false")});
           selLabel.textContent=RATE_LABELS[num];
-          sendToSheet(selected,"Rate",cfg.task,JSON.stringify({person:cfg.person,stars:num,monday:isoDay(cfg.monday)})).then(function(){rateSending[key]=false;setMyRate(cfg.kind,cfg.monday,num);render();toast("Rating saved ✓")}).catch(function(){rateSending[key]=false;render();toast("Couldn't send — check connection")});
+          sendToSheet(selected,"Rate",cfg.task,JSON.stringify({person:cfg.person,stars:num,monday:isoDay(cfg.monday)})).then(function(){rateSending[key]=false;setMyRate(cfg.kind,cfg.monday,num);rateThanks[cfg.kind]=cfg.person;render()}).catch(function(){rateSending[key]=false;render();toast("Couldn't send — check connection")});
         });
         btns.appendChild(b);
       })(n);
@@ -1235,9 +1236,11 @@ function renderRatings(){
   var any=false;
   if(selected&&liveLoaded){
     var bd=bathDutyToRate();
-    if(bd&&(selected===bd.person||!hasRated("bath",bd.person,"bathroom",bd.monday))){any=true;holder.appendChild(rateRow({kind:"bath",type:"bathroom",person:bd.person,monday:bd.monday,task:"Bathroom",icon:ICON_BATH,question:"How was "+bd.person+"'s bathroom cleaning?"}))}
+    if(rateThanks.bath){any=true;var th=document.createElement("p");th.className="avg-line";th.style.padding="6px 2px";th.textContent="Thanks for your rating \u2014 we will share it with "+rateThanks.bath+".";holder.appendChild(th)}
+    else if(bd&&(selected===bd.person||!hasRated("bath",bd.person,"bathroom",bd.monday))){any=true;holder.appendChild(rateRow({kind:"bath",type:"bathroom",person:bd.person,monday:bd.monday,task:"Bathroom",icon:ICON_BATH,question:"How was "+bd.person+"'s bathroom cleaning?"}))}
     var cur=mergedWeek(currentWeekData());
-    if(!menuAllBlank(cur)&&(selected===cur.groc||!hasRated("menu",cur.groc,"menu",cur.monday))){any=true;holder.appendChild(rateRow({kind:"menu",type:"menu",person:cur.groc,monday:cur.monday,task:"Menu",icon:ICON_MENU,question:"How was "+cur.groc+"'s menu this week?"}))}
+    if(rateThanks.menu){any=true;var th2=document.createElement("p");th2.className="avg-line";th2.style.padding="6px 2px";th2.textContent="Thanks for your rating \u2014 we will share it with "+rateThanks.menu+".";holder.appendChild(th2)}
+    else if(!menuAllBlank(cur)&&(selected===cur.groc||!hasRated("menu",cur.groc,"menu",cur.monday))){any=true;holder.appendChild(rateRow({kind:"menu",type:"menu",person:cur.groc,monday:cur.monday,task:"Menu",icon:ICON_MENU,question:"How was "+cur.groc+"'s menu this week?"}))}
   }
   card.hidden=!any;
 }
