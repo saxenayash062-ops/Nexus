@@ -369,6 +369,57 @@ body.profile-open #appView,body.profile-open #firstView{display:none!important}
 .dep-row b{font-weight:800;white-space:nowrap}
 .p-empty{font-size:14px;font-weight:600;color:var(--muted);margin:4px 0}
 .toast{z-index:80}
+
+/* History view — premium, organised, one glance */
+.hist-hero{padding:22px 20px 6px;text-align:center}
+.hist-hero h2{font-size:22px;font-weight:800;letter-spacing:-.02em}
+.hist-hero p{color:var(--muted);font-size:13.5px;margin-top:4px}
+.hist-sec{padding:16px 18px 18px;border-top:1px solid var(--line)}
+.hist-sec-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.hist-sec-head .hs-ic{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:var(--tile-bg);color:var(--teal);flex:0 0 auto}
+.hist-sec-head .hs-ic svg{width:19px;height:19px}
+.hist-sec-head h3{font-size:16px;font-weight:800}
+.hist-sec-head p{font-size:12.5px;color:var(--muted)}
+.hist-item{display:flex;align-items:center;gap:12px;padding:11px 12px;border:1px solid var(--line);border-radius:16px;margin-bottom:8px;background:var(--card)}
+.hist-item .h-av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:15px;flex:0 0 auto}
+.hist-item .h-main{flex:1 1 auto;min-width:0}
+.hist-item .h-title{font-size:14.5px;font-weight:750;line-height:1.3}
+.hist-item .h-sub{font-size:12.5px;color:var(--muted);line-height:1.35;margin-top:1px}
+.hist-item .h-score{font-size:17px;font-weight:850;color:var(--teal);flex:0 0 auto}
+.hist-empty{color:var(--muted);font-size:13.5px;padding:4px 2px}
+.hist-next{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:14px 2px 8px}
+
+/* ===== Festival themes: auto-apply 7 days before, remove day after ===== */
+:root{--fest-glow:rgba(15,118,110,.10);--fest-accent:var(--teal)}
+body{background-image:radial-gradient(680px 340px at 50% -120px,var(--fest-glow),transparent 70%)}
+html[data-festival="christmas"]{--teal:#15803D;--teal-dark:#166534;--teal-soft:#DCFCE7;--teal-bg:#F0FDF4;--tile-bg:rgba(21,128,61,.06);--fest-glow:rgba(220,38,38,.14);--fest-accent:#DC2626;--bg:#FBF7F2}
+html[data-festival="diwali"]{--teal:#B45309;--teal-dark:#92400E;--teal-soft:#FEF3C7;--teal-bg:#FFFBEB;--tile-bg:rgba(180,83,9,.07);--fest-glow:rgba(245,158,11,.22);--fest-accent:#D97706;--bg:#FDF8EE}
+html[data-festival="holi"]{--teal:#DB2777;--teal-dark:#9D174D;--teal-soft:#FCE7F3;--teal-bg:#FDF2F8;--tile-bg:rgba(219,39,119,.06);--fest-glow:rgba(124,58,237,.16);--fest-accent:#7C3AED;--bg:#FDF7FA}
+html[data-festival="newyear"]{--teal:#6D28D9;--teal-dark:#5B21B6;--teal-soft:#EDE9FE;--teal-bg:#F5F3FF;--tile-bg:rgba(109,40,217,.06);--fest-glow:rgba(245,158,11,.18);--fest-accent:#F59E0B;--bg:#F8F7FC}
+html[data-festival="eid"]{--teal:#047857;--teal-dark:#065F46;--teal-soft:#D1FAE5;--teal-bg:#ECFDF5;--tile-bg:rgba(4,120,87,.06);--fest-glow:rgba(4,120,87,.16);--fest-accent:#D4AF37;--bg:#F6FAF7}
+html[data-festival="rakhi"]{--teal:#C2410C;--teal-dark:#9A3412;--teal-soft:#FFEDD5;--teal-bg:#FFF7ED;--tile-bg:rgba(194,65,12,.06);--fest-glow:rgba(219,39,119,.15);--fest-accent:#DB2777;--bg:#FDF8F3}
+html[data-festival="dussehra"]{--teal:#B91C1C;--teal-dark:#991B1B;--teal-soft:#FEE2E2;--teal-bg:#FEF2F2;--tile-bg:rgba(185,28,28,.055);--fest-glow:rgba(245,158,11,.18);--fest-accent:#F59E0B;--bg:#FDF7F4}
+html[data-festival="janmashtami"]{--teal:#1D4ED8;--teal-dark:#1E40AF;--teal-soft:#DBEAFE;--teal-bg:#EFF6FF;--tile-bg:rgba(29,78,216,.055);--fest-glow:rgba(245,158,11,.16);--fest-accent:#F59E0B;--bg:#F6F8FD}
+html[data-festival="sankranti"]{--teal:#EA580C;--teal-dark:#C2410C;--teal-soft:#FFEDD5;--teal-bg:#FFF7ED;--tile-bg:rgba(234,88,12,.06);--fest-glow:rgba(250,204,21,.20);--fest-accent:#EAB308;--bg:#FDF9F0}
+html[data-festival="republic"]{--teal:#15803D;--teal-dark:#166534;--teal-soft:#DCFCE7;--teal-bg:#F0FDF4;--tile-bg:rgba(21,128,61,.055);--fest-glow:rgba(249,115,22,.16);--fest-accent:#F97316;--bg:#F8FAF6}
+@media(prefers-color-scheme:dark){
+ html[data-festival="christmas"]{--bg:#0C1210;--teal:#4ADE80;--teal-dark:#86EFAC;--teal-soft:#14532D;--teal-bg:#0E1F16}
+ html[data-festival="diwali"]{--bg:#14100A;--teal:#FBBF24;--teal-dark:#FCD34D;--teal-soft:#451A03;--teal-bg:#1F1608}
+ html[data-festival="holi"]{--bg:#140D16;--teal:#F472B6;--teal-dark:#F9A8D4;--teal-soft:#500724;--teal-bg:#200A18}
+ html[data-festival="newyear"]{--bg:#0E0B18;--teal:#A78BFA;--teal-dark:#C4B5FD;--teal-soft:#2E1065;--teal-bg:#17102E}
+ html[data-festival]{--card:#17181D}
+}
+/* festival features: floating particles + banner + glowing cards/buttons */
+#festLayer{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+#festLayer span{position:absolute;top:-24px;opacity:0;animation:festFall linear infinite;will-change:transform,opacity}
+@keyframes festFall{0%{transform:translateY(-24px) rotate(0deg);opacity:0}8%{opacity:.9}92%{opacity:.85}100%{transform:translateY(105dvh) rotate(320deg);opacity:0}}
+@keyframes festTwinkle{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
+.fest-banner{display:flex;align-items:center;gap:9px;margin:2px 0 14px;padding:11px 15px;border-radius:16px;background:linear-gradient(120deg,var(--teal-bg),var(--card));border:1px solid var(--teal-soft);box-shadow:var(--shadow-sm);animation:riseIn .5s cubic-bezier(.22,1,.36,1) both}
+.fest-banner .fb-ic{font-size:19px;color:var(--fest-accent);animation:festTwinkle 1.8s ease-in-out infinite;line-height:1}
+.fest-banner b{font-size:14.5px}
+.fest-banner span{font-size:12.5px;color:var(--muted)}
+html[data-festival] main>section{box-shadow:var(--shadow),0 0 0 1px var(--teal-soft)}
+html[data-festival] .btn-small.done,html[data-festival] .miss-btn.primary{background:linear-gradient(120deg,var(--teal),var(--fest-accent));color:#fff;border-color:transparent}
 </style>
 </head>
 <body>
@@ -402,6 +453,7 @@ body.profile-open #appView,body.profile-open #firstView{display:none!important}
       <button class="icon-btn" id="menuBtn" type="button" aria-label="Open menu" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
     </div>
   </header>
+  <div class="fest-banner" id="festBanner" hidden></div><div id="festLayer" aria-hidden="true"></div>
 
   <main>
     <!-- PRIORITY 1: YOUR TURNS (bathroom + groceries) — seen first, never missed -->
@@ -479,10 +531,7 @@ body.profile-open #appView,body.profile-open #firstView{display:none!important}
       </div>
       <p class="ratings-intro">Rate the last bathroom cleaning and this week's menu. 1 is poor, 5 is excellent.</p>
       <div id="rateBlocks"></div>
-      <div class="scores-area" id="scoresArea" hidden>
-        <button class="scores-toggle" type="button" id="scoresToggle" aria-expanded="false"><span id="scoresToggleLabel">What is reliability score?</span><span class="st-chev" aria-hidden="true">▾</span></button>
-        <div id="allScores" hidden></div>
-      </div>
+
     </section>
 
     <div class="sync-note" id="syncBanner" hidden><span>Couldn't load live status — showing rota by date.</span><button type="button" id="retryBtn">Retry</button></div>
@@ -523,7 +572,8 @@ body.profile-open #appView,body.profile-open #firstView{display:none!important}
     <button class="icon-btn drawer-close" id="drawerClose" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
   </div>
   <nav class="drawer-items">
-    <button class="drawer-item" id="miProfile" type="button"><span class="d-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span class="d-label">My profile<span class="d-sub">My duty history</span></span></button>
+    <button class="drawer-item" id="miProfile" type="button"><span class="d-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span class="d-label">My profile<span class="d-sub">Coming soon</span></span></button>
+    <button class="drawer-item" id="miHistory" type="button"><span class="d-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg></span><span class="d-label">History<span class="d-sub">Duties and ratings, all saved</span></span><span class="d-chev" aria-hidden="true">›</span></button>
     <button class="drawer-item" id="miEmail" type="button"><span class="d-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="m22 6-10 7L2 6"/></svg></span><span class="d-label">Reminder email<span class="d-sub" id="miEmailSub">Not set</span></span><span class="d-chev" aria-hidden="true">›</span></button>
     <button class="drawer-item" id="miSwitch" type="button"><span class="d-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m17 1 4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="m7 23-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></span><span class="d-label">Switch person<span class="d-sub">View as someone else</span></span><span class="d-chev" aria-hidden="true">›</span></button>
   </nav>
@@ -534,7 +584,7 @@ body.profile-open #appView,body.profile-open #firstView{display:none!important}
   <div class="pv-inner">
     <header class="pv-head">
       <button class="icon-btn pv-back" id="pvBack" type="button" aria-label="Back to dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg></button>
-      <span class="pv-title">Profile</span>
+      <span class="pv-title" id="pvTitle">Profile</span>
     </header>
     <div id="profileBody"></div>
   </div>
@@ -683,12 +733,15 @@ document.getElementById("menuBtn").addEventListener("click",function(){setDrawer
 document.getElementById("drawerClose").addEventListener("click",function(){setDrawer(false)});
 scrimEl.addEventListener("click",function(){setDrawer(false)});
 document.getElementById("miProfile").addEventListener("click",function(){setDrawer(false);openProfile()});
+document.getElementById("miHistory").addEventListener("click",function(){setDrawer(false);openHistory()});
 document.getElementById("miEmail").addEventListener("click",function(){setDrawer(false);emailEditing=true;render();var row=document.getElementById("emailRow");if(row)row.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(function(){try{emailInput.focus({preventScroll:true})}catch(e){}},400)});
 document.getElementById("miSwitch").addEventListener("click",function(){setDrawer(false);closeProfile();showFirst=true;render();window.scrollTo(0,0)});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"){if(drawerOpen)setDrawer(false);else if(profileOpen)closeProfile()}});
 
 /* Profile view */
-function openProfile(){if(!selected)return;profileOpen=true;document.body.classList.add("profile-open");var pv=document.getElementById("profileView");pv.hidden=false;renderProfile();window.scrollTo(0,0)}
+var viewMode="profile";
+function openProfile(){if(!selected)return;viewMode="profile";profileOpen=true;document.body.classList.add("profile-open");var pv=document.getElementById("profileView");pv.hidden=false;document.getElementById("pvTitle").textContent="Profile";renderProfile();window.scrollTo(0,0)}
+function openHistory(){if(!selected)return;viewMode="history";profileOpen=true;document.body.classList.add("profile-open");var pv=document.getElementById("profileView");pv.hidden=false;document.getElementById("pvTitle").textContent="History";renderHistory();window.scrollTo(0,0)}
 function closeProfile(){profileOpen=false;document.body.classList.remove("profile-open");document.getElementById("profileView").hidden=true;window.scrollTo(0,0)}
 document.getElementById("pvBack").addEventListener("click",closeProfile);
 function billRowHTML(it,mk){
@@ -710,46 +763,61 @@ function billRowHTML(it,mk){
 function renderProfile(){
   var body=document.getElementById("profileBody");
   if(!profileOpen||!selected||!body)return;
-  var html="";
-  html+='<section class="card"><div class="cs-wrap" style="padding:24px 20px 8px">';
-  html+='<span class="cs-avatar" style="background:var(--'+selected.toLowerCase()+'-dot)">'+esc(selected.charAt(0))+'</span>';
-  html+='<h2 class="cs-name">'+esc(selected)+'</h2>';
-  html+='<p class="cs-sub">My duty history</p>';
-  html+='</div>';
-  /* Bathroom history from the sheet (+ Yash 6 Dec seed, before Tracker starts) */
-  var bathHist=[];
-  if(selected==="Yash")bathHist.push({date:new Date(Date.UTC(2026,11,6)),status:"Done"});
-  var grocHist=[];
+  body.innerHTML='<section class="card"><div class="cs-wrap" style="padding:28px 20px 28px">'
+    +'<span class="cs-avatar" style="background:var(--'+selected.toLowerCase()+'-dot)">'+esc(selected.charAt(0))+'</span>'
+    +'<h2 class="cs-name">'+esc(selected)+'</h2>'
+    +'<p class="cs-sub">My profile — coming soon.</p>'
+    +'<p class="cs-sub" style="margin-top:6px">Rent, deposits and bills will be shown here.</p>'
+    +'</div></section>';
+}
+function histAvatar(name){return '<span class="h-av" style="background:var(--'+name.toLowerCase()+'-dot)">'+esc(name.charAt(0))+'</span>'}
+function histItem(name,title,sub,right){
+  return '<div class="hist-item">'+histAvatar(name)+'<div class="h-main"><div class="h-title">'+title+'</div><div class="h-sub">'+sub+'</div></div>'+(right||"")+'</div>';
+}
+function renderHistory(){
+  var body=document.getElementById("profileBody");
+  if(!profileOpen||!selected||!body)return;
+  var bath=[],groc=[];
+  bath.push({person:"Yash",date:new Date(Date.UTC(2026,11,6)),status:"Done"});
   for(var k=0;k<weeks.length;k++){
     var wk=mergedWeek(weeks[k]);
     if(!liveByMonday[wk.monday.getTime()])continue;
-    if(wk.bath===selected)bathHist.push({date:bathDutyDate(wk),status:wk.bathStatus||"Pending"});
-    if(wk.groc===selected)grocHist.push({date:addDays(wk.monday,-1),status:wk.grocStatus||"Pending"});
+    if(BATH_CYCLE.indexOf(wk.bath)!==-1)bath.push({person:wk.bath,date:bathDutyDate(wk),status:wk.bathStatus||"Pending"});
+    if(PEOPLE.indexOf(wk.groc)!==-1)groc.push({person:wk.groc,date:addDays(wk.monday,-1),status:wk.grocStatus||"Pending",menu:(wk.menu||[]).filter(Boolean).join(", ")});
   }
-  bathHist.sort(function(a,b){return a.date-b.date});
-  grocHist.sort(function(a,b){return a.date-b.date});
-  function lastDone(list){var best=null;list.forEach(function(e){if(e.status==="Done"&&(!best||e.date>best))best=e.date});return best}
-  function nextDuty(list){for(var i=0;i<list.length;i++){if(list[i].status==="Pending"&&list[i].date.getTime()>=now.date.getTime()-6*DAYMS)return list[i]}return null}
-  function histSection(title,list,what){
-    var h='<div style="padding:14px 20px 18px;border-top:1px solid var(--line)">';
-    h+='<p class="hist-title">'+title+'</p>';
-    var ld=lastDone(list), nd=nextDuty(list);
-    h+='<p class="hist-sub">Last done: '+(ld?fmtDay(ld)+" "+monthShort(ld):"not yet")+(nd?' \u00b7 Next: '+fmtDay(nd.date)+" "+monthShort(nd.date):"")+'</p>';
-    var past=list.filter(function(e){return e.date.getTime()<now.date.getTime()||e.status==="Done"||e.status==="Missed"}).slice(-6).reverse();
-    if(!past.length)h+='<p class="hist-sub">No history yet.</p>';
-    past.forEach(function(e){
-      h+='<div class="hist-row"><span class="h-date">'+fmtDay(e.date)+" "+monthShort(e.date)+'</span><span class="h-what">'+what+'</span>'+statusPill(e.status)+'</div>';
-    });
-    h+='</div>';
-    return h;
+  function split(list){
+    var past=list.filter(function(e){return e.date.getTime()<=now.date.getTime()||e.status!=="Pending"}).sort(function(a,b){return b.date-a.date});
+    var next=list.filter(function(e){return e.date.getTime()>now.date.getTime()&&e.status==="Pending"}).sort(function(a,b){return a.date-b.date}).slice(0,3);
+    return{past:past,next:next};
   }
-  if(BATH_CYCLE.indexOf(selected)!==-1)html+=histSection("Bathroom cleaning",bathHist,"Bathroom duty");
-  html+=histSection("Groceries + menu",grocHist,"Order groceries");
-  html+='<div style="padding:14px 20px 20px;border-top:1px solid var(--line)"><p class="hist-sub" style="margin:0">Rent, deposits and bills — coming soon.</p></div>';
-  html+='</section>';
+  var bs=split(bath),gs=split(groc);
+  var html='<section class="card">';
+  html+='<div class="hist-hero"><h2>Flat history</h2><p>Every duty and rating, saved and organised.</p></div>';
+  /* Bathroom */
+  html+='<div class="hist-sec"><div class="hist-sec-head"><span class="hs-ic">'+ICON_BATH+'</span><div><h3>Bathroom cleaning</h3><p>Who cleaned, and when</p></div></div>';
+  if(!bs.past.length)html+='<p class="hist-empty">No bathroom history yet.</p>';
+  bs.past.forEach(function(e){html+=histItem(e.person,esc(e.person)+" — bathroom duty",fmtDay(e.date)+" "+monthShort(e.date),statusPill(e.status))});
+  if(bs.next.length){html+='<p class="hist-next">Coming next</p>';bs.next.forEach(function(e){html+=histItem(e.person,esc(e.person)+" — bathroom duty",fmtDay(e.date)+" "+monthShort(e.date),statusPill(e.status))})}
+  html+='</div>';
+  /* Groceries */
+  html+='<div class="hist-sec"><div class="hist-sec-head"><span class="hs-ic">'+ICON_MENU+'</span><div><h3>Groceries + menu</h3><p>Who ordered, and what was on the menu</p></div></div>';
+  if(!gs.past.length)html+='<p class="hist-empty">No groceries history yet.</p>';
+  gs.past.forEach(function(e){html+=histItem(e.person,esc(e.person)+" — groceries + menu","Order "+fmtDay(e.date)+" "+monthShort(e.date)+(e.menu?" · "+esc(e.menu):" · menu not uploaded"),statusPill(e.status))});
+  if(gs.next.length){html+='<p class="hist-next">Coming next</p>';gs.next.forEach(function(e){html+=histItem(e.person,esc(e.person)+" — groceries + menu","Order "+fmtDay(e.date)+" "+monthShort(e.date),statusPill(e.status))})}
+  html+='</div>';
+  /* Ratings — who rated whom, how much */
+  var rates=ratingsRows.slice().sort(function(a,b){return (b.monday||0)-(a.monday||0)});
+  html+='<div class="hist-sec"><div class="hist-sec-head"><span class="hs-ic">'+ICON_MENU+'</span><div><h3>Ratings</h3><p>Who rated whom, and how much</p></div></div>';
+  if(!rates.length)html+='<p class="hist-empty">No ratings yet. Ratings given in the app will appear here.</p>';
+  rates.forEach(function(r){
+    var what=r.type==="bathroom"?"bathroom cleaning":"menu";
+    var when=r.monday?("Week of "+fmtDay(new Date(r.monday))+" "+monthShort(new Date(r.monday))):"";
+    var rater=r.rater&&PEOPLE.indexOf(r.rater)!==-1?r.rater:r.person;
+    html+=histItem(rater,esc(rater)+" rated "+esc(r.person),what.charAt(0).toUpperCase()+what.slice(1)+(when?" · "+when:""),'<span class="h-score">'+r.stars+'/5</span>');
+  });
+  html+='</div></section>';
   body.innerHTML=html;
 }
-
 var selected=null;try{selected=localStorage.getItem("flatRotaName")||null}catch(e){}
 if(selected&&PEOPLE.indexOf(selected)===-1)selected=null;
 var showFirst=!selected;
@@ -793,7 +861,6 @@ document.getElementById("nextMenuBtn").addEventListener("click",function(){nextM
 document.getElementById("weeksToggle").addEventListener("click",function(){weeksOpen=!weeksOpen;document.getElementById("weeksList").hidden=!weeksOpen;this.setAttribute("aria-expanded",weeksOpen?"true":"false")});
 /* Turn tiles — tap (or Enter/Space) expands the full-sentence detail */
 ["bathTile","grocTile"].forEach(function(id){var t=document.getElementById(id);if(!t)return;function tog(){var open=t.classList.toggle("open");t.setAttribute("aria-expanded",open?"true":"false")}t.addEventListener("click",tog);t.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();tog()}})});
-document.getElementById("scoresToggle").addEventListener("click",function(){scoresOpen=!scoresOpen;render()});
 document.getElementById("retryBtn").addEventListener("click",function(){liveLoaded=false;render();refreshLive()});
 
 /* Email */
@@ -1172,22 +1239,7 @@ function renderRatings(){
     var cur=mergedWeek(currentWeekData());
     if(!menuAllBlank(cur)&&(selected===cur.groc||!hasRated("menu",cur.groc,"menu",cur.monday))){any=true;holder.appendChild(rateRow({kind:"menu",type:"menu",person:cur.groc,monday:cur.monday,task:"Menu",icon:ICON_MENU,question:"How was "+cur.groc+"'s menu this week?"}))}
   }
-  var area=document.getElementById("scoresArea"),tog=document.getElementById("scoresToggle"),box=document.getElementById("allScores");
-  var hasScores=!!(scoresData&&PEOPLE.some(function(p){return !!scoresData[p]}));
-  if(area)area.hidden=!hasScores;
-  if(tog)tog.setAttribute("aria-expanded",scoresOpen?"true":"false");
-  if(box){
-    box.hidden=!scoresOpen;
-    if(scoresOpen&&hasScores){
-      var html='<p class="score-explain">Score shows who does their turn on time. 100 is best. It goes up when you finish on time, down if you pass or miss.</p>';
-      html+=PEOPLE.map(function(p){
-        var sc=scoresData&&scoresData[p]?scoresData[p].score:"—";
-        return '<div class="score-line"><i class="s-avatar" style="background:var(--'+p.toLowerCase()+'-dot)">'+esc(p.charAt(0))+'</i><b>'+esc(p)+'</b><span class="s-val">'+esc(String(sc))+'</span></div>';
-      }).join("");
-      box.innerHTML=html;
-    } else box.innerHTML="";
-  }
-  card.hidden=!(any||hasScores);
+  card.hidden=!any;
 }
 
 function bathActionTarget(){
@@ -1257,6 +1309,54 @@ function renderActions(){
   wrap.querySelectorAll("[data-resched-save]").forEach(function(b){b.addEventListener("click",function(){var inp=document.getElementById("reschedDate");if(!inp||!inp.value){toast("Pick a date first");return}var curW=mergedWeek(currentWeekData());var rt=reschedTarget||{person:selected,monday:curW.monday};reschedSending=true;render();sendToSheet(selected,"Reschedule","Bathroom",JSON.stringify({person:rt.person,monday:isoDay(rt.monday),date:inp.value})).then(function(){reschedSending=false;reschedOpen=false;var k=rt.monday.getTime();if(!liveByMonday[k])liveByMonday[k]={};liveByMonday[k].bathDate=parseGvizDate(inp.value);render();toast("Bathroom duty moved to "+inp.value+" \u2713")}).catch(function(){reschedSending=false;render();toast("Couldn't send \u2014 check connection")})})});
 }
 
+
+/* Festival themes — apply 7 days before each festival, remove the day after.
+   Preview any theme with ?festival=christmas (diwali, holi, newyear, eid,
+   rakhi, dussehra, janmashtami, sankranti, republic). */
+var FESTIVALS=[
+ {id:"newyear",name:"New Year",greet:"Happy New Year",icon:"\u2726",glyphs:["\u2726","\u2605","\u00b7"],colors:["#F59E0B","#7C3AED","#EC4899"],dates:["2027-01-01","2028-01-01","2029-01-01"]},
+ {id:"sankranti",name:"Makar Sankranti",greet:"Happy Makar Sankranti",icon:"\u2600",glyphs:["\u25c6","\u00b7","\u2726"],colors:["#EA580C","#EAB308","#DB2777"],dates:["2027-01-14","2028-01-15","2029-01-14"]},
+ {id:"republic",name:"Republic Day",greet:"Happy Republic Day",icon:"\u2605",glyphs:["\u2605","\u00b7"],colors:["#F97316","#15803D","#2563EB"],dates:["2027-01-26","2028-01-26","2029-01-26"]},
+ {id:"eid",name:"Eid",greet:"Eid Mubarak",icon:"\u263e",glyphs:["\u263e","\u2605","\u00b7"],colors:["#047857","#D4AF37"],dates:["2027-03-10","2028-02-27","2027-05-17"]},
+ {id:"holi",name:"Holi",greet:"Happy Holi",icon:"\u25cf",glyphs:["\u25cf","\u25cf","\u25cf"],colors:["#DB2777","#7C3AED","#F59E0B","#16A34A","#2563EB"],dates:["2027-03-22","2028-03-11","2029-03-01"]},
+ {id:"rakhi",name:"Raksha Bandhan",greet:"Happy Raksha Bandhan",icon:"\u2766",glyphs:["\u2766","\u00b7","\u2726"],colors:["#DB2777","#C2410C","#F59E0B"],dates:["2027-08-17","2028-08-05"]},
+ {id:"janmashtami",name:"Janmashtami",greet:"Happy Janmashtami",icon:"\u2605",glyphs:["\u2605","\u00b7","\u2726"],colors:["#1D4ED8","#F59E0B"],dates:["2027-08-25","2028-08-13"]},
+ {id:"dussehra",name:"Dussehra",greet:"Happy Dussehra",icon:"\u2726",glyphs:["\u2726","\u00b7"],colors:["#B91C1C","#F59E0B"],dates:["2027-10-09","2028-09-27"]},
+ {id:"diwali",name:"Diwali",greet:"Happy Diwali",icon:"\u2726",glyphs:["\u2726","\u00b7","\u2605"],colors:["#F59E0B","#D97706","#DC2626","#FACC15"],dates:["2027-10-29","2028-10-17","2029-11-05"]},
+ {id:"christmas",name:"Christmas",greet:"Merry Christmas",icon:"\u2744",glyphs:["\u2744","\u00b7","\u2605"],colors:["#DC2626","#15803D","#FFFFFF","#F59E0B"],dates:["2026-12-25","2027-12-25","2028-12-25"]}
+];
+function applyFestival(){
+  var today=now.date.getTime(),best=null;
+  var preview=null;try{preview=new URLSearchParams(location.search).get("festival")}catch(e){}
+  FESTIVALS.forEach(function(f){
+    if(preview&&f.id===preview){best={f:f,date:today};return}
+    f.dates.forEach(function(ds){
+      var d=parseGvizDate(ds).getTime();
+      if(today>=d-7*DAYMS&&today<=d+DAYMS){
+        if(!best||Math.abs(d-today)<Math.abs(best.date-today))best={f:f,date:d};
+      }
+    });
+  });
+  var layer=document.getElementById("festLayer"),banner=document.getElementById("festBanner");
+  if(!best){document.documentElement.removeAttribute("data-festival");if(layer)layer.innerHTML="";if(banner)banner.hidden=true;return}
+  var f=best.f;
+  document.documentElement.dataset.festival=f.id;
+  if(banner){
+    banner.hidden=false;
+    var d=new Date(best.date);
+    banner.innerHTML='<span class="fb-ic">'+f.icon+'</span><b>'+f.greet+'</b><span>'+f.name+' \u00b7 '+fmtDay(d)+' '+monthShort(d)+'</span>';
+  }
+  if(layer&&!layer.dataset.done){
+    layer.dataset.done=f.id;var html="";
+    for(var i=0;i<26;i++){
+      var g=f.glyphs[i%f.glyphs.length],c=f.colors[i%f.colors.length];
+      var left=(i*37)%100,size=9+(i%4)*4,dur=7+(i%6)*1.7,delay=-(i*1.3);
+      html+='<span style="left:'+left+'%;color:'+c+';font-size:'+size+'px;animation-duration:'+dur+'s;animation-delay:'+delay+'s">'+g+'</span>';
+    }
+    layer.innerHTML=html;
+  }
+}
+
 function render(){
   var isWidget=document.documentElement.dataset.hatchView==="widget";
   document.getElementById("firstView").hidden=!showFirst||isWidget;
@@ -1269,6 +1369,7 @@ function render(){
   document.getElementById("greetDate").textContent=new Intl.DateTimeFormat("en-IN",{timeZone:"UTC",weekday:"long",day:"numeric",month:"long"}).format(now.date);
   document.getElementById("chipName").textContent=selected||"Hi";
   var av=document.getElementById("chipAvatar");av.textContent=selected?selected.charAt(0):"?";av.style.background=selected?getComputedStyle(document.documentElement).getPropertyValue("--"+selected.toLowerCase()+"-dot"):"var(--teal)";
+  applyFestival();
   renderMenuCard();
   document.getElementById("syncBanner").hidden=!liveError;
   renderBathCard();
