@@ -420,6 +420,24 @@ html[data-festival="republic"]{--teal:#15803D;--teal-dark:#166534;--teal-soft:#D
 .fest-banner span{font-size:12.5px;color:var(--muted)}
 html[data-festival] main>section{box-shadow:var(--shadow),0 0 0 1px var(--teal-soft)}
 html[data-festival] .btn-small.done,html[data-festival] .miss-btn.primary{background:linear-gradient(120deg,var(--teal),var(--fest-accent));color:#fff;border-color:transparent}
+
+/* Admin master control */
+.adm-sec{padding:16px 18px 18px;border-top:1px solid var(--line)}
+.adm-sec h3{font-size:16px;font-weight:800;margin-bottom:4px}
+.adm-sec p{font-size:12.5px;color:var(--muted);margin-bottom:12px}
+.adm-row{display:flex;align-items:center;gap:8px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;margin-bottom:8px;flex-wrap:wrap}
+.adm-row .adm-btn{flex:0 0 auto}
+.adm-row .adm-input{max-width:150px}
+.adm-row .a-main{flex:1 1 90px;min-width:0}
+.adm-row .a-title{font-size:14.5px;font-weight:750}
+.adm-row .a-sub{font-size:12.5px;color:var(--muted)}
+.adm-btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:750}
+.adm-btn.primary{background:var(--teal);color:#fff;border-color:transparent}
+.adm-btn.danger{color:var(--red)}
+.adm-input{border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;background:var(--card);color:var(--ink);font-family:inherit}
+.adm-pass{display:flex;gap:10px;justify-content:center;padding:8px 20px 26px}
+#tryBar{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:90;display:flex;align-items:center;gap:12px;background:var(--ink);color:var(--bg);padding:10px 12px 10px 18px;border-radius:999px;box-shadow:0 12px 32px rgba(0,0,0,.3);font-size:13.5px;font-weight:700;max-width:92vw}
+#tryBar button{background:var(--bg);color:var(--ink);border:0;border-radius:999px;padding:8px 14px;font-weight:800;font-size:13px}
 </style>
 </head>
 <body>
@@ -574,6 +592,7 @@ html[data-festival] .btn-small.done,html[data-festival] .miss-btn.primary{backgr
   <nav class="drawer-items">
     <button class="drawer-item" id="miProfile" type="button"><span class="d-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span class="d-label">My profile<span class="d-sub">Coming soon</span></span></button>
     <button class="drawer-item" id="miHistory" type="button"><span class="d-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg></span><span class="d-label">History<span class="d-sub">Duties and ratings, all saved</span></span><span class="d-chev" aria-hidden="true">›</span></button>
+    <button class="drawer-item" id="miAdmin" type="button"><span class="d-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><span class="d-label">Admin<span class="d-sub">Master control · password</span></span><span class="d-chev" aria-hidden="true">›</span></button>
     <button class="drawer-item" id="miEmail" type="button"><span class="d-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="m22 6-10 7L2 6"/></svg></span><span class="d-label">Reminder email<span class="d-sub" id="miEmailSub">Not set</span></span><span class="d-chev" aria-hidden="true">›</span></button>
     <button class="drawer-item" id="miSwitch" type="button"><span class="d-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m17 1 4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="m7 23-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></span><span class="d-label">Switch person<span class="d-sub">View as someone else</span></span><span class="d-chev" aria-hidden="true">›</span></button>
   </nav>
@@ -590,6 +609,7 @@ html[data-festival] .btn-small.done,html[data-festival] .miss-btn.primary{backgr
   </div>
 </div>
 
+<div id="tryBar" hidden><span id="tryLabel">Trying theme</span><button id="tryBack" type="button">Back to original</button></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -666,7 +686,7 @@ function renderPersonalNote(){
   holder.appendChild(txt);holder.appendChild(btn);
   holder.hidden=false;
 }
-function refreshLive(){return loadLive().then(function(){return loadScores()}).then(function(){return loadRatings()}).then(function(){return loadNotes()}).then(function(){return loadMoney()}).then(render)}
+function refreshLive(){return loadLive().then(function(){return loadScores()}).then(function(){return loadRatings()}).then(function(){return loadNotes()}).then(function(){return loadAdmin()}).then(function(){return loadMoney()}).then(render)}
 
 /* Money — sheet tab "Money": Item | Amount | Split among (comma names) | Due day | Note.
    Sheet tab "Payments": Person | Item | Month (YYYY-MM) | Paid date.
@@ -734,6 +754,8 @@ document.getElementById("drawerClose").addEventListener("click",function(){setDr
 scrimEl.addEventListener("click",function(){setDrawer(false)});
 document.getElementById("miProfile").addEventListener("click",function(){setDrawer(false);openProfile()});
 document.getElementById("miHistory").addEventListener("click",function(){setDrawer(false);openHistory()});
+document.getElementById("miAdmin").addEventListener("click",function(){setDrawer(false);openAdmin()});
+document.getElementById("tryBack").addEventListener("click",function(){tryTheme=null;document.getElementById("tryBar").hidden=true;render();toast("Back to original \u2713")});
 document.getElementById("miEmail").addEventListener("click",function(){setDrawer(false);emailEditing=true;render();var row=document.getElementById("emailRow");if(row)row.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(function(){try{emailInput.focus({preventScroll:true})}catch(e){}},400)});
 document.getElementById("miSwitch").addEventListener("click",function(){setDrawer(false);closeProfile();showFirst=true;render();window.scrollTo(0,0)});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"){if(drawerOpen)setDrawer(false);else if(profileOpen)closeProfile()}});
@@ -760,6 +782,119 @@ function billRowHTML(it,mk){
   h+='</div>';
   return h;
 }
+
+/* ===== Admin master control (password 2026) ===== */
+var adminUnlocked=false, tryTheme=null, adminTheme=null, displayNames={};
+function dn(name){return displayNames[name]||name}
+function loadAdmin(){
+  return gvizLoad("Admin").then(function(resp){
+    if(resp&&resp.table&&resp.table.rows)resp.table.rows.forEach(function(row){
+      var k=cellVal(row,0).trim(),v=cellVal(row,1).trim();
+      if(k==="theme"&&v)adminTheme={id:v,from:cellVal(row,2).trim(),to:cellVal(row,3).trim()};
+      if(k.indexOf("name_")===0&&v)displayNames[k.slice(5)]=v;
+    });
+  }).catch(function(){});
+}
+function openAdmin(){
+  viewMode="admin";profileOpen=true;document.body.classList.add("profile-open");
+  var pv=document.getElementById("profileView");pv.hidden=false;
+  document.getElementById("pvTitle").textContent="Admin";
+  renderAdmin();window.scrollTo(0,0);
+}
+function adminSend(task,value,msg){
+  return sendToSheet("Admin","Admin",task,JSON.stringify(value)).then(function(){toast(msg+" \u2713")}).catch(function(){toast("Couldn't send \u2014 check connection")});
+}
+function renderAdmin(){
+  var body=document.getElementById("profileBody");
+  if(!profileOpen||!body)return;
+  if(!adminUnlocked){
+    body.innerHTML='<section class="card"><div class="hist-hero"><h2>Admin</h2><p>Master control. Enter password to continue.</p></div>'
+      +'<div class="adm-pass"><input class="adm-input" id="admPass" type="password" inputmode="numeric" placeholder="Password" aria-label="Admin password"/><button class="adm-btn primary" id="admUnlock" type="button">Unlock</button></div></section>';
+    var inp=document.getElementById("admPass");
+    function tryUnlock(){
+      if(inp.value==="2026"){adminUnlocked=true;renderAdmin();toast("Welcome, boss \u2713")}
+      else{inp.value="";inp.placeholder="Wrong password";toast("Wrong password")}
+    }
+    document.getElementById("admUnlock").addEventListener("click",tryUnlock);
+    inp.addEventListener("keydown",function(e){if(e.key==="Enter")tryUnlock()});
+    setTimeout(function(){try{inp.focus()}catch(e){}},300);
+    return;
+  }
+  var cur=mergedWeek(currentWeekData()), prev=mergedWeek(weeks[0]);
+  var html='<section class="card"><div class="hist-hero"><h2>Master control</h2><p>Everything from here. Changes apply for everyone within the hour.</p></div>';
+  /* Themes */
+  html+='<div class="adm-sec"><h3>Themes</h3><p>Try shows a theme once, only on this phone. Set applies it for everyone between your dates. Auto themes still work on their own.</p>';
+  FESTIVALS.forEach(function(f){
+    html+='<div class="adm-row"><span class="fb-ic" style="color:'+f.colors[0]+'">'+f.icon+'</span><div class="a-main"><div class="a-title">'+f.name+'</div></div>'
+      +'<button class="adm-btn" data-try="'+f.id+'" type="button">Try</button>'
+      +'<button class="adm-btn primary" data-settheme="'+f.id+'" type="button">Set</button></div>';
+  });
+  html+='<div class="adm-row"><div class="a-main"><div class="a-title">Manual theme dates</div><div class="a-sub">Used when you tap Set above</div></div>'
+    +'<input class="adm-input" type="date" id="themeFrom" value="'+isoDay(now.date)+'"/><input class="adm-input" type="date" id="themeTo" value="'+isoDay(addDays(now.date,7))+'"/></div>';
+  html+='<div class="adm-row"><div class="a-main"><div class="a-title">Remove manual theme</div><div class="a-sub">Back to automatic festival themes</div></div>'
+    +'<button class="adm-btn danger" id="themeRemove" type="button">Remove</button></div></div>';
+  /* Duties */
+  function dutyRow(title,person,status,monday,task,people){
+    var opts=people.map(function(p){return '<option value="'+p+'"'+(p===person?" selected":"")+'>'+esc(dn(p))+'</option>'}).join("");
+    return '<div class="adm-row"><div class="a-main"><div class="a-title">'+title+'</div><div class="a-sub">'+esc(dn(person))+' \u00b7 '+esc(status)+'</div></div>'
+      +'<select class="adm-input" data-duty-person="'+task+'|'+isoDay(monday)+'">'+opts+'</select>'
+      +'<button class="adm-btn" data-duty-done="'+task+'|'+isoDay(monday)+'" type="button">Mark done</button>'
+      +'<button class="adm-btn danger" data-duty-reset="'+task+'|'+isoDay(monday)+'" type="button">Reset</button></div>';
+  }
+  html+='<div class="adm-sec"><h3>Duties</h3><p>Change person, mark done, or reset any duty.</p>';
+  html+=dutyRow("Bathroom \u00b7 "+fmtDay(bathDutyDate(prev))+" "+monthShort(bathDutyDate(prev)),prev.bath,prev.bathStatus||"Pending",prev.monday,"Bathroom",BATH_CYCLE);
+  html+=dutyRow("Bathroom \u00b7 "+fmtDay(bathDutyDate(cur))+" "+monthShort(bathDutyDate(cur)),cur.bath,cur.bathStatus||"Pending",cur.monday,"Bathroom",BATH_CYCLE);
+  html+=dutyRow("Groceries + menu \u00b7 order "+fmtDay(addDays(cur.monday,-1))+" "+monthShort(addDays(cur.monday,-1)),cur.groc,cur.grocStatus||"Pending",cur.monday,"Groceries",PEOPLE);
+  var nxt=mergedWeek(weeks[2]||cur);
+  html+=dutyRow("Groceries next \u00b7 order "+fmtDay(addDays(nxt.monday,-1))+" "+monthShort(addDays(nxt.monday,-1)),nxt.groc,nxt.grocStatus||"Pending",nxt.monday,"Groceries",PEOPLE);
+  html+='<div class="adm-row"><div class="a-main"><div class="a-title">Reset this week\'s menu</div><div class="a-sub">Menu becomes blank again</div></div>'
+    +'<button class="adm-btn danger" id="menuReset" type="button">Reset menu</button></div></div>';
+  /* Names */
+  html+='<div class="adm-sec"><h3>Names</h3><p>Change how a name shows in the app.</p>';
+  PEOPLE.forEach(function(p){
+    html+='<div class="adm-row"><div class="a-main"><div class="a-title">'+esc(p)+'</div></div>'
+      +'<input class="adm-input" data-name-input="'+p+'" value="'+esc(dn(p))+'" aria-label="New name for '+esc(p)+'"/>'
+      +'<button class="adm-btn primary" data-name-save="'+p+'" type="button">Save</button></div>';
+  });
+  html+='</div></section>';
+  body.innerHTML=html;
+  body.querySelectorAll("[data-try]").forEach(function(b){b.addEventListener("click",function(){
+    tryTheme=b.dataset.try;closeProfile();render();
+    var bar=document.getElementById("tryBar");bar.hidden=false;
+    document.getElementById("tryLabel").textContent="Trying "+b.dataset.try+" theme";
+    window.scrollTo(0,0);
+  })});
+  body.querySelectorAll("[data-settheme]").forEach(function(b){b.addEventListener("click",function(){
+    var from=document.getElementById("themeFrom").value,to=document.getElementById("themeTo").value;
+    if(!from||!to||to<from){toast("Pick correct dates first");return}
+    adminTheme={id:b.dataset.settheme,from:from,to:to};render();
+    adminSend("Theme",{id:b.dataset.settheme,from:from,to:to},"Theme set for everyone");
+  })});
+  document.getElementById("themeRemove").addEventListener("click",function(){
+    adminTheme=null;tryTheme=null;render();adminSend("Theme",{id:""},"Manual theme removed");
+  });
+  body.querySelectorAll("[data-duty-person]").forEach(function(sel){sel.addEventListener("change",function(){
+    var parts=sel.dataset.dutyPerson.split("|");
+    adminSend("DutyPerson",{task:parts[0],monday:parts[1],person:sel.value},"Duty person changed");
+  })});
+  body.querySelectorAll("[data-duty-done]").forEach(function(b){b.addEventListener("click",function(){
+    var parts=b.dataset.dutyDone.split("|");
+    adminSend("DutyStatus",{task:parts[0],monday:parts[1],status:"Done"},"Marked done");
+  })});
+  body.querySelectorAll("[data-duty-reset]").forEach(function(b){b.addEventListener("click",function(){
+    var parts=b.dataset.dutyReset.split("|");
+    adminSend("DutyStatus",{task:parts[0],monday:parts[1],status:"Pending",clearDate:true},"Duty reset");
+  })});
+  document.getElementById("menuReset").addEventListener("click",function(){
+    adminSend("MenuReset",{monday:isoDay(cur.monday)},"Menu reset");
+  });
+  body.querySelectorAll("[data-name-save]").forEach(function(b){b.addEventListener("click",function(){
+    var p=b.dataset.nameSave,inp=body.querySelector('[data-name-input="'+p+'"]');
+    var v=inp.value.trim();if(!v){toast("Name cannot be blank");return}
+    displayNames[p]=v;render();adminSend("Name",{person:p,name:v},"Name changed");
+  })});
+}
+
 function renderProfile(){
   var body=document.getElementById("profileBody");
   if(!profileOpen||!selected||!body)return;
@@ -1333,8 +1468,14 @@ var FESTIVALS=[
 function applyFestival(){
   var today=now.date.getTime(),best=null;
   var preview=null;try{preview=new URLSearchParams(location.search).get("festival")}catch(e){}
+  var manualId=tryTheme||preview;
+  if(!manualId&&adminTheme&&adminTheme.id){
+    var af=adminTheme.from?parseGvizDate(adminTheme.from).getTime():0;
+    var at=adminTheme.to?parseGvizDate(adminTheme.to).getTime():Infinity;
+    if(today>=af&&today<=at)manualId=adminTheme.id;
+  }
   FESTIVALS.forEach(function(f){
-    if(preview&&f.id===preview){best={f:f,date:today};return}
+    if(manualId&&f.id===manualId){best={f:f,date:today};return}
     f.dates.forEach(function(ds){
       var d=parseGvizDate(ds).getTime();
       if(today>=d-7*DAYMS&&today<=d+DAYMS){
