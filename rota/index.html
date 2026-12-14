@@ -836,6 +836,8 @@ function loadAdmin(){
       if(k==="kitchen_enabled")kitchenEnabled=(v!=="no");
       if(k==="kitchen_people"&&v)kitchenPeople=v.split(",").map(function(x){return x.trim()});
       if(k==="kitchen_done")kitchenDoneMonth=v;
+      if(k==="kitchen_override_person")kitchenOverridePerson=v;
+      if(k==="kitchen_override_date")kitchenOverrideDate=v;
       if(k==="theme"&&v)adminTheme={id:v,from:cellVal(row,2).trim(),to:cellVal(row,3).trim()};
       if(k.indexOf("name_")===0&&v)displayNames[k.slice(5)]=v;
     });
@@ -905,6 +907,11 @@ function renderAdmin(){
     html+='<div class="adm-row"><div class="a-main"><div class="a-title">'+esc(dn(p))+'</div><div class="a-sub">Kitchen duty</div></div>'
       +'<button class="adm-btn '+(inc?"primary":"")+'" data-kitchen-person="'+p+'" type="button">'+(inc?"Included":"Not included")+'</button></div>';
   });
+  html+='<div class="adm-row"><div class="a-main"><div class="a-title">This month only</div><div class="a-sub">Change person or date for this month</div></div></div>'
+    +'<div class="adm-dates"><select id="kitchenOvPerson" aria-label="Kitchen person this month">'
+    +PEOPLE.map(function(p){return '<option'+((kitchenOverridePerson||"")===p?" selected":"")+'>'+p+'</option>'}).join("")
+    +'</select><input type="date" id="kitchenOvDate" value="'+esc(kitchenOverrideDate)+'" aria-label="Kitchen date this month"></div>'
+    +'<button class="adm-btn primary" id="kitchenOvSave" type="button">Save this month</button>';
   html+='</div>';
   html+='<div class="adm-sec"><h3>Announcement</h3><p>One message shown to everyone on the home page. Useful for cook leave, guests, anything.</p>'
     +'<div class="adm-row"><input class="adm-input" id="annInput" style="flex:1 1 180px;max-width:none" placeholder="e.g. Cook on leave tomorrow" value="'+esc(announcement)+'"/>'
@@ -969,6 +976,13 @@ function renderAdmin(){
     renderAdmin();render();
     adminSend("Setting",{key:"kitchen_people",value:kitchenPeople.join(",")},"Kitchen people updated");
   })});
+  document.getElementById("kitchenOvSave").addEventListener("click",function(){
+    kitchenOverridePerson=document.getElementById("kitchenOvPerson").value;
+    kitchenOverrideDate=document.getElementById("kitchenOvDate").value;
+    render();
+    adminSend("Setting",{key:"kitchen_override_person",value:kitchenOverridePerson},"Kitchen this month: "+kitchenOverridePerson);
+    setTimeout(function(){adminSend("Setting",{key:"kitchen_override_date",value:kitchenOverrideDate},"Kitchen date saved")},400);
+  });
   document.getElementById("annSave").addEventListener("click",function(){
     announcement=document.getElementById("annInput").value.trim();render();
     adminSend("Announcement",{text:announcement},"Announcement live");
@@ -1000,7 +1014,7 @@ function histItem(name,title,sub,right){
 
 /* Kitchen organise — monthly duty, customisable per flat in Admin settings.
    Default: last Sunday of month, rotation among chosen people. */
-var kitchenEnabled=true, kitchenPeople=["Yash","Abhishek","Vishal"], kitchenDoneMonth="";
+var kitchenEnabled=true, kitchenPeople=["Yash","Abhishek","Vishal"], kitchenDoneMonth="", kitchenOverridePerson="", kitchenOverrideDate="";
 function kitchenDuty(){
   var people=kitchenPeople.filter(function(p){return PEOPLE.indexOf(p)!==-1});
   if(!kitchenEnabled||!people.length)return null;
@@ -1012,7 +1026,12 @@ function kitchenDuty(){
     m++;if(m>11){m=0;y++}date=lastSunday(y,m);monthKey=y+"-"+(m+1);
   }
   var idx=((y-2026)*12+(m-11))%people.length;if(idx<0)idx+=people.length;
-  return{person:people[idx],date:date,monthKey:monthKey,done:kitchenDoneMonth===monthKey};
+  var person=people[idx];
+  if(kitchenOverridePerson&&kitchenOverrideDate){
+    var od=new Date(kitchenOverrideDate+"T00:00:00Z");
+    if(!isNaN(od)&&od.getUTCFullYear()===y&&od.getUTCMonth()===m){person=kitchenOverridePerson;date=od}
+  }
+  return{person:person,date:date,monthKey:monthKey,done:kitchenDoneMonth===monthKey};
 }
 function renderKitchen(){
   var tile=document.getElementById("kitchenTile");if(!tile)return;
