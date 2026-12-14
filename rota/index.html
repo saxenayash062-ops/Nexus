@@ -457,6 +457,7 @@ html[data-festival] .btn-small.done,html[data-festival] .miss-btn.primary{backgr
   <h1>Who are you?</h1>
   <p>Pick your name once — then it's just your menu and your turns.</p>
   <div class="fv-grid" id="fvGrid" role="group" aria-label="Pick your name"></div>
+  <button class="fv-btn" id="fvAdmin" type="button" style="margin-top:14px;width:100%"><i style="background:var(--ink);color:var(--bg)">A</i><span>Admin</span><small style="color:var(--muted);font-weight:600">Master control · password</small></button>
 </section>
 
 <!-- DASHBOARD -->
@@ -471,7 +472,7 @@ html[data-festival] .btn-small.done,html[data-festival] .miss-btn.primary{backgr
       <button class="icon-btn" id="menuBtn" type="button" aria-label="Open menu" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
     </div>
   </header>
-  <div class="fest-banner" id="festBanner" hidden></div><div id="festLayer" aria-hidden="true"></div>
+  <div class="fest-banner" id="festBanner" hidden></div><div class="fest-banner" id="annBanner" hidden></div><div id="festLayer" aria-hidden="true"></div>
 
   <main>
     <!-- PRIORITY 1: YOUR TURNS (bathroom + groceries) — seen first, never missed -->
@@ -592,7 +593,6 @@ html[data-festival] .btn-small.done,html[data-festival] .miss-btn.primary{backgr
   <nav class="drawer-items">
     <button class="drawer-item" id="miProfile" type="button"><span class="d-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span class="d-label">My profile<span class="d-sub">Coming soon</span></span></button>
     <button class="drawer-item" id="miHistory" type="button"><span class="d-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg></span><span class="d-label">History<span class="d-sub">Duties and ratings, all saved</span></span><span class="d-chev" aria-hidden="true">›</span></button>
-    <button class="drawer-item" id="miAdmin" type="button"><span class="d-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><span class="d-label">Admin<span class="d-sub">Master control · password</span></span><span class="d-chev" aria-hidden="true">›</span></button>
     <button class="drawer-item" id="miEmail" type="button"><span class="d-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="m22 6-10 7L2 6"/></svg></span><span class="d-label">Reminder email<span class="d-sub" id="miEmailSub">Not set</span></span><span class="d-chev" aria-hidden="true">›</span></button>
     <button class="drawer-item" id="miSwitch" type="button"><span class="d-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m17 1 4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="m7 23-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></span><span class="d-label">Switch person<span class="d-sub">View as someone else</span></span><span class="d-chev" aria-hidden="true">›</span></button>
   </nav>
@@ -753,8 +753,8 @@ document.getElementById("menuBtn").addEventListener("click",function(){setDrawer
 document.getElementById("drawerClose").addEventListener("click",function(){setDrawer(false)});
 scrimEl.addEventListener("click",function(){setDrawer(false)});
 document.getElementById("miProfile").addEventListener("click",function(){setDrawer(false);openProfile()});
+document.getElementById("fvAdmin").addEventListener("click",function(){openAdmin()});
 document.getElementById("miHistory").addEventListener("click",function(){setDrawer(false);openHistory()});
-document.getElementById("miAdmin").addEventListener("click",function(){setDrawer(false);openAdmin()});
 document.getElementById("tryBack").addEventListener("click",function(){tryTheme=null;document.getElementById("tryBar").hidden=true;render();toast("Back to original \u2713")});
 document.getElementById("miEmail").addEventListener("click",function(){setDrawer(false);emailEditing=true;render();var row=document.getElementById("emailRow");if(row)row.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(function(){try{emailInput.focus({preventScroll:true})}catch(e){}},400)});
 document.getElementById("miSwitch").addEventListener("click",function(){setDrawer(false);closeProfile();showFirst=true;render();window.scrollTo(0,0)});
@@ -784,12 +784,13 @@ function billRowHTML(it,mk){
 }
 
 /* ===== Admin master control (password 2026) ===== */
-var adminUnlocked=false, tryTheme=null, adminTheme=null, displayNames={};
+var adminUnlocked=false, tryTheme=null, adminTheme=null, displayNames={}, announcement="";
 function dn(name){return displayNames[name]||name}
 function loadAdmin(){
   return gvizLoad("Admin").then(function(resp){
     if(resp&&resp.table&&resp.table.rows)resp.table.rows.forEach(function(row){
       var k=cellVal(row,0).trim(),v=cellVal(row,1).trim();
+      if(k==="announcement")announcement=v;
       if(k==="theme"&&v)adminTheme={id:v,from:cellVal(row,2).trim(),to:cellVal(row,3).trim()};
       if(k.indexOf("name_")===0&&v)displayNames[k.slice(5)]=v;
     });
@@ -849,6 +850,14 @@ function renderAdmin(){
   html+=dutyRow("Groceries next \u00b7 order "+fmtDay(addDays(nxt.monday,-1))+" "+monthShort(addDays(nxt.monday,-1)),nxt.groc,nxt.grocStatus||"Pending",nxt.monday,"Groceries",PEOPLE);
   html+='<div class="adm-row"><div class="a-main"><div class="a-title">Reset this week\'s menu</div><div class="a-sub">Menu becomes blank again</div></div>'
     +'<button class="adm-btn danger" id="menuReset" type="button">Reset menu</button></div></div>';
+  html+='<div class="adm-sec"><h3>Announcement</h3><p>One message shown to everyone on the home page. Useful for cook leave, guests, anything.</p>'
+    +'<div class="adm-row"><input class="adm-input" id="annInput" style="flex:1 1 180px;max-width:none" placeholder="e.g. Cook on leave tomorrow" value="'+esc(announcement)+'"/>'
+    +'<button class="adm-btn primary" id="annSave" type="button">Show</button><button class="adm-btn danger" id="annClear" type="button">Remove</button></div></div>';
+  html+='<div class="adm-sec"><h3>Reminder emails</h3><p>Who can receive reminder emails. Blank means no email reminders for them.</p>';
+  PEOPLE.forEach(function(p){
+    html+='<div class="adm-row"><div class="a-main"><div class="a-title">'+esc(dn(p))+'</div><div class="a-sub">'+esc(sheetEmails[p]||"No email saved")+'</div></div></div>';
+  });
+  html+='</div>';
   /* Names */
   html+='<div class="adm-sec"><h3>Names</h3><p>Change how a name shows in the app.</p>';
   PEOPLE.forEach(function(p){
@@ -887,6 +896,13 @@ function renderAdmin(){
   })});
   document.getElementById("menuReset").addEventListener("click",function(){
     adminSend("MenuReset",{monday:isoDay(cur.monday)},"Menu reset");
+  });
+  document.getElementById("annSave").addEventListener("click",function(){
+    announcement=document.getElementById("annInput").value.trim();render();
+    adminSend("Announcement",{text:announcement},"Announcement live");
+  });
+  document.getElementById("annClear").addEventListener("click",function(){
+    announcement="";render();adminSend("Announcement",{text:""},"Announcement removed");
   });
   body.querySelectorAll("[data-name-save]").forEach(function(b){b.addEventListener("click",function(){
     var p=b.dataset.nameSave,inp=body.querySelector('[data-name-input="'+p+'"]');
@@ -1515,7 +1531,7 @@ function render(){
   document.getElementById("greetDate").textContent=new Intl.DateTimeFormat("en-IN",{timeZone:"UTC",weekday:"long",day:"numeric",month:"long"}).format(now.date);
   document.getElementById("chipName").textContent=selected||"Hi";
   var av=document.getElementById("chipAvatar");av.textContent=selected?selected.charAt(0):"?";av.style.background=selected?getComputedStyle(document.documentElement).getPropertyValue("--"+selected.toLowerCase()+"-dot"):"var(--teal)";
-  applyFestival();
+  applyFestival();var ab=document.getElementById("annBanner");if(ab){ab.hidden=!announcement;if(announcement)ab.innerHTML="<b>Flat update</b><span>"+esc(announcement)+"</span>"}
   renderMenuCard();
   document.getElementById("syncBanner").hidden=!liveError;
   renderBathCard();
