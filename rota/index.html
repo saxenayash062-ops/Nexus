@@ -1007,7 +1007,10 @@ var adminUnlocked=false, tryTheme=null, adminTheme=null, displayNames={}, announ
 function dn(name){return displayNames[name]||name}
 
 /* ===== Batch: contacts, away, rewards, attendance, announcements ===== */
-var contactsList=[], userAnnouncement="", userAnnouncements={}, annLocal={}, annUndo=null, cookAbsent="", maidAbsent="", awayMap={};
+var contactsList=[], userAnnouncement="", userAnnouncements={}, annLocal={}, annUndo=null, annHideUndo=null, cookAbsent="", maidAbsent="", awayMap={};
+function annSignature(x){return (x.poster||"Flat update")+"|"+(x.date||"")+"|"+x.text}
+function annHiddenKeys(viewer){try{var v=JSON.parse(localStorage.getItem("flatRotaHiddenAnnouncements_"+(viewer||"guest"))||"[]");return Array.isArray(v)?v:[]}catch(e){return[]}}
+function annSetHidden(viewer,keys){try{localStorage.setItem("flatRotaHiddenAnnouncements_"+(viewer||"guest"),JSON.stringify(keys.slice(-50)))}catch(e){}}
 var adminSection="force", emailGatePassed=false, lateCb=null;
 function settingSend(key,value,msg){pendingSet("setting:"+key,value);return sendToSheet(selected||"Admin","Admin","Setting",JSON.stringify({key:key,value:value})).then(function(){if(msg)toast(msg+" \u2713")}).catch(function(){toast("Couldn't send \u2014 check connection")})}
 function awayRange(person){var v=awayMap[person];if(!v)return null;var p=String(v).split("|");if(p.length<2)return null;var a=parseGvizDate(p[0]),b=parseGvizDate(p[1]);return(a&&b)?{from:a,to:b}:null}
@@ -2346,19 +2349,36 @@ function render(){
   var annText="";
   if(ab){var annItems=[];
     var bell='<span class="ann-bell" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span>';
-    if(announcement)annItems.push({poster:"",label:"Flat update",text:announcement});
+    if(announcement)annItems.push({poster:"",label:"Flat update",text:announcement,date:""});
     var annMap={};Object.keys(userAnnouncements).forEach(function(p){annMap[p]=userAnnouncements[p]});
     if(userAnnouncement){var ua=userAnnouncement.split("|");if(ua.length>=3&&ua[0]&&!annMap[ua[0]]&&!(ua[0] in annLocal))annMap[ua[0]]={date:ua[1],text:ua.slice(2).join("|")}}
     PEOPLE.forEach(function(p){if(annMap[p]&&annMap[p].text)annItems.push({poster:p,label:dn(p),text:annMap[p].text,date:annMap[p].date})});
-    annText=annItems.map(function(x){return x.text}).join(" ");
-    var annHtml=annItems.map(function(x){return '<div class="fest-banner announcement-banner">'+bell+"<b>"+esc(x.label)+"</b><span>"+esc(x.text)+"</span>"+(x.poster&&selected&&x.poster===selected?'<button type="button" class="ann-remove" data-ann-remove="'+esc(x.poster)+'" aria-label="Remove your announcement" title="Remove your announcement">\u00d7</button>':"")+"</div>"}).join("");
+    var hiddenAnn=annHiddenKeys(selected);
+    var visibleAnn=annItems.filter(function(x){return x.poster&&selected&&x.poster===selected||hiddenAnn.indexOf(annSignature(x))===-1});
+    annText=visibleAnn.map(function(x){return x.text}).join(" ");
+    var annHtml=visibleAnn.map(function(x,idx){
+      var own=!!(x.poster&&selected&&x.poster===selected);
+      var cross=own
+        ? '<button type="button" class="ann-remove" data-ann-remove="'+esc(x.poster)+'" aria-label="Remove your announcement" title="Remove your announcement">\u00d7</button>'
+        : '<button type="button" class="ann-remove" data-ann-hide="'+idx+'" aria-label="Hide this announcement" title="Hide this announcement">\u00d7</button>';
+      return '<div class="fest-banner announcement-banner">'+bell+"<b>"+esc(x.label)+"</b><span>"+esc(x.text)+"</span>"+cross+"</div>";
+    }).join("");
     if(annUndo&&Date.now()-annUndo.at<20000)annHtml+='<div class="ann-undo"><span>Your announcement was removed.</span><button type="button" id="annUndoBtn">Undo</button></div>';
+    else if(annHideUndo&&annHideUndo.viewer===(selected||"guest")&&Date.now()-annHideUndo.at<20000)annHtml+='<div class="ann-undo"><span>Announcement hidden for you.</span><button type="button" id="annHideUndoBtn">Undo</button></div>';
     ab.hidden=!annHtml;ab.innerHTML=annHtml;
+    ab.querySelectorAll("[data-ann-hide]").forEach(function(btn){btn.addEventListener("click",function(){
+      var x=visibleAnn[Number(btn.getAttribute("data-ann-hide"))];if(!x)return;
+      var viewer=selected||"guest",key=annSignature(x),keys=annHiddenKeys(viewer);
+      if(keys.indexOf(key)===-1)keys.push(key);
+      annSetHidden(viewer,keys);
+      annHideUndo={viewer:viewer,key:key,at:Date.now()};annUndo=null;
+      render();
+    })});
     ab.querySelectorAll("[data-ann-remove]").forEach(function(btn){btn.addEventListener("click",function(){
       var p=btn.getAttribute("data-ann-remove");if(!selected||p!==selected)return;
       var cur=userAnnouncements[p]||annMap[p];if(!cur)return;
       var legacy=(userAnnouncement&&userAnnouncement.split("|")[0]===p)?userAnnouncement:"";
-      annUndo={person:p,date:cur.date,text:cur.text,legacy:legacy,at:Date.now()};
+      annUndo={person:p,date:cur.date,text:cur.text,legacy:legacy,at:Date.now()};annHideUndo=null;
       delete userAnnouncements[p];annLocal[p]="";if(legacy)userAnnouncement="";
       render();
       settingSend("announcement_"+p,"","Announcement removed");
@@ -2370,6 +2390,11 @@ function render(){
       if(u.legacy)userAnnouncement=u.legacy;
       render();settingSend("announcement_"+u.person,u.date+"|"+u.text,"Announcement restored");
       if(u.legacy)settingSend("user_announcement",u.legacy,"Announcement restored");
+    });
+    var annHub=document.getElementById("annHideUndoBtn");
+    if(annHub)annHub.addEventListener("click",function(){if(!annHideUndo)return;var u=annHideUndo;annHideUndo=null;
+      annSetHidden(u.viewer,annHiddenKeys(u.viewer).filter(function(k){return k!==u.key}));
+      render();
     });
   }
   var al=document.getElementById("absentLine");
