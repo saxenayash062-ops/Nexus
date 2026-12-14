@@ -836,13 +836,31 @@ var weeks=[];for(var i=-1;i<10;i++)weeks.push(computedWeek(addDays(curMon,i*7)))
 function currentWeekData(){return weeks[1]}
 
 var liveByMonday={}, sheetEmails={}, liveLoaded=false, liveError=false, scoresData=null;
+/* Pending-save shield: a save reaches the sheet only when the processor runs
+   (every few minutes), but the page re-reads the sheet every 45 seconds.
+   Without this, a just-saved menu/Done/email vanishes on the next refresh.
+   Every save is kept on this phone for 30 minutes and shown over the sheet
+   until the sheet itself shows the same value. */
+var pendingStore={};try{pendingStore=JSON.parse(localStorage.getItem("rotaPending")||"{}")}catch(e){pendingStore={}}
+function pendingSave(){try{localStorage.setItem("rotaPending",JSON.stringify(pendingStore))}catch(e){}}
+function pendingSet(key,value){pendingStore[key]={v:value,at:Date.now()};pendingSave()}
+function pendingGet(key){var p=pendingStore[key];if(!p)return null;if(Date.now()-p.at>30*60*1000){delete pendingStore[key];pendingSave();return null}return p.v}
+function pendingClear(key){if(key in pendingStore){delete pendingStore[key];pendingSave()}}
+function pendingMenu(mondayTime,sheetMenu){
+  var key="menu:"+mondayTime,p=pendingGet(key);
+  if(!p)return sheetMenu;
+  var same=sheetMenu&&p.every(function(d,i){return String(d||"").trim()===String(sheetMenu[i]||"").trim()});
+  if(same){pendingClear(key);return sheetMenu}
+  return p;
+}
+
 var ratingsRows=[], ratingsLoaded=false, rateSending={}, memRates={}, rateThanks={};
 var notesRows=[];
 function gvizLoad(sheetName,noHeaders){return new Promise(function(resolve){var done=false;function finish(v){if(!done){done=true;resolve(v)}}window.google=window.google||{};window.google.visualization=window.google.visualization||{};window.google.visualization.Query=window.google.visualization.Query||{};window.google.visualization.Query.setResponse=function(r){finish(r)};var s=document.createElement("script");s.src="https://docs.google.com/spreadsheets/d/"+SHEET_ID+"/gviz/tq?tqx=out:json&sheet="+encodeURIComponent(sheetName)+(noHeaders?"&headers=0":"");s.onerror=function(){finish(null)};document.head.appendChild(s);setTimeout(function(){finish(null)},9000)})}
 function cellVal(row,i){if(!row||!row.c||!row.c[i])return"";var c=row.c[i];return c.v==null?"":String(c.v)}
 function parseGvizDate(v){var m=/Date\((\d+),(\d+),(\d+)/.exec(String(v||""));if(m)return new Date(Date.UTC(+m[1],+m[2],+m[3]));var d=new Date(v);return isNaN(d.getTime())?null:new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()))}
 function normStatus(s){s=String(s||"").trim().toLowerCase();if(s==="done")return"Done";if(s==="passed")return"Passed";if(s==="missed")return"Missed";return"Pending"}
-function loadLive(){liveError=false;return gvizLoad("Tracker").then(function(resp){if(resp&&resp.table&&resp.table.rows){resp.table.rows.forEach(function(row,idx){var mon=parseGvizDate(cellVal(row,12));if(!mon&&idx<12)mon=addDays(ANCHOR_GROC_MON,idx*7);if(!mon)return;var menu=[];for(var d=0;d<6;d++){menu.push(cellVal(row,3+d).trim())}var gp=cellVal(row,1).trim(),bp=cellVal(row,10).trim();if(PEOPLE.indexOf(gp)===-1&&BATH_CYCLE.indexOf(bp)===-1)return;liveByMonday[mon.getTime()]={groc:PEOPLE.indexOf(gp)!==-1?gp:"",grocStatus:normStatus(cellVal(row,2)),menu:menu.some(function(x){return x})?menu:null,bath:BATH_CYCLE.indexOf(bp)!==-1?bp:"",bathStatus:normStatus(cellVal(row,11)),bathDate:parseGvizDate(cellVal(row,13))}})}else{liveError=true}return gvizLoad("🏠 Flat Rota")}).then(function(resp){if(resp&&resp.table&&resp.table.rows){resp.table.rows.forEach(function(row){var n=cellVal(row,0).trim(),e=cellVal(row,2).trim();if(PEOPLE.indexOf(n)!==-1&&e.indexOf("@")!==-1)sheetEmails[n]=e})}liveLoaded=true}).catch(function(){liveError=true;liveLoaded=true})}
+function loadLive(){liveError=false;return gvizLoad("Tracker").then(function(resp){if(resp&&resp.table&&resp.table.rows){resp.table.rows.forEach(function(row,idx){var mon=parseGvizDate(cellVal(row,12));if(!mon&&idx<12)mon=addDays(ANCHOR_GROC_MON,idx*7);if(!mon)return;var menu=[];for(var d=0;d<6;d++){menu.push(cellVal(row,3+d).trim())}var gp=cellVal(row,1).trim(),bp=cellVal(row,10).trim();if(PEOPLE.indexOf(gp)===-1&&BATH_CYCLE.indexOf(bp)===-1)return;var sheetMenu=menu.some(function(x){return x})?menu:null;var pendBathDate=pendingGet("bathDate:"+mon.getTime());var sheetBathDate=parseGvizDate(cellVal(row,13));if(pendBathDate&&sheetBathDate&&isoDay(sheetBathDate)===pendBathDate)pendingClear("bathDate:"+mon.getTime());liveByMonday[mon.getTime()]={groc:PEOPLE.indexOf(gp)!==-1?gp:"",grocStatus:normStatus(cellVal(row,2)),menu:pendingMenu(mon.getTime(),sheetMenu),bath:BATH_CYCLE.indexOf(bp)!==-1?bp:"",bathStatus:normStatus(cellVal(row,11)),bathDate:pendBathDate?parseGvizDate(pendBathDate):sheetBathDate}})}else{liveError=true}return gvizLoad("🏠 Flat Rota")}).then(function(resp){if(resp&&resp.table&&resp.table.rows){resp.table.rows.forEach(function(row){var n=cellVal(row,0).trim(),e=cellVal(row,2).trim();if(PEOPLE.indexOf(n)!==-1){var pe=pendingGet("email:"+n);if(pe&&e===pe)pendingClear("email:"+n);if(pe)sheetEmails[n]=pe;else if(e.indexOf("@")!==-1)sheetEmails[n]=e}})}liveLoaded=true}).catch(function(){liveError=true;liveLoaded=true})}
 function mergedWeek(wk){var live=liveByMonday[wk.monday.getTime()];if(!live)return wk;return{monday:wk.monday,groc:live.groc||wk.groc,grocStatus:live.grocStatus,menu:live.menu||wk.menu,bath:live.bath||wk.bath,bathStatus:live.bathStatus,bathDate:live.bathDate||null}}
 /* Reliability scores — sheet tab "Scores": Person | score | streak. Quiet no-op if it can't load. */
 function loadScores(){return gvizLoad("Scores").then(function(resp){var found=null;if(resp&&resp.table&&resp.table.rows){resp.table.rows.forEach(function(row){var n=cellVal(row,0).trim();if(PEOPLE.indexOf(n)===-1)return;var sc=parseFloat(cellVal(row,1));if(isNaN(sc))return;var st=parseInt(cellVal(row,2),10);if(!found)found={};found[n]={score:Math.round(sc),streak:isNaN(st)?0:st}})}if(found)scoresData=found}).catch(function(){})}
@@ -987,7 +1005,7 @@ function dn(name){return displayNames[name]||name}
 /* ===== Batch: contacts, away, rewards, attendance, announcements ===== */
 var contactsList=[], userAnnouncement="", userAnnouncements={}, annLocal={}, annUndo=null, cookAbsent="", maidAbsent="", awayMap={};
 var adminSection="force", emailGatePassed=false, lateCb=null;
-function settingSend(key,value,msg){return sendToSheet(selected||"Admin","Admin","Setting",JSON.stringify({key:key,value:value})).then(function(){if(msg)toast(msg+" \u2713")}).catch(function(){toast("Couldn't send \u2014 check connection")})}
+function settingSend(key,value,msg){pendingSet("setting:"+key,value);return sendToSheet(selected||"Admin","Admin","Setting",JSON.stringify({key:key,value:value})).then(function(){if(msg)toast(msg+" \u2713")}).catch(function(){toast("Couldn't send \u2014 check connection")})}
 function awayRange(person){var v=awayMap[person];if(!v)return null;var p=String(v).split("|");if(p.length<2)return null;var a=parseGvizDate(p[0]),b=parseGvizDate(p[1]);return(a&&b)?{from:a,to:b}:null}
 function isAwayOn(person,date){var r=awayRange(person);return!!(r&&date.getTime()>=r.from.getTime()&&date.getTime()<=r.to.getTime())}
 function awayNext(cycle,person,date){
@@ -1236,7 +1254,7 @@ function renderSettings(){
     var v=document.getElementById("setEmail").value.trim();
     if(v.indexOf("@")===-1||v.indexOf(".")===-1){toast("That email doesn't look right");return}
     var b=this;b.disabled=true;b.textContent="Saving\u2026";
-    sendToSheet(selected,"Email","",v).then(function(){sheetEmails[selected]=v;b.disabled=false;b.textContent="Save email";toast("Reminder email saved \u2713");render()})
+    sendToSheet(selected,"Email","",v).then(function(){pendingSet("email:"+selected,v);sheetEmails[selected]=v;b.disabled=false;b.textContent="Save email";toast("Reminder email saved \u2713");render()})
     .catch(function(){b.disabled=false;b.textContent="Save email";toast("Couldn't send \u2014 check connection")});
   });
   document.getElementById("setAwaySave").addEventListener("click",function(){
@@ -1258,11 +1276,12 @@ function loadAdmin(){
   return gvizLoad("Admin",true).then(function(resp){
     if(resp&&resp.table&&resp.table.rows)resp.table.rows.forEach(function(row){
       var k=cellVal(row,0).trim(),v=cellVal(row,1).trim();
+      var ps=pendingGet("setting:"+k);if(ps!==null){if(ps===v)pendingClear("setting:"+k);else v=ps}
       if(k==="announcement")announcement=v;
       if(k==="flat_label")flatLabel=v;
       if(k==="kitchen_enabled")kitchenEnabled=(v!=="no");
       if(k==="kitchen_people"&&v)kitchenPeople=v.split(",").map(function(x){return x.trim()});
-      if(k==="kitchen_done")kitchenDoneMonth=v;
+      if(k==="kitchen_done"){var pk=pendingGet("kitchenDone");if(pk&&v===pk)pendingClear("kitchenDone");kitchenDoneMonth=pk||v}
       if(k==="kitchen_override_person")kitchenOverridePerson=v;
       if(k==="kitchen_override_date"){var kd2=parseGvizDate(v);kitchenOverrideDate=kd2?isoDay(kd2):v}
       if(k==="theme"&&v)adminTheme={id:v,from:cellVal(row,2).trim(),to:cellVal(row,3).trim()};
@@ -1576,7 +1595,7 @@ function renderKitchen(){
       if(now.date.getTime()>kd.date.getTime()&&!b.dataset.lateOk){lateConfirm(function(){b.dataset.lateOk="1";b.click()});return}
       b.disabled=true;b.textContent="Sending\u2026";
       sendToSheet(selected,"Done","Kitchen",JSON.stringify({person:kd.person,month:kd.monthKey})).then(function(){
-        kitchenDoneMonth=kd.monthKey;render();toast("Kitchen organised \u2713");
+        pendingSet("kitchenDone",kd.monthKey);kitchenDoneMonth=kd.monthKey;render();toast("Kitchen organised \u2713");
       }).catch(function(){b.disabled=false;b.textContent="I have completed";toast("Couldn't send")});
     });
     act.appendChild(b);
@@ -1695,10 +1714,11 @@ var weeksOpen=false, menuOpen=false, nextMenuOpen=false, nextForceOpen=false, fu
 var bannerConfirm=false, bannerSending=false, remindSending=false, bannerPassedInfo=null;
 var forgotConfirm=false, forgotSending=false, forgotSentKey=null;
 var reschedOpen=false, reschedSending=false, reschedTarget=null;
-var behalfConfirm=false, behalfSending=false, behalfSentKey=null;
-var bathRemindSentKey=null, bathPassConfirm=false, bathPassSending=false, bathPassSentKey=null;
+var behalfConfirm=false, behalfSending=false, behalfSentKey=pendingGet("behalfBath");
+var bathRemindSentKey=null, bathPassConfirm=false, bathPassSending=false, bathPassSentKey=pendingGet("bathPass");
 var lastDishDay=-1;
 var taskState={groc:{confirm:false,sending:false,sent:null,undone:false},bath:{confirm:false,sending:false,sent:null,undone:false},grocNext:{confirm:false,sending:false,sent:null,undone:false}};
+["groc","bath","grocNext"].forEach(function(p){var pt=pendingGet("task:"+p);if(pt&&pt.monday===isoDay(currentWeekData().monday)){taskState[p].sent=pt.sent;taskState[p].undone=!!pt.undone}});
 
 var toastTimer=null;function toast(msg){var t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show")},3400)}
 function sendToSheet(name,action,task,value){var b=new URLSearchParams();b.append(ENTRY.name,name||"");b.append(ENTRY.action,action);b.append(ENTRY.task,task||"");b.append(ENTRY.value,value||"");return fetch(FORM_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:b.toString()})}
@@ -1710,19 +1730,19 @@ document.getElementById("nameChip").addEventListener("click",function(){showFirs
 
 /* Task helpers */
 function taskInfo(prefix){if(prefix==="grocNext"){var nw=mergedWeek(weeks[2]);var oSun=addDays(nw.monday,-1);return{taskName:"GroceriesNext",displayName:"Groceries",assignee:nw.groc,sheetStatus:nw.grocStatus||"Pending",dueDate:oSun,orderDate:oSun,orderLabel:fmtDay(oSun)+" "+monthShort(oSun)}}var w=mergedWeek(currentWeekData());if(prefix==="groc")return{taskName:"Groceries",displayName:"Groceries",assignee:w.groc,sheetStatus:w.grocStatus||"Pending",dueDate:addDays(w.monday,-1)};return{taskName:"Bathroom",displayName:"Bathroom",assignee:w.bath,sheetStatus:w.bathStatus||"Pending",dueDate:bathDutyDate(w)}}
-function effectiveStatus(prefix){var st=taskState[prefix];if(st.sent)return st.sent;if(st.undone)return"Pending";return taskInfo(prefix).sheetStatus}
+function effectiveStatus(prefix){var st=taskState[prefix];var sheet=taskInfo(prefix).sheetStatus;if(st.sent&&sheet===st.sent){st.sent=null;pendingClear("task:"+prefix)}if(st.undone&&sheet==="Pending"){st.undone=false;pendingClear("task:"+prefix)}if(st.sent)return st.sent;if(st.undone)return"Pending";return sheet}
 function nextAfter(taskName,assignee){if(taskName==="Bathroom")return BATH_CYCLE[mod(BATH_CYCLE.indexOf(assignee)+1,3)];return GROC_CYCLE[mod(GROC_CYCLE.indexOf(assignee)+1,4)]}
 function doSend(prefix,action){
   if(prefix==="bath"&&action==="Done"){var cw=mergedWeek(currentWeekData());
     if(now.date.getTime()>bathDutyDate(cw).getTime()&&!doSend._lateOk){lateConfirm(function(){doSend._lateOk=true;doSend(prefix,action);doSend._lateOk=false});return}}
-  var st=taskState[prefix],info=taskInfo(prefix);st.confirm=false;st.undone=false;st.sending=true;render();sendToSheet(selected,action,info.taskName,"").then(function(){st.sending=false;st.sent=action;render();if(action==="Done")toast("✓ "+(info.displayName||info.taskName)+" done");else{var nx=nextAfter(info.taskName,info.assignee);toast("Turn shifted to "+nx+" — reminder will be sent to "+nx)}}).catch(function(){st.sending=false;render();toast("Couldn't send — check connection")})}
-function doUndo(prefix){var st=taskState[prefix],info=taskInfo(prefix);st.sending=true;render();sendToSheet(selected,"Undo",info.taskName,"").then(function(){st.sending=false;st.sent=null;st.undone=true;render();toast("Undone ✓")}).catch(function(){st.sending=false;render();toast("Couldn't send")})}
+  var st=taskState[prefix],info=taskInfo(prefix);st.confirm=false;st.undone=false;st.sending=true;render();sendToSheet(selected,action,info.taskName,"").then(function(){st.sending=false;st.sent=action;pendingSet("task:"+prefix,{sent:action,undone:false,monday:isoDay(mergedWeek(currentWeekData()).monday)});render();if(action==="Done")toast("✓ "+(info.displayName||info.taskName)+" done");else{var nx=nextAfter(info.taskName,info.assignee);toast("Turn shifted to "+nx+" — reminder will be sent to "+nx)}}).catch(function(){st.sending=false;render();toast("Couldn't send — check connection")})}
+function doUndo(prefix){var st=taskState[prefix],info=taskInfo(prefix);st.sending=true;render();sendToSheet(selected,"Undo",info.taskName,"").then(function(){st.sending=false;st.sent=null;st.undone=true;pendingSet("task:"+prefix,{sent:null,undone:true,monday:isoDay(mergedWeek(currentWeekData()).monday)});render();toast("Undone ✓")}).catch(function(){st.sending=false;render();toast("Couldn't send")})}
 
 /* Menu editors — built once, anyone can edit on behalf of the week's person */
 function buildEditor(holder,taskLabel,saveLabel){var wrap=document.createElement("div");wrap.className="menu-editor";wrap.hidden=true;var grid=document.createElement("div");grid.className="menu-inputs";var inputs=[],spans=[];DAYS.forEach(function(d,i){var lab=document.createElement("label");var sp=document.createElement("span");sp.textContent=i===5?"Sat (optional — cook holiday)":SHORT[i];lab.appendChild(sp);var inp=document.createElement("input");inp.type="text";inp.placeholder="Dish for "+d;inp.setAttribute("aria-label",d+" dish");inp.addEventListener("input",function(){inp.dataset.dirty="1"});lab.appendChild(inp);grid.appendChild(lab);inputs.push(inp);spans.push(sp)});wrap.appendChild(grid);var save=document.createElement("button");save.type="button";save.className="btn-save";save.textContent=saveLabel;wrap.appendChild(save);var note=document.createElement("div");note.className="form-note";wrap.appendChild(note);holder.appendChild(wrap);var ed={wrap:wrap,inputs:inputs,spans:spans,save:save,note:note,taskLabel:taskLabel,saveLabel:saveLabel};save.addEventListener("click",function(){saveMenu(ed)});return ed}
 function fillEditor(ed,wk){ed.inputs.forEach(function(inp,i){if(inp.dataset.dirty)return;inp.value=(wk.menu&&wk.menu[i])?wk.menu[i]:"";ed.spans[i].textContent=(i===5?"Sat (optional — cook holiday)":SHORT[i])+" • "+fmt(addDays(wk.monday,i))})}
 function editorWeek(ed){return ed.taskLabel==="Next"?mergedWeek(weeks[2]):mergedWeek(currentWeekData())}
-function saveMenu(ed){var wk=editorWeek(ed);var dishes=ed.inputs.map(function(i){return i.value.trim()});if(!dishes.some(function(x){return x})){toast("Type at least one dish first");return}ed.save.disabled=true;ed.save.textContent="Sending…";sendToSheet(selected,"Menu",ed.taskLabel,JSON.stringify(dishes)).then(function(){var k=wk.monday.getTime();if(!liveByMonday[k])liveByMonday[k]={};liveByMonday[k].menu=dishes;ed.inputs.forEach(function(i){delete i.dataset.dirty});ed.note.textContent="Sent ✓ — sheet updates within the hour.";ed.save.disabled=false;ed.save.textContent=ed.saveLabel;toast("Menu sent ✓");render()}).catch(function(){ed.save.disabled=false;ed.save.textContent=ed.saveLabel;toast("Couldn't send — check connection")})}
+function saveMenu(ed){var wk=editorWeek(ed);var dishes=ed.inputs.map(function(i){return i.value.trim()});if(!dishes.some(function(x){return x})){toast("Type at least one dish first");return}ed.save.disabled=true;ed.save.textContent="Sending…";sendToSheet(selected,"Menu",ed.taskLabel,JSON.stringify(dishes)).then(function(){var k=wk.monday.getTime();pendingSet("menu:"+k,dishes);if(!liveByMonday[k])liveByMonday[k]={};liveByMonday[k].menu=dishes;ed.inputs.forEach(function(i){delete i.dataset.dirty});ed.note.textContent="Saved ✓ — everyone will see it in a few minutes.";ed.save.disabled=false;ed.save.textContent=ed.saveLabel;if(ed.taskLabel==="Next"){nextMenuOpen=false}else{menuOpen=false;fullMenuOpen=true;if(!dishes[selectedDay]){for(var di=0;di<6;di++){if(dishes[di]){selectedDay=di;break}}}}toast("Menu saved ✓");render()}).catch(function(){ed.save.disabled=false;ed.save.textContent=ed.saveLabel;toast("Couldn't send — check connection")})}
 var menuEd=buildEditor(document.getElementById("menuEditorHolder"),"Current","Save menu");
 var nextMenuEd=buildEditor(document.getElementById("nextEditorHolder"),"Next","Save next week's menu");
 document.getElementById("menuEditBtn").addEventListener("click",function(){menuOpen=!menuOpen;if(menuOpen)fillEditor(menuEd,mergedWeek(currentWeekData()));render()});
@@ -1740,14 +1760,14 @@ var emailInput=document.getElementById("emailInput");
 emailInput.addEventListener("input",function(){emailDirty=true});
 document.getElementById("emailEditBtn").addEventListener("click",function(){emailEditing=true;render();emailInput.focus()});
 document.getElementById("emailCancel").addEventListener("click",function(){emailEditing=false;emailDirty=false;render()});
-document.getElementById("emailSave").addEventListener("click",function(){if(!selected){toast("Pick your name first");return}var v=emailInput.value.trim();if(v.indexOf("@")===-1||v.indexOf(".")===-1){toast("That email doesn't look right");return}var btn=this;btn.disabled=true;btn.textContent="Sending…";sendToSheet(selected,"Email","",v).then(function(){sheetEmails[selected]=v;emailDirty=false;emailEditing=false;btn.disabled=false;btn.textContent="Save";document.getElementById("emailNote").hidden=false;document.getElementById("emailNote").textContent="Sent ✓ — sheet updates within the hour.";toast("Reminder email saved ✓");render()}).catch(function(){btn.disabled=false;btn.textContent="Save";toast("Couldn't send")})});
+document.getElementById("emailSave").addEventListener("click",function(){if(!selected){toast("Pick your name first");return}var v=emailInput.value.trim();if(v.indexOf("@")===-1||v.indexOf(".")===-1){toast("That email doesn't look right");return}var btn=this;btn.disabled=true;btn.textContent="Sending…";sendToSheet(selected,"Email","",v).then(function(){pendingSet("email:"+selected,v);sheetEmails[selected]=v;emailDirty=false;emailEditing=false;btn.disabled=false;btn.textContent="Save";document.getElementById("emailNote").hidden=false;document.getElementById("emailNote").textContent="Sent ✓ — sheet updates within the hour.";toast("Reminder email saved ✓");render()}).catch(function(){btn.disabled=false;btn.textContent="Save";toast("Couldn't send")})});
 
 /* Auto re-check on focus */
 document.addEventListener("visibilitychange",function(){if(!document.hidden)refreshLive()});
 window.addEventListener("focus",function(){refreshLive()});
 
 /* Menu status: Mon–Fri dishes filled? */
-function menuStatus(w){if(!liveLoaded)return{cls:"",text:"Checking…"};var filled=0;for(var i=0;i<5;i++){if(w.menu&&w.menu[i]&&String(w.menu[i]).trim())filled++}if(filled>=4)return{cls:"set",text:"Menu set"};return{cls:"missing",text:"Menu not added yet"}}
+function menuStatus(w){if(!liveLoaded)return{cls:"",text:"Checking…"};var filled=0,missing=[];for(var i=0;i<5;i++){if(w.menu&&w.menu[i]&&String(w.menu[i]).trim())filled++;else missing.push(SHORT[i])}if(filled===5)return{cls:"set",text:"Menu set"};if(filled>0)return{cls:"set",text:"Menu partly set — "+missing.join(", ")+" missing"};return{cls:"missing",text:"Menu not added yet"}}
 
 /* Menu-missing banner: shows only while a week's menu is completely blank.
    Case A: current week's menu blank → current groceries person.
@@ -2035,7 +2055,7 @@ function renderForgotBanner(){
     cp.textContent="Pass "+md.person+"'s bathroom duty to the next person? Only do this if "+md.person+" is away.";
     box.appendChild(cp);
     var yes=document.createElement("button");yes.type="button";yes.className="miss-btn primary";yes.textContent=bathPassSending?"Sending\u2026":"Yes, pass to next";
-    yes.addEventListener("click",function(){bathPassSending=true;render();sendToSheet(selected,"Passed","Bathroom",JSON.stringify({person:md.person,monday:isoDay(md.monday)})).then(function(){bathPassSending=false;bathPassConfirm=false;bathPassSentKey=key;render();toast("Duty passed to next person \u2713")}).catch(function(){bathPassSending=false;render();toast("Couldn't send \u2014 check connection")})});
+    yes.addEventListener("click",function(){bathPassSending=true;render();sendToSheet(selected,"Passed","Bathroom",JSON.stringify({person:md.person,monday:isoDay(md.monday)})).then(function(){bathPassSending=false;bathPassConfirm=false;bathPassSentKey=key;pendingSet("bathPass",key);render();toast("Duty passed to next person ✓")}).catch(function(){bathPassSending=false;render();toast("Couldn't send \u2014 check connection")})});
     var no=document.createElement("button");no.type="button";no.className="miss-btn ghost";no.textContent="Cancel";
     no.addEventListener("click",function(){bathPassConfirm=false;render()});
     btns.appendChild(yes);btns.appendChild(no);
@@ -2232,14 +2252,14 @@ function renderActions(){
   wrap.querySelectorAll("[data-undo]").forEach(function(b){b.addEventListener("click",function(){doUndo(b.dataset.undo)})});
   wrap.querySelectorAll("[data-resched]").forEach(function(b){b.addEventListener("click",function(){var cw=mergedWeek(currentWeekData());reschedTarget={person:selected,monday:cw.monday};reschedOpen=!reschedOpen;render()})});
   wrap.querySelectorAll("[data-ownbath-done]").forEach(function(b){b.addEventListener("click",function(){var t=bathActionTarget();if(!t)return;
-    if(now.date.getTime()>t.date.getTime()&&!b.dataset.lateOk){lateConfirm(function(){b.dataset.lateOk="1";b.click()});return}behalfSending=true;render();sendToSheet(selected,"Done","Bathroom",JSON.stringify({person:t.person,monday:isoDay(t.monday)})).then(function(){behalfSending=false;behalfSentKey=t.person+"|"+isoDay(t.monday);render();toast("\u2713 Bathroom duty done")}).catch(function(){behalfSending=false;render();toast("Couldn't send \u2014 check connection")})})});
+    if(now.date.getTime()>t.date.getTime()&&!b.dataset.lateOk){lateConfirm(function(){b.dataset.lateOk="1";b.click()});return}behalfSending=true;render();sendToSheet(selected,"Done","Bathroom",JSON.stringify({person:t.person,monday:isoDay(t.monday)})).then(function(){behalfSending=false;behalfSentKey=t.person+"|"+isoDay(t.monday);pendingSet("behalfBath",behalfSentKey);render();toast("\u2713 Bathroom duty done")}).catch(function(){behalfSending=false;render();toast("Couldn't send \u2014 check connection")})})});
   wrap.querySelectorAll("[data-ownbath-pass]").forEach(function(b){b.addEventListener("click",function(){behalfConfirm=true;render()})});
   wrap.querySelectorAll("[data-ownbath-cancel]").forEach(function(b){b.addEventListener("click",function(){behalfConfirm=false;render()})});
-  wrap.querySelectorAll("[data-ownbath-pass-yes]").forEach(function(b){b.addEventListener("click",function(){var t=bathActionTarget();if(!t)return;behalfSending=true;render();sendToSheet(selected,"Passed","Bathroom",JSON.stringify({person:t.person,monday:isoDay(t.monday)})).then(function(){behalfSending=false;behalfConfirm=false;behalfSentKey=t.person+"|"+isoDay(t.monday);render();toast("Passed to next person \u2713")}).catch(function(){behalfSending=false;render();toast("Couldn't send \u2014 check connection")})})});
+  wrap.querySelectorAll("[data-ownbath-pass-yes]").forEach(function(b){b.addEventListener("click",function(){var t=bathActionTarget();if(!t)return;behalfSending=true;render();sendToSheet(selected,"Passed","Bathroom",JSON.stringify({person:t.person,monday:isoDay(t.monday)})).then(function(){behalfSending=false;behalfConfirm=false;behalfSentKey=t.person+"|"+isoDay(t.monday);pendingSet("behalfBath",behalfSentKey);render();toast("Passed to next person \u2713")}).catch(function(){behalfSending=false;render();toast("Couldn't send \u2014 check connection")})})});
   wrap.querySelectorAll("[data-ownbath-resched]").forEach(function(b){b.addEventListener("click",function(){var t=bathActionTarget();if(t)reschedTarget={person:t.person,monday:t.monday};reschedOpen=!reschedOpen;render()})});
-  wrap.querySelectorAll("[data-ownbath-undo]").forEach(function(b){b.addEventListener("click",function(){var t=bathActionTarget();if(!t)return;b.disabled=true;sendToSheet(selected,"Undo","Bathroom",JSON.stringify({person:t.person,monday:isoDay(t.monday)})).then(function(){behalfSentKey=null;render();toast("Undone \u2713")}).catch(function(){b.disabled=false;toast("Couldn't send")})})});
+  wrap.querySelectorAll("[data-ownbath-undo]").forEach(function(b){b.addEventListener("click",function(){var t=bathActionTarget();if(!t)return;b.disabled=true;sendToSheet(selected,"Undo","Bathroom",JSON.stringify({person:t.person,monday:isoDay(t.monday)})).then(function(){behalfSentKey=null;pendingClear("behalfBath");render();toast("Undone ✓")}).catch(function(){b.disabled=false;toast("Couldn't send")})})});
   wrap.querySelectorAll("[data-resched-cancel]").forEach(function(b){b.addEventListener("click",function(){reschedOpen=false;render()})});
-  wrap.querySelectorAll("[data-resched-save]").forEach(function(b){b.addEventListener("click",function(){var inp=document.getElementById("reschedDate");if(!inp||!inp.value){toast("Pick a date first");return}var curW=mergedWeek(currentWeekData());var rt=reschedTarget||{person:selected,monday:curW.monday};reschedSending=true;render();sendToSheet(selected,"Reschedule","Bathroom",JSON.stringify({person:rt.person,monday:isoDay(rt.monday),date:inp.value})).then(function(){reschedSending=false;reschedOpen=false;var k=rt.monday.getTime();if(!liveByMonday[k])liveByMonday[k]={};liveByMonday[k].bathDate=parseGvizDate(inp.value);render();toast("Bathroom duty moved to "+inp.value+" \u2713")}).catch(function(){reschedSending=false;render();toast("Couldn't send \u2014 check connection")})})});
+  wrap.querySelectorAll("[data-resched-save]").forEach(function(b){b.addEventListener("click",function(){var inp=document.getElementById("reschedDate");if(!inp||!inp.value){toast("Pick a date first");return}var curW=mergedWeek(currentWeekData());var rt=reschedTarget||{person:selected,monday:curW.monday};reschedSending=true;render();sendToSheet(selected,"Reschedule","Bathroom",JSON.stringify({person:rt.person,monday:isoDay(rt.monday),date:inp.value})).then(function(){reschedSending=false;reschedOpen=false;var k=rt.monday.getTime();if(!liveByMonday[k])liveByMonday[k]={};pendingSet("bathDate:"+k,inp.value);liveByMonday[k].bathDate=parseGvizDate(inp.value);render();toast("Bathroom duty moved to "+inp.value+" \u2713")}).catch(function(){reschedSending=false;render();toast("Couldn't send \u2014 check connection")})})});
 }
 
 
@@ -2416,7 +2436,7 @@ document.getElementById("gateSave").addEventListener("click",function(){
   var v=document.getElementById("gateEmail").value.trim();
   if(v.indexOf("@")===-1||v.indexOf(".")===-1){toast("That email doesn't look right");return}
   var b=this;b.disabled=true;b.textContent="Saving\u2026";
-  sendToSheet(selected,"Email","",v).then(function(){sheetEmails[selected]=v;emailGatePassed=true;b.disabled=false;b.textContent="Save and enter";render();toast("Welcome, "+selected+" \u2713")})
+  sendToSheet(selected,"Email","",v).then(function(){pendingSet("email:"+selected,v);sheetEmails[selected]=v;emailGatePassed=true;b.disabled=false;b.textContent="Save and enter";render();toast("Welcome, "+selected+" \u2713")})
   .catch(function(){b.disabled=false;b.textContent="Save and enter";toast("Couldn't send \u2014 check connection")});
 });
 document.getElementById("tourSkip").addEventListener("click",endTour);
