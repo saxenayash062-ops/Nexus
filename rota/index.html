@@ -600,7 +600,7 @@ html[data-festival="christmas"] #xmasCorner{display:block}
     </div>
 
     <!-- COMING WEEKS -->
-    <button class="toggle-btn" id="weeksToggle" type="button" aria-expanded="false"><span>Coming duties</span><span id="weeksChev">▾</span></button>
+    <button class="toggle-btn" id="weeksToggle" type="button" aria-expanded="false"><span>How your month looks</span><span id="weeksChev">▾</span></button>
     <div class="weeks-list" id="weeksList" hidden></div>
 
     <!-- EMAIL -->
@@ -1677,20 +1677,26 @@ function render(){
   renderPersonalNote();
   renderRatings();
   renderActions();
-  /* Coming duties — chronological single actions; no week ranges anywhere.
-     Groceries date = the Sunday BEFORE the week starts (order day, so food is in for Monday).
-     Bathroom date = that week's Sat/Sun. */
+  /* How your month looks — only the viewer's duties this month. */
   var duties=[];
-  for(var k=1;k<=4;k++){
-    var dwk=mergedWeek(weeks[k]);if(!dwk)continue;
+  var mY=now.date.getUTCFullYear(),mM=now.date.getUTCMonth();
+  function inMonth(d){return d.getUTCFullYear()===mY&&d.getUTCMonth()===mM}
+  weeks.forEach(function(wk0){
+    var dwk=mergedWeek(wk0);if(!dwk)return;
     var oday=addDays(dwk.monday,-1);
-    duties.push({date:oday,label:fmtDay(oday)+" "+monthShort(oday),name:dwk.groc,action:"order groceries",status:dwk.grocStatus||"Pending"});
+    if(selected&&dwk.groc===selected&&inMonth(oday))
+      duties.push({date:oday,label:fmtDay(oday)+" "+monthShort(oday),name:dwk.groc,action:"order groceries + menu",status:dwk.grocStatus||"Pending"});
     var dduty=bathDutyDate(dwk);
-    duties.push({date:dduty,label:fmtDay(dduty)+" "+monthShort(dduty),name:dwk.bath,action:"bathroom duty",status:dwk.bathStatus||"Pending"});
-  }
+    if(selected&&dwk.bath===selected&&inMonth(dduty))
+      duties.push({date:dduty,label:fmtDay(dduty)+" "+monthShort(dduty),name:dwk.bath,action:"bathroom duty",status:dwk.bathStatus||"Pending"});
+  });
+  var kdM=(typeof kitchenDuty==="function")?kitchenDuty():null;
+  if(kdM&&selected&&kdM.person===selected&&inMonth(kdM.date))
+    duties.push({date:kdM.date,label:fmtDay(kdM.date)+" "+monthShort(kdM.date),name:kdM.person,action:"kitchen organise",status:kdM.done?"Done":"Pending"});
   duties.sort(function(a,b){return a.date.getTime()-b.date.getTime()});
-  var nextDuty=-1;for(var di=0;di<duties.length;di++){if(duties[di].status==="Pending"){nextDuty=di;break}}
+  var nextDuty=-1;for(var di=0;di<duties.length;di++){if(duties[di].status==="Pending"&&duties[di].date.getTime()>=now.date.getTime()-86400000){nextDuty=di;break}}
   var dh="";
+  if(!duties.length)dh='<div class="duty-row"><span class="duty-action">No duties for you this month. Enjoy!</span></div>';
   duties.forEach(function(d,di){
     var done=d.status==="Done"||d.status==="Passed"||d.status==="Missed";
     dh+='<div class="duty-row'+(di===nextDuty?" is-next":"")+(done?" is-done":"")+'"><span class="duty-date">'+d.label+"</span>"+personHTML(d.name)+'<span class="duty-action">'+d.action+"</span>"+(d.status==="Done"?'<span class="duty-check" aria-label="Done">✓</span>':"")+(d.status==="Passed"?'<span class="duty-action">passed</span>':"")+(di===nextDuty?'<span class="week-tag">Next</span>':"")+"</div>";
