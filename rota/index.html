@@ -582,7 +582,7 @@ body.gate-open #appView,body.gate-open #drawer,body.gate-open #drawerScrim,body.
 @keyframes annRunningLight{from{background-position:0 0,0% 0}to{background-position:0 0,240% 0}}
 .ann-bell{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--teal-soft);color:var(--teal-dark);flex:0 0 auto}
 .ann-bell svg{width:17px;height:17px}
-.ann-remove{margin-left:auto;flex:0 0 auto;border:1px solid var(--line);background:var(--tile-bg);color:var(--muted);border-radius:999px;padding:6px 10px;font-size:12px;font-weight:800}
+.ann-stack{display:grid;gap:8px;margin:2px 0 14px}.ann-stack .fest-banner{margin:0}.ann-remove{margin-left:auto;flex:0 0 auto;width:28px;height:28px;display:grid;place-items:center;border:1px solid var(--line);background:var(--tile-bg);color:var(--muted);border-radius:50%;font-size:16px;line-height:1;font-weight:700;padding:0}.ann-remove:active{transform:scale(.94)}.ann-undo{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:16px;border:1px dashed var(--line);color:var(--muted);font-size:12.5px;font-weight:700}.ann-undo button{margin-left:auto;border:1px solid var(--line);background:var(--tile-bg);color:var(--teal-dark);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:800}
 @media(prefers-reduced-motion:reduce){.announcement-banner{animation:none}.tile,button,a.call-btn,.adm-tile,.drawer-item{transition:none}}
 </style>
 </head>
@@ -618,7 +618,7 @@ body.gate-open #appView,body.gate-open #drawer,body.gate-open #drawerScrim,body.
       <button class="icon-btn" id="menuBtn" type="button" aria-label="Open menu" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
     </div>
   </header>
-  <div class="fest-banner" id="festBanner" hidden></div><div class="fest-banner" id="annBanner" hidden></div><div id="festLayer" aria-hidden="true"></div><div id="xmasCorner" aria-hidden="true"><svg width="86" height="96" viewBox="0 0 86 96"><path d="M28 8l14 22H34l12 18H36l10 14H10l10-14H10l12-18H14z" fill="#15803D"/><rect x="24" y="62" width="8" height="10" fill="#92400E"/><circle cx="28" cy="30" r="3" fill="#EF4444"/><circle cx="20" cy="44" r="3" fill="#F59E0B"/><circle cx="36" cy="48" r="3" fill="#3B82F6"/><path d="M28 2l2 5h5l-4 3 1.5 5L28 12l-4.5 3L25 10l-4-3h5z" fill="#FACC15"/><circle cx="64" cy="66" r="13" fill="#fff"/><circle cx="64" cy="46" r="9" fill="#fff"/><circle cx="61" cy="44" r="1.6" fill="#111"/><circle cx="67" cy="44" r="1.6" fill="#111"/><path d="M64 47l8 2-8 2z" fill="#F97316"/><rect x="56" y="34" width="16" height="4" rx="2" fill="#DC2626"/><rect x="59" y="26" width="10" height="9" rx="2" fill="#DC2626"/><ellipse cx="43" cy="86" rx="40" ry="7" fill="#fff" opacity=".9"/></svg></div><div id="festLights" aria-hidden="true"></div><div id="santaFly" aria-hidden="true"><svg width="190" height="54" viewBox="0 0 190 54" fill="#1F2937" opacity=".88"><path d="M118 38c10 4 26 4 38-2l-4 8H124z"/><rect x="132" y="24" width="22" height="14" rx="3"/><circle cx="146" cy="18" r="7" fill="#DC2626"/><path d="M138 14l14-6-3 9z" fill="#DC2626"/><path d="M96 30l18-4 4 8-18 4zM70 26l20-3 3 8-20 3zM44 22l20-3 3 8-20 3z"/><circle cx="40" cy="20" r="5"/><path d="M34 16l-10-8M38 15l-4-11" stroke="#1F2937" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M66 23l-9-9M70 22l-3-11M92 27l-9-9M96 26l-3-11" stroke="#1F2937" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M112 44h58" stroke="#1F2937" stroke-width="3" stroke-linecap="round"/></svg></div>
+  <div class="fest-banner" id="festBanner" hidden></div><div class="ann-stack" id="annStack" hidden></div><div id="festLayer" aria-hidden="true"></div><div id="xmasCorner" aria-hidden="true"><svg width="86" height="96" viewBox="0 0 86 96"><path d="M28 8l14 22H34l12 18H36l10 14H10l10-14H10l12-18H14z" fill="#15803D"/><rect x="24" y="62" width="8" height="10" fill="#92400E"/><circle cx="28" cy="30" r="3" fill="#EF4444"/><circle cx="20" cy="44" r="3" fill="#F59E0B"/><circle cx="36" cy="48" r="3" fill="#3B82F6"/><path d="M28 2l2 5h5l-4 3 1.5 5L28 12l-4.5 3L25 10l-4-3h5z" fill="#FACC15"/><circle cx="64" cy="66" r="13" fill="#fff"/><circle cx="64" cy="46" r="9" fill="#fff"/><circle cx="61" cy="44" r="1.6" fill="#111"/><circle cx="67" cy="44" r="1.6" fill="#111"/><path d="M64 47l8 2-8 2z" fill="#F97316"/><rect x="56" y="34" width="16" height="4" rx="2" fill="#DC2626"/><rect x="59" y="26" width="10" height="9" rx="2" fill="#DC2626"/><ellipse cx="43" cy="86" rx="40" ry="7" fill="#fff" opacity=".9"/></svg></div><div id="festLights" aria-hidden="true"></div><div id="santaFly" aria-hidden="true"><svg width="190" height="54" viewBox="0 0 190 54" fill="#1F2937" opacity=".88"><path d="M118 38c10 4 26 4 38-2l-4 8H124z"/><rect x="132" y="24" width="22" height="14" rx="3"/><circle cx="146" cy="18" r="7" fill="#DC2626"/><path d="M138 14l14-6-3 9z" fill="#DC2626"/><path d="M96 30l18-4 4 8-18 4zM70 26l20-3 3 8-20 3zM44 22l20-3 3 8-20 3z"/><circle cx="40" cy="20" r="5"/><path d="M34 16l-10-8M38 15l-4-11" stroke="#1F2937" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M66 23l-9-9M70 22l-3-11M92 27l-9-9M96 26l-3-11" stroke="#1F2937" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M112 44h58" stroke="#1F2937" stroke-width="3" stroke-linecap="round"/></svg></div>
 
 
   <div class="quiet-row"><span class="absent-line" id="absentLine" hidden></span><button class="quiet-btn" id="tellBtn" type="button" style="margin-left:auto">Make an announcement</button></div>
@@ -985,7 +985,7 @@ var adminUnlocked=false, tryTheme=null, adminTheme=null, displayNames={}, announ
 function dn(name){return displayNames[name]||name}
 
 /* ===== Batch: contacts, away, rewards, attendance, announcements ===== */
-var contactsList=[], userAnnouncement="", cookAbsent="", maidAbsent="", awayMap={};
+var contactsList=[], userAnnouncement="", userAnnouncements={}, annLocal={}, annUndo=null, cookAbsent="", maidAbsent="", awayMap={};
 var adminSection="force", emailGatePassed=false, lateCb=null;
 function settingSend(key,value,msg){return sendToSheet(selected||"Admin","Admin","Setting",JSON.stringify({key:key,value:value})).then(function(){if(msg)toast(msg+" \u2713")}).catch(function(){toast("Couldn't send \u2014 check connection")})}
 function awayRange(person){var v=awayMap[person];if(!v)return null;var p=String(v).split("|");if(p.length<2)return null;var a=parseGvizDate(p[0]),b=parseGvizDate(p[1]);return(a&&b)?{from:a,to:b}:null}
@@ -1135,7 +1135,7 @@ function applyPrefs(){
   if(!p.ratings)show("ratingsCard",false);
   showAlways("tellBtn",p.announceBtn&&p.wAnnounce);
   if(!p.announceBtn||!p.wAnnounce)show("tellBox",false);
-  if(!p.wAnnounce)show("annBanner",false);
+  if(!p.wAnnounce)show("annStack",false);
   if(!p.cookmaid)show("absentLine",false);
   showAlways("menuCard",p.wDish);
   showAlways("weeksToggle",p.wMonth);
@@ -1198,7 +1198,7 @@ function renderSettings(){
     +toggleRow("groc","Groceries","Shows whose week it is to order groceries and set the menu.")
     +toggleRow("kitchen","Kitchen organise","The once-a-month kitchen organising duty.")
     +toggleRow("ratings","Ratings","Rate a duty after it is done. Your averages are in My profile.")
-    +toggleRow("announceBtn","Make an announcement button","The button to post a message for everyone today.")
+    +toggleRow("announceBtn","Make an announcement button","The button to post your own message for everyone. It stays until you remove it.")
     +toggleRow("cookmaid","Cook and maid line","Shows on home only on days the cook or maid is not coming.")
     +toggleRow("festival","Festival themes","Colours and decorations around festivals, like Christmas and Diwali.")
     +'</div>';
@@ -1269,6 +1269,7 @@ function loadAdmin(){
       if(k.indexOf("name_")===0&&v)displayNames[k.slice(5)]=v;
       if(k==="contacts"&&v){try{var cl=JSON.parse(v);if(Array.isArray(cl))contactsList=cl}catch(e){}}
       if(k==="user_announcement")userAnnouncement=v;
+      if(k.indexOf("announcement_")===0){var ap=k.slice(13),av=v,ai=av.indexOf("|");if(!(ap in annLocal)){if(av&&ai>0)userAnnouncements[ap]={date:av.slice(0,ai),text:av.slice(ai+1)};else delete userAnnouncements[ap]}else if((annLocal[ap]||"")===av)delete annLocal[ap]}
       if(k==="cook_absent")cookAbsent=v;
       if(k==="maid_absent")maidAbsent=v;
       if(k.indexOf("away_")===0)awayMap[k.slice(5)]=v;
@@ -1352,7 +1353,7 @@ function renderAdmin(){
     +'</select><input type="date" id="kitchenOvDate" value="'+esc(kitchenOverrideDate)+'" aria-label="Kitchen date this month"></div>'
     +'<button class="adm-btn primary" id="kitchenOvSave" type="button">Save this month</button>';
   html+='</div>';
-  html+='<div class="adm-sec"><h3>Announcement</h3><p>One message shown to everyone on the home page. It stays until you remove it. A member announcement from Make an announcement shows for today only.</p>'
+  html+='<div class="adm-sec"><h3>Announcement</h3><p>One message shown to everyone on the home page. It stays until you remove it. Each member has their own announcement from Make an announcement. It stays until that member removes it, and nobody can overwrite another member\u2019s announcement.</p>'
     +'<div class="adm-row"><input class="adm-input" id="annInput" style="flex:1 1 180px;max-width:none" placeholder="e.g. Cook on leave tomorrow" value="'+esc(announcement)+'"/>'
     +'<button class="adm-btn primary" id="annSave" type="button">Show announcement</button><button class="adm-btn danger" id="annClear" type="button">Remove</button></div></div>';
   html+='<div class="adm-sec"><h3>Reminder emails</h3><p>Who can receive reminder emails. Blank means no email reminders for them.</p>';
@@ -2316,18 +2317,36 @@ function render(){
   document.getElementById("chipName").textContent=selected||"Hi";
   var av=document.getElementById("chipAvatar");av.textContent=selected?selected.charAt(0):"?";av.style.background=selected?getComputedStyle(document.documentElement).getPropertyValue("--"+selected.toLowerCase()+"-dot"):"var(--teal)";
   applyFestival();var ff=document.getElementById("flatFooter");if(ff)ff.textContent=flatLabel||"Your flat";
-  var ab=document.getElementById("annBanner");
-  var annText="",annPoster="";
-  if(ab){var ua=userAnnouncement?userAnnouncement.split("|"):null;
-    var uaToday=ua&&ua.length>=3&&ua[1]===isoDay(now.date);
+  var ab=document.getElementById("annStack");
+  var annText="";
+  if(ab){var annItems=[];
     var bell='<span class="ann-bell" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span>';
-    if(announcement){annText=announcement;ab.hidden=false;ab.className="fest-banner announcement-banner";ab.innerHTML=bell+"<b>Flat update</b><span>"+esc(announcement)+"</span>"}
-    else if(uaToday){annPoster=ua[0];annText=ua.slice(2).join("|");ab.hidden=false;ab.className="fest-banner announcement-banner";
-      ab.innerHTML=bell+"<b>"+esc(annPoster)+"</b><span>"+esc(annText)+"</span>"+(selected&&annPoster===selected?'<button type="button" class="ann-remove" id="annRemove">Remove</button>':"");
-      var annRm=document.getElementById("annRemove");
-      if(annRm)annRm.addEventListener("click",function(){userAnnouncement="";render();settingSend("user_announcement","","Announcement removed")});
-    }
-    else{ab.hidden=true;ab.className="fest-banner";ab.innerHTML=""}}
+    if(announcement)annItems.push({poster:"",label:"Flat update",text:announcement});
+    var annMap={};Object.keys(userAnnouncements).forEach(function(p){annMap[p]=userAnnouncements[p]});
+    if(userAnnouncement){var ua=userAnnouncement.split("|");if(ua.length>=3&&ua[0]&&!annMap[ua[0]]&&!(ua[0] in annLocal))annMap[ua[0]]={date:ua[1],text:ua.slice(2).join("|")}}
+    PEOPLE.forEach(function(p){if(annMap[p]&&annMap[p].text)annItems.push({poster:p,label:dn(p),text:annMap[p].text,date:annMap[p].date})});
+    annText=annItems.map(function(x){return x.text}).join(" ");
+    var annHtml=annItems.map(function(x){return '<div class="fest-banner announcement-banner">'+bell+"<b>"+esc(x.label)+"</b><span>"+esc(x.text)+"</span>"+(x.poster&&selected&&x.poster===selected?'<button type="button" class="ann-remove" data-ann-remove="'+esc(x.poster)+'" aria-label="Remove your announcement" title="Remove your announcement">\u00d7</button>':"")+"</div>"}).join("");
+    if(annUndo&&Date.now()-annUndo.at<20000)annHtml+='<div class="ann-undo"><span>Your announcement was removed.</span><button type="button" id="annUndoBtn">Undo</button></div>';
+    ab.hidden=!annHtml;ab.innerHTML=annHtml;
+    ab.querySelectorAll("[data-ann-remove]").forEach(function(btn){btn.addEventListener("click",function(){
+      var p=btn.getAttribute("data-ann-remove");if(!selected||p!==selected)return;
+      var cur=userAnnouncements[p]||annMap[p];if(!cur)return;
+      var legacy=(userAnnouncement&&userAnnouncement.split("|")[0]===p)?userAnnouncement:"";
+      annUndo={person:p,date:cur.date,text:cur.text,legacy:legacy,at:Date.now()};
+      delete userAnnouncements[p];annLocal[p]="";if(legacy)userAnnouncement="";
+      render();
+      settingSend("announcement_"+p,"","Announcement removed");
+      if(legacy)settingSend("user_announcement","","Announcement removed");
+    })});
+    var annUb=document.getElementById("annUndoBtn");
+    if(annUb)annUb.addEventListener("click",function(){if(!annUndo)return;var u=annUndo;annUndo=null;
+      userAnnouncements[u.person]={date:u.date,text:u.text};annLocal[u.person]=u.date+"|"+u.text;
+      if(u.legacy)userAnnouncement=u.legacy;
+      render();settingSend("announcement_"+u.person,u.date+"|"+u.text,"Announcement restored");
+      if(u.legacy)settingSend("user_announcement",u.legacy,"Announcement restored");
+    });
+  }
   var al=document.getElementById("absentLine");
   if(al){var annLow=annText.toLowerCase();
     function annCovers(who){return annLow.indexOf(who)!==-1&&/(leave|not come|not coming|absent|off|holiday)/.test(annLow)}
@@ -2424,10 +2443,12 @@ document.getElementById("tellCancel").addEventListener("click",function(){docume
 document.getElementById("tellSend").addEventListener("click",function(){
   var v=document.getElementById("tellInput").value.trim();
   if(!v){var ti=document.getElementById("tellInput");ti.placeholder="Write a message first";ti.focus();return}
-  userAnnouncement=(selected||"Flat")+"|"+isoDay(now.date)+"|"+v;
+  if(!selected){toast("Pick your name first");return}
+  userAnnouncements[selected]={date:isoDay(now.date),text:v};
+  annLocal[selected]=isoDay(now.date)+"|"+v;annUndo=null;
   document.getElementById("tellBox").hidden=true;document.getElementById("tellInput").value="";
   render();
-  settingSend("user_announcement",userAnnouncement,"Sent to everyone");
+  settingSend("announcement_"+selected,annLocal[selected],"Sent to everyone");
 });
 render();
 refreshLive();
