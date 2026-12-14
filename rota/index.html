@@ -460,6 +460,11 @@ html[data-festival="christmas"] .btn-small.done,html[data-festival="christmas"] 
 html[data-festival="christmas"] #santaFly{display:block}
 @keyframes santaFly{0%{transform:translateX(0) translateY(0)}25%{transform:translateX(32vw) translateY(-8px)}50%{transform:translateX(58vw) translateY(4px)}75%{transform:translateX(86vw) translateY(-6px)}100%{transform:translateX(125vw) translateY(0)}}
 @media(prefers-reduced-motion:reduce){#santaFly{display:none!important}}
+
+#festLights{animation:lightsTwinkle 1.6s ease-in-out infinite alternate}
+@keyframes lightsTwinkle{from{opacity:.75}to{opacity:1}}
+#xmasCorner{position:fixed;right:6px;bottom:6px;z-index:2;pointer-events:none;display:none;filter:drop-shadow(0 4px 10px rgba(0,0,0,.18))}
+html[data-festival="christmas"] #xmasCorner{display:block}
 </style>
 </head>
 <body>
@@ -494,7 +499,7 @@ html[data-festival="christmas"] #santaFly{display:block}
       <button class="icon-btn" id="menuBtn" type="button" aria-label="Open menu" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
     </div>
   </header>
-  <div class="fest-banner" id="festBanner" hidden></div><div class="fest-banner" id="annBanner" hidden></div><div id="festLayer" aria-hidden="true"></div><div id="festLights" aria-hidden="true"></div><div id="santaFly" aria-hidden="true"><svg width="190" height="54" viewBox="0 0 190 54" fill="#1F2937" opacity=".88"><path d="M118 38c10 4 26 4 38-2l-4 8H124z"/><rect x="132" y="24" width="22" height="14" rx="3"/><circle cx="146" cy="18" r="7" fill="#DC2626"/><path d="M138 14l14-6-3 9z" fill="#DC2626"/><path d="M96 30l18-4 4 8-18 4zM70 26l20-3 3 8-20 3zM44 22l20-3 3 8-20 3z"/><circle cx="40" cy="20" r="5"/><path d="M34 16l-10-8M38 15l-4-11" stroke="#1F2937" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M66 23l-9-9M70 22l-3-11M92 27l-9-9M96 26l-3-11" stroke="#1F2937" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M112 44h58" stroke="#1F2937" stroke-width="3" stroke-linecap="round"/></svg></div>
+  <div class="fest-banner" id="festBanner" hidden></div><div class="fest-banner" id="annBanner" hidden></div><div id="festLayer" aria-hidden="true"></div><div id="xmasCorner" aria-hidden="true"><svg width="86" height="96" viewBox="0 0 86 96"><path d="M28 8l14 22H34l12 18H36l10 14H10l10-14H10l12-18H14z" fill="#15803D"/><rect x="24" y="62" width="8" height="10" fill="#92400E"/><circle cx="28" cy="30" r="3" fill="#EF4444"/><circle cx="20" cy="44" r="3" fill="#F59E0B"/><circle cx="36" cy="48" r="3" fill="#3B82F6"/><path d="M28 2l2 5h5l-4 3 1.5 5L28 12l-4.5 3L25 10l-4-3h5z" fill="#FACC15"/><circle cx="64" cy="66" r="13" fill="#fff"/><circle cx="64" cy="46" r="9" fill="#fff"/><circle cx="61" cy="44" r="1.6" fill="#111"/><circle cx="67" cy="44" r="1.6" fill="#111"/><path d="M64 47l8 2-8 2z" fill="#F97316"/><rect x="56" y="34" width="16" height="4" rx="2" fill="#DC2626"/><rect x="59" y="26" width="10" height="9" rx="2" fill="#DC2626"/><ellipse cx="43" cy="86" rx="40" ry="7" fill="#fff" opacity=".9"/></svg></div><div id="festLights" aria-hidden="true"></div><div id="santaFly" aria-hidden="true"><svg width="190" height="54" viewBox="0 0 190 54" fill="#1F2937" opacity=".88"><path d="M118 38c10 4 26 4 38-2l-4 8H124z"/><rect x="132" y="24" width="22" height="14" rx="3"/><circle cx="146" cy="18" r="7" fill="#DC2626"/><path d="M138 14l14-6-3 9z" fill="#DC2626"/><path d="M96 30l18-4 4 8-18 4zM70 26l20-3 3 8-20 3zM44 22l20-3 3 8-20 3z"/><circle cx="40" cy="20" r="5"/><path d="M34 16l-10-8M38 15l-4-11" stroke="#1F2937" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M66 23l-9-9M70 22l-3-11M92 27l-9-9M96 26l-3-11" stroke="#1F2937" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M112 44h58" stroke="#1F2937" stroke-width="3" stroke-linecap="round"/></svg></div>
 
   <main>
     <!-- PRIORITY 1: YOUR TURNS (bathroom + groceries) — seen first, never missed -->
