@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/>
 <meta http-equiv="Pragma" content="no-cache"/>
 <meta http-equiv="Expires" content="0"/>
-<meta name="app-version" content="2026-12-14-dish-request-2"/>
+<meta name="app-version" content="2026-12-14-shift-admin-rating-1"/>
 <link rel="icon" href="data:,"/>
 <title>Flat Rota</title>
 <script id="hatch-space-target">
@@ -227,6 +227,21 @@ main>section+section{margin-top:12px}
 .rate-selected-label{font-size:13px;font-weight:700;color:var(--teal-dark);text-align:center;margin:8px 0 0;min-height:18px}
 @media(prefers-color-scheme:dark){.rate-selected-label{color:var(--teal)}}
 .rate-note{font-size:12.5px;color:var(--muted);font-weight:600;margin:6px 0 0;text-align:center}
+/* Rating shine — elegant glow, plain numbers stay readable */
+.num-btn{position:relative;overflow:hidden}
+.num-btn::after{content:"";position:absolute;top:0;left:-80%;width:55%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);pointer-events:none}
+.num-btn:hover::after,.num-btn:focus-visible::after,.num-btn.on::after{animation:rateShine .9s ease}
+@keyframes rateShine{to{left:130%}}
+.num-btn::before{content:"\2726";position:absolute;top:3px;right:7px;font-size:9px;line-height:1;color:#F5C542;opacity:0;transform:scale(.4) rotate(0deg);transition:opacity .25s ease,transform .35s ease;pointer-events:none}
+.num-btn:hover::before,.num-btn.fill::before,.num-btn.on::before{opacity:1;transform:scale(1) rotate(40deg)}
+.num-btn.fill{background:rgba(245,197,66,.22);color:var(--ink)}
+.num-btn.on{background:linear-gradient(135deg,var(--teal),#14B8A6);box-shadow:0 4px 16px rgba(20,184,166,.45),0 0 0 1px rgba(245,197,66,.35)}
+.num-btn:hover{box-shadow:0 2px 10px rgba(245,197,66,.35)}
+.rate-reward{font-size:12.5px;color:var(--muted);font-weight:650;margin:8px 0 0;text-align:center;line-height:1.45}
+.rate-reward b{color:#B8860B}
+@media(prefers-color-scheme:dark){.rate-reward b{color:#F5C542}}
+@media(prefers-reduced-motion:reduce){.num-btn::after{display:none}.num-btn::before{transition:none}}
+
 .avg-line{font-size:13px;color:var(--muted);font-weight:600;margin:10px 0 0;line-height:1.45;display:flex;align-items:center;gap:6px}
 .avg-line::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--teal);flex:0 0 auto;opacity:.7}
 .avg-line strong{color:var(--ink);font-weight:800}
@@ -538,6 +553,12 @@ html[data-theme-pref="light"][data-festival]{--card:#FFFFFF}
 .seg{display:flex;background:var(--tile-bg);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
 .seg button{flex:1;border:0;background:none;color:var(--muted);font-weight:800;font-size:13.5px;padding:9px 6px;border-radius:999px}
 .seg button.on{background:var(--card);color:var(--ink);box-shadow:var(--shadow-sm)}
+/* Shift and week off */
+.day-chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.day-chips button{border:1px solid var(--line);background:var(--tile-bg);color:var(--muted);font-weight:800;font-size:13px;padding:9px 12px;border-radius:999px;cursor:pointer}
+.day-chips button.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.shift-select{width:100%;padding:11px;border-radius:11px;border:1px solid var(--line);background:var(--tile-bg);color:var(--ink);font-weight:700}
+
 .set-input-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
 .set-input-row input{flex:1 1 180px;padding:11px 12px;border-radius:11px;border:1px solid var(--line);background:var(--tile-bg);color:var(--ink);font-size:14.5px;font-family:inherit;min-width:0}
 .month-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px 2px}
@@ -1019,6 +1040,60 @@ var adminSection="force", emailGatePassed=false, lateCb=null;
 function settingSend(key,value,msg){pendingSet("setting:"+key,value);return sendToSheet(selected||"Admin","Admin","Setting",JSON.stringify({key:key,value:value})).then(function(){if(msg)toast(msg+" \u2713")}).catch(function(){toast("Couldn't send \u2014 check connection")})}
 function awayRange(person){var v=awayMap[person];if(!v)return null;var p=String(v).split("|");if(p.length<2)return null;var a=parseGvizDate(p[0]),b=parseGvizDate(p[1]);return(a&&b)?{from:a,to:b}:null}
 function isAwayOn(person,date){var r=awayRange(person);return!!(r&&date.getTime()>=r.from.getTime()&&date.getTime()<=r.to.getTime())}
+/* ===== My shift and week off (Yash, 14 Dec 2026) =====
+   Everyone's shift can differ. Weekly duties like kitchen organising are
+   planned around the person's week off. Bathroom duty stays on Sunday. */
+var shiftMap={}, shiftDraft=null;
+var WEEKDAY_NAMES=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+function shiftOf(person){
+  var v=shiftMap[person];if(!v)return null;
+  if(typeof v==="string"){try{v=JSON.parse(v)}catch(e){return null}}
+  if(!v||typeof v!=="object")return null;
+  var off=Array.isArray(v.off)?v.off.filter(function(d){return d>=0&&d<=6}):[];
+  if(!v.type&&!off.length)return null;
+  return{type:v.type||"",start:v.start||"",end:v.end||"",off:off};
+}
+function fmtTime12(t){
+  var m=/^(\d{1,2}):(\d{2})$/.exec(String(t||""));if(!m)return "";
+  var h=+m[1],ap=h>=12?"PM":"AM";h=h%12;if(h===0)h=12;
+  return h+":"+m[2]+" "+ap;
+}
+function weekOffNames(person){
+  var s=shiftOf(person);if(!s||!s.off.length)return "";
+  var order=[1,2,3,4,5,6,0];
+  return order.filter(function(d){return s.off.indexOf(d)!==-1})
+    .map(function(d){return WEEKDAY_NAMES[d]}).join(" and ");
+}
+function shiftSentence(person,own){
+  var s=shiftOf(person);if(!s)return "";
+  var who=own?"Your":dn(person)+"'s", parts=[];
+  if(s.off.length)parts.push(who+" week off is "+weekOffNames(person)+".");
+  if(s.type){
+    var t=who+" shift is "+s.type.toLowerCase();
+    if(s.start&&s.end)t+=", "+fmtTime12(s.start)+" to "+fmtTime12(s.end);
+    parts.push(t+".");
+  }
+  return parts.join(" ");
+}
+function isWeekOff(person,date){
+  var s=shiftOf(person);
+  return!!(s&&s.off.indexOf(date.getUTCDay())!==-1);
+}
+/* Suggested kitchen day: the duty person's week-off day in the duty week. */
+function suggestedKitchenDate(person,dutyDate){
+  var s=shiftOf(person);if(!s||!s.off.length)return null;
+  var mon=addDays(dutyDate,-((dutyDate.getUTCDay()+6)%7));
+  var order=[1,2,3,4,5,6,0],best=null;
+  order.forEach(function(d){
+    if(s.off.indexOf(d)===-1||best)return;
+    var cand=addDays(mon,(d+6)%7);
+    if(cand.getTime()>=now.date.getTime())best=cand;
+  });
+  if(!best){var d0=order.filter(function(d){return s.off.indexOf(d)!==-1})[0];
+    best=addDays(mon,7+((d0+6)%7));}
+  return best;
+}
+
 function awayNext(cycle,person,date){
   if(!isAwayOn(person,date))return{person:person,away:null};
   var i=cycle.indexOf(person);
@@ -1193,6 +1268,7 @@ function openSettings(){
   viewMode="settings";profileOpen=true;document.body.classList.add("profile-open");
   var pv=document.getElementById("profileView");pv.hidden=false;
   document.getElementById("pvTitle").textContent="Settings & features";
+  var _sh=shiftOf(selected);shiftDraft=_sh?{type:_sh.type,start:_sh.start,end:_sh.end,off:_sh.off.slice()}:{type:"",start:"",end:"",off:[]};
   renderSettings();window.scrollTo(0,0);
 }
 function renderSettings(){
@@ -1220,6 +1296,24 @@ function renderSettings(){
     +(away?'<p style="color:var(--ink);font-weight:750">Away: '+fmtDay(away.from)+' '+monthShort(away.from)+' \u2013 '+fmtDay(away.to)+' '+monthShort(away.to)+'</p>':"")
     +'<div class="date-pair"><label>From<input type="date" id="setAwayFrom" aria-label="Away from"></label><label>To<input type="date" id="setAwayTo" aria-label="Away to"></label></div>'
     +'<div class="ov-btns"><button type="button" id="setAwayClear">Clear</button><button type="button" class="primary" id="setAwaySave">Save away dates</button></div></div>'
+    +'</div>';
+
+  /* My shift and week off */
+  var shD=shiftDraft||{type:"",start:"",end:"",off:[]};
+  var dayOrder=[[1,"Mon"],[2,"Tue"],[3,"Wed"],[4,"Thu"],[5,"Fri"],[6,"Sat"],[0,"Sun"]];
+  html+='<div class="prof-sec"><h3>My shift and week off</h3><p>Tell the app when you work. Weekly duties like kitchen organising are planned around your week off. Bathroom duty stays on Sunday.</p>'
+    +(shiftSentence(selected,true)?'<p style="color:var(--ink);font-weight:750">'+esc(shiftSentence(selected,true))+'</p>':"")
+    +'<div class="set-row" style="flex-direction:column;align-items:stretch"><div class="set-main"><div class="set-title">My shift</div><div class="set-sub">Day, night or rotating shift. Timings are optional.</div></div>'
+    +'<select class="shift-select" id="setShiftType" aria-label="My shift">'
+    +[["","Not set"],["Day","Day shift"],["Night","Night shift"],["Rotating","Rotating shift"]].map(function(o){return '<option value="'+o[0]+'"'+(shD.type===o[0]?" selected":"")+'>'+o[1]+'</option>'}).join("")
+    +'</select>'
+    +'<div class="date-pair" style="margin-top:8px"><label>Shift starts<input type="time" id="setShiftStart" value="'+esc(shD.start||"")+'" aria-label="Shift start time"></label>'
+    +'<label>Shift ends<input type="time" id="setShiftEnd" value="'+esc(shD.end||"")+'" aria-label="Shift end time"></label></div></div>'
+    +'<div class="set-row" style="flex-direction:column;align-items:stretch"><div class="set-main"><div class="set-title">My week off</div><div class="set-sub">Tap your weekly off day or days. Kitchen duty will be suggested on your week off.</div></div>'
+    +'<div class="day-chips" role="group" aria-label="My week off days">'
+    +dayOrder.map(function(d){var on=shD.off.indexOf(d[0])!==-1;return '<button type="button" data-offday="'+d[0]+'" class="'+(on?"on":"")+'" aria-pressed="'+(on?"true":"false")+'">'+d[1]+'</button>'}).join("")
+    +'</div>'
+    +'<div class="ov-btns"><button type="button" id="setShiftClear">Clear</button><button type="button" class="primary" id="setShiftSave">Save shift and week off</button></div></div>'
     +'</div>';
   /* Features */
   html+='<div class="prof-sec"><h3>Features</h3><p>Turn off anything your home does not use. It disappears from your home page only.</p>'
@@ -1279,6 +1373,29 @@ function renderSettings(){
     awayMap[selected]="";closeProfile();render();
     settingSend("away_"+selected,"","Away dates cleared");
   });
+
+  function readShiftDraft(){
+    if(!shiftDraft)shiftDraft={type:"",start:"",end:"",off:[]};
+    var t=document.getElementById("setShiftType"),a=document.getElementById("setShiftStart"),b=document.getElementById("setShiftEnd");
+    if(t)shiftDraft.type=t.value;if(a)shiftDraft.start=a.value;if(b)shiftDraft.end=b.value;
+    return shiftDraft;
+  }
+  body.querySelectorAll("[data-offday]").forEach(function(b){b.addEventListener("click",function(){
+    var d=readShiftDraft(),day=+b.dataset.offday,i=d.off.indexOf(day);
+    if(i===-1)d.off.push(day);else d.off.splice(i,1);
+    renderSettings();
+  })});
+  document.getElementById("setShiftSave").addEventListener("click",function(){
+    var d=readShiftDraft();
+    if(!d.type&&!d.off.length){toast("Pick your shift or week off first");return}
+    var val=JSON.stringify({type:d.type,start:d.start,end:d.end,off:d.off});
+    shiftMap[selected]=JSON.parse(val);closeProfile();render();
+    settingSend("shift_"+selected,val,"Shift and week off saved");
+  });
+  document.getElementById("setShiftClear").addEventListener("click",function(){
+    shiftMap[selected]=null;shiftDraft={type:"",start:"",end:"",off:[]};closeProfile();render();
+    settingSend("shift_"+selected,"","Shift and week off cleared");
+  });
   bindAttendance(body,renderSettings);
   document.getElementById("setGuide").addEventListener("click",function(){showTour("full")});
   document.getElementById("setDelete").addEventListener("click",deleteAccountFlow);
@@ -1304,6 +1421,7 @@ function loadAdmin(){
       if(k==="cook_absent")cookAbsent=v;
       if(k==="maid_absent")maidAbsent=v;
       if(k.indexOf("away_")===0)awayMap[k.slice(5)]=v;
+      if(k.indexOf("shift_")===0){try{shiftMap[k.slice(6)]=v?JSON.parse(v):null}catch(e){shiftMap[k.slice(6)]=null}}
       if(k==="swap_request"){try{swapRequest=v?JSON.parse(v):null}catch(e){swapRequest=null}}
       if(k==="dish_requests"){try{var dr=JSON.parse(v||"[]");if(Array.isArray(dr))dishRequests=dr}catch(e){}}
     });
@@ -1337,7 +1455,7 @@ function renderAdmin(){
   }
   var cur=mergedWeek(currentWeekData()), prev=mergedWeek(weeks[0]);
   var html='<section class="card"><div class="hist-hero"><h2>Master control</h2><p>Pick a tile. Changes apply for everyone within minutes.</p></div>';
-  var ADM_TILES=[["force","Force update","Push changes live for everyone"],["themes","Themes","Try or set festival themes"],["duties","Duties","Change person, done, reset"],["flat","Flat settings","Duties on/off, who is included"],["contacts","Contacts","Important numbers, one-tap call"],["announce","Announcement","Message for everyone"],["people","People & rewards","Away, points and names"],["emails","Reminder emails","Who gets email reminders"]];
+  var ADM_TILES=[["force","Force update","Push changes live for everyone"],["themes","Themes","Try or set festival themes"],["duties","Duties","Change person, done, reset"],["flat","Flat settings","Duties on/off, who is included"],["contacts","Contacts","Important numbers, one-tap call"],["announce","Announcement","Message for everyone"],["people","People & shifts","Shift, week off, away, names"],["emails","Reminder emails","Who gets email reminders"]];
   html+='<div class="adm-tiles">'+ADM_TILES.map(function(t){return '<button type="button" class="adm-tile'+(adminSection===t[0]?" on":"")+'" data-adm-tile="'+t[0]+'">'+t[1]+'<small>'+t[2]+'</small></button>'}).join("")+'</div>';
 
   html+='<div class="adm-sec"><h3>Force update now</h3><p>Push every change live for all users right now. No waiting.</p>'
@@ -1388,7 +1506,10 @@ function renderAdmin(){
   html+='<div class="adm-row"><div class="a-main"><div class="a-title">Flat name</div><div class="a-sub">Shown at the bottom of the app</div></div></div>'
     +'<div class="adm-dates"><input class="adm-input" id="flatLabelInput" value="'+esc(flatLabel)+'" placeholder="e.g. Your flat" aria-label="Flat name"></div>'
     +'<button class="adm-btn primary" id="flatLabelSave" type="button">Save flat name</button>';
-  html+='<div class="adm-row"><div class="a-main"><div class="a-title">This month only</div><div class="a-sub">Change person or date for this month</div></div></div>'
+  var kdAdm=(typeof kitchenDuty==="function")?kitchenDuty():null;
+  html+='<div class="adm-row"><div class="a-main"><div class="a-title">Kitchen duty \u2014 manual change</div><div class="a-sub">Change the person or date for this month only. Everyone sees the new date.'
+    +(kdAdm&&shiftOf(kdAdm.person)&&shiftOf(kdAdm.person).off.length?(" "+esc(dn(kdAdm.person))+"'s week off is "+weekOffNames(kdAdm.person)+"."):"")
+    +'</div></div></div>'
     +'<div class="adm-dates"><select id="kitchenOvPerson" aria-label="Kitchen person this month">'
     +PEOPLE.map(function(p){return '<option'+((kitchenOverridePerson||"")===p?" selected":"")+'>'+p+'</option>'}).join("")
     +'</select><input type="date" id="kitchenOvDate" value="'+esc(kitchenOverrideDate)+'" aria-label="Kitchen date this month"></div>'
@@ -1399,7 +1520,9 @@ function renderAdmin(){
     +'<button class="adm-btn primary" id="annSave" type="button">Show announcement</button><button class="adm-btn danger" id="annClear" type="button">Remove</button></div></div>';
   html+='<div class="adm-sec"><h3>Reminder emails</h3><p>Who can receive reminder emails. Blank means no email reminders for them.</p>';
   PEOPLE.forEach(function(p){
-    html+='<div class="adm-row"><div class="a-main"><div class="a-title">'+esc(dn(p))+'</div><div class="a-sub">'+esc(sheetEmails[p]||"No email saved")+'</div></div></div>';
+    html+='<div class="adm-row"><div class="a-main"><div class="a-title">'+esc(dn(p))+'</div><div class="a-sub">'+esc(sheetEmails[p]||"No email saved")+'</div></div>'
+      +'<input class="adm-input" type="email" data-adm-email="'+p+'" value="'+esc(sheetEmails[p]||"")+'" placeholder="email" aria-label="Reminder email for '+esc(p)+'"/>'
+      +'<button class="adm-btn primary" data-adm-email-save="'+p+'" type="button">Save</button></div>';
   });
   html+='</div>';
 
@@ -1418,14 +1541,38 @@ function renderAdmin(){
   html+='<div class="adm-dates"><input class="adm-input" id="contactName" placeholder="Name" aria-label="Contact name"><input class="adm-input" id="contactRole" placeholder="Role" aria-label="Contact role"><input class="adm-input" id="contactPhone" placeholder="Phone" aria-label="Contact phone"></div>'
     +'<button class="adm-btn primary" id="contactAdd" type="button">Add contact</button></div>';
   /* People & rewards */
-  html+='<div class="adm-sec"><h3>People &amp; rewards</h3><p>Away dates, reward points and pending ratings for everyone.</p>';
+  html+='<div class="adm-sec"><h3>People &amp; shifts</h3><p>Shift, week off, away dates, reward points and pending ratings. Manual changes, no need to ask anyone.</p>';
   PEOPLE.forEach(function(p){
     var aw=awayRange(p);
     html+='<div class="adm-row"><div class="a-main"><div class="a-title">'+esc(dn(p))+'</div><div class="a-sub">'
       +(aw?("Away "+fmtDay(aw.from)+" "+monthShort(aw.from)+" \u2013 "+fmtDay(aw.to)+" "+monthShort(aw.to)):"Not away")
       +' \u00b7 Reward points '+rewardProgress(p)+'/3 \u00b7 Pending ratings '+pendingRatingCount(p)+'</div></div></div>';
   });
-  html+='<p style="margin-top:10px">Away dates and cook/maid absence are set by each person in Settings &amp; features.</p></div>';
+  html+='<p style="margin-top:10px">Manual controls: pick a person, change anything, tap Save. It applies for everyone. Each person can also set their own shift, week off and away dates in Settings &amp; features.</p>';
+  var admP=window.__admPerson||PEOPLE[0];
+  var admSh=shiftOf(admP)||{type:"",start:"",end:"",off:[]};
+  var admDraft=window.__admShiftDraft;
+  if(!admDraft||admDraft.person!==admP){admDraft={person:admP,type:admSh.type,start:admSh.start,end:admSh.end,off:admSh.off.slice()};window.__admShiftDraft=admDraft}
+  html+='<div class="adm-row"><div class="a-main"><div class="a-title">Person</div><div class="a-sub">Whose details you are changing</div></div>'
+    +'<select class="adm-input" id="admPersonSel" aria-label="Person to edit">'
+    +PEOPLE.map(function(p){return '<option value="'+p+'"'+(p===admP?" selected":"")+'>'+esc(dn(p))+'</option>'}).join("")
+    +'</select></div>'
+    +(shiftSentence(admP,false)?'<p style="color:var(--ink);font-weight:750">'+esc(shiftSentence(admP,false))+'</p>':"")
+    +'<div class="adm-row"><div class="a-main"><div class="a-title">Shift</div><div class="a-sub">Day, night or rotating. Timings optional.</div></div>'
+    +'<select class="adm-input" id="admShiftType" aria-label="Shift type">'
+    +[["","Not set"],["Day","Day shift"],["Night","Night shift"],["Rotating","Rotating shift"]].map(function(o){return '<option value="'+o[0]+'"'+(admDraft.type===o[0]?" selected":"")+'>'+o[1]+'</option>'}).join("")
+    +'</select></div>'
+    +'<div class="date-pair"><label>Shift starts<input type="time" id="admShiftStart" value="'+esc(admDraft.start||"")+'" aria-label="Shift start"></label>'
+    +'<label>Shift ends<input type="time" id="admShiftEnd" value="'+esc(admDraft.end||"")+'" aria-label="Shift end"></label></div>'
+    +'<div class="a-title" style="margin-top:6px">Week off</div><div class="a-sub">Tap the weekly off day or days. Kitchen duty is suggested on the week off. Bathroom stays Sunday.</div>'
+    +'<div class="day-chips" role="group" aria-label="Week off days">'
+    +[[1,"Mon"],[2,"Tue"],[3,"Wed"],[4,"Thu"],[5,"Fri"],[6,"Sat"],[0,"Sun"]].map(function(d){var on=admDraft.off.indexOf(d[0])!==-1;return '<button type="button" data-adm-offday="'+d[0]+'" class="'+(on?"on":"")+'" aria-pressed="'+(on?"true":"false")+'">'+d[1]+'</button>'}).join("")
+    +'</div>'
+    +'<div class="ov-btns"><button type="button" id="admShiftClear">Clear shift</button><button type="button" class="primary" id="admShiftSave">Save shift and week off</button></div>'
+    +'<div class="a-title" style="margin-top:14px">Away dates</div><div class="a-sub">Duties in between go to the next person.</div>'
+    +'<div class="date-pair"><label>From<input type="date" id="admAwayFrom" aria-label="Away from"></label><label>To<input type="date" id="admAwayTo" aria-label="Away to"></label></div>'
+    +'<div class="ov-btns"><button type="button" id="admAwayClear">Clear away</button><button type="button" class="primary" id="admAwaySave">Save away dates</button></div>'
+    +'</div>';
   /* Names */
   html+='<div class="adm-sec"><h3>Names</h3><p>Change how a name shows in the app.</p>';
   PEOPLE.forEach(function(p){
@@ -1529,6 +1676,51 @@ function renderAdmin(){
   document.getElementById("annClear").addEventListener("click",function(){
     announcement="";closeProfile();render();adminSend("Announcement",{text:""},"Announcement removed");
   });
+
+  var admSel=document.getElementById("admPersonSel");
+  if(admSel)admSel.addEventListener("change",function(){window.__admPerson=admSel.value;window.__admShiftDraft=null;renderAdmin()});
+  function readAdmDraft(){
+    var d=window.__admShiftDraft;if(!d)return null;
+    var t=document.getElementById("admShiftType"),a=document.getElementById("admShiftStart"),b=document.getElementById("admShiftEnd");
+    if(t)d.type=t.value;if(a)d.start=a.value;if(b)d.end=b.value;return d;
+  }
+  body.querySelectorAll("[data-adm-offday]").forEach(function(b){b.addEventListener("click",function(){
+    var d=readAdmDraft();if(!d)return;var day=+b.dataset.admOffday,i=d.off.indexOf(day);
+    if(i===-1)d.off.push(day);else d.off.splice(i,1);renderAdmin();
+  })});
+  var admShiftSave=document.getElementById("admShiftSave");
+  if(admShiftSave)admShiftSave.addEventListener("click",function(){
+    var d=readAdmDraft();if(!d)return;
+    if(!d.type&&!d.off.length){toast("Pick a shift or week off first");return}
+    var val=JSON.stringify({type:d.type,start:d.start,end:d.end,off:d.off});
+    shiftMap[d.person]=JSON.parse(val);window.__admShiftDraft=null;closeProfile();render();
+    adminSend("Setting",{key:"shift_"+d.person,value:val},"Shift saved for "+dn(d.person));
+  });
+  var admShiftClear=document.getElementById("admShiftClear");
+  if(admShiftClear)admShiftClear.addEventListener("click",function(){
+    var p=window.__admPerson||PEOPLE[0];shiftMap[p]=null;window.__admShiftDraft=null;closeProfile();render();
+    adminSend("Setting",{key:"shift_"+p,value:""},"Shift cleared for "+dn(p));
+  });
+  var admAwaySave=document.getElementById("admAwaySave");
+  if(admAwaySave)admAwaySave.addEventListener("click",function(){
+    var p=window.__admPerson||PEOPLE[0];
+    var f=document.getElementById("admAwayFrom").value,t=document.getElementById("admAwayTo").value||f;
+    if(!f){toast("Pick away dates first");return}if(t<f){toast("End date is before start date");return}
+    awayMap[p]=f+"|"+t;closeProfile();render();
+    adminSend("Setting",{key:"away_"+p,value:f+"|"+t},"Away dates saved for "+dn(p));
+  });
+  var admAwayClear=document.getElementById("admAwayClear");
+  if(admAwayClear)admAwayClear.addEventListener("click",function(){
+    var p=window.__admPerson||PEOPLE[0];awayMap[p]="";closeProfile();render();
+    adminSend("Setting",{key:"away_"+p,value:""},"Away dates cleared for "+dn(p));
+  });
+  body.querySelectorAll("[data-adm-email-save]").forEach(function(b){b.addEventListener("click",function(){
+    var p=b.dataset.admEmailSave,inp=body.querySelector('[data-adm-email="'+p+'"]');
+    var v=inp.value.trim();
+    if(v&&(v.indexOf("@")===-1||v.indexOf(".")===-1)){toast("That email doesn't look right");return}
+    sheetEmails[p]=v;pendingSet("email:"+p,v);closeProfile();render();
+    sendToSheet(p,"Email","",v).then(function(){toast("Reminder email saved for "+dn(p)+" \u2713")}).catch(function(){toast("Couldn't send \u2014 check connection")});
+  })});
   body.querySelectorAll("[data-name-save]").forEach(function(b){b.addEventListener("click",function(){
     var p=b.dataset.nameSave,inp=body.querySelector('[data-name-input="'+p+'"]');
     var v=inp.value.trim();if(!v){toast("Name cannot be blank");return}
@@ -1565,6 +1757,14 @@ function renderProfile(){
     +'<div class="prof-sec"><h3>Your averages</h3><p>How flatmates have rated your duties so far.</p><div class="avg-grid">'
     +[["bathroom","Bathroom"],["menu","Menu"],["kitchen","Kitchen"]].map(function(pair){var a=ratingAgg(selected,pair[0],null);return '<div class="avg-chip"><b>'+(a?a.avg.toFixed(1):"\u2014")+'</b><span>'+pair[1]+(a?" average":" · no ratings yet")+'</span></div>'}).join("")
     +'</div></div>'
+
+    +'<div class="prof-sec"><h3>My shift and week off</h3>'
+    +(shiftSentence(selected,true)
+      ?'<p>'+esc(shiftSentence(selected,true))+' Weekly duties like kitchen organising are planned around your week off. Bathroom duty stays on Sunday.</p>'
+      :'<p>Not set yet. Add your shift and week off in Settings &amp; features, so weekly duties are planned around your off day.</p>')
+    +PEOPLE.filter(function(p){return p!==selected&&shiftSentence(p,false)}).map(function(p){
+        return '<p style="margin-top:6px">'+esc(shiftSentence(p,false))+'</p>'}).join("")
+    +'</div>'
     +'<div class="prof-sec"><h3>Delete my account</h3><p>Leaving the flat? This removes your email and profile. Duty history stays for the flat record.</p>'
     +'<button class="delete-btn" id="deleteAccount" type="button">Delete my account</button></div>'
     +'</section>';
@@ -1617,7 +1817,19 @@ function renderKitchen(){
   document.getElementById("kitchenSub").textContent=kd.done?"Done this month \u2713":(selected===kd.person?"You will organise the kitchen "+kWhen:dn(kd.person)+" will organise the kitchen "+kWhen);
   document.getElementById("kitchenPill").innerHTML=statusPill(kd.done?"Done":(kDays>0?"Upcoming":"Pending"));
   var kDet=document.getElementById("kitchenDetail");
-  if(kDet)kDet.textContent=kd.done?"Done for this month. Flatmates can rate the kitchen organising below.":(selected===kd.person?"You":dn(kd.person))+" will do the once-a-month kitchen organising on "+lbl+". It is not due before that date.";
+  if(kDet){
+    var kTxt=kd.done?"Done for this month. Flatmates can rate the kitchen organising below.":(selected===kd.person?"You":dn(kd.person))+" will do the once-a-month kitchen organising on "+lbl+". It is not due before that date.";
+    if(!kd.done&&shiftOf(kd.person)&&shiftOf(kd.person).off.length){
+      var woName=weekOffNames(kd.person);
+      if(isWeekOff(kd.person,kd.date)){
+        kTxt+=" "+woName+" is "+(selected===kd.person?"your":dn(kd.person)+"'s")+" week off, so kitchen duty is set for "+lbl+".";
+      }else{
+        var sug=suggestedKitchenDate(kd.person,kd.date);
+        if(sug)kTxt+=" "+(selected===kd.person?"Your":dn(kd.person)+"'s")+" week off is "+woName+". Suggested kitchen day: "+fmtDay(sug)+" "+monthShort(sug)+".";
+      }
+    }
+    kDet.textContent=kTxt;
+  }
   setTileAvatar(document.getElementById("kitchenAvatar"),kd.person);
   var act=document.getElementById("kitchenAction");act.innerHTML="";
   if(swapRequest&&swapRequest.task==="Kitchen"&&selected===swapRequest.to&&!kd.done){
@@ -1640,6 +1852,15 @@ function renderKitchen(){
       var box=document.createElement("div");box.className="resched-box";
       box.innerHTML="<p>Pick a new date for your kitchen duty. Everyone will see the new date.</p>";
       var inp=document.createElement("input");inp.type="date";inp.value=isoDay(kd.date);inp.setAttribute("aria-label","Kitchen duty date");
+      var sugD=suggestedKitchenDate(kd.person,kd.date);
+      if(sugD&&isoDay(sugD)!==isoDay(kd.date)){
+        var sugP=document.createElement("p");sugP.className="tile-sub";
+        sugP.textContent="Your week off is "+weekOffNames(kd.person)+" \u2014 suggested day: "+fmtDay(sugD)+" "+monthShort(sugD)+".";
+        var sugB=document.createElement("button");sugB.type="button";sugB.className="btn-small away";
+        sugB.textContent="Use my week off ("+fmtDay(sugD)+" "+monthShort(sugD)+")";
+        sugB.addEventListener("click",function(){inp.value=isoDay(sugD);toast("Date set to your week off \u2014 tap Save date")});
+        box.appendChild(sugP);box.appendChild(sugB);
+      }
       var sv=document.createElement("button");sv.type="button";sv.className="btn-small yes";sv.textContent="Save date";
       sv.addEventListener("click",function(){if(!inp.value){toast("Pick a date first");return}kitchenOverridePerson=kd.person;kitchenOverrideDate=inp.value;swapOpen=false;render();settingSend("kitchen_override_person",kd.person,null);setTimeout(function(){settingSend("kitchen_override_date",inp.value,"Kitchen duty moved")},400)});
       box.appendChild(inp);box.appendChild(sv);act.appendChild(box);
@@ -2162,6 +2383,9 @@ function renderBathCard(){
   if(bathCardEl)bathCardEl.setAttribute("aria-label",mineShown?"Your turns":"How this week goes");
   if(bathAwayNote)bSub.textContent+=" \u00b7 "+bathAwayNote;
   if(grocAwayNote)document.getElementById("grocSub2").textContent+=" "+grocAwayNote+".";
+  var gShift=shiftOf(gPerson);
+  if(gShift&&gShift.off.length&&gShift.off.indexOf(0)===-1)
+    document.getElementById("grocDetail").textContent+=" "+(gMine?"Your":dn(gPerson)+"'s")+" week off is "+weekOffNames(gPerson)+". Groceries order day stays Sunday.";
 }
 
 
@@ -2278,10 +2502,12 @@ function rateRow(cfg){
     for(var n=1;n<=5;n++){
       (function(num){
         var b=document.createElement("button");b.type="button";b.className="num-btn"+(mine===num?" on":"");b.textContent=num;b.setAttribute("aria-label",num+" — "+RATE_LABELS[num]);b.setAttribute("aria-pressed",mine===num?"true":"false");
+        b.addEventListener("mouseenter",function(){btns.querySelectorAll(".num-btn").forEach(function(x){x.classList.toggle("fill",+x.textContent<=num)})});
+        b.addEventListener("mouseleave",function(){btns.querySelectorAll(".num-btn").forEach(function(x){x.classList.remove("fill")})});
         b.addEventListener("click",function(){
           if(rateSending[key])return;
           rateSending[key]=true;
-          btns.querySelectorAll(".num-btn").forEach(function(x){var on=+x.textContent===num;x.classList.toggle("on",on);x.setAttribute("aria-pressed",on?"true":"false")});
+          btns.querySelectorAll(".num-btn").forEach(function(x){var on=+x.textContent===num;x.classList.toggle("on",on);x.classList.toggle("fill",+x.textContent<num);x.setAttribute("aria-pressed",on?"true":"false")});
           selLabel.textContent=RATE_LABELS[num];
           sendToSheet(selected,"Rate",cfg.task,JSON.stringify({person:cfg.person,stars:num,monday:isoDay(cfg.monday)})).then(function(){rateSending[key]=false;setMyRate(cfg.kind,cfg.monday,num);rateThanks[cfg.kind]=cfg.person;render()}).catch(function(){rateSending[key]=false;render();toast("Couldn't send — check connection")});
         });
@@ -2290,6 +2516,9 @@ function rateRow(cfg){
     }
     row.appendChild(btns);
     row.appendChild(selLabel);
+    var rw=document.createElement("p");rw.className="rate-reward";
+    rw.innerHTML="Good ratings (4 or 5) earn <b>reward points</b> for "+esc(dn(cfg.person))+" \u2014 3 points move their bathroom turn ahead. They are at "+rewardProgress(cfg.person)+"/3.";
+    row.appendChild(rw);
     if(mine){var note=document.createElement("p");note.className="rate-note";note.textContent="Tap a number to change your rating";row.appendChild(note)}
     var avg=document.createElement("p");avg.className="avg-line";
     if(agg){avg.innerHTML="Average rating: <strong>"+agg.avg.toFixed(1)+" out of 5</strong>"}
@@ -2595,6 +2824,7 @@ function render(){
     var done=d.status==="Done"||d.status==="Passed"||d.status==="Missed";
     dh+='<div class="duty-row'+(di===nextDuty?" is-next":"")+(done?" is-done":"")+'"><span class="duty-date">'+d.label+"</span>"+'<span class="duty-action">'+d.action+"</span>"+(d.status==="Done"?'<span class="duty-check" aria-label="Done">✓</span>':"")+(d.status==="Passed"?'<span class="duty-action">passed</span>':"")+(di===nextDuty?'<span class="week-tag">Next</span>':"")+"</div>";
   });
+  if(selected&&shiftSentence(selected,true))dh+='<div class="duty-row"><span class="duty-action">'+esc(shiftSentence(selected,true))+"</span></div>";
   document.getElementById("weeksList").innerHTML=dh;
   /* Email */
   var em=selected?sheetEmails[selected]:"";
