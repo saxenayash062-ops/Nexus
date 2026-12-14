@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/>
 <meta http-equiv="Pragma" content="no-cache"/>
 <meta http-equiv="Expires" content="0"/>
-<meta name="app-version" content="2026-12-14-kitchen-tomorrow"/>
+<meta name="app-version" content="2026-12-14-autoclose"/>
 <link rel="icon" href="data:,"/>
 <title>Flat Rota</title>
 <script id="hatch-space-target">
@@ -1072,11 +1072,11 @@ function attendanceHTML(){
   return block("cook","Cook")+block("maid","Maid");
 }
 function bindAttendance(body,rerender){
-  body.querySelectorAll("[data-absent-today]").forEach(function(b){b.addEventListener("click",function(){addAbsent(b.dataset.absentToday,isoDay(now.date),isoDay(now.date)).then(function(){render();if(rerender)rerender()})})});
+  body.querySelectorAll("[data-absent-today]").forEach(function(b){b.addEventListener("click",function(){var p=addAbsent(b.dataset.absentToday,isoDay(now.date),isoDay(now.date));closeProfile();render()})});
   body.querySelectorAll("[data-absent-range]").forEach(function(b){b.addEventListener("click",function(){
     var w=b.dataset.absentRange,f=document.getElementById(w+"From").value,t=document.getElementById(w+"To").value||f;
     if(!f){toast("Pick leave dates first");return}if(t<f){toast("End date is before start date");return}
-    addAbsent(w,f,t).then(function(){render();if(rerender)rerender()});
+    addAbsent(w,f,t);closeProfile();render();
   })});
 }
 function lateConfirm(cb){
@@ -1255,25 +1255,26 @@ function renderSettings(){
   document.getElementById("setNameSave").addEventListener("click",function(){
     var v=document.getElementById("setName").value.trim();
     if(!v){toast("Name cannot be blank");return}
-    displayNames[selected]=v;render();
+    displayNames[selected]=v;closeProfile();render();
     adminSend("Name",{person:selected,name:v},"Name changed");
   });
   document.getElementById("setEmailSave").addEventListener("click",function(){
     var v=document.getElementById("setEmail").value.trim();
     if(v.indexOf("@")===-1||v.indexOf(".")===-1){toast("That email doesn't look right");return}
     var b=this;b.disabled=true;b.textContent="Saving\u2026";
-    sendToSheet(selected,"Email","",v).then(function(){pendingSet("email:"+selected,v);sheetEmails[selected]=v;b.disabled=false;b.textContent="Save email";toast("Reminder email saved \u2713");render()})
+    pendingSet("email:"+selected,v);sheetEmails[selected]=v;closeProfile();render();toast("Reminder email saved \u2713");
+    sendToSheet(selected,"Email","",v).then(function(){})
     .catch(function(){b.disabled=false;b.textContent="Save email";toast("Couldn't send \u2014 check connection")});
   });
   document.getElementById("setAwaySave").addEventListener("click",function(){
     var f=document.getElementById("setAwayFrom").value,t=document.getElementById("setAwayTo").value||f;
     if(!f){toast("Pick away dates first");return}if(t<f){toast("End date is before start date");return}
-    awayMap[selected]=f+"|"+t;
-    settingSend("away_"+selected,f+"|"+t,"Away dates saved").then(function(){renderSettings();render()});
+    awayMap[selected]=f+"|"+t;closeProfile();render();
+    settingSend("away_"+selected,f+"|"+t,"Away dates saved");
   });
   document.getElementById("setAwayClear").addEventListener("click",function(){
-    awayMap[selected]="";
-    settingSend("away_"+selected,"","Away dates cleared").then(function(){renderSettings();render()});
+    awayMap[selected]="";closeProfile();render();
+    settingSend("away_"+selected,"","Away dates cleared");
   });
   bindAttendance(body,renderSettings);
   document.getElementById("setGuide").addEventListener("click",function(){showTour("full")});
@@ -1450,7 +1451,7 @@ function renderAdmin(){
   document.getElementById("contactAdd").addEventListener("click",function(){
     var n=document.getElementById("contactName").value.trim(),r=document.getElementById("contactRole").value.trim(),ph=document.getElementById("contactPhone").value.trim();
     if(!n||!ph){toast("Name and phone are needed");return}
-    contactsList.push({name:n,role:r,phone:ph});renderAdmin();
+    contactsList.push({name:n,role:r,phone:ph});closeProfile();render();
     adminSend("Setting",{key:"contacts",value:JSON.stringify(contactsList)},"Contact added");
   });
   document.getElementById("forceUpdate").addEventListener("click",function(){
@@ -1507,27 +1508,27 @@ function renderAdmin(){
     adminSend("Setting",{key:"kitchen_people",value:kitchenPeople.join(",")},"Kitchen order: "+kitchenPeople.join(", "));
   })});
   document.getElementById("flatLabelSave").addEventListener("click",function(){
-    flatLabel=document.getElementById("flatLabelInput").value.trim();render();
+    flatLabel=document.getElementById("flatLabelInput").value.trim();closeProfile();render();
     adminSend("Setting",{key:"flat_label",value:flatLabel},"Flat name saved");
   });
   document.getElementById("kitchenOvSave").addEventListener("click",function(){
     kitchenOverridePerson=document.getElementById("kitchenOvPerson").value;
     kitchenOverrideDate=document.getElementById("kitchenOvDate").value;
-    render();
+    closeProfile();render();
     adminSend("Setting",{key:"kitchen_override_person",value:kitchenOverridePerson},"Kitchen this month: "+kitchenOverridePerson);
     setTimeout(function(){adminSend("Setting",{key:"kitchen_override_date",value:kitchenOverrideDate},"Kitchen date saved")},400);
   });
   document.getElementById("annSave").addEventListener("click",function(){
-    announcement=document.getElementById("annInput").value.trim();render();
+    announcement=document.getElementById("annInput").value.trim();closeProfile();render();
     adminSend("Announcement",{text:announcement},"Announcement live");
   });
   document.getElementById("annClear").addEventListener("click",function(){
-    announcement="";render();adminSend("Announcement",{text:""},"Announcement removed");
+    announcement="";closeProfile();render();adminSend("Announcement",{text:""},"Announcement removed");
   });
   body.querySelectorAll("[data-name-save]").forEach(function(b){b.addEventListener("click",function(){
     var p=b.dataset.nameSave,inp=body.querySelector('[data-name-input="'+p+'"]');
     var v=inp.value.trim();if(!v){toast("Name cannot be blank");return}
-    displayNames[p]=v;render();adminSend("Name",{person:p,name:v},"Name changed");
+    displayNames[p]=v;closeProfile();render();adminSend("Name",{person:p,name:v},"Name changed");
   })});
 }
 
@@ -2359,7 +2360,7 @@ function renderActions(){
   wrap.querySelectorAll("[data-ownbath-resched]").forEach(function(b){b.addEventListener("click",function(){var t=bathActionTarget();if(t)reschedTarget={person:t.person,monday:t.monday};reschedOpen=!reschedOpen;render()})});
   wrap.querySelectorAll("[data-ownbath-undo]").forEach(function(b){b.addEventListener("click",function(){var t=bathActionTarget();if(!t)return;b.disabled=true;sendToSheet(selected,"Undo","Bathroom",JSON.stringify({person:t.person,monday:isoDay(t.monday)})).then(function(){behalfSentKey=null;pendingClear("behalfBath");render();toast("Undone ✓")}).catch(function(){b.disabled=false;toast("Couldn't send")})})});
   wrap.querySelectorAll("[data-resched-cancel]").forEach(function(b){b.addEventListener("click",function(){reschedOpen=false;render()})});
-  wrap.querySelectorAll("[data-resched-save]").forEach(function(b){b.addEventListener("click",function(){var inp=document.getElementById("reschedDate");if(!inp||!inp.value){toast("Pick a date first");return}var curW=mergedWeek(currentWeekData());var rt=reschedTarget||{person:selected,monday:curW.monday};reschedSending=true;render();sendToSheet(selected,"Reschedule","Bathroom",JSON.stringify({person:rt.person,monday:isoDay(rt.monday),date:inp.value})).then(function(){reschedSending=false;reschedOpen=false;var k=rt.monday.getTime();if(!liveByMonday[k])liveByMonday[k]={};pendingSet("bathDate:"+k,inp.value);liveByMonday[k].bathDate=parseGvizDate(inp.value);render();toast("Bathroom duty moved to "+inp.value+" \u2713")}).catch(function(){reschedSending=false;render();toast("Couldn't send \u2014 check connection")})})});
+  wrap.querySelectorAll("[data-resched-save]").forEach(function(b){b.addEventListener("click",function(){var inp=document.getElementById("reschedDate");if(!inp||!inp.value){toast("Pick a date first");return}var curW=mergedWeek(currentWeekData());var rt=reschedTarget||{person:selected,monday:curW.monday};reschedSending=false;reschedOpen=false;var k0=rt.monday.getTime();if(!liveByMonday[k0])liveByMonday[k0]={};pendingSet("bathDate:"+k0,inp.value);liveByMonday[k0].bathDate=parseGvizDate(inp.value);render();toast("Bathroom duty moved \u2713");sendToSheet(selected,"Reschedule","Bathroom",JSON.stringify({person:rt.person,monday:isoDay(rt.monday),date:inp.value})).then(function(){reschedSending=false;reschedOpen=false;var k=rt.monday.getTime();if(!liveByMonday[k])liveByMonday[k]={};pendingSet("bathDate:"+k,inp.value);liveByMonday[k].bathDate=parseGvizDate(inp.value);render();toast("Bathroom duty moved to "+inp.value+" \u2713")}).catch(function(){reschedSending=false;render();toast("Couldn't send \u2014 check connection")})})});
 }
 
 
