@@ -686,6 +686,7 @@ function renderPersonalNote(){
   holder.appendChild(txt);holder.appendChild(btn);
   holder.hidden=false;
 }
+setInterval(function(){if(!document.hidden&&typeof refreshLive==="function")refreshLive()},45000);
 function refreshLive(){return loadLive().then(function(){return loadScores()}).then(function(){return loadRatings()}).then(function(){return loadNotes()}).then(function(){return loadAdmin()}).then(function(){return loadMoney()}).then(render)}
 
 /* Money — sheet tab "Money": Item | Amount | Split among (comma names) | Due day | Note.
@@ -823,6 +824,8 @@ function renderAdmin(){
   }
   var cur=mergedWeek(currentWeekData()), prev=mergedWeek(weeks[0]);
   var html='<section class="card"><div class="hist-hero"><h2>Master control</h2><p>Everything from here. Changes apply for everyone within the hour.</p></div>';
+  html+='<div class="adm-sec"><h3>Force update now</h3><p>Push every change live for all users right now. No waiting.</p>'
+    +'<button class="adm-btn primary" id="forceUpdate" type="button" style="width:100%;padding:14px;font-size:15px">Force update now</button></div>';
   /* Themes */
   html+='<div class="adm-sec"><h3>Themes</h3><p>Try shows a theme once, only on this phone. Set applies it for everyone between your dates. Auto themes still work on their own.</p>';
   FESTIVALS.forEach(function(f){
@@ -867,6 +870,12 @@ function renderAdmin(){
   });
   html+='</div></section>';
   body.innerHTML=html;
+  document.getElementById("forceUpdate").addEventListener("click",function(){
+    var b=this;b.disabled=true;b.textContent="Updating everyone\u2026";
+    adminSend("ForceUpdate",{at:new Date().toISOString()},"Force update sent").then(function(){
+      setTimeout(function(){location.href=location.pathname+"?v="+Date.now()},1200);
+    });
+  });
   body.querySelectorAll("[data-try]").forEach(function(b){b.addEventListener("click",function(){
     tryTheme=b.dataset.try;closeProfile();render();
     var bar=document.getElementById("tryBar");bar.hidden=false;
