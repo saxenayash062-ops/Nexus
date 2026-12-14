@@ -541,6 +541,49 @@ html[data-theme-pref="light"][data-festival]{--card:#FFFFFF}
 .month-nav button:disabled{opacity:.35}
 .hist-sentence{font-size:14.5px;font-weight:650;line-height:1.45;padding:10px 12px;border:1px solid var(--line);border-radius:16px;margin-bottom:8px;background:var(--card)}
 .hist-sentence .hs-when{display:block;font-size:12.5px;color:var(--muted);font-weight:600;margin-top:2px}
+
+/* ===== Audit fixes + premium polish ===== */
+:root{--ease:cubic-bezier(.22,1,.36,1)}
+body{letter-spacing:-.006em}
+.greet h1{letter-spacing:-.035em}
+.card{border-radius:26px;box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--line) 82%,transparent)}
+.card-title{letter-spacing:-.018em}
+.tile{border-radius:20px;transition:transform .22s var(--ease),box-shadow .22s var(--ease),background .22s var(--ease)}
+.tile:hover{transform:translateY(-1px);box-shadow:0 10px 26px rgba(15,23,42,.08)}
+.tile:active{transform:scale(.992)}
+.tile.open .tile-chev{transform:rotate(180deg)}
+.tile-chev{transition:transform .22s var(--ease)}
+button,a.call-btn,.adm-tile,.drawer-item{transition:transform .18s var(--ease),box-shadow .18s var(--ease),background .18s var(--ease),border-color .18s var(--ease),opacity .18s var(--ease)}
+button:active{transform:scale(.985)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid color-mix(in srgb,var(--teal) 38%,transparent);outline-offset:2px}
+input,select{transition:border-color .18s var(--ease),box-shadow .18s var(--ease)}
+input:focus,select:focus{border-color:var(--teal);box-shadow:0 0 0 4px color-mix(in srgb,var(--teal) 14%,transparent);outline:none}
+.adm-tile{border-radius:18px;box-shadow:var(--shadow-sm)}
+.adm-tile:hover{transform:translateY(-1px);box-shadow:0 12px 28px rgba(15,23,42,.09)}
+.adm-tile.on{outline:none;border-color:var(--teal);box-shadow:0 0 0 2px color-mix(in srgb,var(--teal) 28%,transparent),0 12px 28px rgba(15,23,42,.08)}
+.adm-row,.hist-sentence,.contact-row{border-radius:16px}
+.hist-sentence{box-shadow:var(--shadow-sm)}
+.ov-card{border:1px solid var(--line);box-shadow:0 24px 70px rgba(0,0,0,.34)}
+.ov-btns .danger{background:var(--red);border-color:transparent;color:#fff}
+.field-error,.adm-error{color:var(--red);font-size:13px;font-weight:750;margin:8px 2px 0}
+.date-pair label{flex:1 1 130px;min-width:0;display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:800;color:var(--muted)}
+.date-pair label input{width:100%;box-sizing:border-box;flex:none;height:48px}
+.date-pair>button{align-self:flex-end}
+.duty-change{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:800;color:var(--muted)}
+.duty-change select{width:150px;border-color:var(--teal);box-shadow:0 0 0 3px color-mix(in srgb,var(--teal) 13%,transparent);font-weight:750}
+.avg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px}
+.avg-chip{border:1px solid var(--line);background:var(--tile-bg);border-radius:16px;padding:11px 8px;text-align:center}
+.avg-chip b{display:block;font-size:17px;letter-spacing:-.02em}
+.avg-chip span{display:block;font-size:11.5px;font-weight:750;color:var(--muted);margin-top:2px;line-height:1.25}
+.week-tag{text-transform:none;letter-spacing:.01em}
+#emailGate{background:radial-gradient(640px 320px at 50% -80px,color-mix(in srgb,var(--teal) 16%,transparent),transparent 70%),var(--bg);z-index:130}
+body.gate-open #appView,body.gate-open #drawer,body.gate-open #drawerScrim,body.gate-open #profileView,body.gate-open .toast{visibility:hidden!important}
+.announcement-banner{position:relative;border:1px solid transparent;border-radius:18px;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(110deg,var(--teal),#F59E0B,var(--teal),#EC4899,var(--teal)) border-box;background-size:auto,240% 100%;box-shadow:0 10px 30px color-mix(in srgb,var(--teal) 18%,transparent);animation:annRunningLight 4.5s linear infinite}
+@keyframes annRunningLight{from{background-position:0 0,0% 0}to{background-position:0 0,240% 0}}
+.ann-bell{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--teal-soft);color:var(--teal-dark);flex:0 0 auto}
+.ann-bell svg{width:17px;height:17px}
+.ann-remove{margin-left:auto;flex:0 0 auto;border:1px solid var(--line);background:var(--tile-bg);color:var(--muted);border-radius:999px;padding:6px 10px;font-size:12px;font-weight:800}
+@media(prefers-reduced-motion:reduce){.announcement-banner{animation:none}.tile,button,a.call-btn,.adm-tile,.drawer-item{transition:none}}
 </style>
 </head>
 <body>
@@ -558,7 +601,7 @@ html[data-theme-pref="light"][data-festival]{--card:#FFFFFF}
 <section id="firstView" hidden>
   <div class="fv-eyebrow">Flat Rota</div>
   <h1>Who are you?</h1>
-  <p>Pick your name once — then it's just your menu and your turns.</p>
+  <p>Pick your name once — duties, menu, contacts and settings, made for your flat.</p>
   <div class="fv-grid" id="fvGrid" role="group" aria-label="Pick your name"></div>
   <button class="fv-btn" id="fvAdmin" type="button" style="margin-top:14px;width:100%"><i style="background:var(--ink);color:var(--bg)">A</i><span>Admin</span><small style="color:var(--muted);font-weight:600">Master control · password</small></button>
 </section>
@@ -585,9 +628,9 @@ html[data-theme-pref="light"][data-festival]{--card:#FFFFFF}
   </div>
   <main>
     <!-- PRIORITY 1: YOUR TURNS (bathroom + groceries) — seen first, never missed -->
-    <section class="card" id="bathCard" aria-label="Your turns">
+    <section class="card" id="bathCard" aria-label="Duties this week">
       <div class="card-head">
-        <span class="card-title">Your turns</span>
+        <span class="card-title" id="turnsTitle">How this week goes</span>
       </div>
       <div class="tile" id="bathTile" role="button" tabindex="0" aria-expanded="false" aria-label="Bathroom turn — tap for details">
         <div class="tile-row">
@@ -620,7 +663,7 @@ html[data-theme-pref="light"][data-festival]{--card:#FFFFFF}
         </div>
         <div class="tile-detail-wrap"><p class="tile-detail" id="grocDetail"></p></div>
       </div>
-      <div class="tile" id="kitchenTile" hidden>
+      <div class="tile" id="kitchenTile" role="button" tabindex="0" aria-expanded="false" aria-label="Kitchen organise — tap for details" hidden>
         <div class="tile-row">
         <span class="tile-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg></span>
         <div class="tile-body">
@@ -629,9 +672,10 @@ html[data-theme-pref="light"][data-festival]{--card:#FFFFFF}
           <p class="tile-sub" id="kitchenSub"></p>
         </div>
         <span class="tile-side"><span id="kitchenPill"></span>
-          <span class="tile-side-row"><i class="tile-avatar" id="kitchenAvatar"></i></span>
+          <span class="tile-side-row"><i class="tile-avatar" id="kitchenAvatar"></i><span class="tile-chev" aria-hidden="true">▾</span></span>
         </span>
         </div>
+        <div class="tile-detail-wrap"><p class="tile-detail" id="kitchenDetail"></p></div>
         <div id="kitchenAction" style="padding:0 4px 4px"></div>
       </div>
       <div id="bathForgotHolder"></div>
@@ -700,7 +744,7 @@ html[data-theme-pref="light"][data-festival]{--card:#FFFFFF}
       <div class="form-note" id="emailNote" hidden style="width:100%"></div>
     </div>
   </main>
-  <footer id="flatFooter">DLF Phase 3 flat — Yash, Abhishek, Vishal &amp; Nayanika</footer>
+  <footer id="flatFooter">Your flat</footer>
 </div>
 
 <!-- HAMBURGER DRAWER -->
@@ -714,7 +758,7 @@ html[data-theme-pref="light"][data-festival]{--card:#FFFFFF}
     <button class="icon-btn drawer-close" id="drawerClose" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
   </div>
   <nav class="drawer-items">
-    <button class="drawer-item" id="miProfile" type="button"><span class="d-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span class="d-label">My profile<span class="d-sub">Coming soon</span></span></button>
+    <button class="drawer-item" id="miProfile" type="button"><span class="d-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span class="d-label">My profile<span class="d-sub">Rewards and account</span></span><span class="d-chev" aria-hidden="true">›</span></button>
     <button class="drawer-item" id="miHistory" type="button"><span class="d-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg></span><span class="d-label">History<span class="d-sub">Duties and ratings, all saved</span></span><span class="d-chev" aria-hidden="true">›</span></button>
     <button class="drawer-item" id="miEmail" type="button"><span class="d-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="m22 6-10 7L2 6"/></svg></span><span class="d-label">Reminder email<span class="d-sub" id="miEmailSub">Not set</span></span><span class="d-chev" aria-hidden="true">›</span></button>
 
@@ -751,6 +795,10 @@ html[data-theme-pref="light"][data-festival]{--card:#FFFFFF}
 <div class="overlay" id="lateOv" hidden><div class="ov-card">
   <p style="color:var(--ink);font-weight:750;font-size:15.5px">Late completion — reward points will go down.</p>
   <div class="ov-btns"><button type="button" id="lateCancel">Cancel</button><button type="button" class="primary" id="lateContinue">Continue</button></div>
+</div></div>
+<div class="overlay" id="deleteOv" hidden><div class="ov-card" role="alertdialog" aria-modal="true" aria-labelledby="deleteTitle">
+  <h2 id="deleteTitle">Delete your account?</h2><p id="deleteText">Your email and profile will be removed. Duty history stays for the flat record.</p>
+  <div class="ov-btns"><button type="button" id="deleteCancel">Cancel</button><button type="button" class="danger" id="deleteContinue">Continue</button></div>
 </div></div>
 <div id="tryBar" hidden><span id="tryLabel">Trying theme</span><button id="tryBack" type="button">Back to original</button></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -882,6 +930,7 @@ function shareOf(it){return it.split.length?it.amount/it.split.length:0}
 /* Drawer */
 var drawerEl=document.getElementById("drawer"), scrimEl=document.getElementById("drawerScrim");
 function setDrawer(open){
+  if(open){var tb=document.getElementById("tellBox");if(tb)tb.hidden=true}
   drawerOpen=open;
   drawerEl.classList.toggle("open",open);
   scrimEl.classList.toggle("open",open);
@@ -953,6 +1002,10 @@ function rewardPoints(person){
   var pts=0;Object.keys(groups).forEach(function(k){var a=groups[k],s=0;a.forEach(function(x){s+=x});if(s/a.length>=4)pts++});
   return pts;
 }
+function rewardProgress(person){return rewardPoints(person)%3}
+function rewardClaimKey(person,monday){return "reward-claimed-"+person+"-"+isoDay(monday)}
+function rewardClaimed(person,monday){try{return localStorage.getItem(rewardClaimKey(person,monday))==="1"}catch(e){return false}}
+function markRewardClaimed(person,monday){try{localStorage.setItem(rewardClaimKey(person,monday),"1")}catch(e){}}
 function pendingRatingCount(person){
   var seen={},count=0;
   ratingsRows.forEach(function(r){if(r.rater===person)seen[r.type+"|"+r.person+"|"+r.monday]=1});
@@ -984,9 +1037,10 @@ function addAbsent(which,from,to){
 function attendanceHTML(){
   function block(which,label){
     var today=isAbsentToday(which);
-    return '<div class="adm-row"><div class="a-main"><div class="a-title">'+label+'</div><div class="a-sub">'+(today?"Not coming today":"Present today (default)")+' \u00b7 '+absentCountMonth(which)+' absent day(s) this month</div></div>'
+    var absentN=absentCountMonth(which);
+    return '<div class="adm-row"><div class="a-main"><div class="a-title">'+label+'</div><div class="a-sub">'+(today?"Not coming today":"Present today")+' \u00b7 '+absentN+(absentN===1?" absent day":" absent days")+' this month</div></div>'
       +(today?"":'<button class="adm-btn" data-absent-today="'+which+'" type="button">Not coming today</button>')+'</div>'
-      +'<div class="date-pair"><input type="date" id="'+which+'From" aria-label="'+label+' leave from"><input type="date" id="'+which+'To" aria-label="'+label+' leave to">'
+      +'<div class="date-pair"><label>From<input type="date" id="'+which+'From" aria-label="'+label+' leave from"></label><label>To<input type="date" id="'+which+'To" aria-label="'+label+' leave to"></label>'
       +'<button class="adm-btn primary" data-absent-range="'+which+'" type="button">Save leave dates</button></div>';
   }
   return block("cook","Cook")+block("maid","Maid");
@@ -1018,10 +1072,10 @@ function openContacts(){
 }
 /* Guide tour */
 var TOUR_STEPS=[
- {t:"Your turns",x:"Bathroom, groceries and kitchen duties sit at the top, so a turn is never missed. Tap a tile for details."},
+ {t:"Duties this week",x:"Bathroom, groceries and kitchen duties sit at the top. The heading says Your turns only when one of them is yours. Tap a tile for details."},
  {t:"Today's menu",x:"See today's dish and the full week menu. Anyone can update the menu if the week's person is busy."},
  {t:"Ratings and rewards",x:"Rate a duty after it is done. Good ratings earn reward points \u2014 3 points move your bathroom turn ahead."},
- {t:"Menu button",x:"Tap the menu button for Important contacts, History, your profile, away dates and this guide."}
+ {t:"Menu and settings",x:"Tap the menu button for Important contacts, History, your profile and Settings & features — where you set away dates, cook/maid absence and how your home page looks."}
 ];
 var tourStep=0,tourMode="full";
 function showTour(mode){
@@ -1029,7 +1083,7 @@ function showTour(mode){
   document.getElementById("tourOv").hidden=false;paintTour();
 }
 function paintTour(){
-  var steps=tourMode==="new"?[{t:"What's new",x:"Important contacts with one-tap calling, away dates, reward points, cook/maid absence and Make an announcement are now in the app."}]:TOUR_STEPS;
+  var steps=tourMode==="new"?[{t:"What's new",x:"New: Settings & features, Important contacts, reward points and announcements. Open the menu to explore."}]:TOUR_STEPS;
   var s=steps[tourStep];
   document.getElementById("tourTitle").textContent=s.t;
   document.getElementById("tourText").textContent=s.x;
@@ -1097,13 +1151,13 @@ function applyPrefs(){
     ["festBanner","festLayer","festLights","santaFly","xmasCorner"].forEach(function(id){var el=document.getElementById(id);if(el){el.hidden=true;if(id==="festLayer"){el.innerHTML="";el.dataset.done=""}}});
   }
 }
+var deleteStep=0;
 function deleteAccountFlow(){
-  if(!confirm("Delete your account? Your email and profile will be removed."))return;
-  if(!confirm("Are you sure? This cannot be undone."))return;
-  sendToSheet(selected,"DeleteAccount","",JSON.stringify({person:selected})).then(function(){
-    try{localStorage.removeItem("flatRotaName");localStorage.removeItem("prefs_"+selected)}catch(e){}
-    location.reload();
-  }).catch(function(){toast("Couldn't send \u2014 check connection")});
+  deleteStep=1;
+  document.getElementById("deleteTitle").textContent="Delete your account?";
+  document.getElementById("deleteText").textContent="Your email and profile will be removed. Duty history stays for the flat record.";
+  document.getElementById("deleteContinue").textContent="Continue";
+  document.getElementById("deleteOv").hidden=false;
 }
 function openSettings(){
   if(!selected)return;
@@ -1135,7 +1189,7 @@ function renderSettings(){
     +'<div class="set-input-row"><input type="email" id="setEmail" value="'+esc(sheetEmails[selected]||"")+'" placeholder="you@example.com" aria-label="Reminder email"><button class="adm-btn primary" id="setEmailSave" type="button">Save email</button></div></div>'
     +'<div class="set-row" style="flex-direction:column;align-items:stretch"><div class="set-main"><div class="set-title">I am away</div><div class="set-sub">Add travel dates. Your duties in between go to the next person automatically.</div></div>'
     +(away?'<p style="color:var(--ink);font-weight:750">Away: '+fmtDay(away.from)+' '+monthShort(away.from)+' \u2013 '+fmtDay(away.to)+' '+monthShort(away.to)+'</p>':"")
-    +'<div class="date-pair"><input type="date" id="setAwayFrom" aria-label="Away from"><input type="date" id="setAwayTo" aria-label="Away to"></div>'
+    +'<div class="date-pair"><label>From<input type="date" id="setAwayFrom" aria-label="Away from"></label><label>To<input type="date" id="setAwayTo" aria-label="Away to"></label></div>'
     +'<div class="ov-btns"><button type="button" id="setAwayClear">Clear</button><button type="button" class="primary" id="setAwaySave">Save away dates</button></div></div>'
     +'</div>';
   /* Features */
@@ -1143,7 +1197,7 @@ function renderSettings(){
     +toggleRow("bath","Bathroom duty","Shows whose turn it is to clean the bathroom.")
     +toggleRow("groc","Groceries","Shows whose week it is to order groceries and set the menu.")
     +toggleRow("kitchen","Kitchen organise","The once-a-month kitchen organising duty.")
-    +toggleRow("ratings","Ratings","Rate a duty after it is done, and see your average.")
+    +toggleRow("ratings","Ratings","Rate a duty after it is done. Your averages are in My profile.")
     +toggleRow("announceBtn","Make an announcement button","The button to post a message for everyone today.")
     +toggleRow("cookmaid","Cook and maid line","Shows on home only on days the cook or maid is not coming.")
     +toggleRow("festival","Festival themes","Colours and decorations around festivals, like Christmas and Diwali.")
@@ -1156,6 +1210,9 @@ function renderSettings(){
     +toggleRow("wMonth","How your month looks","Your duties for this month, below the cards.")
     +toggleRow("wAnnounce","Announcements","Messages posted for everyone, at the top of home.")
     +'</div>';
+  /* Cook and maid — controls live only here */
+  html+='<div class="prof-sec"><h3>Cook and maid</h3><p>Both are present unless marked absent. Mark only the days they do not come, or save leave dates given in advance.</p>'
+    +attendanceHTML()+'</div>';
   /* Guide + delete */
   html+='<div class="prof-sec"><h3>App guide</h3><p>New here, or want a refresher? Take the quick tour.</p>'
     +'<button class="adm-btn primary" id="setGuide" type="button" style="width:100%;padding:13px">Start the app guide</button></div>'
@@ -1192,6 +1249,7 @@ function renderSettings(){
     awayMap[selected]="";
     settingSend("away_"+selected,"","Away dates cleared").then(function(){renderSettings();render()});
   });
+  bindAttendance(body,renderSettings);
   document.getElementById("setGuide").addEventListener("click",function(){showTour("full")});
   document.getElementById("setDelete").addEventListener("click",deleteAccountFlow);
 }
@@ -1231,11 +1289,12 @@ function renderAdmin(){
   if(!profileOpen||!body)return;
   if(!adminUnlocked){
     body.innerHTML='<section class="card"><div class="hist-hero"><h2>Admin</h2><p>Master control. Enter password to continue.</p></div>'
-      +'<div class="adm-pass"><input class="adm-input" id="admPass" type="password" inputmode="numeric" placeholder="Password" aria-label="Admin password"/><button class="adm-btn primary" id="admUnlock" type="button">Unlock</button></div></section>';
+      +'<div class="adm-pass"><input class="adm-input" id="admPass" type="password" inputmode="numeric" placeholder="Password" aria-label="Admin password"/><button class="adm-btn primary" id="admUnlock" type="button">Unlock</button></div>'
+      +'<p class="adm-error" id="admError" role="alert" hidden style="text-align:center;padding:0 20px 22px">Wrong password. Try again.</p></section>';
     var inp=document.getElementById("admPass");
     function tryUnlock(){
       if(inp.value==="2026"){adminUnlocked=true;renderAdmin();toast("Welcome, boss \u2713")}
-      else{inp.value="";inp.placeholder="Wrong password";toast("Wrong password")}
+      else{inp.value="";inp.placeholder="Password";document.getElementById("admError").hidden=false;inp.focus()}
     }
     document.getElementById("admUnlock").addEventListener("click",tryUnlock);
     inp.addEventListener("keydown",function(e){if(e.key==="Enter")tryUnlock()});
@@ -1244,7 +1303,7 @@ function renderAdmin(){
   }
   var cur=mergedWeek(currentWeekData()), prev=mergedWeek(weeks[0]);
   var html='<section class="card"><div class="hist-hero"><h2>Master control</h2><p>Pick a tile. Changes apply for everyone within minutes.</p></div>';
-  var ADM_TILES=[["force","Force update","Push changes live for everyone"],["themes","Themes","Try or set festival themes"],["duties","Duties","Change person, done, reset"],["flat","Flat settings","Duties on/off, who is included"],["contacts","Contacts","Important numbers, one-tap call"],["announce","Announcement","Message for everyone"],["people","People & rewards","Away, points, names, cook/maid"],["emails","Reminder emails","Who gets email reminders"]];
+  var ADM_TILES=[["force","Force update","Push changes live for everyone"],["themes","Themes","Try or set festival themes"],["duties","Duties","Change person, done, reset"],["flat","Flat settings","Duties on/off, who is included"],["contacts","Contacts","Important numbers, one-tap call"],["announce","Announcement","Message for everyone"],["people","People & rewards","Away, points and names"],["emails","Reminder emails","Who gets email reminders"]];
   html+='<div class="adm-tiles">'+ADM_TILES.map(function(t){return '<button type="button" class="adm-tile'+(adminSection===t[0]?" on":"")+'" data-adm-tile="'+t[0]+'">'+t[1]+'<small>'+t[2]+'</small></button>'}).join("")+'</div>';
 
   html+='<div class="adm-sec"><h3>Force update now</h3><p>Push every change live for all users right now. No waiting.</p>'
@@ -1263,12 +1322,12 @@ function renderAdmin(){
   /* Duties */
   function dutyRow(title,person,status,monday,task,people){
     var opts=people.map(function(p){return '<option value="'+p+'"'+(p===person?" selected":"")+'>'+esc(dn(p))+'</option>'}).join("");
-    return '<div class="adm-row"><div class="a-main"><div class="a-title">'+title+'</div><div class="a-sub">'+esc(dn(person))+' \u00b7 '+esc(status)+'</div></div>'
-      +'<select class="adm-input" data-duty-person="'+task+'|'+isoDay(monday)+'">'+opts+'</select>'
+    return '<div class="adm-row"><div class="a-main"><div class="a-title">'+title+'</div><div class="a-sub">Now: '+esc(dn(person))+' \u00b7 '+esc(status)+'</div></div>'
+      +'<label class="duty-change">Change to:<select class="adm-input" data-duty-person="'+task+'|'+isoDay(monday)+'" aria-label="Change duty person">'+opts+'</select></label>'
       +'<button class="adm-btn" data-duty-done="'+task+'|'+isoDay(monday)+'" type="button">Mark done</button>'
-      +'<button class="adm-btn danger" data-duty-reset="'+task+'|'+isoDay(monday)+'" type="button">Reset</button></div>';
+      +'<button class="adm-btn danger" data-duty-reset="'+task+'|'+isoDay(monday)+'" type="button" title="Back to Pending and clear any extended date">Reset</button></div>';
   }
-  html+='<div class="adm-sec"><h3>Duties</h3><p>Change person, mark done, or reset any duty.</p>';
+  html+='<div class="adm-sec"><h3>Duties</h3><p>Pick a name under Change to: and it applies straight away. Reset puts the duty back to Pending and clears any extended date.</p>';
   html+=dutyRow("Bathroom \u00b7 "+fmtDay(bathDutyDate(prev))+" "+monthShort(bathDutyDate(prev)),prev.bath,prev.bathStatus||"Pending",prev.monday,"Bathroom",BATH_CYCLE);
   html+=dutyRow("Bathroom \u00b7 "+fmtDay(bathDutyDate(cur))+" "+monthShort(bathDutyDate(cur)),cur.bath,cur.bathStatus||"Pending",cur.monday,"Bathroom",BATH_CYCLE);
   html+=dutyRow("Groceries + menu \u00b7 order "+fmtDay(addDays(cur.monday,-1))+" "+monthShort(addDays(cur.monday,-1)),cur.groc,cur.grocStatus||"Pending",cur.monday,"Groceries",PEOPLE);
@@ -1285,7 +1344,7 @@ function renderAdmin(){
       +'<button class="adm-btn '+(inc?"primary":"")+'" data-kitchen-person="'+p+'" type="button">'+(inc?"Included":"Not included")+'</button></div>';
   });
   html+='<div class="adm-row"><div class="a-main"><div class="a-title">Flat name</div><div class="a-sub">Shown at the bottom of the app</div></div></div>'
-    +'<div class="adm-dates"><input class="adm-input" id="flatLabelInput" value="'+esc(flatLabel)+'" placeholder="e.g. DLF Phase 3 flat" aria-label="Flat name"></div>'
+    +'<div class="adm-dates"><input class="adm-input" id="flatLabelInput" value="'+esc(flatLabel)+'" placeholder="e.g. Your flat" aria-label="Flat name"></div>'
     +'<button class="adm-btn primary" id="flatLabelSave" type="button">Save flat name</button>';
   html+='<div class="adm-row"><div class="a-main"><div class="a-title">This month only</div><div class="a-sub">Change person or date for this month</div></div></div>'
     +'<div class="adm-dates"><select id="kitchenOvPerson" aria-label="Kitchen person this month">'
@@ -1293,9 +1352,9 @@ function renderAdmin(){
     +'</select><input type="date" id="kitchenOvDate" value="'+esc(kitchenOverrideDate)+'" aria-label="Kitchen date this month"></div>'
     +'<button class="adm-btn primary" id="kitchenOvSave" type="button">Save this month</button>';
   html+='</div>';
-  html+='<div class="adm-sec"><h3>Announcement</h3><p>One message shown to everyone on the home page. Useful for cook leave, guests, anything.</p>'
+  html+='<div class="adm-sec"><h3>Announcement</h3><p>One message shown to everyone on the home page. It stays until you remove it. A member announcement from Make an announcement shows for today only.</p>'
     +'<div class="adm-row"><input class="adm-input" id="annInput" style="flex:1 1 180px;max-width:none" placeholder="e.g. Cook on leave tomorrow" value="'+esc(announcement)+'"/>'
-    +'<button class="adm-btn primary" id="annSave" type="button">Show</button><button class="adm-btn danger" id="annClear" type="button">Remove</button></div></div>';
+    +'<button class="adm-btn primary" id="annSave" type="button">Show announcement</button><button class="adm-btn danger" id="annClear" type="button">Remove</button></div></div>';
   html+='<div class="adm-sec"><h3>Reminder emails</h3><p>Who can receive reminder emails. Blank means no email reminders for them.</p>';
   PEOPLE.forEach(function(p){
     html+='<div class="adm-row"><div class="a-main"><div class="a-title">'+esc(dn(p))+'</div><div class="a-sub">'+esc(sheetEmails[p]||"No email saved")+'</div></div></div>';
@@ -1322,10 +1381,9 @@ function renderAdmin(){
     var aw=awayRange(p);
     html+='<div class="adm-row"><div class="a-main"><div class="a-title">'+esc(dn(p))+'</div><div class="a-sub">'
       +(aw?("Away "+fmtDay(aw.from)+" "+monthShort(aw.from)+" \u2013 "+fmtDay(aw.to)+" "+monthShort(aw.to)):"Not away")
-      +' \u00b7 Reward points '+(rewardPoints(p)%3)+'/3 \u00b7 Pending ratings '+pendingRatingCount(p)+'</div></div></div>';
+      +' \u00b7 Reward points '+rewardProgress(p)+'/3 \u00b7 Pending ratings '+pendingRatingCount(p)+'</div></div></div>';
   });
-  html+='<div class="adm-row"><div class="a-main"><div class="a-title">Cook and maid</div><div class="a-sub">Present by default. Mark absence or leave dates.</div></div></div>'
-    +attendanceHTML()+'</div>';
+  html+='<p style="margin-top:10px">Away dates and cook/maid absence are set by each person in Settings &amp; features.</p></div>';
   /* Names */
   html+='<div class="adm-sec"><h3>Names</h3><p>Change how a name shows in the app.</p>';
   PEOPLE.forEach(function(p){
@@ -1358,7 +1416,6 @@ function renderAdmin(){
     contactsList.push({name:n,role:r,phone:ph});renderAdmin();
     adminSend("Setting",{key:"contacts",value:JSON.stringify(contactsList)},"Contact added");
   });
-  bindAttendance(body,renderAdmin);
   document.getElementById("forceUpdate").addEventListener("click",function(){
     var b=this;b.disabled=true;b.textContent="Updating everyone\u2026";
     adminSend("ForceUpdate",{at:new Date().toISOString()},"Force update sent").then(function(){
@@ -1434,10 +1491,11 @@ function renderAdmin(){
 function renderProfile(){
   var body=document.getElementById("profileBody");
   if(!profileOpen||!selected||!body)return;
-  var pts=rewardPoints(selected),prog=pts%3;
+  var pts=rewardPoints(selected),prog=rewardProgress(selected);
   var cur=mergedWeek(currentWeekData());
   var avail=BATH_CYCLE.filter(function(p){return!isAwayOn(p,bathDutyDate(cur))}).length;
-  var canClaim=pts>=3&&cur.bath===selected&&(cur.bathStatus||"Pending")==="Pending"&&avail>=3;
+  var claimed=rewardClaimed(selected,cur.monday);
+  var canClaim=!claimed&&pts>=3&&cur.bath===selected&&(cur.bathStatus||"Pending")==="Pending"&&avail>=3;
   var away=awayRange(selected);
   var welcome="";
   if(away){var diff=Math.round((now.date.getTime()-away.to.getTime())/DAYMS);
@@ -1445,21 +1503,19 @@ function renderProfile(){
   var html='<section class="card"><div class="cs-wrap" style="padding:26px 20px 20px">'
     +'<span class="cs-avatar" style="background:var(--'+selected.toLowerCase()+'-dot)">'+esc(selected.charAt(0))+'</span>'
     +'<h2 class="cs-name">'+esc(dn(selected))+'</h2>'
-    +'<p class="cs-sub">My profile \u2014 coming soon.</p>'
-    +'<p class="cs-sub" style="margin-top:6px">Rent, deposits and bills will be shown here.</p>'+welcome
+    +'<p class="cs-sub">Rewards, your averages and your account.</p>'
+    +'<p class="cs-sub" style="margin-top:6px">Rent, deposits and bills are coming soon.</p>'+welcome
     +'</div>'
     +'<div class="prof-sec"><h3>Reward points: '+prog+'/3</h3>'
     +'<div class="reward-bar"><i style="width:'+(prog*33.34)+'%"></i></div>'
     +'<p>Good ratings (4 or 5) earn points. At 3 points, your bathroom turn moves ahead \u2014 only when at least 3 people are available, so nobody carries extra load.</p>'
-    +(canClaim?'<button class="adm-btn primary" id="claimReward" type="button" style="width:100%;padding:13px">Use reward \u2014 move my bathroom turn ahead</button>'
-      :(pts>=3?'<p style="margin-top:8px">Reward ready. Use it when your bathroom turn comes and at least 3 people are available.</p>':""))
+    +(claimed?'<button class="adm-btn" type="button" disabled style="width:100%;padding:13px">Reward claimed \u2014 your turn will move ahead</button>'
+      :(canClaim?'<button class="adm-btn primary" id="claimReward" type="button" style="width:100%;padding:13px">Use reward \u2014 move my bathroom turn ahead</button>'
+      :(pts>=3?'<p style="margin-top:8px">Reward ready. Use it when your bathroom turn comes and at least 3 people are available.</p>':"")))
     +'</div>'
-    +'<div class="prof-sec"><h3>I am away</h3><p>Going home or travelling? Add dates. Your duties in between go to the next person automatically.</p>'
-    +(away?'<p style="color:var(--ink);font-weight:750">Away: '+fmtDay(away.from)+' '+monthShort(away.from)+' \u2013 '+fmtDay(away.to)+' '+monthShort(away.to)+'</p>':"")
-    +'<div class="date-pair"><input type="date" id="awayFrom" aria-label="Away from"><input type="date" id="awayTo" aria-label="Away to"></div>'
-    +'<div class="ov-btns"><button type="button" id="awayClear">Clear</button><button type="button" class="primary" id="awaySave">Save away dates</button></div></div>'
-    +'<div class="prof-sec"><h3>Cook and maid</h3><p>Both are present by default. Mark only the days they do not come, or save leave dates given in advance.</p>'
-    +attendanceHTML()+'</div>'
+    +'<div class="prof-sec"><h3>Your averages</h3><p>How flatmates have rated your duties so far.</p><div class="avg-grid">'
+    +[["bathroom","Bathroom"],["menu","Menu"],["kitchen","Kitchen"]].map(function(pair){var a=ratingAgg(selected,pair[0],null);return '<div class="avg-chip"><b>'+(a?a.avg.toFixed(1):"\u2014")+'</b><span>'+pair[1]+(a?" average":" · no ratings yet")+'</span></div>'}).join("")
+    +'</div></div>'
     +'<div class="prof-sec"><h3>Delete my account</h3><p>Leaving the flat? This removes your email and profile. Duty history stays for the flat record.</p>'
     +'<button class="delete-btn" id="deleteAccount" type="button">Delete my account</button></div>'
     +'</section>';
@@ -1467,19 +1523,8 @@ function renderProfile(){
   var claim=document.getElementById("claimReward");
   if(claim)claim.addEventListener("click",function(){
     claim.disabled=true;claim.textContent="Sending\u2026";
-    sendToSheet(selected,"Reward","Bathroom",JSON.stringify({person:selected,monday:isoDay(cur.monday)})).then(function(){toast("Reward sent \u2014 your turn will move ahead \u2713")}).catch(function(){claim.disabled=false;toast("Couldn't send \u2014 check connection")});
+    sendToSheet(selected,"Reward","Bathroom",JSON.stringify({person:selected,monday:isoDay(cur.monday)})).then(function(){markRewardClaimed(selected,cur.monday);renderProfile();toast("Reward claimed \u2014 your turn will move ahead \u2713")}).catch(function(){claim.disabled=false;toast("Couldn't send \u2014 check connection")});
   });
-  document.getElementById("awaySave").addEventListener("click",function(){
-    var f=document.getElementById("awayFrom").value,t=document.getElementById("awayTo").value||f;
-    if(!f){toast("Pick away dates first");return}if(t<f){toast("End date is before start date");return}
-    awayMap[selected]=f+"|"+t;
-    settingSend("away_"+selected,f+"|"+t,"Away dates saved").then(function(){renderProfile();render()});
-  });
-  document.getElementById("awayClear").addEventListener("click",function(){
-    awayMap[selected]="";
-    settingSend("away_"+selected,"","Away dates cleared").then(function(){renderProfile();render()});
-  });
-  bindAttendance(body,renderProfile);
   document.getElementById("deleteAccount").addEventListener("click",deleteAccountFlow);
 }
 function histAvatar(name){return '<span class="h-av" style="background:var(--'+name.toLowerCase()+'-dot)">'+esc(name.charAt(0))+'</span>'}
@@ -1520,9 +1565,11 @@ function renderKitchen(){
   document.getElementById("kitchenMain").textContent=lbl;
   document.getElementById("kitchenSub").textContent=kd.done?"Done this month \u2713":(selected===kd.person?"Your turn this month":dn(kd.person)+"'s turn this month");
   document.getElementById("kitchenPill").innerHTML=statusPill(kd.done?"Done":"Pending");
+  var kDet=document.getElementById("kitchenDetail");
+  if(kDet)kDet.textContent=kd.done?"Done for this month. Flatmates can rate the kitchen organising below.":"One deeper kitchen organise each month. The button appears for the duty person close to the date.";
   setTileAvatar(document.getElementById("kitchenAvatar"),kd.person);
   var act=document.getElementById("kitchenAction");act.innerHTML="";
-  if(!kd.done&&selected===kd.person){
+  if(!kd.done&&selected===kd.person&&kDays<=2){
     var b=document.createElement("button");b.type="button";b.className="btn-small done";b.textContent="I have completed";
     b.addEventListener("click",function(){
       if(now.date.getTime()>kd.date.getTime()&&!b.dataset.lateOk){lateConfirm(function(){b.dataset.lateOk="1";b.click()});return}
@@ -1556,13 +1603,13 @@ function renderHistory(){
     if(BATH_CYCLE.indexOf(wk.bath)!==-1)bath.push({person:wk.bath,date:bathDutyDate(wk),monday:wk.monday,status:wk.bathStatus||"Pending"});
     if(PEOPLE.indexOf(wk.groc)!==-1)groc.push({person:wk.groc,date:addDays(wk.monday,-1),monday:wk.monday,status:wk.grocStatus||"Pending",menu:(wk.menu||[]).filter(Boolean)});
   }
-  bath=bath.filter(function(e){return inMonth(e.date)}).sort(function(a,b){return a.date-b.date});
-  groc=groc.filter(function(e){return inMonth(e.date)}).sort(function(a,b){return a.date-b.date});
+  bath=bath.filter(function(e){return inMonth(e.date)&&e.date.getTime()<=now.date.getTime()}).sort(function(a,b){return a.date-b.date});
+  groc=groc.filter(function(e){return inMonth(e.date)&&e.date.getTime()<=now.date.getTime()}).sort(function(a,b){return a.date-b.date});
 
   var html='<section class="card">';
   html+='<div class="hist-hero"><h2>History</h2><p>What happened in the flat, in plain words.</p></div>';
   html+='<div class="month-nav"><button type="button" id="histPrev" aria-label="Previous month">\u2039</button><b>'+monthName+'</b>'
-    +'<button type="button" id="histNext" aria-label="Next month"'+(histMonthOffset>=2?" disabled":"")+'>\u203a</button></div>';
+    +'<button type="button" id="histNext" aria-label="Next month"'+(histMonthOffset>=0?" disabled":"")+'>\u203a</button></div>';
 
   /* Bathroom */
   html+='<div class="hist-sec"><div class="hist-sec-head"><span class="hs-ic">'+ICON_BATH+'</span><div><h3>Bathroom cleaning</h3><p>Who cleaned, and when</p></div></div>';
@@ -1575,20 +1622,18 @@ function renderHistory(){
       if(agg)txt+=" Rated "+agg.avg.toFixed(1)+" out of 5.";
     }else if(e.status==="Passed")txt=name+" was away, so the bathroom duty on "+when(e.date)+" passed to the next person.";
     else if(e.status==="Missed")txt=name+" missed the bathroom duty on "+when(e.date)+".";
-    else if(e.date.getTime()>now.date.getTime())txt=name+" will clean the bathroom on "+when(e.date)+".";
     else txt=name+" was to clean the bathroom on "+when(e.date)+". It is still pending.";
     html+=sentence(txt);
   });
   html+='</div>';
 
   /* Groceries + menu */
-  html+='<div class="hist-sec"><div class="hist-sec-head"><span class="hs-ic">'+ICON_MENU+'</span><div><h3>Groceries and menu</h3><p>Who ordered, and what was cooked</p></div></div>';
+  html+='<div class="hist-sec"><div class="hist-sec-head"><span class="hs-ic">'+ICON_GROC+'</span><div><h3>Groceries and menu</h3><p>Who ordered, and what was cooked</p></div></div>';
   if(!groc.length)html+='<p class="hist-empty">No groceries order in '+monthName+'.</p>';
   groc.forEach(function(e){
     var name=esc(dn(e.person)),txt;
     if(e.status==="Done")txt=name+" ordered the groceries on "+when(e.date)+".";
     else if(e.status==="Passed")txt=name+" was away, so the groceries order on "+when(e.date)+" passed to the next person.";
-    else if(e.date.getTime()>now.date.getTime())txt=name+" will order the groceries on "+when(e.date)+".";
     else txt=name+" was to order the groceries on "+when(e.date)+". It is still pending.";
     var sub=e.menu.length?("Menu for that week: "+esc(e.menu.join(", "))+"."):"No menu was uploaded for that week.";
     var agg=ratingAgg(e.person,"menu",e.monday.getTime());
@@ -1598,22 +1643,21 @@ function renderHistory(){
   html+='</div>';
 
   /* Kitchen */
-  html+='<div class="hist-sec"><div class="hist-sec-head"><span class="hs-ic">'+ICON_MENU+'</span><div><h3>Kitchen organising</h3><p>The once-a-month kitchen clean-up</p></div></div>';
+  html+='<div class="hist-sec"><div class="hist-sec-head"><span class="hs-ic">'+ICON_KITCHEN+'</span><div><h3>Kitchen organising</h3><p>The once-a-month kitchen clean-up</p></div></div>';
   var kd=(typeof kitchenDuty==="function")?kitchenDuty():null;
-  if(kd&&inMonth(kd.date)){
+  if(kd&&inMonth(kd.date)&&kd.date.getTime()<=now.date.getTime()){
     var kMon=mondayOf(kd.date,kd.date.getUTCDay());
     var kAgg=ratingAgg(kd.person,"kitchen",kMon.getTime());
     var kTxt=kd.done?(esc(dn(kd.person))+" organised the kitchen on "+when(kd.date)+"."+(kAgg?" Rated "+kAgg.avg.toFixed(1)+" out of 5.":""))
-      :(kd.date.getTime()>now.date.getTime()?esc(dn(kd.person))+" will organise the kitchen on "+when(kd.date)+"."
-        :esc(dn(kd.person))+" was to organise the kitchen on "+when(kd.date)+". It is still pending.");
+      :esc(dn(kd.person))+" was to organise the kitchen on "+when(kd.date)+". It is still pending.";
     html+=sentence(kTxt);
   }else html+='<p class="hist-empty">No kitchen organising in '+monthName+'.</p>';
   html+='</div>';
 
   /* Ratings given */
-  var rates=ratingsRows.filter(function(r){return r.monday!=null&&inMonth(new Date(r.monday))})
+  var rates=ratingsRows.filter(function(r){return r.monday!=null&&r.monday<=now.date.getTime()&&inMonth(new Date(r.monday))})
     .sort(function(a,b){return a.monday-b.monday});
-  html+='<div class="hist-sec"><div class="hist-sec-head"><span class="hs-ic">'+ICON_MENU+'</span><div><h3>Ratings given</h3><p>Who rated whom, and how much</p></div></div>';
+  html+='<div class="hist-sec"><div class="hist-sec-head"><span class="hs-ic">'+ICON_STAR+'</span><div><h3>Ratings given</h3><p>Who rated whom, and how much</p></div></div>';
   if(!rates.length)html+='<p class="hist-empty">Nobody gave a rating in '+monthName+'.</p>';
   rates.forEach(function(r){
     var what=r.type==="bathroom"?"bathroom cleaning":(r.type==="kitchen"?"kitchen organising":"menu");
@@ -1625,11 +1669,11 @@ function renderHistory(){
   html+='</div>';
 
   /* Cook and maid */
-  html+='<div class="hist-sec"><div class="hist-sec-head"><span class="hs-ic">'+ICON_MENU+'</span><div><h3>Cook and maid</h3><p>Days they did not come. Every other day, they were present.</p></div></div>';
+  html+='<div class="hist-sec"><div class="hist-sec-head"><span class="hs-ic">'+ICON_HOME+'</span><div><h3>Cook and maid</h3><p>Days they did not come. Every other day, they were present.</p></div></div>';
   var anyAbsent=false;
   [["cook","Cook"],["maid","Maid"]].forEach(function(pair){
     var set=absentDates(pair[0]==="cook"?cookAbsent:maidAbsent);
-    var days=Object.keys(set).map(function(kk){return parseGvizDate(kk)}).filter(inMonth).sort(function(a,b){return a-b});
+    var days=Object.keys(set).map(function(kk){return parseGvizDate(kk)}).filter(function(d){return inMonth(d)&&d.getTime()<=now.date.getTime()}).sort(function(a,b){return a-b});
     if(!days.length){html+=sentence("The "+pair[1].toLowerCase()+" came every day in "+monthName+".");return}
     anyAbsent=true;
     html+=sentence("The "+pair[1].toLowerCase()+" did not come on "+days.map(when).join(", ")+".",
@@ -1639,7 +1683,7 @@ function renderHistory(){
   body.innerHTML=html;
   document.getElementById("histPrev").addEventListener("click",function(){histMonthOffset--;renderHistory()});
   var nx=document.getElementById("histNext");
-  if(nx)nx.addEventListener("click",function(){if(histMonthOffset<2){histMonthOffset++;renderHistory()}});
+  if(nx)nx.addEventListener("click",function(){if(histMonthOffset<0){histMonthOffset++;renderHistory()}});
 }
 
 var selected=null;try{selected=localStorage.getItem("flatRotaName")||null}catch(e){}
@@ -1664,7 +1708,7 @@ PEOPLE.forEach(function(p){var b=document.createElement("button");b.type="button
 document.getElementById("nameChip").addEventListener("click",function(){showFirst=true;render();window.scrollTo(0,0)});
 
 /* Task helpers */
-function taskInfo(prefix){if(prefix==="grocNext"){var nw=mergedWeek(weeks[2]);var oSun=addDays(nw.monday,-1);return{taskName:"GroceriesNext",displayName:"Groceries",assignee:nw.groc,sheetStatus:nw.grocStatus||"Pending",orderDate:oSun,orderLabel:fmtDay(oSun)+" "+monthShort(oSun)}}var w=mergedWeek(currentWeekData());if(prefix==="groc")return{taskName:"Groceries",displayName:"Groceries",assignee:w.groc,sheetStatus:w.grocStatus||"Pending"};return{taskName:"Bathroom",displayName:"Bathroom",assignee:w.bath,sheetStatus:w.bathStatus||"Pending"}}
+function taskInfo(prefix){if(prefix==="grocNext"){var nw=mergedWeek(weeks[2]);var oSun=addDays(nw.monday,-1);return{taskName:"GroceriesNext",displayName:"Groceries",assignee:nw.groc,sheetStatus:nw.grocStatus||"Pending",dueDate:oSun,orderDate:oSun,orderLabel:fmtDay(oSun)+" "+monthShort(oSun)}}var w=mergedWeek(currentWeekData());if(prefix==="groc")return{taskName:"Groceries",displayName:"Groceries",assignee:w.groc,sheetStatus:w.grocStatus||"Pending",dueDate:addDays(w.monday,-1)};return{taskName:"Bathroom",displayName:"Bathroom",assignee:w.bath,sheetStatus:w.bathStatus||"Pending",dueDate:bathDutyDate(w)}}
 function effectiveStatus(prefix){var st=taskState[prefix];if(st.sent)return st.sent;if(st.undone)return"Pending";return taskInfo(prefix).sheetStatus}
 function nextAfter(taskName,assignee){if(taskName==="Bathroom")return BATH_CYCLE[mod(BATH_CYCLE.indexOf(assignee)+1,3)];return GROC_CYCLE[mod(GROC_CYCLE.indexOf(assignee)+1,4)]}
 function doSend(prefix,action){
@@ -1687,7 +1731,7 @@ document.getElementById("nextMenuBtn").addEventListener("click",function(){nextM
 /* Weeks toggle */
 document.getElementById("weeksToggle").addEventListener("click",function(){weeksOpen=!weeksOpen;document.getElementById("weeksList").hidden=!weeksOpen;this.setAttribute("aria-expanded",weeksOpen?"true":"false")});
 /* Turn tiles — tap (or Enter/Space) expands the full-sentence detail */
-["bathTile","grocTile"].forEach(function(id){var t=document.getElementById(id);if(!t)return;function tog(){var open=t.classList.toggle("open");t.setAttribute("aria-expanded",open?"true":"false")}t.addEventListener("click",tog);t.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();tog()}})});
+["bathTile","grocTile","kitchenTile"].forEach(function(id){var t=document.getElementById(id);if(!t)return;function tog(e){if(e&&e.target&&e.target.closest&&e.target.closest("button,a,input,select"))return;var open=t.classList.toggle("open");t.setAttribute("aria-expanded",open?"true":"false")}t.addEventListener("click",tog);t.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();tog()}})});
 document.getElementById("retryBtn").addEventListener("click",function(){liveLoaded=false;render();refreshLive()});
 
 /* Email */
@@ -1746,7 +1790,7 @@ function renderMissingBanner(){
     no.addEventListener("click",function(){bannerConfirm=false;render()});
     btns.appendChild(yes);btns.appendChild(no);
   } else {
-    var up=document.createElement("button");up.type="button";up.className="miss-btn primary";up.textContent="Upload menu";
+    var up=document.createElement("button");up.type="button";up.className="miss-btn primary";up.textContent="Add menu";
     up.addEventListener("click",function(){
       if(mc.which==="A"){menuOpen=true;fillEditor(menuEd,mergedWeek(currentWeekData()));render();menuEd.wrap.scrollIntoView({block:"nearest"})}
       else{nextMenuOpen=true;nextForceOpen=true;fillEditor(nextMenuEd,mergedWeek(weeks[2]));render();nextMenuEd.wrap.scrollIntoView({block:"nearest"})}
@@ -1831,16 +1875,16 @@ function renderMenuCard(){
   var dish=(w.menu&&w.menu[selectedDay])?w.menu[selectedDay]:"";
   if(todayIdx===6){document.getElementById("dishName").textContent="Sunday — rest day";document.getElementById("dishSub").textContent="No dish today · menu restarts Monday"}
   else if(dish){document.getElementById("dishName").textContent=dish;document.getElementById("dishSub").textContent=DAYS[selectedDay]+" · "+fmt(addDays(w.monday,selectedDay))+(selectedDay===todayIdx?" · today":"")}
-  else{document.getElementById("dishName").textContent="Not set yet";document.getElementById("dishSub").textContent=DAYS[selectedDay]+" · "+fmt(addDays(w.monday,selectedDay))+" · anyone can add it below"}
+  else{document.getElementById("dishName").textContent="Not set yet";document.getElementById("dishSub").textContent=DAYS[selectedDay]+" · "+fmt(addDays(w.monday,selectedDay))}
   var pic=document.getElementById("dishPic");
   if(todayIdx!==6&&dish){pic.hidden=false;pic.innerHTML="";var pim=document.createElement("img");pim.src=dishImg(dish);pim.alt="";pim.addEventListener("error",function(){pim.remove()});pic.appendChild(pim)}
   else{pic.hidden=true;pic.innerHTML=""}
   renderFullMenu(w);
-  var eb=document.getElementById("menuEditBtn");document.getElementById("menuEditBtnLabel").textContent=menuOpen?"Close editor":"Edit menu";eb.setAttribute("aria-expanded",menuOpen?"true":"false");
+  var eb=document.getElementById("menuEditBtn");document.getElementById("menuEditBtnLabel").textContent=menuOpen?"Close editor":(menuAllBlank(w)?"Add menu":"Edit menu");eb.setAttribute("aria-expanded",menuOpen?"true":"false");
   menuEd.wrap.hidden=!menuOpen;
   var next=mergedWeek(weeks[2]);
   var showNext=selected&&selected===next.groc;
-  var nb=document.getElementById("nextMenuBtn");nb.hidden=!showNext;nb.textContent=nextMenuOpen?"Close next week's editor":"Edit next week's menu";nb.setAttribute("aria-expanded",nextMenuOpen?"true":"false");
+  var nb=document.getElementById("nextMenuBtn");nb.hidden=!showNext;nb.textContent=nextMenuOpen?"Close next week's editor":(menuAllBlank(next)?"Add next week's menu":"Edit next week's menu");nb.setAttribute("aria-expanded",nextMenuOpen?"true":"false");
   nextMenuEd.wrap.hidden=!(nextMenuOpen&&(showNext||nextForceOpen));
   renderMissingBanner();
 }
@@ -1908,7 +1952,7 @@ function renderBathCard(){
     setTileAvatar(document.getElementById("bathAvatar"),mdTile.person);
     bMain.textContent=mdLbl;
     bSub.textContent=(selected===mdTile.person?"Your duty \u00b7 still pending":dn(mdTile.person)+"'s duty \u00b7 still pending");
-    bDet.textContent=(selected===mdTile.person?"Your bathroom duty was "+mdLbl+" and it is still pending. Mark duty done below, or extend the date.":dn(mdTile.person)+"'s bathroom duty was "+mdLbl+" and it is still pending.");
+    bDet.textContent="If this duty is missed, "+dn(mdTile.person)+" will do it again next Sunday.";
   }
   /* Groceries tile — plain words, small status pill */
   var gStatus=effectiveStatus("groc"), gPerson=cur.groc;
@@ -1917,12 +1961,14 @@ function renderBathCard(){
   if(gStatus==="Passed"){gPerson=GROC_CYCLE[mod(GROC_CYCLE.indexOf(cur.groc)+1,4)];gStatus="Pending"}
   var filled=0;for(var fi=0;fi<5;fi++){if(cur.menu&&cur.menu[fi]&&String(cur.menu[fi]).trim())filled++}
   var menuDone=filled>=4, ordered=gStatus==="Done", gMine=!!selected&&gPerson===selected;
-  var orderLbl="Sun "+fmt(addDays(cur.monday,-1));
+  var orderDate=addDays(cur.monday,-1);
+  var orderLbl="Sun "+fmt(orderDate);
+  var orderPast=orderDate.getTime()<now.date.getTime();
   var tail;
   if(ordered&&menuDone)tail="ordered, menu done";
-  else if(ordered)tail="ordered, menu not uploaded yet";
-  else if(menuDone)tail="menu uploaded, order by "+orderLbl;
-  else tail=gMine?("please order by "+orderLbl+" and upload the menu"):("order by "+orderLbl+", menu not uploaded yet");
+  else if(ordered)tail="ordered, menu not added yet";
+  else if(menuDone)tail=orderPast?("menu added, order was due "+orderLbl+" — still pending"):("menu added, order by "+orderLbl);
+  else tail=orderPast?("order was due "+orderLbl+" — still pending"):(gMine?("please order by "+orderLbl+" and add the menu"):("order by "+orderLbl));
   var nw=mergedWeek(weeks[2]);
   document.getElementById("grocMain").textContent=gMine?"Your week":gPerson+"'s week";
   document.getElementById("grocSub").textContent=tail.charAt(0).toUpperCase()+tail.slice(1);
@@ -1930,11 +1976,17 @@ function renderBathCard(){
   document.getElementById("grocPill").innerHTML=statusPill(ordered?"Done":"Pending");
   setTileAvatar(document.getElementById("grocAvatar"),gPerson);
   var gDetStatus;
-  if(ordered&&menuDone)gDetStatus="Ordered and menu completed.";
-  else if(ordered)gDetStatus="Ordered — menu not uploaded yet.";
-  else if(menuDone)gDetStatus="Menu uploaded — order by "+orderLbl+".";
-  else gDetStatus=(gMine?"Please order by ":"Order by ")+orderLbl+(gMine?" and upload the menu.":" — menu not uploaded yet.");
-  document.getElementById("grocDetail").textContent=gDetStatus+" Next: "+nw.groc+", order Sun "+fmt(addDays(nw.monday,-1))+".";
+  document.getElementById("grocDetail").textContent="Next groceries turn: "+nw.groc+", order Sun "+fmt(addDays(nw.monday,-1))+". Anyone can update the menu if "+gPerson+" is busy.";
+  /* Heading: Your turns only when a shown duty is the viewer's. */
+  var prefsNow=getPrefs();
+  var kdHead=(typeof kitchenDuty==="function")?kitchenDuty():null;
+  var kitchenShown=!!(kdHead&&prefsNow.kitchen&&!(!kdHead.done&&Math.round((kdHead.date.getTime()-now.date.getTime())/86400000)>7)&&!(kdHead.done&&Math.round((kdHead.date.getTime()-now.date.getTime())/86400000)<-2));
+  var bathShownPerson=mdTile?mdTile.person:bathPerson;
+  var mineShown=!!selected&&((prefsNow.bath&&bathShownPerson===selected)||(prefsNow.groc&&gPerson===selected)||(kitchenShown&&kdHead.person===selected));
+  var turnsTitle=document.getElementById("turnsTitle");
+  if(turnsTitle)turnsTitle.textContent=mineShown?"Your turns":"How this week goes";
+  var bathCardEl=document.getElementById("bathCard");
+  if(bathCardEl)bathCardEl.setAttribute("aria-label",mineShown?"Your turns":"How this week goes");
   if(bathAwayNote)bSub.textContent+=" \u00b7 "+bathAwayNote;
   if(grocAwayNote)document.getElementById("grocSub2").textContent+=" "+grocAwayNote+".";
 }
@@ -1971,12 +2023,8 @@ function renderForgotBanner(){
     undo.addEventListener("click",function(){undo.disabled=true;sendToSheet(selected,"Undo","BathroomForgot",JSON.stringify({person:md.person,monday:isoDay(md.monday)})).then(function(){forgotSentKey=null;render();toast("Undone \u2713")}).catch(function(){undo.disabled=false;toast("Couldn't send \u2014 check connection")})});
     btns0.appendChild(undo);box.appendChild(btns0);holder.appendChild(box);return;
   }
-  if(selected===md.person){
-    p.textContent="Your bathroom duty was "+sunLbl+" and it is still pending. Mark duty done below, or extend the date if you need more time.";
-    box.appendChild(p);holder.appendChild(box);return;
-  }
-  var over24=now.date.getTime()>md.sun.getTime()+DAYMS;
-  p.textContent=md.person+" has still not cleaned the bathroom \u2014 duty was "+sunLbl+". Remind "+md.person+", or if "+md.person+" is away, pass the duty to the next person.";
+  if(selected===md.person){return}
+  p.textContent=md.person+" has still not cleaned the bathroom \u2014 duty was "+sunLbl+".";
   box.appendChild(p);
   var btns=document.createElement("div");btns.className="miss-btns";
   if(bathPassSentKey===key){
@@ -1998,7 +2046,7 @@ function renderForgotBanner(){
     var pb=document.createElement("button");pb.type="button";pb.className="miss-btn ghost";
     pb.textContent="Mark away \u2014 pass to next";
     pb.addEventListener("click",function(){bathPassConfirm=true;render()});
-    if(over24){btns.appendChild(rb);btns.appendChild(pb)}
+    btns.appendChild(rb);btns.appendChild(pb);
   }
   box.appendChild(btns);
   holder.appendChild(box);
@@ -2027,6 +2075,10 @@ function bathDutyToRate(){
 }
 var RATE_LABELS={1:"Poor",2:"Okay",3:"Good",4:"Very good",5:"Excellent"};
 var ICON_BATH='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6 6.5 3.5a1.5 1.5 0 0 0-1-.5C4.7 3 4 3.7 4 4.5V17a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><path d="M2 12h20"/><path d="M10 5 8 7"/><path d="M7 19v2"/><path d="M17 19v2"/></svg>';
+var ICON_GROC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>';
+var ICON_KITCHEN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M8 5.5 9.5 8M16 5.5 14.5 8"/><path d="M5 11h14l-1.2 8.2A2 2 0 0 1 15.8 21H8.2a2 2 0 0 1-2-1.8Z"/><path d="M3 11h18"/></svg>';
+var ICON_STAR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.7 5.5 6 .9-4.3 4.2 1 6-5.4-2.8-5.4 2.8 1-6L3.3 9.4l6-.9Z"/></svg>';
+var ICON_HOME='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M9 22v-8h6v8"/></svg>';
 var ICON_MENU='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>';
 function rateRow(cfg){
   var row=document.createElement("div");row.className="rate-row";
@@ -2084,31 +2136,29 @@ function renderRatings(){
       var wk=mergedWeek(wk0);
       if(!liveByMonday[wk.monday.getTime()])return;
       if((wk.bathStatus||"Pending")!=="Done"||BATH_CYCLE.indexOf(wk.bath)===-1)return;
-      if(selected===wk.bath||!hasRated("bath",wk.bath,"bathroom",wk.monday))
+      if(selected!==wk.bath&&!hasRated("bath",wk.bath,"bathroom",wk.monday))
         rows.push({kind:"bath",type:"bathroom",person:wk.bath,monday:wk.monday,task:"Bathroom",icon:ICON_BATH,
           question:selected===wk.bath?"Your bathroom cleaning":"How was "+wk.bath+"'s bathroom cleaning?"});
     });
     if(!rows.length){var bd=bathDutyToRate();
-      if(bd&&(selected===bd.person||!hasRated("bath",bd.person,"bathroom",bd.monday)))
+      if(bd&&selected!==bd.person&&!hasRated("bath",bd.person,"bathroom",bd.monday))
         rows.push({kind:"bath",type:"bathroom",person:bd.person,monday:bd.monday,task:"Bathroom",icon:ICON_BATH,
           question:selected===bd.person?"Your bathroom cleaning":"How was "+bd.person+"'s bathroom cleaning?"});}
     var cur=mergedWeek(currentWeekData());
-    if(PEOPLE.indexOf(cur.groc)!==-1&&!menuAllBlank(cur)&&(selected===cur.groc||!hasRated("menu",cur.groc,"menu",cur.monday)))
+    if(PEOPLE.indexOf(cur.groc)!==-1&&!menuAllBlank(cur)&&selected!==cur.groc&&!hasRated("menu",cur.groc,"menu",cur.monday))
       rows.push({kind:"menu",type:"menu",person:cur.groc,monday:cur.monday,task:"Menu",icon:ICON_MENU,
         question:selected===cur.groc?"Your menu this week":"How was "+cur.groc+"'s menu this week?"});
     var kd=(typeof kitchenDuty==="function")?kitchenDuty():null;
     if(kd&&kd.done){
       var kMon=mondayOf(kd.date,(kd.date.getUTCDay()));
-      if(selected===kd.person||!hasRated("kitchen",kd.person,"kitchen",kMon))
+      if(selected!==kd.person&&!hasRated("kitchen",kd.person,"kitchen",kMon))
         rows.push({kind:"kitchen",type:"kitchen",person:kd.person,monday:kMon,task:"Kitchen",icon:ICON_MENU,
           question:selected===kd.person?"Your kitchen organising":"How was "+kd.person+"'s kitchen organising?"});
     }
   }
   rows.sort(function(a,b){return a.monday.getTime()-b.monday.getTime()});
   /* Own average rows don't count against the pending cap. */
-  var pending=rows.filter(function(r){return r.person!==selected});
-  var own=rows.filter(function(r){return r.person===selected});
-  var show=pending.slice(0,3).concat(own.slice(0,1));
+  var show=rows.filter(function(r){return r.person!==selected}).slice(0,3);
   var any=false;
   ["bath","menu","kitchen"].forEach(function(kind){
     if(rateThanks[kind]){any=true;var th=document.createElement("p");th.className="avg-line";th.style.padding="6px 2px";
@@ -2134,6 +2184,7 @@ function renderActions(){
   var wrap=document.getElementById("actionRows");var html="";var any=false;
   ["groc","bath","grocNext"].forEach(function(prefix){
     var info=taskInfo(prefix);if(!selected||info.assignee!==selected)return;
+    if(info.dueDate&&info.dueDate.getTime()>now.date.getTime()+2*DAYMS&&!taskState[prefix].sent)return;
     var st=taskState[prefix],status=effectiveStatus(prefix);
     var isNext=prefix==="grocNext";
     var displayName=info.displayName||info.taskName;
@@ -2171,7 +2222,8 @@ function renderActions(){
     }
   }
   wrap.innerHTML=html;
-  document.getElementById("calmLine").hidden=any;
+  var warningShown=!!document.querySelector("#bathForgotHolder .miss-banner, #menuMissingHolder .miss-banner")||!document.getElementById("syncBanner").hidden;
+  document.getElementById("calmLine").hidden=any||warningShown;
   wrap.querySelectorAll("[data-done]").forEach(function(b){b.addEventListener("click",function(){doSend(b.dataset.done,"Done")})});
   wrap.querySelectorAll("[data-pass]").forEach(function(b){b.addEventListener("click",function(){taskState[b.dataset.pass].confirm=true;render()})});
   wrap.querySelectorAll("[data-cancel]").forEach(function(b){b.addEventListener("click",function(){taskState[b.dataset.cancel].confirm=false;render()})});
@@ -2263,19 +2315,30 @@ function render(){
   document.getElementById("greetDate").textContent=new Intl.DateTimeFormat("en-IN",{timeZone:"UTC",weekday:"long",day:"numeric",month:"long"}).format(now.date);
   document.getElementById("chipName").textContent=selected||"Hi";
   var av=document.getElementById("chipAvatar");av.textContent=selected?selected.charAt(0):"?";av.style.background=selected?getComputedStyle(document.documentElement).getPropertyValue("--"+selected.toLowerCase()+"-dot"):"var(--teal)";
-  applyFestival();var ff=document.getElementById("flatFooter");if(ff&&flatLabel)ff.textContent=flatLabel;
+  applyFestival();var ff=document.getElementById("flatFooter");if(ff)ff.textContent=flatLabel||"Your flat";
   var ab=document.getElementById("annBanner");
+  var annText="",annPoster="";
   if(ab){var ua=userAnnouncement?userAnnouncement.split("|"):null;
     var uaToday=ua&&ua.length>=3&&ua[1]===isoDay(now.date);
-    if(announcement){ab.hidden=false;ab.innerHTML="<b>Flat update</b><span>"+esc(announcement)+"</span>"}
-    else if(uaToday){ab.hidden=false;ab.innerHTML="<b>"+esc(ua[0])+"</b><span>"+esc(ua.slice(2).join("|"))+"</span>"}
-    else ab.hidden=true}
+    var bell='<span class="ann-bell" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span>';
+    if(announcement){annText=announcement;ab.hidden=false;ab.className="fest-banner announcement-banner";ab.innerHTML=bell+"<b>Flat update</b><span>"+esc(announcement)+"</span>"}
+    else if(uaToday){annPoster=ua[0];annText=ua.slice(2).join("|");ab.hidden=false;ab.className="fest-banner announcement-banner";
+      ab.innerHTML=bell+"<b>"+esc(annPoster)+"</b><span>"+esc(annText)+"</span>"+(selected&&annPoster===selected?'<button type="button" class="ann-remove" id="annRemove">Remove</button>':"");
+      var annRm=document.getElementById("annRemove");
+      if(annRm)annRm.addEventListener("click",function(){userAnnouncement="";render();settingSend("user_announcement","","Announcement removed")});
+    }
+    else{ab.hidden=true;ab.className="fest-banner";ab.innerHTML=""}}
   var al=document.getElementById("absentLine");
-  if(al){var absentMsgs=[];if(isAbsentToday("cook"))absentMsgs.push("Cook is not coming today");if(isAbsentToday("maid"))absentMsgs.push("Maid is not coming today");
+  if(al){var annLow=annText.toLowerCase();
+    function annCovers(who){return annLow.indexOf(who)!==-1&&/(leave|not come|not coming|absent|off|holiday)/.test(annLow)}
+    var absentMsgs=[];
+    if(isAbsentToday("cook")&&!annCovers("cook"))absentMsgs.push("Cook is not coming today");
+    if(isAbsentToday("maid")&&!annCovers("maid"))absentMsgs.push("Maid is not coming today");
     al.hidden=!absentMsgs.length;al.textContent=absentMsgs.join(" \u00b7 ")}
   var gate=document.getElementById("emailGate");
   if(gate){var needGate=!!(selected&&liveLoaded&&!liveError&&!sheetEmails[selected]&&!emailGatePassed);
     gate.hidden=!needGate;
+    document.body.classList.toggle("gate-open",needGate);
     if(needGate)document.getElementById("gateTitle").textContent="Hi "+selected+", one last step";}
   renderMenuCard();
   document.getElementById("syncBanner").hidden=!liveError;
@@ -2293,21 +2356,21 @@ function render(){
     var dwk=mergedWeek(wk0);if(!dwk)return;
     var oday=addDays(dwk.monday,-1);
     if(selected&&dwk.groc===selected&&inMonth(oday))
-      duties.push({date:oday,label:fmtDay(oday)+" "+monthShort(oday),name:dwk.groc,action:"order groceries + menu",status:dwk.grocStatus||"Pending"});
+      duties.push({date:oday,label:fmtDay(oday)+" "+monthShort(oday),name:dwk.groc,action:"Order groceries + menu",status:dwk.grocStatus||"Pending"});
     var dduty=bathDutyDate(dwk);
     if(selected&&dwk.bath===selected&&inMonth(dduty))
-      duties.push({date:dduty,label:fmtDay(dduty)+" "+monthShort(dduty),name:dwk.bath,action:"bathroom duty",status:dwk.bathStatus||"Pending"});
+      duties.push({date:dduty,label:fmtDay(dduty)+" "+monthShort(dduty),name:dwk.bath,action:"Bathroom duty",status:dwk.bathStatus||"Pending"});
   });
   var kdM=(typeof kitchenDuty==="function")?kitchenDuty():null;
   if(kdM&&selected&&kdM.person===selected&&inMonth(kdM.date))
-    duties.push({date:kdM.date,label:fmtDay(kdM.date)+" "+monthShort(kdM.date),name:kdM.person,action:"kitchen organise",status:kdM.done?"Done":"Pending"});
+    duties.push({date:kdM.date,label:fmtDay(kdM.date)+" "+monthShort(kdM.date),name:kdM.person,action:"Kitchen organise",status:kdM.done?"Done":"Pending"});
   duties.sort(function(a,b){return a.date.getTime()-b.date.getTime()});
   var nextDuty=-1;for(var di=0;di<duties.length;di++){if(duties[di].status==="Pending"&&duties[di].date.getTime()>=now.date.getTime()-86400000){nextDuty=di;break}}
   var dh="";
   if(!duties.length)dh='<div class="duty-row"><span class="duty-action">No duties for you this month. Enjoy!</span></div>';
   duties.forEach(function(d,di){
     var done=d.status==="Done"||d.status==="Passed"||d.status==="Missed";
-    dh+='<div class="duty-row'+(di===nextDuty?" is-next":"")+(done?" is-done":"")+'"><span class="duty-date">'+d.label+"</span>"+personHTML(d.name)+'<span class="duty-action">'+d.action+"</span>"+(d.status==="Done"?'<span class="duty-check" aria-label="Done">✓</span>':"")+(d.status==="Passed"?'<span class="duty-action">passed</span>':"")+(di===nextDuty?'<span class="week-tag">Next</span>':"")+"</div>";
+    dh+='<div class="duty-row'+(di===nextDuty?" is-next":"")+(done?" is-done":"")+'"><span class="duty-date">'+d.label+"</span>"+'<span class="duty-action">'+d.action+"</span>"+(d.status==="Done"?'<span class="duty-check" aria-label="Done">✓</span>':"")+(d.status==="Passed"?'<span class="duty-action">passed</span>':"")+(di===nextDuty?'<span class="week-tag">Next</span>':"")+"</div>";
   });
   document.getElementById("weeksList").innerHTML=dh;
   /* Email */
@@ -2342,13 +2405,25 @@ document.getElementById("tourNext").addEventListener("click",function(){
   var steps=tourMode==="new"?1:TOUR_STEPS.length;
   if(tourStep>=steps-1)endTour();else{tourStep++;paintTour()}
 });
+document.getElementById("deleteCancel").addEventListener("click",function(){document.getElementById("deleteOv").hidden=true;deleteStep=0});
+document.getElementById("deleteContinue").addEventListener("click",function(){
+  if(deleteStep===1){deleteStep=2;
+    document.getElementById("deleteTitle").textContent="Are you sure?";
+    document.getElementById("deleteText").textContent="This cannot be undone. Your email and profile will be removed from this flat.";
+    this.textContent="Delete my account";return}
+  var b=this;b.disabled=true;b.textContent="Deleting\u2026";
+  sendToSheet(selected,"DeleteAccount","",JSON.stringify({person:selected})).then(function(){
+    try{localStorage.removeItem("flatRotaName");localStorage.removeItem("prefs_"+selected)}catch(e){}
+    location.reload();
+  }).catch(function(){b.disabled=false;b.textContent="Delete my account";toast("Couldn't send \u2014 check connection")});
+});
 document.getElementById("lateCancel").addEventListener("click",function(){document.getElementById("lateOv").hidden=true;lateCb=null});
 document.getElementById("lateContinue").addEventListener("click",function(){document.getElementById("lateOv").hidden=true;var cb=lateCb;lateCb=null;if(cb)cb()});
 document.getElementById("tellBtn").addEventListener("click",function(){var box=document.getElementById("tellBox");box.hidden=!box.hidden;if(!box.hidden)document.getElementById("tellInput").focus()});
 document.getElementById("tellCancel").addEventListener("click",function(){document.getElementById("tellBox").hidden=true});
 document.getElementById("tellSend").addEventListener("click",function(){
   var v=document.getElementById("tellInput").value.trim();
-  if(!v){toast("Write a message first");return}
+  if(!v){var ti=document.getElementById("tellInput");ti.placeholder="Write a message first";ti.focus();return}
   userAnnouncement=(selected||"Flat")+"|"+isoDay(now.date)+"|"+v;
   document.getElementById("tellBox").hidden=true;document.getElementById("tellInput").value="";
   render();
