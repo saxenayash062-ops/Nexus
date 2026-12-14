@@ -4,6 +4,10 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <meta name="color-scheme" content="light dark"/>
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/>
+<meta http-equiv="Pragma" content="no-cache"/>
+<meta http-equiv="Expires" content="0"/>
+<meta name="app-version" content="2026-12-14-menu-close-2"/>
 <link rel="icon" href="data:,"/>
 <title>Flat Rota</title>
 <script id="hatch-space-target">
@@ -1742,7 +1746,7 @@ function doUndo(prefix){var st=taskState[prefix],info=taskInfo(prefix);st.sendin
 function buildEditor(holder,taskLabel,saveLabel){var wrap=document.createElement("div");wrap.className="menu-editor";wrap.hidden=true;var grid=document.createElement("div");grid.className="menu-inputs";var inputs=[],spans=[];DAYS.forEach(function(d,i){var lab=document.createElement("label");var sp=document.createElement("span");sp.textContent=i===5?"Sat (optional — cook holiday)":SHORT[i];lab.appendChild(sp);var inp=document.createElement("input");inp.type="text";inp.placeholder="Dish for "+d;inp.setAttribute("aria-label",d+" dish");inp.addEventListener("input",function(){inp.dataset.dirty="1"});lab.appendChild(inp);grid.appendChild(lab);inputs.push(inp);spans.push(sp)});wrap.appendChild(grid);var save=document.createElement("button");save.type="button";save.className="btn-save";save.textContent=saveLabel;wrap.appendChild(save);var note=document.createElement("div");note.className="form-note";wrap.appendChild(note);holder.appendChild(wrap);var ed={wrap:wrap,inputs:inputs,spans:spans,save:save,note:note,taskLabel:taskLabel,saveLabel:saveLabel};save.addEventListener("click",function(){saveMenu(ed)});return ed}
 function fillEditor(ed,wk){ed.inputs.forEach(function(inp,i){if(inp.dataset.dirty)return;inp.value=(wk.menu&&wk.menu[i])?wk.menu[i]:"";ed.spans[i].textContent=(i===5?"Sat (optional — cook holiday)":SHORT[i])+" • "+fmt(addDays(wk.monday,i))})}
 function editorWeek(ed){return ed.taskLabel==="Next"?mergedWeek(weeks[2]):mergedWeek(currentWeekData())}
-function saveMenu(ed){var wk=editorWeek(ed);var dishes=ed.inputs.map(function(i){return i.value.trim()});if(!dishes.some(function(x){return x})){toast("Type at least one dish first");return}ed.save.disabled=true;ed.save.textContent="Sending…";sendToSheet(selected,"Menu",ed.taskLabel,JSON.stringify(dishes)).then(function(){var k=wk.monday.getTime();pendingSet("menu:"+k,dishes);if(!liveByMonday[k])liveByMonday[k]={};liveByMonday[k].menu=dishes;ed.inputs.forEach(function(i){delete i.dataset.dirty});ed.note.textContent="Saved ✓ — everyone will see it in a few minutes.";ed.save.disabled=false;ed.save.textContent=ed.saveLabel;if(ed.taskLabel==="Next"){nextMenuOpen=false}else{menuOpen=false;fullMenuOpen=true;if(!dishes[selectedDay]){for(var di=0;di<6;di++){if(dishes[di]){selectedDay=di;break}}}}toast("Menu saved ✓");render()}).catch(function(){ed.save.disabled=false;ed.save.textContent=ed.saveLabel;toast("Couldn't send — check connection")})}
+function saveMenu(ed){var wk=editorWeek(ed);var dishes=ed.inputs.map(function(i){return i.value.trim()});if(!dishes.some(function(x){return x})){toast("Type at least one dish first");return}var k=wk.monday.getTime();pendingSet("menu:"+k,dishes);if(!liveByMonday[k])liveByMonday[k]={};liveByMonday[k].menu=dishes;ed.inputs.forEach(function(i){delete i.dataset.dirty});ed.note.textContent="Saved \u2713 \u2014 everyone will see it in a few minutes.";if(ed.taskLabel==="Next"){nextMenuOpen=false}else{menuOpen=false;fullMenuOpen=true}toast("Menu saved \u2713");render();sendToSheet(selected,"Menu",ed.taskLabel,JSON.stringify(dishes)).catch(function(){if(ed.taskLabel==="Next"){nextMenuOpen=true}else{menuOpen=true}toast("Couldn\u2019t send \u2014 check connection and save again");render()})}
 var menuEd=buildEditor(document.getElementById("menuEditorHolder"),"Current","Save menu");
 var nextMenuEd=buildEditor(document.getElementById("nextEditorHolder"),"Next","Save next week's menu");
 document.getElementById("menuEditBtn").addEventListener("click",function(){menuOpen=!menuOpen;if(menuOpen)fillEditor(menuEd,mergedWeek(currentWeekData()));render()});
@@ -1871,7 +1875,7 @@ function renderFullMenu(w){
     text.appendChild(day);
     var dishEl=document.createElement("div");
     if(dish){dishEl.className="fm-dish";dishEl.textContent=dish}
-    else{dishEl.className="fm-dish empty";dishEl.textContent="Not added yet"}
+    else{dishEl.className="fm-dish empty";dishEl.textContent=(w.menu&&w.menu.some(function(x){return x}))?"Nothing planned":"Not added yet"}
     text.appendChild(dishEl);
     row.appendChild(text);
     list.appendChild(row);
@@ -1896,16 +1900,17 @@ function renderMenuCard(){
   var dish=(w.menu&&w.menu[selectedDay])?w.menu[selectedDay]:"";
   if(todayIdx===6){document.getElementById("dishName").textContent="Sunday — rest day";document.getElementById("dishSub").textContent="No dish today · menu restarts Monday"}
   else if(dish){document.getElementById("dishName").textContent=dish;document.getElementById("dishSub").textContent=DAYS[selectedDay]+" · "+fmt(addDays(w.monday,selectedDay))+(selectedDay===todayIdx?" · today":"")}
-  else{document.getElementById("dishName").textContent="Not set yet";document.getElementById("dishSub").textContent=DAYS[selectedDay]+" · "+fmt(addDays(w.monday,selectedDay))}
+  else if(w.menu&&w.menu.some(function(x){return x})){document.getElementById("dishName").textContent="Nothing planned for "+DAYS[selectedDay];var nd=-1;for(var di2=selectedDay+1;di2<6;di2++){if(w.menu[di2]){nd=di2;break}}document.getElementById("dishSub").textContent=nd===-1?"The rest of the week\u2019s menu is set below.":(nd===selectedDay+1?"Tomorrow: "+w.menu[nd]:DAYS[nd]+": "+w.menu[nd])}
+  else{document.getElementById("dishName").textContent="Menu not added yet";document.getElementById("dishSub").textContent=DAYS[selectedDay]+" · "+fmt(addDays(w.monday,selectedDay))}
   var pic=document.getElementById("dishPic");
   if(todayIdx!==6&&dish){pic.hidden=false;pic.innerHTML="";var pim=document.createElement("img");pim.src=dishImg(dish);pim.alt="";pim.addEventListener("error",function(){pim.remove()});pic.appendChild(pim)}
   else{pic.hidden=true;pic.innerHTML=""}
   renderFullMenu(w);
-  var eb=document.getElementById("menuEditBtn");document.getElementById("menuEditBtnLabel").textContent=menuOpen?"Close editor":(menuAllBlank(w)?"Add menu":"Edit menu");eb.setAttribute("aria-expanded",menuOpen?"true":"false");
+  var eb=document.getElementById("menuEditBtn");document.getElementById("menuEditBtnLabel").textContent=menuOpen?"Cancel":(menuAllBlank(w)?"Add menu":"Edit menu");eb.setAttribute("aria-expanded",menuOpen?"true":"false");
   menuEd.wrap.hidden=!menuOpen;
   var next=mergedWeek(weeks[2]);
   var showNext=selected&&selected===next.groc;
-  var nb=document.getElementById("nextMenuBtn");nb.hidden=!showNext;nb.textContent=nextMenuOpen?"Close next week's editor":(menuAllBlank(next)?"Add next week's menu":"Edit next week's menu");nb.setAttribute("aria-expanded",nextMenuOpen?"true":"false");
+  var nb=document.getElementById("nextMenuBtn");nb.hidden=!showNext;nb.textContent=nextMenuOpen?"Cancel":(menuAllBlank(next)?"Add next week's menu":"Edit next week's menu");nb.setAttribute("aria-expanded",nextMenuOpen?"true":"false");
   nextMenuEd.wrap.hidden=!(nextMenuOpen&&(showNext||nextForceOpen));
   renderMissingBanner();
 }
