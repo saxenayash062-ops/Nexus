@@ -438,6 +438,28 @@ html[data-festival] .btn-small.done,html[data-festival] .miss-btn.primary{backgr
 .adm-pass{display:flex;gap:10px;justify-content:center;padding:8px 20px 26px}
 #tryBar{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:90;display:flex;align-items:center;gap:12px;background:var(--ink);color:var(--bg);padding:10px 12px 10px 18px;border-radius:999px;box-shadow:0 12px 32px rgba(0,0,0,.3);font-size:13.5px;font-weight:700;max-width:92vw}
 #tryBar button{background:var(--bg);color:var(--ink);border:0;border-radius:999px;padding:8px 14px;font-weight:800;font-size:13px}
+
+/* Christmas premium: lights string, snow caps, Santa fly-by, gentle snow */
+#festLights{position:fixed;top:0;left:0;right:0;height:26px;z-index:2;pointer-events:none;display:none;
+ background:
+  radial-gradient(circle at 10px 14px,#EF4444 4px,transparent 5px),
+  radial-gradient(circle at 42px 18px,#F59E0B 4px,transparent 5px),
+  radial-gradient(circle at 74px 14px,#22C55E 4px,transparent 5px),
+  radial-gradient(circle at 106px 18px,#3B82F6 4px,transparent 5px);
+ background-size:128px 26px;background-repeat:repeat-x;filter:drop-shadow(0 2px 6px rgba(245,158,11,.55))}
+html[data-festival="christmas"] #festLights{display:block}
+html[data-festival="diwali"] #festLights{display:block;filter:drop-shadow(0 2px 8px rgba(245,158,11,.8))}
+html[data-festival="christmas"] main>section{position:relative}
+html[data-festival="christmas"] main>section::before{content:"";position:absolute;top:-7px;left:14px;right:14px;height:14px;border-radius:999px;
+ background:radial-gradient(18px 10px at 12% 100%,#fff 98%,transparent),radial-gradient(26px 12px at 38% 100%,#fff 98%,transparent),radial-gradient(20px 10px at 64% 100%,#fff 98%,transparent),radial-gradient(28px 12px at 88% 100%,#fff 98%,transparent);
+ filter:drop-shadow(0 2px 3px rgba(0,0,0,.12));pointer-events:none;z-index:2}
+html[data-festival="christmas"] .btn-small.done,html[data-festival="christmas"] .miss-btn.primary,html[data-festival="christmas"] .adm-btn.primary{
+ background:linear-gradient(120deg,#15803D,#DC2626);color:#fff;border-color:transparent;position:relative;
+ box-shadow:inset 0 4px 0 rgba(255,255,255,.95),0 4px 14px rgba(220,38,38,.28)}
+#santaFly{position:fixed;top:34px;left:-220px;z-index:2;pointer-events:none;display:none;animation:santaFly 26s linear infinite}
+html[data-festival="christmas"] #santaFly{display:block}
+@keyframes santaFly{0%{transform:translateX(0) translateY(0)}25%{transform:translateX(32vw) translateY(-8px)}50%{transform:translateX(58vw) translateY(4px)}75%{transform:translateX(86vw) translateY(-6px)}100%{transform:translateX(125vw) translateY(0)}}
+@media(prefers-reduced-motion:reduce){#santaFly{display:none!important}}
 </style>
 </head>
 <body>
@@ -472,7 +494,7 @@ html[data-festival] .btn-small.done,html[data-festival] .miss-btn.primary{backgr
       <button class="icon-btn" id="menuBtn" type="button" aria-label="Open menu" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
     </div>
   </header>
-  <div class="fest-banner" id="festBanner" hidden></div><div class="fest-banner" id="annBanner" hidden></div><div id="festLayer" aria-hidden="true"></div>
+  <div class="fest-banner" id="festBanner" hidden></div><div class="fest-banner" id="annBanner" hidden></div><div id="festLayer" aria-hidden="true"></div><div id="festLights" aria-hidden="true"></div><div id="santaFly" aria-hidden="true"><svg width="190" height="54" viewBox="0 0 190 54" fill="#1F2937" opacity=".88"><path d="M118 38c10 4 26 4 38-2l-4 8H124z"/><rect x="132" y="24" width="22" height="14" rx="3"/><circle cx="146" cy="18" r="7" fill="#DC2626"/><path d="M138 14l14-6-3 9z" fill="#DC2626"/><path d="M96 30l18-4 4 8-18 4zM70 26l20-3 3 8-20 3zM44 22l20-3 3 8-20 3z"/><circle cx="40" cy="20" r="5"/><path d="M34 16l-10-8M38 15l-4-11" stroke="#1F2937" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M66 23l-9-9M70 22l-3-11M92 27l-9-9M96 26l-3-11" stroke="#1F2937" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M112 44h58" stroke="#1F2937" stroke-width="3" stroke-linecap="round"/></svg></div>
 
   <main>
     <!-- PRIORITY 1: YOUR TURNS (bathroom + groceries) — seen first, never missed -->
@@ -1308,6 +1330,15 @@ function renderBathCard(){
     bDet.textContent="This weekend it's "+bathPerson+"'s turn to clean the bathroom ("+sunLbl+").";
   }
   bDet.textContent+=" If this duty is missed, "+bathPerson+" will do it again next Sunday.";
+  var mdTile=(typeof missedBathDuty==="function")?missedBathDuty():null;
+  if(mdTile){
+    var mdLbl=fmtDay(mdTile.sun)+" "+monthShort(mdTile.sun);
+    document.getElementById("bathPill").innerHTML=statusPill("Pending");
+    setTileAvatar(document.getElementById("bathAvatar"),mdTile.person);
+    bMain.textContent=mdLbl;
+    bSub.textContent=(selected===mdTile.person?"Your duty \u00b7 still pending":dn(mdTile.person)+"'s duty \u00b7 still pending");
+    bDet.textContent=(selected===mdTile.person?"Your bathroom duty was "+mdLbl+" and it is still pending. Mark duty done below, or extend the date.":dn(mdTile.person)+"'s bathroom duty was "+mdLbl+" and it is still pending.");
+  }
   /* Groceries tile — plain words, small status pill */
   var gStatus=effectiveStatus("groc"), gPerson=cur.groc;
   if(gStatus==="Passed"){gPerson=GROC_CYCLE[mod(GROC_CYCLE.indexOf(cur.groc)+1,4)];gStatus="Pending"}
@@ -1595,9 +1626,9 @@ function applyFestival(){
   }
   if(layer&&!layer.dataset.done){
     layer.dataset.done=f.id;var html="";
-    for(var i=0;i<26;i++){
+    for(var i=0;i<14;i++){
       var g=f.glyphs[i%f.glyphs.length],c=f.colors[i%f.colors.length];
-      var left=(i*37)%100,size=9+(i%4)*4,dur=7+(i%6)*1.7,delay=-(i*1.3);
+      var left=(i*37)%100,size=8+(i%4)*3,dur=13+(i%6)*2.4,delay=-(i*2.1);
       html+='<span style="left:'+left+'%;color:'+c+';font-size:'+size+'px;animation-duration:'+dur+'s;animation-delay:'+delay+'s">'+g+'</span>';
     }
     layer.innerHTML=html;
