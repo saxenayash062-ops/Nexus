@@ -511,6 +511,20 @@ html[data-festival] .btn-small.done,html[data-festival] .miss-btn.primary{backgr
         </div>
         <div class="tile-detail-wrap"><p class="tile-detail" id="grocDetail"></p></div>
       </div>
+      <div class="tile" id="kitchenTile" hidden>
+        <div class="tile-row">
+        <span class="tile-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg></span>
+        <div class="tile-body">
+          <span class="tile-label">Kitchen organise · monthly</span>
+          <p class="tile-main" id="kitchenMain">—</p>
+          <p class="tile-sub" id="kitchenSub"></p>
+        </div>
+        <span class="tile-side"><span id="kitchenPill"></span>
+          <span class="tile-side-row"><i class="tile-avatar" id="kitchenAvatar"></i></span>
+        </span>
+        </div>
+        <div id="kitchenAction" style="padding:0 4px 4px"></div>
+      </div>
       <div id="bathForgotHolder"></div>
       <div class="note-bar" id="personalNote" hidden></div>
     </section>
@@ -792,6 +806,9 @@ function loadAdmin(){
     if(resp&&resp.table&&resp.table.rows)resp.table.rows.forEach(function(row){
       var k=cellVal(row,0).trim(),v=cellVal(row,1).trim();
       if(k==="announcement")announcement=v;
+      if(k==="kitchen_enabled")kitchenEnabled=(v!=="no");
+      if(k==="kitchen_people"&&v)kitchenPeople=v.split(",").map(function(x){return x.trim()});
+      if(k==="kitchen_done")kitchenDoneMonth=v;
       if(k==="theme"&&v)adminTheme={id:v,from:cellVal(row,2).trim(),to:cellVal(row,3).trim()};
       if(k.indexOf("name_")===0&&v)displayNames[k.slice(5)]=v;
     });
@@ -853,6 +870,15 @@ function renderAdmin(){
   html+=dutyRow("Groceries next \u00b7 order "+fmtDay(addDays(nxt.monday,-1))+" "+monthShort(addDays(nxt.monday,-1)),nxt.groc,nxt.grocStatus||"Pending",nxt.monday,"Groceries",PEOPLE);
   html+='<div class="adm-row"><div class="a-main"><div class="a-title">Reset this week\'s menu</div><div class="a-sub">Menu becomes blank again</div></div>'
     +'<button class="adm-btn danger" id="menuReset" type="button">Reset menu</button></div></div>';
+  html+='<div class="adm-sec"><h3>Flat settings</h3><p>Every flat is different. Turn duties on or off and choose who is included \u2014 set it your way.</p>'
+    +'<div class="adm-row"><div class="a-main"><div class="a-title">Kitchen organise</div><div class="a-sub">Once a month, last Sunday</div></div>'
+    +'<button class="adm-btn '+(kitchenEnabled?"primary":"")+'" id="kitchenToggle" type="button">'+(kitchenEnabled?"On":"Off")+'</button></div>';
+  PEOPLE.forEach(function(p){
+    var inc=kitchenPeople.indexOf(p)!==-1;
+    html+='<div class="adm-row"><div class="a-main"><div class="a-title">'+esc(dn(p))+'</div><div class="a-sub">Kitchen duty</div></div>'
+      +'<button class="adm-btn '+(inc?"primary":"")+'" data-kitchen-person="'+p+'" type="button">'+(inc?"Included":"Not included")+'</button></div>';
+  });
+  html+='</div>';
   html+='<div class="adm-sec"><h3>Announcement</h3><p>One message shown to everyone on the home page. Useful for cook leave, guests, anything.</p>'
     +'<div class="adm-row"><input class="adm-input" id="annInput" style="flex:1 1 180px;max-width:none" placeholder="e.g. Cook on leave tomorrow" value="'+esc(announcement)+'"/>'
     +'<button class="adm-btn primary" id="annSave" type="button">Show</button><button class="adm-btn danger" id="annClear" type="button">Remove</button></div></div>';
@@ -906,6 +932,16 @@ function renderAdmin(){
   document.getElementById("menuReset").addEventListener("click",function(){
     adminSend("MenuReset",{monday:isoDay(cur.monday)},"Menu reset");
   });
+  document.getElementById("kitchenToggle").addEventListener("click",function(){
+    kitchenEnabled=!kitchenEnabled;renderAdmin();render();
+    adminSend("Setting",{key:"kitchen_enabled",value:kitchenEnabled?"yes":"no"},"Kitchen duty "+(kitchenEnabled?"on":"off"));
+  });
+  body.querySelectorAll("[data-kitchen-person]").forEach(function(b){b.addEventListener("click",function(){
+    var p=b.dataset.kitchenPerson,i=kitchenPeople.indexOf(p);
+    if(i===-1)kitchenPeople.push(p);else kitchenPeople.splice(i,1);
+    renderAdmin();render();
+    adminSend("Setting",{key:"kitchen_people",value:kitchenPeople.join(",")},"Kitchen people updated");
+  })});
   document.getElementById("annSave").addEventListener("click",function(){
     announcement=document.getElementById("annInput").value.trim();render();
     adminSend("Announcement",{text:announcement},"Announcement live");
@@ -934,6 +970,46 @@ function histAvatar(name){return '<span class="h-av" style="background:var(--'+n
 function histItem(name,title,sub,right){
   return '<div class="hist-item">'+histAvatar(name)+'<div class="h-main"><div class="h-title">'+title+'</div><div class="h-sub">'+sub+'</div></div>'+(right||"")+'</div>';
 }
+
+/* Kitchen organise — monthly duty, customisable per flat in Admin settings.
+   Default: last Sunday of month, rotation among chosen people. */
+var kitchenEnabled=true, kitchenPeople=["Yash","Abhishek","Vishal"], kitchenDoneMonth="";
+function kitchenDuty(){
+  var people=kitchenPeople.filter(function(p){return PEOPLE.indexOf(p)!==-1});
+  if(!kitchenEnabled||!people.length)return null;
+  var y=now.date.getUTCFullYear(),m=now.date.getUTCMonth();
+  function lastSunday(yy,mm){var d=new Date(Date.UTC(yy,mm+1,0));while(d.getUTCDay()!==0)d=addDays(d,-1);return d}
+  var date=lastSunday(y,m);
+  var monthKey=y+"-"+(m+1);
+  if(now.date.getTime()>date.getTime()&&kitchenDoneMonth===monthKey){
+    m++;if(m>11){m=0;y++}date=lastSunday(y,m);monthKey=y+"-"+(m+1);
+  }
+  var idx=((y-2026)*12+(m-11))%people.length;if(idx<0)idx+=people.length;
+  return{person:people[idx],date:date,monthKey:monthKey,done:kitchenDoneMonth===monthKey};
+}
+function renderKitchen(){
+  var tile=document.getElementById("kitchenTile");if(!tile)return;
+  var kd=kitchenDuty();
+  if(!kd||!selected){tile.hidden=true;return}
+  tile.hidden=false;
+  var lbl=fmtDay(kd.date)+" "+monthShort(kd.date);
+  document.getElementById("kitchenMain").textContent=lbl;
+  document.getElementById("kitchenSub").textContent=kd.done?"Done this month \u2713":(selected===kd.person?"Your turn this month":dn(kd.person)+"'s turn this month");
+  document.getElementById("kitchenPill").innerHTML=statusPill(kd.done?"Done":"Pending");
+  setTileAvatar(document.getElementById("kitchenAvatar"),kd.person);
+  var act=document.getElementById("kitchenAction");act.innerHTML="";
+  if(!kd.done&&selected===kd.person){
+    var b=document.createElement("button");b.type="button";b.className="btn-small done";b.textContent="Mark kitchen done";
+    b.addEventListener("click",function(){
+      b.disabled=true;b.textContent="Sending\u2026";
+      sendToSheet(selected,"Done","Kitchen",JSON.stringify({person:kd.person,month:kd.monthKey})).then(function(){
+        kitchenDoneMonth=kd.monthKey;render();toast("Kitchen organised \u2713");
+      }).catch(function(){b.disabled=false;b.textContent="Mark kitchen done";toast("Couldn't send")});
+    });
+    act.appendChild(b);
+  }
+}
+
 function renderHistory(){
   var body=document.getElementById("profileBody");
   if(!profileOpen||!selected||!body)return;
@@ -1544,6 +1620,7 @@ function render(){
   renderMenuCard();
   document.getElementById("syncBanner").hidden=!liveError;
   renderBathCard();
+  renderKitchen();
   renderForgotBanner();
   renderPersonalNote();
   renderRatings();
