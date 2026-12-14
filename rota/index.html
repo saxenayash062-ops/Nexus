@@ -490,6 +490,57 @@ html[data-festival="christmas"] #xmasCorner{display:block}
 .reward-bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:8px 0}.reward-bar i{display:block;height:100%;background:var(--teal);border-radius:99px}
 .delete-btn{width:100%;padding:14px;border-radius:999px;border:1px solid var(--red);background:none;color:var(--red);font-weight:850;font-size:14.5px}
 .date-pair{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.date-pair input{flex:1 1 130px;padding:11px;border-radius:11px;border:1px solid var(--line);background:var(--tile-bg);color:var(--ink)}
+
+/* ===== Settings & features + theme preference ===== */
+html[data-theme-pref="dark"]{color-scheme:dark;--bg:#0D0F12;--card:#16181D;--ink:#F4F3F1;--ink2:#C7C9CD;--muted:#9BA1A8;--line:rgba(255,255,255,.09);--teal:#2DD4BF;--teal-dark:#5EEAD4;--teal-soft:#134E4A;--teal-bg:#0E201D;--tile-bg:rgba(45,212,191,.06);--red:#F87171;--shadow:0 1px 2px rgba(0,0,0,.55),0 8px 20px rgba(0,0,0,.4),0 24px 48px rgba(0,0,0,.35);--shadow-sm:0 1px 2px rgba(0,0,0,.5),0 4px 10px rgba(0,0,0,.35);--skel-mid:#22252B}
+html[data-theme-pref="dark"] body{background-image:radial-gradient(640px 320px at 50% -120px,rgba(45,212,191,.09),rgba(45,212,191,0) 70%)}
+html[data-theme-pref="dark"] .status-pill.pending{color:#FBBF24}
+html[data-theme-pref="dark"] .miss-banner{background:#422006;border-color:#92400E;color:#FCD34D}
+html[data-theme-pref="dark"] .miss-btn{background:#1C1917;color:#FCD34D;border-color:#B45309}
+html[data-theme-pref="dark"] .miss-btn.primary{background:var(--amber);border-color:var(--amber);color:#fff}
+html[data-theme-pref="dark"] .miss-btn.ghost{background:transparent}
+html[data-theme-pref="dark"] .fm-tag,html[data-theme-pref="dark"] .btn-save,html[data-theme-pref="dark"] .num-btn.on,html[data-theme-pref="dark"] .btn-small.done,html[data-theme-pref="dark"] .week-tag,html[data-theme-pref="dark"] .btn-yes{color:#04201C}
+html[data-theme-pref="dark"] .num-btn.on{box-shadow:0 4px 12px rgba(45,212,191,.22)}
+html[data-theme-pref="dark"] .rate-selected-label{color:var(--teal)}
+html[data-theme-pref="dark"] .coming-pill,html[data-theme-pref="dark"] .cs-pill,html[data-theme-pref="dark"] .week-tag.next{color:#5EEAD4}
+html[data-theme-pref="dark"][data-festival="christmas"]{--bg:#0C1210;--teal:#4ADE80;--teal-dark:#86EFAC;--teal-soft:#14532D;--teal-bg:#0E1F16}
+html[data-theme-pref="dark"][data-festival="diwali"]{--bg:#14100A;--teal:#FBBF24;--teal-dark:#FCD34D;--teal-soft:#451A03;--teal-bg:#1F1608}
+html[data-theme-pref="dark"][data-festival="holi"]{--bg:#140D16;--teal:#F472B6;--teal-dark:#F9A8D4;--teal-soft:#500724;--teal-bg:#200A18}
+html[data-theme-pref="dark"][data-festival="newyear"]{--bg:#0E0B18;--teal:#A78BFA;--teal-dark:#C4B5FD;--teal-soft:#2E1065;--teal-bg:#17102E}
+html[data-theme-pref="dark"][data-festival]{--card:#17181D}
+html[data-theme-pref="light"]{color-scheme:light;--bg:#FAF7F3;--card:#FFFFFF;--ink:#1D1A16;--ink2:#4A443E;--muted:#7D766C;--line:#EAE3DA;--teal:#0F766E;--teal-dark:#115E59;--teal-soft:#CCFBF1;--teal-bg:#F0F9F7;--tile-bg:rgba(15,118,110,.055);--red:#DC2626;--shadow:0 1px 2px rgba(29,26,22,.05),0 6px 16px rgba(29,26,22,.05),0 20px 40px rgba(29,26,22,.06);--shadow-sm:0 1px 2px rgba(29,26,22,.05),0 4px 10px rgba(29,26,22,.05);--skel-mid:#F3EFE9}
+html[data-theme-pref="light"] body{background-image:radial-gradient(640px 320px at 50% -120px,rgba(15,118,110,.10),rgba(15,118,110,0) 70%)}
+html[data-theme-pref="light"] .status-pill.pending{color:#92400E}
+html[data-theme-pref="light"] .miss-banner{background:#FEF3C7;border-color:#FDE68A;color:#92400E}
+html[data-theme-pref="light"] .miss-btn{background:#fff;color:#92400E;border-color:#D97706}
+html[data-theme-pref="light"] .fm-tag,html[data-theme-pref="light"] .btn-save,html[data-theme-pref="light"] .num-btn.on,html[data-theme-pref="light"] .btn-small.done,html[data-theme-pref="light"] .week-tag,html[data-theme-pref="light"] .btn-yes{color:#fff}
+html[data-theme-pref="light"] .rate-selected-label{color:var(--teal-dark)}
+html[data-theme-pref="light"] .coming-pill,html[data-theme-pref="light"] .cs-pill{color:var(--teal-dark)}
+html[data-theme-pref="light"][data-festival="christmas"]{--bg:#FBF7F2;--teal:#15803D;--teal-dark:#166534;--teal-soft:#DCFCE7;--teal-bg:#F0FDF4}
+html[data-theme-pref="light"][data-festival="diwali"]{--bg:#FDF8EE;--teal:#B45309;--teal-dark:#92400E;--teal-soft:#FEF3C7;--teal-bg:#FFFBEB}
+html[data-theme-pref="light"][data-festival="holi"]{--bg:#FDF7FA;--teal:#DB2777;--teal-dark:#9D174D;--teal-soft:#FCE7F3;--teal-bg:#FDF2F8}
+html[data-theme-pref="light"][data-festival="newyear"]{--bg:#F8F7FC;--teal:#6D28D9;--teal-dark:#5B21B6;--teal-soft:#EDE9FE;--teal-bg:#F5F3FF}
+html[data-theme-pref="light"][data-festival]{--card:#FFFFFF}
+.set-row{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+.set-row:first-of-type{border-top:0}
+.set-main{flex:1 1 auto;min-width:0}
+.set-title{font-size:14.5px;font-weight:750;line-height:1.3}
+.set-sub{font-size:12.5px;color:var(--muted);line-height:1.4;margin-top:1px}
+.switch{flex:0 0 auto;width:52px;height:30px;border-radius:999px;border:1px solid var(--line);background:var(--tile-bg);position:relative;padding:0;transition:background .2s}
+.switch i{position:absolute;top:2px;left:2px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.25);transition:left .2s}
+.switch.on{background:var(--teal);border-color:transparent}
+.switch.on i{left:24px}
+.seg{display:flex;background:var(--tile-bg);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
+.seg button{flex:1;border:0;background:none;color:var(--muted);font-weight:800;font-size:13.5px;padding:9px 6px;border-radius:999px}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:var(--shadow-sm)}
+.set-input-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.set-input-row input{flex:1 1 180px;padding:11px 12px;border-radius:11px;border:1px solid var(--line);background:var(--tile-bg);color:var(--ink);font-size:14.5px;font-family:inherit;min-width:0}
+.month-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px 2px}
+.month-nav b{font-size:16.5px;font-weight:850}
+.month-nav button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--tile-bg);color:var(--ink);font-size:17px;font-weight:800}
+.month-nav button:disabled{opacity:.35}
+.hist-sentence{font-size:14.5px;font-weight:650;line-height:1.45;padding:10px 12px;border:1px solid var(--line);border-radius:16px;margin-bottom:8px;background:var(--card)}
+.hist-sentence .hs-when{display:block;font-size:12.5px;color:var(--muted);font-weight:600;margin-top:2px}
 </style>
 </head>
 <body>
@@ -527,10 +578,10 @@ html[data-festival="christmas"] #xmasCorner{display:block}
   <div class="fest-banner" id="festBanner" hidden></div><div class="fest-banner" id="annBanner" hidden></div><div id="festLayer" aria-hidden="true"></div><div id="xmasCorner" aria-hidden="true"><svg width="86" height="96" viewBox="0 0 86 96"><path d="M28 8l14 22H34l12 18H36l10 14H10l10-14H10l12-18H14z" fill="#15803D"/><rect x="24" y="62" width="8" height="10" fill="#92400E"/><circle cx="28" cy="30" r="3" fill="#EF4444"/><circle cx="20" cy="44" r="3" fill="#F59E0B"/><circle cx="36" cy="48" r="3" fill="#3B82F6"/><path d="M28 2l2 5h5l-4 3 1.5 5L28 12l-4.5 3L25 10l-4-3h5z" fill="#FACC15"/><circle cx="64" cy="66" r="13" fill="#fff"/><circle cx="64" cy="46" r="9" fill="#fff"/><circle cx="61" cy="44" r="1.6" fill="#111"/><circle cx="67" cy="44" r="1.6" fill="#111"/><path d="M64 47l8 2-8 2z" fill="#F97316"/><rect x="56" y="34" width="16" height="4" rx="2" fill="#DC2626"/><rect x="59" y="26" width="10" height="9" rx="2" fill="#DC2626"/><ellipse cx="43" cy="86" rx="40" ry="7" fill="#fff" opacity=".9"/></svg></div><div id="festLights" aria-hidden="true"></div><div id="santaFly" aria-hidden="true"><svg width="190" height="54" viewBox="0 0 190 54" fill="#1F2937" opacity=".88"><path d="M118 38c10 4 26 4 38-2l-4 8H124z"/><rect x="132" y="24" width="22" height="14" rx="3"/><circle cx="146" cy="18" r="7" fill="#DC2626"/><path d="M138 14l14-6-3 9z" fill="#DC2626"/><path d="M96 30l18-4 4 8-18 4zM70 26l20-3 3 8-20 3zM44 22l20-3 3 8-20 3z"/><circle cx="40" cy="20" r="5"/><path d="M34 16l-10-8M38 15l-4-11" stroke="#1F2937" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M66 23l-9-9M70 22l-3-11M92 27l-9-9M96 26l-3-11" stroke="#1F2937" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M112 44h58" stroke="#1F2937" stroke-width="3" stroke-linecap="round"/></svg></div>
 
 
-  <div class="quiet-row"><span class="absent-line" id="absentLine" hidden></span><button class="quiet-btn" id="tellBtn" type="button" style="margin-left:auto">Tell everyone</button></div>
+  <div class="quiet-row"><span class="absent-line" id="absentLine" hidden></span><button class="quiet-btn" id="tellBtn" type="button" style="margin-left:auto">Make an announcement</button></div>
   <div class="tell-box" id="tellBox" hidden>
     <input id="tellInput" maxlength="120" placeholder="e.g. Cook will not come today" aria-label="Message for everyone">
-    <div class="ov-btns"><button type="button" id="tellCancel">Cancel</button><button type="button" class="primary" id="tellSend">Send to everyone</button></div>
+    <div class="ov-btns"><button type="button" id="tellCancel">Cancel</button><button type="button" class="primary" id="tellSend">Post announcement</button></div>
   </div>
   <main>
     <!-- PRIORITY 1: YOUR TURNS (bathroom + groceries) — seen first, never missed -->
@@ -588,7 +639,7 @@ html[data-festival="christmas"] #xmasCorner{display:block}
     </section>
 
     <!-- PRIORITY 2: TODAY'S MENU -->
-    <section class="card" aria-label="Today's menu">
+    <section class="card" id="menuCard" aria-label="Today's menu">
       <div class="card-head">
         <span class="card-title">Today's menu</span>
         <span class="menu-status"><span class="live-dot" id="menuDot"></span><span id="menuStatusText">Checking…</span></span>
@@ -668,6 +719,7 @@ html[data-festival="christmas"] #xmasCorner{display:block}
     <button class="drawer-item" id="miEmail" type="button"><span class="d-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="m22 6-10 7L2 6"/></svg></span><span class="d-label">Reminder email<span class="d-sub" id="miEmailSub">Not set</span></span><span class="d-chev" aria-hidden="true">›</span></button>
 
     <button class="drawer-item" id="miContacts" type="button"><span class="d-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><span class="d-label">Important contacts<span class="d-sub">One-tap calling</span></span><span class="d-chev" aria-hidden="true">›</span></button>
+    <button class="drawer-item" id="miSettings" type="button"><span class="d-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span><span class="d-label">Settings &amp; features<span class="d-sub">Make the app yours</span></span><span class="d-chev" aria-hidden="true">›</span></button>
     <button class="drawer-item" id="miGuide" type="button"><span class="d-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span><span class="d-label">App guide<span class="d-sub">Quick tour of the app</span></span><span class="d-chev" aria-hidden="true">›</span></button>
     <button class="drawer-item" id="miSwitch" type="button"><span class="d-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m17 1 4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="m7 23-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></span><span class="d-label">Switch person<span class="d-sub">View as someone else</span></span><span class="d-chev" aria-hidden="true">›</span></button>
   </nav>
@@ -850,6 +902,7 @@ document.getElementById("miHistory").addEventListener("click",function(){setDraw
 document.getElementById("tryBack").addEventListener("click",function(){tryTheme=null;document.getElementById("tryBar").hidden=true;render();toast("Back to original \u2713")});
 document.getElementById("miEmail").addEventListener("click",function(){setDrawer(false);emailEditing=true;render();var row=document.getElementById("emailRow");if(row)row.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(function(){try{emailInput.focus({preventScroll:true})}catch(e){}},400)});
 document.getElementById("miContacts").addEventListener("click",function(){setDrawer(false);openContacts()});
+document.getElementById("miSettings").addEventListener("click",function(){setDrawer(false);openSettings()});
 document.getElementById("miGuide").addEventListener("click",function(){setDrawer(false);showTour("full")});
 document.getElementById("miSwitch").addEventListener("click",function(){setDrawer(false);closeProfile();showFirst=true;render();window.scrollTo(0,0)});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"){if(drawerOpen)setDrawer(false);else if(profileOpen)closeProfile()}});
@@ -976,7 +1029,7 @@ function showTour(mode){
   document.getElementById("tourOv").hidden=false;paintTour();
 }
 function paintTour(){
-  var steps=tourMode==="new"?[{t:"What's new",x:"Important contacts with one-tap calling, away dates, reward points, cook/maid absence and Tell everyone are now in the app."}]:TOUR_STEPS;
+  var steps=tourMode==="new"?[{t:"What's new",x:"Important contacts with one-tap calling, away dates, reward points, cook/maid absence and Make an announcement are now in the app."}]:TOUR_STEPS;
   var s=steps[tourStep];
   document.getElementById("tourTitle").textContent=s.t;
   document.getElementById("tourText").textContent=s.x;
@@ -994,6 +1047,153 @@ function maybeTour(){
   if(seen==="2")return;
   if(!document.getElementById("emailGate").hidden)return;
   showTour(seen?"new":"full");
+}
+
+/* ===== Per-user preferences (Settings & features) =====
+   Stored on this phone per person: prefs_<name>. Nothing is hard-coded
+   for one flat — every user turns features/widgets on or off for
+   themselves only. */
+var PREF_DEFAULTS={bath:true,groc:true,kitchen:true,ratings:true,announceBtn:true,cookmaid:true,festival:true,
+  theme:"auto",order:"turns",wDish:true,wMonth:true,wAnnounce:true};
+var prefsCache={};
+function getPrefs(){
+  if(!selected)return Object.assign({},PREF_DEFAULTS);
+  if(prefsCache[selected])return prefsCache[selected];
+  var p=Object.assign({},PREF_DEFAULTS);
+  try{var raw=localStorage.getItem("prefs_"+selected);if(raw){var o=JSON.parse(raw);Object.keys(PREF_DEFAULTS).forEach(function(k){if(k in o)p[k]=o[k]})}}catch(e){}
+  prefsCache[selected]=p;return p;
+}
+function savePrefs(){if(!selected)return;try{localStorage.setItem("prefs_"+selected,JSON.stringify(getPrefs()))}catch(e){}}
+function setPref(key,value){getPrefs()[key]=value;savePrefs();render();toast("Saved \u2713")}
+function applyThemePref(){
+  var t=getPrefs().theme;
+  if(t==="light"||t==="dark")document.documentElement.dataset.themePref=t;
+  else document.documentElement.removeAttribute("data-theme-pref");
+}
+function applyPrefs(){
+  applyThemePref();
+  var p=getPrefs();
+  function show(id,on){var el=document.getElementById(id);if(el&&!on)el.hidden=true;return el}
+  function showAlways(id,on){var el=document.getElementById(id);if(el)el.hidden=!on}
+  showAlways("bathTile",p.bath);
+  showAlways("grocTile",p.groc);
+  if(!p.kitchen)show("kitchenTile",false);
+  if(!p.ratings)show("ratingsCard",false);
+  showAlways("tellBtn",p.announceBtn&&p.wAnnounce);
+  if(!p.announceBtn||!p.wAnnounce)show("tellBox",false);
+  if(!p.wAnnounce)show("annBanner",false);
+  if(!p.cookmaid)show("absentLine",false);
+  showAlways("menuCard",p.wDish);
+  showAlways("weeksToggle",p.wMonth);
+  if(!p.wMonth)show("weeksList",false);
+  /* Home order: turns card vs menu card */
+  var main=document.querySelector("main"),bath=document.getElementById("bathCard"),menu=document.getElementById("menuCard");
+  if(main&&bath&&menu){
+    if(p.order==="menu"&&menu.nextElementSibling!==bath)main.insertBefore(menu,bath);
+    else if(p.order!=="menu"&&bath.nextElementSibling!==menu)main.insertBefore(bath,menu);
+  }
+  if(!p.festival){
+    document.documentElement.removeAttribute("data-festival");
+    ["festBanner","festLayer","festLights","santaFly","xmasCorner"].forEach(function(id){var el=document.getElementById(id);if(el){el.hidden=true;if(id==="festLayer"){el.innerHTML="";el.dataset.done=""}}});
+  }
+}
+function deleteAccountFlow(){
+  if(!confirm("Delete your account? Your email and profile will be removed."))return;
+  if(!confirm("Are you sure? This cannot be undone."))return;
+  sendToSheet(selected,"DeleteAccount","",JSON.stringify({person:selected})).then(function(){
+    try{localStorage.removeItem("flatRotaName");localStorage.removeItem("prefs_"+selected)}catch(e){}
+    location.reload();
+  }).catch(function(){toast("Couldn't send \u2014 check connection")});
+}
+function openSettings(){
+  if(!selected)return;
+  viewMode="settings";profileOpen=true;document.body.classList.add("profile-open");
+  var pv=document.getElementById("profileView");pv.hidden=false;
+  document.getElementById("pvTitle").textContent="Settings & features";
+  renderSettings();window.scrollTo(0,0);
+}
+function renderSettings(){
+  var body=document.getElementById("profileBody");
+  if(!profileOpen||!selected||!body)return;
+  var p=getPrefs(),away=awayRange(selected);
+  function toggleRow(key,title,sub){
+    return '<div class="set-row"><div class="set-main"><div class="set-title">'+title+'</div><div class="set-sub">'+sub+'</div></div>'
+      +'<button type="button" class="switch'+(p[key]?" on":"")+'" data-pref="'+key+'" role="switch" aria-checked="'+(p[key]?"true":"false")+'" aria-label="'+title+'"><i></i></button></div>';
+  }
+  function segRow(key,title,sub,options){
+    return '<div class="set-row" style="flex-direction:column;align-items:stretch"><div class="set-main"><div class="set-title">'+title+'</div><div class="set-sub">'+sub+'</div></div>'
+      +'<div class="seg" role="group" aria-label="'+title+'">'
+      +options.map(function(o){return '<button type="button" data-seg="'+key+':'+o[0]+'" class="'+(p[key]===o[0]?"on":"")+'" aria-pressed="'+(p[key]===o[0]?"true":"false")+'">'+o[1]+'</button>'}).join("")
+      +'</div></div>';
+  }
+  var html='<section class="card"><div class="hist-hero"><h2>Settings &amp; features</h2><p>Make the app yours. These choices apply only to you, on this phone.</p></div>';
+  /* My profile */
+  html+='<div class="prof-sec"><h3>My profile</h3><p>How you appear in the app, and how reminders reach you.</p>'
+    +'<div class="set-row" style="flex-direction:column;align-items:stretch"><div class="set-main"><div class="set-title">Display name</div><div class="set-sub">The name everyone sees for you in the app.</div></div>'
+    +'<div class="set-input-row"><input id="setName" value="'+esc(dn(selected))+'" aria-label="Display name"><button class="adm-btn primary" id="setNameSave" type="button">Save name</button></div></div>'
+    +'<div class="set-row" style="flex-direction:column;align-items:stretch"><div class="set-main"><div class="set-title">Reminder email</div><div class="set-sub">Duty reminders are sent to this email.</div></div>'
+    +'<div class="set-input-row"><input type="email" id="setEmail" value="'+esc(sheetEmails[selected]||"")+'" placeholder="you@example.com" aria-label="Reminder email"><button class="adm-btn primary" id="setEmailSave" type="button">Save email</button></div></div>'
+    +'<div class="set-row" style="flex-direction:column;align-items:stretch"><div class="set-main"><div class="set-title">I am away</div><div class="set-sub">Add travel dates. Your duties in between go to the next person automatically.</div></div>'
+    +(away?'<p style="color:var(--ink);font-weight:750">Away: '+fmtDay(away.from)+' '+monthShort(away.from)+' \u2013 '+fmtDay(away.to)+' '+monthShort(away.to)+'</p>':"")
+    +'<div class="date-pair"><input type="date" id="setAwayFrom" aria-label="Away from"><input type="date" id="setAwayTo" aria-label="Away to"></div>'
+    +'<div class="ov-btns"><button type="button" id="setAwayClear">Clear</button><button type="button" class="primary" id="setAwaySave">Save away dates</button></div></div>'
+    +'</div>';
+  /* Features */
+  html+='<div class="prof-sec"><h3>Features</h3><p>Turn off anything your home does not use. It disappears from your home page only.</p>'
+    +toggleRow("bath","Bathroom duty","Shows whose turn it is to clean the bathroom.")
+    +toggleRow("groc","Groceries","Shows whose week it is to order groceries and set the menu.")
+    +toggleRow("kitchen","Kitchen organise","The once-a-month kitchen organising duty.")
+    +toggleRow("ratings","Ratings","Rate a duty after it is done, and see your average.")
+    +toggleRow("announceBtn","Make an announcement button","The button to post a message for everyone today.")
+    +toggleRow("cookmaid","Cook and maid line","Shows on home only on days the cook or maid is not coming.")
+    +toggleRow("festival","Festival themes","Colours and decorations around festivals, like Christmas and Diwali.")
+    +'</div>';
+  /* Dashboard */
+  html+='<div class="prof-sec"><h3>My dashboard</h3><p>How your home page looks. Changes apply straight away.</p>'
+    +segRow("theme","Theme","Light, dark, or follow your phone.",[["auto","Auto"],["light","Light"],["dark","Dark"]])
+    +segRow("order","Home order","What you see first when you open the app.",[["turns","Turns first"],["menu","Menu first"]])
+    +toggleRow("wDish","Today's dish card","Today's food and the week menu on your home page.")
+    +toggleRow("wMonth","How your month looks","Your duties for this month, below the cards.")
+    +toggleRow("wAnnounce","Announcements","Messages posted for everyone, at the top of home.")
+    +'</div>';
+  /* Guide + delete */
+  html+='<div class="prof-sec"><h3>App guide</h3><p>New here, or want a refresher? Take the quick tour.</p>'
+    +'<button class="adm-btn primary" id="setGuide" type="button" style="width:100%;padding:13px">Start the app guide</button></div>'
+    +'<div class="prof-sec"><h3>Delete my account</h3><p>Leaving the flat? This removes your email and profile. Duty history stays for the flat record.</p>'
+    +'<button class="delete-btn" id="setDelete" type="button">Delete my account</button></div>'
+    +'</section>';
+  body.innerHTML=html;
+  body.querySelectorAll("[data-pref]").forEach(function(b){b.addEventListener("click",function(){
+    var k=b.dataset.pref;setPref(k,!getPrefs()[k]);renderSettings();
+  })});
+  body.querySelectorAll("[data-seg]").forEach(function(b){b.addEventListener("click",function(){
+    var parts=b.dataset.seg.split(":");setPref(parts[0],parts[1]);renderSettings();
+  })});
+  document.getElementById("setNameSave").addEventListener("click",function(){
+    var v=document.getElementById("setName").value.trim();
+    if(!v){toast("Name cannot be blank");return}
+    displayNames[selected]=v;render();
+    adminSend("Name",{person:selected,name:v},"Name changed");
+  });
+  document.getElementById("setEmailSave").addEventListener("click",function(){
+    var v=document.getElementById("setEmail").value.trim();
+    if(v.indexOf("@")===-1||v.indexOf(".")===-1){toast("That email doesn't look right");return}
+    var b=this;b.disabled=true;b.textContent="Saving\u2026";
+    sendToSheet(selected,"Email","",v).then(function(){sheetEmails[selected]=v;b.disabled=false;b.textContent="Save email";toast("Reminder email saved \u2713");render()})
+    .catch(function(){b.disabled=false;b.textContent="Save email";toast("Couldn't send \u2014 check connection")});
+  });
+  document.getElementById("setAwaySave").addEventListener("click",function(){
+    var f=document.getElementById("setAwayFrom").value,t=document.getElementById("setAwayTo").value||f;
+    if(!f){toast("Pick away dates first");return}if(t<f){toast("End date is before start date");return}
+    awayMap[selected]=f+"|"+t;
+    settingSend("away_"+selected,f+"|"+t,"Away dates saved").then(function(){renderSettings();render()});
+  });
+  document.getElementById("setAwayClear").addEventListener("click",function(){
+    awayMap[selected]="";
+    settingSend("away_"+selected,"","Away dates cleared").then(function(){renderSettings();render()});
+  });
+  document.getElementById("setGuide").addEventListener("click",function(){showTour("full")});
+  document.getElementById("setDelete").addEventListener("click",deleteAccountFlow);
 }
 
 function loadAdmin(){
@@ -1280,14 +1480,7 @@ function renderProfile(){
     settingSend("away_"+selected,"","Away dates cleared").then(function(){renderProfile();render()});
   });
   bindAttendance(body,renderProfile);
-  document.getElementById("deleteAccount").addEventListener("click",function(){
-    if(!confirm("Delete your account? Your email and profile will be removed."))return;
-    if(!confirm("Are you sure? This cannot be undone."))return;
-    sendToSheet(selected,"DeleteAccount","",JSON.stringify({person:selected})).then(function(){
-      try{localStorage.removeItem("flatRotaName")}catch(e){}
-      location.reload();
-    }).catch(function(){toast("Couldn't send \u2014 check connection")});
-  });
+  document.getElementById("deleteAccount").addEventListener("click",deleteAccountFlow);
 }
 function histAvatar(name){return '<span class="h-av" style="background:var(--'+name.toLowerCase()+'-dot)">'+esc(name.charAt(0))+'</span>'}
 function histItem(name,title,sub,right){
@@ -1342,53 +1535,113 @@ function renderKitchen(){
   }
 }
 
+
+var histMonthOffset=0;
 function renderHistory(){
   var body=document.getElementById("profileBody");
   if(!profileOpen||!selected||!body)return;
-  var bath=[],groc=[];
-  bath.push({person:"Yash",date:new Date(Date.UTC(2026,11,6)),status:"Done"});
+  var ref=new Date(Date.UTC(now.date.getUTCFullYear(),now.date.getUTCMonth()+histMonthOffset,1));
+  var mY=ref.getUTCFullYear(),mM=ref.getUTCMonth();
+  function inMonth(d){return d&&d.getUTCFullYear()===mY&&d.getUTCMonth()===mM}
+  function when(d){return fmtDay(d)+" "+monthShort(d)}
+  function sentence(text,sub){return '<div class="hist-sentence">'+text+(sub?'<span class="hs-when">'+sub+'</span>':"")+'</div>'}
+  var monthName=new Intl.DateTimeFormat("en-IN",{timeZone:"UTC",month:"long",year:"numeric"}).format(ref);
+
+  /* Collect duties */
+  var bath=[{person:"Yash",date:new Date(Date.UTC(2026,11,6)),monday:new Date(Date.UTC(2026,10,30)),status:"Done"}];
+  var groc=[];
   for(var k=0;k<weeks.length;k++){
     var wk=mergedWeek(weeks[k]);
     if(!liveByMonday[wk.monday.getTime()])continue;
-    if(BATH_CYCLE.indexOf(wk.bath)!==-1)bath.push({person:wk.bath,date:bathDutyDate(wk),status:wk.bathStatus||"Pending"});
-    if(PEOPLE.indexOf(wk.groc)!==-1)groc.push({person:wk.groc,date:addDays(wk.monday,-1),status:wk.grocStatus||"Pending",menu:(wk.menu||[]).filter(Boolean).join(", ")});
+    if(BATH_CYCLE.indexOf(wk.bath)!==-1)bath.push({person:wk.bath,date:bathDutyDate(wk),monday:wk.monday,status:wk.bathStatus||"Pending"});
+    if(PEOPLE.indexOf(wk.groc)!==-1)groc.push({person:wk.groc,date:addDays(wk.monday,-1),monday:wk.monday,status:wk.grocStatus||"Pending",menu:(wk.menu||[]).filter(Boolean)});
   }
-  function split(list){
-    var past=list.filter(function(e){return e.date.getTime()<=now.date.getTime()||e.status!=="Pending"}).sort(function(a,b){return b.date-a.date});
-    var next=list.filter(function(e){return e.date.getTime()>now.date.getTime()&&e.status==="Pending"}).sort(function(a,b){return a.date-b.date}).slice(0,3);
-    return{past:past,next:next};
-  }
-  var bs=split(bath),gs=split(groc);
+  bath=bath.filter(function(e){return inMonth(e.date)}).sort(function(a,b){return a.date-b.date});
+  groc=groc.filter(function(e){return inMonth(e.date)}).sort(function(a,b){return a.date-b.date});
+
   var html='<section class="card">';
-  html+='<div class="hist-hero"><h2>Flat history</h2><p>Every duty and rating, saved and organised.</p></div>';
+  html+='<div class="hist-hero"><h2>History</h2><p>What happened in the flat, in plain words.</p></div>';
+  html+='<div class="month-nav"><button type="button" id="histPrev" aria-label="Previous month">\u2039</button><b>'+monthName+'</b>'
+    +'<button type="button" id="histNext" aria-label="Next month"'+(histMonthOffset>=2?" disabled":"")+'>\u203a</button></div>';
+
   /* Bathroom */
   html+='<div class="hist-sec"><div class="hist-sec-head"><span class="hs-ic">'+ICON_BATH+'</span><div><h3>Bathroom cleaning</h3><p>Who cleaned, and when</p></div></div>';
-  if(!bs.past.length)html+='<p class="hist-empty">No bathroom history yet.</p>';
-  bs.past.forEach(function(e){html+=histItem(e.person,esc(e.person)+" — bathroom duty",fmtDay(e.date)+" "+monthShort(e.date),statusPill(e.status))});
-  if(bs.next.length){html+='<p class="hist-next">Coming next</p>';bs.next.forEach(function(e){html+=histItem(e.person,esc(e.person)+" — bathroom duty",fmtDay(e.date)+" "+monthShort(e.date),statusPill(e.status))})}
+  if(!bath.length)html+='<p class="hist-empty">No bathroom duty in '+monthName+'.</p>';
+  bath.forEach(function(e){
+    var name=esc(dn(e.person)),txt;
+    if(e.status==="Done"){
+      txt=name+" cleaned the bathroom on "+when(e.date)+".";
+      var agg=ratingAgg(e.person,"bathroom",e.monday.getTime());
+      if(agg)txt+=" Rated "+agg.avg.toFixed(1)+" out of 5.";
+    }else if(e.status==="Passed")txt=name+" was away, so the bathroom duty on "+when(e.date)+" passed to the next person.";
+    else if(e.status==="Missed")txt=name+" missed the bathroom duty on "+when(e.date)+".";
+    else if(e.date.getTime()>now.date.getTime())txt=name+" will clean the bathroom on "+when(e.date)+".";
+    else txt=name+" was to clean the bathroom on "+when(e.date)+". It is still pending.";
+    html+=sentence(txt);
+  });
   html+='</div>';
-  /* Groceries */
-  html+='<div class="hist-sec"><div class="hist-sec-head"><span class="hs-ic">'+ICON_MENU+'</span><div><h3>Groceries + menu</h3><p>Who ordered, and what was on the menu</p></div></div>';
-  if(!gs.past.length)html+='<p class="hist-empty">No groceries history yet.</p>';
-  gs.past.forEach(function(e){html+=histItem(e.person,esc(e.person)+" — groceries + menu","Order "+fmtDay(e.date)+" "+monthShort(e.date)+(e.menu?" · "+esc(e.menu):" · menu not uploaded"),statusPill(e.status))});
-  if(gs.next.length){html+='<p class="hist-next">Coming next</p>';gs.next.forEach(function(e){html+=histItem(e.person,esc(e.person)+" — groceries + menu","Order "+fmtDay(e.date)+" "+monthShort(e.date),statusPill(e.status))})}
+
+  /* Groceries + menu */
+  html+='<div class="hist-sec"><div class="hist-sec-head"><span class="hs-ic">'+ICON_MENU+'</span><div><h3>Groceries and menu</h3><p>Who ordered, and what was cooked</p></div></div>';
+  if(!groc.length)html+='<p class="hist-empty">No groceries order in '+monthName+'.</p>';
+  groc.forEach(function(e){
+    var name=esc(dn(e.person)),txt;
+    if(e.status==="Done")txt=name+" ordered the groceries on "+when(e.date)+".";
+    else if(e.status==="Passed")txt=name+" was away, so the groceries order on "+when(e.date)+" passed to the next person.";
+    else if(e.date.getTime()>now.date.getTime())txt=name+" will order the groceries on "+when(e.date)+".";
+    else txt=name+" was to order the groceries on "+when(e.date)+". It is still pending.";
+    var sub=e.menu.length?("Menu for that week: "+esc(e.menu.join(", "))+"."):"No menu was uploaded for that week.";
+    var agg=ratingAgg(e.person,"menu",e.monday.getTime());
+    if(agg)sub+=" Rated "+agg.avg.toFixed(1)+" out of 5.";
+    html+=sentence(txt,sub);
+  });
   html+='</div>';
-  /* Ratings — who rated whom, how much */
-  var rates=ratingsRows.slice().sort(function(a,b){return (b.monday||0)-(a.monday||0)});
-  html+='<div class="hist-sec"><div class="hist-sec-head"><span class="hs-ic">'+ICON_MENU+'</span><div><h3>Ratings</h3><p>Who rated whom, and how much</p></div></div>';
-  if(!rates.length)html+='<p class="hist-empty">No ratings yet. Ratings given in the app will appear here.</p>';
+
+  /* Kitchen */
+  html+='<div class="hist-sec"><div class="hist-sec-head"><span class="hs-ic">'+ICON_MENU+'</span><div><h3>Kitchen organising</h3><p>The once-a-month kitchen clean-up</p></div></div>';
+  var kd=(typeof kitchenDuty==="function")?kitchenDuty():null;
+  if(kd&&inMonth(kd.date)){
+    var kMon=mondayOf(kd.date,kd.date.getUTCDay());
+    var kAgg=ratingAgg(kd.person,"kitchen",kMon.getTime());
+    var kTxt=kd.done?(esc(dn(kd.person))+" organised the kitchen on "+when(kd.date)+"."+(kAgg?" Rated "+kAgg.avg.toFixed(1)+" out of 5.":""))
+      :(kd.date.getTime()>now.date.getTime()?esc(dn(kd.person))+" will organise the kitchen on "+when(kd.date)+"."
+        :esc(dn(kd.person))+" was to organise the kitchen on "+when(kd.date)+". It is still pending.");
+    html+=sentence(kTxt);
+  }else html+='<p class="hist-empty">No kitchen organising in '+monthName+'.</p>';
+  html+='</div>';
+
+  /* Ratings given */
+  var rates=ratingsRows.filter(function(r){return r.monday!=null&&inMonth(new Date(r.monday))})
+    .sort(function(a,b){return a.monday-b.monday});
+  html+='<div class="hist-sec"><div class="hist-sec-head"><span class="hs-ic">'+ICON_MENU+'</span><div><h3>Ratings given</h3><p>Who rated whom, and how much</p></div></div>';
+  if(!rates.length)html+='<p class="hist-empty">Nobody gave a rating in '+monthName+'.</p>';
   rates.forEach(function(r){
     var what=r.type==="bathroom"?"bathroom cleaning":(r.type==="kitchen"?"kitchen organising":"menu");
-    var rDate=r.monday?new Date(r.monday+(r.type==="bathroom"?6*DAYMS:0)):null;var when=rDate?((r.type==="bathroom"?"Duty ":"Week of ")+fmtDay(rDate)+" "+monthShort(rDate)):"";
     var rater=r.rater&&PEOPLE.indexOf(r.rater)!==-1?r.rater:r.person;
-    html+=histItem(rater,esc(rater)+" rated "+esc(r.person),what.charAt(0).toUpperCase()+what.slice(1)+(when?" · "+when:""),'<span class="h-score">'+r.stars+'/5</span>');
+    var mon=new Date(r.monday);
+    html+=sentence(esc(dn(rater))+" rated "+esc(dn(r.person))+"'s "+what+" "+r.stars+" out of 5.",
+      "For the week starting "+when(mon)+".");
   });
-  html+='<div class="hist-sec"><div class="hist-sec-head"><span class="hs-ic">'+ICON_MENU+'</span><div><h3>Cook and maid</h3><p>Absent days this month. Present by default.</p></div></div>';
-  html+=histItem("Cook","Cook","Absent "+absentCountMonth("cook")+" day(s) this month","");
-  html+=histItem("Maid","Maid","Absent "+absentCountMonth("maid")+" day(s) this month","");
+  html+='</div>';
+
+  /* Cook and maid */
+  html+='<div class="hist-sec"><div class="hist-sec-head"><span class="hs-ic">'+ICON_MENU+'</span><div><h3>Cook and maid</h3><p>Days they did not come. Every other day, they were present.</p></div></div>';
+  var anyAbsent=false;
+  [["cook","Cook"],["maid","Maid"]].forEach(function(pair){
+    var set=absentDates(pair[0]==="cook"?cookAbsent:maidAbsent);
+    var days=Object.keys(set).map(function(kk){return parseGvizDate(kk)}).filter(inMonth).sort(function(a,b){return a-b});
+    if(!days.length){html+=sentence("The "+pair[1].toLowerCase()+" came every day in "+monthName+".");return}
+    anyAbsent=true;
+    html+=sentence("The "+pair[1].toLowerCase()+" did not come on "+days.map(when).join(", ")+".",
+      days.length+(days.length===1?" absent day":" absent days")+" in "+monthName+".");
+  });
   html+='</div></section>';
   body.innerHTML=html;
+  document.getElementById("histPrev").addEventListener("click",function(){histMonthOffset--;renderHistory()});
+  var nx=document.getElementById("histNext");
+  if(nx)nx.addEventListener("click",function(){if(histMonthOffset<2){histMonthOffset++;renderHistory()}});
 }
+
 var selected=null;try{selected=localStorage.getItem("flatRotaName")||null}catch(e){}
 if(selected&&PEOPLE.indexOf(selected)===-1)selected=null;
 var showFirst=!selected;
@@ -1953,6 +2206,14 @@ var FESTIVALS=[
  {id:"christmas",name:"Christmas",greet:"Merry Christmas",icon:"\u2744",glyphs:["\u2744","\u00b7","\u2605"],colors:["#DC2626","#15803D","#FFFFFF","#F59E0B"],dates:["2026-12-25","2027-12-25","2028-12-25"]}
 ];
 function applyFestival(){
+  if(!getPrefs().festival){
+    document.documentElement.removeAttribute("data-festival");
+    var fl=document.getElementById("festLayer"),fb=document.getElementById("festBanner");
+    if(fl){fl.innerHTML="";fl.dataset.done=""}if(fb)fb.hidden=true;
+    ["festLights","santaFly","xmasCorner"].forEach(function(id){var el=document.getElementById(id);if(el)el.hidden=true});
+    return;
+  }
+  ["festLights","santaFly","xmasCorner"].forEach(function(id){var el=document.getElementById(id);if(el)el.hidden=false});
   var today=now.date.getTime(),best=null;
   var preview=null;try{preview=new URLSearchParams(location.search).get("festival")}catch(e){}
   var manualId=tryTheme||preview;
@@ -1979,7 +2240,7 @@ function applyFestival(){
     var d=new Date(best.date);
     banner.innerHTML='<span class="fb-ic">'+f.icon+'</span><b>'+f.greet+'</b><span>'+f.name+' \u00b7 '+fmtDay(d)+' '+monthShort(d)+'</span>';
   }
-  if(layer&&!layer.dataset.done){
+  if(layer&&layer.dataset.done!==f.id){
     layer.dataset.done=f.id;var html="";
     for(var i=0;i<14;i++){
       var g=f.glyphs[i%f.glyphs.length],c=f.colors[i%f.colors.length];
@@ -1994,7 +2255,7 @@ function render(){
   var isWidget=document.documentElement.dataset.hatchView==="widget";
   document.getElementById("firstView").hidden=!showFirst||isWidget;
   document.getElementById("appView").hidden=showFirst||isWidget;
-  if(showFirst)return;
+  if(showFirst){applyThemePref();return;}
   var w=mergedWeek(currentWeekData());
   /* Greeting */
   var word=now.hour<12?"Good morning":(now.hour<17?"Good afternoon":"Good evening");
@@ -2066,6 +2327,7 @@ function render(){
   if(profileOpen&&viewMode==="profile")renderProfile();
   else if(profileOpen&&viewMode==="history")renderHistory();
   else if(profileOpen&&viewMode==="contacts")openContacts();
+  applyPrefs();
   maybeTour();
 }
 document.getElementById("gateSave").addEventListener("click",function(){
