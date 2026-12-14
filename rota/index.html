@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/>
 <meta http-equiv="Pragma" content="no-cache"/>
 <meta http-equiv="Expires" content="0"/>
-<meta name="app-version" content="2026-12-14-autoclose"/>
+<meta name="app-version" content="2026-12-14-dish-request"/>
 <link rel="icon" href="data:,"/>
 <title>Flat Rota</title>
 <script id="hatch-space-target">
@@ -707,6 +707,9 @@ body.gate-open #appView,body.gate-open #drawer,body.gate-open #drawerScrim,body.
           <button class="pill-btn" type="button" id="fullMenuBtn" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg><span id="fullMenuBtnLabel">View full menu</span></button>
           <button class="pill-btn" type="button" id="menuEditBtn" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg><span id="menuEditBtnLabel">Edit menu</span></button>
         </div>
+        <div id="dishReqLine"></div>
+        <button class="next-link" type="button" id="dishReqBtn" aria-expanded="false">Request a dish</button>
+        <div id="dishReqBox" hidden></div>
         <div id="menuMissingHolder"></div>
         <div id="fullMenuHolder"></div>
         <button class="next-link" type="button" id="nextMenuBtn" aria-expanded="false" hidden>Edit next week's menu</button>
@@ -1302,6 +1305,7 @@ function loadAdmin(){
       if(k==="maid_absent")maidAbsent=v;
       if(k.indexOf("away_")===0)awayMap[k.slice(5)]=v;
       if(k==="swap_request"){try{swapRequest=v?JSON.parse(v):null}catch(e){swapRequest=null}}
+      if(k==="dish_requests"){try{var dr=JSON.parse(v||"[]");if(Array.isArray(dr))dishRequests=dr}catch(e){}}
     });
   }).catch(function(){});
 }
@@ -1579,7 +1583,7 @@ function histItem(name,title,sub,right){
 
 /* Kitchen organise — monthly duty, customisable per flat in Admin settings.
    Default: last Sunday of month, rotation among chosen people. */
-var swapRequest=null, swapOpen=false;
+var swapRequest=null, swapOpen=false, dishRequests=[], dishReqOpen=false;
 var kitchenEnabled=true, kitchenPeople=["Yash","Abhishek","Vishal"], kitchenDoneMonth="", kitchenOverridePerson="", kitchenOverrideDate="";
 function kitchenDuty(){
   var people=kitchenPeople.filter(function(p){return PEOPLE.indexOf(p)!==-1});
@@ -1833,6 +1837,7 @@ function editorWeek(ed){return ed.taskLabel==="Next"?mergedWeek(weeks[2]):merged
 function saveMenu(ed){var wk=editorWeek(ed);var dishes=ed.inputs.map(function(i){return i.value.trim()});if(!dishes.some(function(x){return x})){toast("Type at least one dish first");return}var k=wk.monday.getTime();pendingSet("menu:"+k,dishes);if(!liveByMonday[k])liveByMonday[k]={};liveByMonday[k].menu=dishes;ed.inputs.forEach(function(i){delete i.dataset.dirty});ed.note.textContent="Saved \u2713 \u2014 everyone will see it in a few minutes.";if(ed.taskLabel==="Next"){nextMenuOpen=false}else{menuOpen=false;fullMenuOpen=true}toast("Menu saved \u2713");render();sendToSheet(selected,"Menu",ed.taskLabel,JSON.stringify(dishes)).catch(function(){if(ed.taskLabel==="Next"){nextMenuOpen=true}else{menuOpen=true}toast("Couldn\u2019t send \u2014 check connection and save again");render()})}
 var menuEd=buildEditor(document.getElementById("menuEditorHolder"),"Current","Save menu");
 var nextMenuEd=buildEditor(document.getElementById("nextEditorHolder"),"Next","Save next week's menu");
+document.getElementById("dishReqBtn").addEventListener("click",function(){dishReqOpen=!dishReqOpen;render()});
 document.getElementById("menuEditBtn").addEventListener("click",function(){menuOpen=!menuOpen;if(menuOpen)fillEditor(menuEd,mergedWeek(currentWeekData()));render()});
 document.getElementById("fullMenuBtn").addEventListener("click",function(){fullMenuOpen=!fullMenuOpen;render()});
 document.getElementById("nextMenuBtn").addEventListener("click",function(){nextMenuOpen=!nextMenuOpen;if(nextMenuOpen)fillEditor(nextMenuEd,mergedWeek(weeks[2]));render()});
@@ -1968,7 +1973,60 @@ function renderFullMenu(w){
   holder.appendChild(list);
 }
 
+function saveDishRequests(msg){settingSend("dish_requests",JSON.stringify(dishRequests),msg)}
+function renderDishRequests(){
+  var line=document.getElementById("dishReqLine");if(!line)return;
+  var curMon=isoDay(mergedWeek(currentWeekData()).monday),nxtMon=isoDay(mergedWeek(weeks[2]).monday);
+  var rel=dishRequests.filter(function(r){return r.monday===curMon||r.monday===nxtMon});
+  line.innerHTML=rel.map(function(r){return '<p class="tile-sub" style="margin:8px 2px 0">Dish request: '+esc(dn(r.from))+' wants '+esc(r.dish)+' '+(r.monday===nxtMon?"next week":"this week")+'.</p>'}).join("");
+  var box=document.getElementById("dishReqBox");box.hidden=!dishReqOpen;
+  if(dishReqOpen&&!box.dataset.built){
+    box.dataset.built="1";
+    box.innerHTML='<div class="resched-box"><p>Want something special? Send a dish request to whoever uploads the menu.</p>'
+      +'<input id="dishReqInput" placeholder="e.g. Veg Biryani" aria-label="Dish you want" style="width:100%;margin:6px 0">'
+      +'<select id="dishReqWeek" aria-label="Which week"><option value="next">Next week</option><option value="current">This week</option></select> '
+      +'<button class="btn-small yes" type="button" id="dishReqSend">Send request</button> '
+      +'<button class="btn-small no" type="button" id="dishReqCancel">Cancel</button></div>';
+    document.getElementById("dishReqCancel").addEventListener("click",function(){dishReqOpen=false;render()});
+    document.getElementById("dishReqSend").addEventListener("click",function(){
+      var dish=document.getElementById("dishReqInput").value.trim();
+      if(!dish){toast("Type a dish first");return}
+      var wk=document.getElementById("dishReqWeek").value;
+      var mon=wk==="next"?isoDay(mergedWeek(weeks[2]).monday):isoDay(mergedWeek(currentWeekData()).monday);
+      dishRequests.push({id:Date.now()+"",from:selected,dish:dish,monday:mon});
+      dishReqOpen=false;document.getElementById("dishReqInput").value="";render();
+      saveDishRequests("Dish request sent");
+    });
+  }
+  var btn=document.getElementById("dishReqBtn");if(btn)btn.setAttribute("aria-expanded",dishReqOpen?"true":"false");
+  /* Requests inside menu editors: tap Add to put dish in first empty day */
+  [["menuEditorHolder",curMon,menuEd],["nextEditorHolder",nxtMon,nextMenuEd]].forEach(function(cfg){
+    var holder=document.getElementById(cfg[0]);if(!holder)return;
+    var old=holder.querySelector(".dish-req-editor");if(old)old.remove();
+    var reqs=dishRequests.filter(function(r){return r.monday===cfg[1]});
+    if(!reqs.length)return;
+    var div=document.createElement("div");div.className="dish-req-editor resched-box";
+    div.innerHTML="<p>Dish requests for this menu:</p>";
+    reqs.forEach(function(r){
+      var row=document.createElement("p");row.className="tile-sub";
+      row.textContent=dn(r.from)+" wants "+r.dish+". ";
+      var add=document.createElement("button");add.type="button";add.className="btn-small yes";add.textContent="Add to menu";
+      add.addEventListener("click",function(){
+        var ed=cfg[2],placed=false;
+        for(var i=0;i<5;i++){if(!ed.inputs[i].value.trim()){ed.inputs[i].value=r.dish;ed.inputs[i].dataset.dirty="1";placed=true;break}}
+        if(!placed){toast("Menu is full \u2014 clear a day first");return}
+        dishRequests=dishRequests.filter(function(x){return x.id!==r.id});
+        render();saveDishRequests("Added "+r.dish+" \u2014 save the menu");
+      });
+      var dis=document.createElement("button");dis.type="button";dis.className="btn-small no";dis.textContent="Dismiss";
+      dis.addEventListener("click",function(){dishRequests=dishRequests.filter(function(x){return x.id!==r.id});render();saveDishRequests("Request dismissed")});
+      row.appendChild(add);row.appendChild(dis);div.appendChild(row);
+    });
+    holder.insertBefore(div,holder.firstChild);
+  });
+}
 function renderMenuCard(){
+  renderDishRequests();
   var w=mergedWeek(currentWeekData());
   document.getElementById("menuLoading").hidden=liveLoaded;
   document.getElementById("menuContent").hidden=!liveLoaded;
