@@ -667,7 +667,7 @@ html[data-festival="christmas"] #xmasCorner{display:block}
     <button class="drawer-item" id="miHistory" type="button"><span class="d-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg></span><span class="d-label">History<span class="d-sub">Duties and ratings, all saved</span></span><span class="d-chev" aria-hidden="true">›</span></button>
     <button class="drawer-item" id="miEmail" type="button"><span class="d-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="m22 6-10 7L2 6"/></svg></span><span class="d-label">Reminder email<span class="d-sub" id="miEmailSub">Not set</span></span><span class="d-chev" aria-hidden="true">›</span></button>
 
-    <button class="drawer-item" id="miContacts" type="button"><span class="d-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><span class="d-label">Important contacts<span class="d-sub">Maid, cook, owner, electrician</span></span><span class="d-chev" aria-hidden="true">›</span></button>
+    <button class="drawer-item" id="miContacts" type="button"><span class="d-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><span class="d-label">Important contacts<span class="d-sub">One-tap calling</span></span><span class="d-chev" aria-hidden="true">›</span></button>
     <button class="drawer-item" id="miGuide" type="button"><span class="d-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span><span class="d-label">App guide<span class="d-sub">Quick tour of the app</span></span><span class="d-chev" aria-hidden="true">›</span></button>
     <button class="drawer-item" id="miSwitch" type="button"><span class="d-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m17 1 4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="m7 23-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></span><span class="d-label">Switch person<span class="d-sub">View as someone else</span></span><span class="d-chev" aria-hidden="true">›</span></button>
   </nav>
@@ -878,6 +878,7 @@ function billRowHTML(it,mk){
 }
 
 /* ===== Admin master control (password 2026) ===== */
+var contactEditIdx=-1;
 var adminUnlocked=false, tryTheme=null, adminTheme=null, displayNames={}, announcement="", flatLabel="";
 function dn(name){return displayNames[name]||name}
 
@@ -1104,8 +1105,14 @@ function renderAdmin(){
   /* Contacts */
   html+='<div class="adm-sec"><h3>Contacts</h3><p>Important numbers shown in the menu with a Call button. Set them for your flat.</p>';
   contactsList.forEach(function(c,i){
-    html+='<div class="adm-row"><div class="a-main"><div class="a-title">'+esc(c.name||"")+'</div><div class="a-sub">'+esc(c.role||"")+' \u00b7 '+esc(c.phone||"")+'</div></div>'
-      +'<button class="adm-btn danger" data-contact-del="'+i+'" type="button">Remove</button></div>';
+    if(contactEditIdx===i){
+      html+='<div class="adm-dates"><input class="adm-input" id="ceName" value="'+esc(c.name||"")+'" aria-label="Contact name"><input class="adm-input" id="ceRole" value="'+esc(c.role||"")+'" aria-label="Contact role"><input class="adm-input" id="cePhone" value="'+esc(c.phone||"")+'" aria-label="Contact phone"></div>'
+        +'<div class="adm-row"><button class="adm-btn primary" data-contact-save="'+i+'" type="button">Save</button><button class="adm-btn" data-contact-cancel="1" type="button">Cancel</button></div>';
+    }else{
+      html+='<div class="adm-row"><div class="a-main"><div class="a-title">'+esc(c.name||"")+'</div><div class="a-sub">'+esc(c.role||"")+' \u00b7 '+esc(c.phone||"")+'</div></div>'
+        +'<button class="adm-btn" data-contact-edit="'+i+'" type="button" aria-label="Edit contact">\u270e Edit</button>'
+        +'<button class="adm-btn danger" data-contact-del="'+i+'" type="button">Remove</button></div>';
+    }
   });
   html+='<div class="adm-dates"><input class="adm-input" id="contactName" placeholder="Name" aria-label="Contact name"><input class="adm-input" id="contactRole" placeholder="Role" aria-label="Contact role"><input class="adm-input" id="contactPhone" placeholder="Phone" aria-label="Contact phone"></div>'
     +'<button class="adm-btn primary" id="contactAdd" type="button">Add contact</button></div>';
@@ -1132,6 +1139,15 @@ function renderAdmin(){
   body.querySelectorAll("[data-adm-tile]").forEach(function(b){b.addEventListener("click",function(){adminSection=b.dataset.admTile;renderAdmin()})});
   var ADM_ORDER=["force","themes","duties","flat","announce","emails","contacts","people","people"];
   body.querySelectorAll(".adm-sec").forEach(function(sec,i){sec.hidden=ADM_ORDER[i]!==adminSection});
+  body.querySelectorAll("[data-contact-edit]").forEach(function(b){b.addEventListener("click",function(){contactEditIdx=+b.dataset.contactEdit;renderAdmin()})});
+  body.querySelectorAll("[data-contact-cancel]").forEach(function(b){b.addEventListener("click",function(){contactEditIdx=-1;renderAdmin()})});
+  body.querySelectorAll("[data-contact-save]").forEach(function(b){b.addEventListener("click",function(){
+    var i=+b.dataset.contactSave;
+    var n=document.getElementById("ceName").value.trim(),r=document.getElementById("ceRole").value.trim(),ph=document.getElementById("cePhone").value.trim();
+    if(!n||!ph){toast("Name and phone are needed");return}
+    contactsList[i]={name:n,role:r,phone:ph};contactEditIdx=-1;renderAdmin();
+    adminSend("Setting",{key:"contacts",value:JSON.stringify(contactsList)},"Contact updated");
+  })});
   body.querySelectorAll("[data-contact-del]").forEach(function(b){b.addEventListener("click",function(){
     contactsList.splice(+b.dataset.contactDel,1);renderAdmin();
     adminSend("Setting",{key:"contacts",value:JSON.stringify(contactsList)},"Contact removed");
