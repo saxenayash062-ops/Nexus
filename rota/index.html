@@ -688,7 +688,7 @@ function currentWeekData(){return weeks[1]}
 var liveByMonday={}, sheetEmails={}, liveLoaded=false, liveError=false, scoresData=null;
 var ratingsRows=[], ratingsLoaded=false, rateSending={}, memRates={}, rateThanks={};
 var notesRows=[];
-function gvizLoad(sheetName){return new Promise(function(resolve){var done=false;function finish(v){if(!done){done=true;resolve(v)}}window.google=window.google||{};window.google.visualization=window.google.visualization||{};window.google.visualization.Query=window.google.visualization.Query||{};window.google.visualization.Query.setResponse=function(r){finish(r)};var s=document.createElement("script");s.src="https://docs.google.com/spreadsheets/d/"+SHEET_ID+"/gviz/tq?tqx=out:json&sheet="+encodeURIComponent(sheetName);s.onerror=function(){finish(null)};document.head.appendChild(s);setTimeout(function(){finish(null)},9000)})}
+function gvizLoad(sheetName,noHeaders){return new Promise(function(resolve){var done=false;function finish(v){if(!done){done=true;resolve(v)}}window.google=window.google||{};window.google.visualization=window.google.visualization||{};window.google.visualization.Query=window.google.visualization.Query||{};window.google.visualization.Query.setResponse=function(r){finish(r)};var s=document.createElement("script");s.src="https://docs.google.com/spreadsheets/d/"+SHEET_ID+"/gviz/tq?tqx=out:json&sheet="+encodeURIComponent(sheetName)+(noHeaders?"&headers=0":"");s.onerror=function(){finish(null)};document.head.appendChild(s);setTimeout(function(){finish(null)},9000)})}
 function cellVal(row,i){if(!row||!row.c||!row.c[i])return"";var c=row.c[i];return c.v==null?"":String(c.v)}
 function parseGvizDate(v){var m=/Date\((\d+),(\d+),(\d+)/.exec(String(v||""));if(m)return new Date(Date.UTC(+m[1],+m[2],+m[3]));var d=new Date(v);return isNaN(d.getTime())?null:new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()))}
 function normStatus(s){s=String(s||"").trim().toLowerCase();if(s==="done")return"Done";if(s==="passed")return"Passed";if(s==="missed")return"Missed";return"Pending"}
@@ -829,7 +829,7 @@ function billRowHTML(it,mk){
 var adminUnlocked=false, tryTheme=null, adminTheme=null, displayNames={}, announcement="";
 function dn(name){return displayNames[name]||name}
 function loadAdmin(){
-  return gvizLoad("Admin").then(function(resp){
+  return gvizLoad("Admin",true).then(function(resp){
     if(resp&&resp.table&&resp.table.rows)resp.table.rows.forEach(function(row){
       var k=cellVal(row,0).trim(),v=cellVal(row,1).trim();
       if(k==="announcement")announcement=v;
@@ -837,7 +837,7 @@ function loadAdmin(){
       if(k==="kitchen_people"&&v)kitchenPeople=v.split(",").map(function(x){return x.trim()});
       if(k==="kitchen_done")kitchenDoneMonth=v;
       if(k==="kitchen_override_person")kitchenOverridePerson=v;
-      if(k==="kitchen_override_date")kitchenOverrideDate=v;
+      if(k==="kitchen_override_date"){var kd2=parseGvizDate(v);kitchenOverrideDate=kd2?isoDay(kd2):v}
       if(k==="theme"&&v)adminTheme={id:v,from:cellVal(row,2).trim(),to:cellVal(row,3).trim()};
       if(k.indexOf("name_")===0&&v)displayNames[k.slice(5)]=v;
     });
