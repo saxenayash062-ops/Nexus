@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/>
 <meta http-equiv="Pragma" content="no-cache"/>
 <meta http-equiv="Expires" content="0"/>
-<meta name="app-version" content="2026-12-14-dish-request"/>
+<meta name="app-version" content="2026-12-14-dish-request-2"/>
 <link rel="icon" href="data:,"/>
 <title>Flat Rota</title>
 <script id="hatch-space-target">
@@ -2010,16 +2010,19 @@ function renderDishRequests(){
     reqs.forEach(function(r){
       var row=document.createElement("p");row.className="tile-sub";
       row.textContent=dn(r.from)+" wants "+r.dish+". ";
+      var daySel=document.createElement("select");daySel.setAttribute("aria-label","Add on which day");
+      ["Mon","Tue","Wed","Thu","Fri","Sat"].forEach(function(d,i){var o=document.createElement("option");o.value=i;o.textContent=d;daySel.appendChild(o)});
+      for(var di=0;di<5;di++){if(!cfg[2].inputs[di].value.trim()){daySel.value=di;break}}
+      row.appendChild(daySel);
       var add=document.createElement("button");add.type="button";add.className="btn-small yes";add.textContent="Add to menu";
       add.addEventListener("click",function(){
-        var ed=cfg[2],placed=false;
-        for(var i=0;i<5;i++){if(!ed.inputs[i].value.trim()){ed.inputs[i].value=r.dish;ed.inputs[i].dataset.dirty="1";placed=true;break}}
-        if(!placed){toast("Menu is full \u2014 clear a day first");return}
+        var ed=cfg[2],i=+daySel.value;
+        ed.inputs[i].value=r.dish;ed.inputs[i].dataset.dirty="1";
         dishRequests=dishRequests.filter(function(x){return x.id!==r.id});
         render();saveDishRequests("Added "+r.dish+" \u2014 save the menu");
       });
-      var dis=document.createElement("button");dis.type="button";dis.className="btn-small no";dis.textContent="Dismiss";
-      dis.addEventListener("click",function(){dishRequests=dishRequests.filter(function(x){return x.id!==r.id});render();saveDishRequests("Request dismissed")});
+      var dis=document.createElement("button");dis.type="button";dis.className="btn-small no";dis.textContent="Reject";
+      dis.addEventListener("click",function(){dishRequests=dishRequests.filter(function(x){return x.id!==r.id});render();saveDishRequests("Request rejected")});
       row.appendChild(add);row.appendChild(dis);div.appendChild(row);
     });
     holder.insertBefore(div,holder.firstChild);
