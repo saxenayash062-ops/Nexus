@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/>
 <meta http-equiv="Pragma" content="no-cache"/>
 <meta http-equiv="Expires" content="0"/>
-<meta name="app-version" content="2026-12-14-shift-admin-rating-1"/>
+<meta name="app-version" content="2026-12-16-activity-history-1"/>
 <link rel="icon" href="data:,"/>
 <title>Flat Rota</title>
 <script id="hatch-space-target">
@@ -408,6 +408,13 @@ body.profile-open #appView,body.profile-open #firstView{display:none!important}
 .hist-item .h-score{font-size:17px;font-weight:850;color:var(--teal);flex:0 0 auto}
 .hist-empty{color:var(--muted);font-size:13.5px;padding:4px 2px}
 .hist-next{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:14px 2px 8px}
+/* Recent changes — activity feed in History */
+.hist-change{display:flex;gap:11px;align-items:flex-start;padding:11px 12px;border:1px solid var(--line);border-radius:16px;margin-bottom:8px;background:var(--card)}
+.hist-change .hc-dot{width:9px;height:9px;border-radius:50%;background:var(--teal);flex:0 0 auto;margin-top:6px;box-shadow:0 0 0 4px var(--teal-bg)}
+.hist-change .hc-main{flex:1 1 auto;min-width:0}
+.hist-change .hc-text{font-size:14.5px;font-weight:700;line-height:1.4}
+.hist-change .hc-when{font-size:12.5px;color:var(--muted);line-height:1.35;margin-top:2px}
+
 
 /* ===== Festival themes: auto-apply 7 days before, remove day after ===== */
 :root{--fest-glow:rgba(15,118,110,.10);--fest-accent:var(--teal)}
@@ -884,7 +891,7 @@ function pendingMenu(mondayTime,sheetMenu){
 }
 
 var ratingsRows=[], ratingsLoaded=false, rateSending={}, memRates={}, rateThanks={};
-var notesRows=[];
+var notesRows=[];var activityRows=[];
 function gvizLoad(sheetName,noHeaders){return new Promise(function(resolve){var done=false;function finish(v){if(!done){done=true;resolve(v)}}window.google=window.google||{};window.google.visualization=window.google.visualization||{};window.google.visualization.Query=window.google.visualization.Query||{};window.google.visualization.Query.setResponse=function(r){finish(r)};var s=document.createElement("script");s.src="https://docs.google.com/spreadsheets/d/"+SHEET_ID+"/gviz/tq?tqx=out:json&sheet="+encodeURIComponent(sheetName)+(noHeaders?"&headers=0":"");s.onerror=function(){finish(null)};document.head.appendChild(s);setTimeout(function(){finish(null)},9000)})}
 function cellVal(row,i){if(!row||!row.c||!row.c[i])return"";var c=row.c[i];return c.v==null?"":String(c.v)}
 function parseGvizDate(v){var m=/Date\((\d+),(\d+),(\d+)/.exec(String(v||""));if(m)return new Date(Date.UTC(+m[1],+m[2],+m[3]));var d=new Date(v);return isNaN(d.getTime())?null:new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()))}
@@ -905,7 +912,7 @@ function setMyRate(kind,monday,stars){var k="rate-"+kind+"-"+isoDay(monday),v=JS
    Only the latest note for the viewer is shown, as one small line in the turns card. */
 function noteHash(s){var h=5381;for(var i=0;i<s.length;i++){h=((h<<5)+h+s.charCodeAt(i))|0}return (h>>>0).toString(36)}
 function noteDismissKey(note){var d=note.dateObj?isoDay(note.dateObj):(note.dateRaw||"");return "note-dismissed-"+d+"-"+noteHash(note.message)}
-function loadNotes(){return gvizLoad("Notes").then(function(resp){var rows=[];if(resp&&resp.table&&resp.table.rows){resp.table.rows.slice(0,50).forEach(function(row,idx){var person=cellVal(row,0).trim();var msg=cellVal(row,1).trim();if(PEOPLE.indexOf(person)===-1||!msg)return;var rawDate=cellVal(row,2).trim();var dObj=parseGvizDate(rawDate);rows.push({person:person,message:msg,dateRaw:rawDate,dateObj:dObj,time:dObj?dObj.getTime():idx})})}notesRows=rows}).catch(function(){})}
+function loadNotes(){return gvizLoad("Notes").then(function(resp){var rows=[],acts=[];if(resp&&resp.table&&resp.table.rows){resp.table.rows.forEach(function(row,idx){var person=cellVal(row,0).trim();var msg=cellVal(row,1).trim();if(!msg)return;var rawDate=cellVal(row,2).trim();var dObj=parseGvizDate(rawDate);if(person==="All"){acts.push({message:msg,dateRaw:rawDate,dateObj:dObj,idx:idx});return}if(PEOPLE.indexOf(person)===-1)return;rows.push({person:person,message:msg,dateRaw:rawDate,dateObj:dObj,time:dObj?dObj.getTime():idx})})}notesRows=rows;acts.sort(function(a,b){var ta=a.dateObj?a.dateObj.getTime():0,tb=b.dateObj?b.dateObj.getTime():0;return tb!==ta?tb-ta:b.idx-a.idx});activityRows=acts.slice(0,50)}).catch(function(){})}
 function renderPersonalNote(){
   var holder=document.getElementById("personalNote");
   if(!holder)return;
@@ -1944,6 +1951,16 @@ function renderHistory(){
   html+='<div class="month-nav"><button type="button" id="histPrev" aria-label="Previous month">\u2039</button><b>'+monthName+'</b>'
     +'<button type="button" id="histNext" aria-label="Next month"'+(histMonthOffset>=0?" disabled":"")+'>\u203a</button></div>';
 
+  /* Recent changes — why and when a duty changed, newest first */
+  html+='<div class="hist-sec"><div class="hist-sec-head"><span class="hs-ic">'+ICON_CLOCK+'</span><div><h3>Recent changes</h3><p>Why a duty changed, and when</p></div></div>';
+  if(!activityRows.length)html+='<p class="hist-empty">No duty changes yet.</p>';
+  activityRows.forEach(function(a){
+    var whenTxt=a.dateObj?("Changed on "+fmtDay(a.dateObj)+" "+monthShort(a.dateObj)+"."):"";
+    html+='<div class="hist-change"><span class="hc-dot" aria-hidden="true"></span><div class="hc-main"><div class="hc-text">'+esc(a.message)+'</div>'
+      +(whenTxt?'<div class="hc-when">'+whenTxt+'</div>':"")+'</div></div>';
+  });
+  html+='</div>';
+
   /* Bathroom */
   html+='<div class="hist-sec"><div class="hist-sec-head"><span class="hs-ic">'+ICON_BATH+'</span><div><h3>Bathroom cleaning</h3><p>Who cleaned, and when</p></div></div>';
   if(!bath.length)html+='<p class="hist-empty">No bathroom duty in '+monthName+'.</p>';
@@ -2475,6 +2492,7 @@ var ICON_BATH='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 var ICON_GROC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>';
 var ICON_KITCHEN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M8 5.5 9.5 8M16 5.5 14.5 8"/><path d="M5 11h14l-1.2 8.2A2 2 0 0 1 15.8 21H8.2a2 2 0 0 1-2-1.8Z"/><path d="M3 11h18"/></svg>';
 var ICON_STAR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.7 5.5 6 .9-4.3 4.2 1 6-5.4-2.8-5.4 2.8 1-6L3.3 9.4l6-.9Z"/></svg>';
+var ICON_CLOCK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>';
 var ICON_HOME='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M9 22v-8h6v8"/></svg>';
 var ICON_MENU='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>';
 function rateRow(cfg){
