@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/>
 <meta http-equiv="Pragma" content="no-cache"/>
 <meta http-equiv="Expires" content="0"/>
-<meta name="app-version" content="2026-12-16-activity-history-1"/>
+<meta name="app-version" content="2026-12-17-swap-shift-1"/>
 <link rel="icon" href="data:,"/>
 <title>Flat Rota</title>
 <script id="hatch-space-target">
@@ -391,9 +391,9 @@ body.profile-open #appView,body.profile-open #firstView{display:none!important}
 .toast{z-index:80}
 
 /* History view — premium, organised, one glance */
-.hist-hero{padding:22px 20px 6px;text-align:center}
+.hist-hero{padding:18px 20px 2px;text-align:center}
 .hist-hero h2{font-size:22px;font-weight:800;letter-spacing:-.02em}
-.hist-hero p{color:var(--muted);font-size:13.5px;margin-top:4px}
+.hist-hero p{color:var(--muted);font-size:14px;font-weight:600;line-height:1.45;margin:0}
 .hist-sec{padding:16px 18px 18px;border-top:1px solid var(--line)}
 .hist-sec-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
 .hist-sec-head .hs-ic{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:var(--tile-bg);color:var(--teal);flex:0 0 auto}
@@ -408,12 +408,90 @@ body.profile-open #appView,body.profile-open #firstView{display:none!important}
 .hist-item .h-score{font-size:17px;font-weight:850;color:var(--teal);flex:0 0 auto}
 .hist-empty{color:var(--muted);font-size:13.5px;padding:4px 2px}
 .hist-next{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:14px 2px 8px}
-/* Recent changes — activity feed in History */
-.hist-change{display:flex;gap:11px;align-items:flex-start;padding:11px 12px;border:1px solid var(--line);border-radius:16px;margin-bottom:8px;background:var(--card)}
-.hist-change .hc-dot{width:9px;height:9px;border-radius:50%;background:var(--teal);flex:0 0 auto;margin-top:6px;box-shadow:0 0 0 4px var(--teal-bg)}
+
+/* Swap or shift a duty — one clear page, no confusion */
+.ss-hero{padding:16px 18px 4px}
+.ss-hero h2{font-size:21px;font-weight:850;letter-spacing:-.02em;margin:0 0 4px}
+.ss-hero p{color:var(--muted);font-size:13.5px;font-weight:600;line-height:1.5;margin:0}
+.ss-choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px 18px 2px}
+.ss-choice{border:1px solid var(--line);border-radius:18px;padding:14px;background:var(--card);text-align:left;width:100%;color:var(--ink);font:inherit}
+.ss-choice:active{transform:scale(.99)}
+.ss-choice .ss-go{display:block;margin-top:10px;font-size:13px;font-weight:850;color:var(--teal)}
+.ss-choice .ss-ic{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:var(--tile-bg);color:var(--teal);margin-bottom:9px}
+.ss-choice .ss-ic svg{width:20px;height:20px}
+.ss-choice h3{font-size:15.5px;font-weight:850;margin:0 0 4px}
+.ss-choice p{font-size:12.8px;color:var(--muted);font-weight:600;line-height:1.5;margin:0}
+.ss-sec{padding:16px 18px 6px}
+.ss-sec h3{font-size:15.5px;font-weight:850;margin:0 0 3px}
+.ss-sec .ss-sub{font-size:12.8px;color:var(--muted);font-weight:600;line-height:1.5;margin:0 0 12px}
+.ss-step{display:inline-grid;place-items:center;width:21px;height:21px;border-radius:50%;background:var(--teal);color:#fff;font-size:12px;font-weight:850;margin-right:7px;vertical-align:-4px}
+@media(prefers-color-scheme:dark){.ss-step{color:#04201C}}
+html[data-theme-pref="dark"] .ss-step{color:#04201C}
+html[data-theme-pref="light"] .ss-step{color:#fff}
+.ss-duty{border:1px solid var(--line);border-radius:18px;padding:14px;background:var(--card);margin-bottom:10px}
+.ss-duty-top{display:flex;align-items:flex-start;gap:11px}
+.ss-duty .h-av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:15px;flex:0 0 auto}
+.ss-duty-title{font-size:15.5px;font-weight:800;line-height:1.3}
+.ss-duty-sub{font-size:12.8px;color:var(--muted);font-weight:600;line-height:1.45;margin-top:1px}
+.ss-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.ss-btn{min-height:50px;border-radius:14px;font-weight:800;font-size:14px;padding:8px 10px;line-height:1.3}
+.ss-btn.primary{background:var(--teal);color:#fff;border:0}
+@media(prefers-color-scheme:dark){.ss-btn.primary{color:#04201C}}
+html[data-theme-pref="dark"] .ss-btn.primary{color:#04201C}
+html[data-theme-pref="light"] .ss-btn.primary{color:#fff}
+.ss-btn.quiet{background:var(--tile-bg);color:var(--ink);border:1px solid var(--line)}
+.ss-btn:disabled{opacity:.45}
+.ss-box{border:1px solid var(--teal-soft,var(--line));background:var(--teal-bg,var(--tile-bg));border-radius:18px;padding:15px;margin:2px 0 12px}
+.ss-box h4{font-size:15px;font-weight:850;margin:0 0 4px}
+.ss-box p{font-size:13.5px;font-weight:600;line-height:1.55;margin:0 0 10px;color:var(--ink)}
+.ss-box .ss-note{color:var(--muted)}
+.ss-people{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.ss-person{min-height:56px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:800;font-size:14.5px;padding:8px;text-align:left;line-height:1.3}
+.ss-person small{display:block;font-size:11.8px;font-weight:650;color:var(--muted);margin-top:2px}
+.ss-person[aria-pressed="true"]{border-color:var(--teal);background:var(--teal-bg,var(--tile-bg));box-shadow:0 0 0 1px var(--teal) inset}
+.ss-person:disabled{opacity:.5}
+.ss-preview{border-left:3px solid var(--teal);padding:2px 0 2px 12px;margin:12px 0;font-size:14px;font-weight:700;line-height:1.55}
+.ss-preview p{margin:0 0 6px;font-size:14px}
+.ss-dates{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.ss-dates label{font-size:12.5px;font-weight:800;color:var(--muted);display:block}
+.ss-dates input{width:100%;margin-top:5px;padding:12px;border:1px solid var(--line);border-radius:12px;font:inherit;font-weight:700;background:var(--card);color:var(--ink);min-height:50px}
+.ss-empty{border:1px dashed var(--line);border-radius:16px;padding:14px;font-size:13.5px;font-weight:650;color:var(--muted);line-height:1.55;margin-bottom:10px}
+.ss-req{border:1px solid var(--line);border-radius:18px;padding:14px;background:var(--card);margin-bottom:10px}
+.ss-req p{font-size:14px;font-weight:700;line-height:1.55;margin:0}
+.ss-req .ss-btns{margin-top:11px}
+.ss-saved{display:flex;align-items:center;gap:10px;border:1px solid var(--teal-soft,var(--line));background:var(--teal-bg,var(--tile-bg));border-radius:16px;padding:12px 14px;margin-bottom:10px;font-size:13.5px;font-weight:700;line-height:1.5}
+.ss-saved span{flex:1 1 auto}
+.ss-saved button{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--teal);font-weight:850;padding:0 16px}
+@media(max-width:360px){.ss-choices,.ss-btns,.ss-people,.ss-dates{grid-template-columns:1fr}}
+/* History tabs — Duties | Changes, one clean choice at the top */
+.hist-tabs{display:flex;gap:4px;margin:14px 18px 2px;padding:4px;border:1px solid var(--line);border-radius:999px;background:var(--tile-bg)}
+.hist-tab{flex:1 1 0;min-height:48px;border:0;border-radius:999px;background:transparent;color:var(--ink2);font-size:15px;font-weight:800;padding:0 10px;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:background .18s ease,color .18s ease,transform .12s ease}
+.hist-tab:active{transform:scale(.98)}
+.hist-tab[aria-selected="true"]{background:var(--teal);color:#fff;box-shadow:0 6px 14px rgba(15,118,110,.25)}
+@media(prefers-color-scheme:dark){.hist-tab[aria-selected="true"]{color:#04201C;box-shadow:0 6px 14px rgba(45,212,191,.20)}}
+html[data-theme-pref="dark"] .hist-tab[aria-selected="true"]{color:#04201C;box-shadow:0 6px 14px rgba(45,212,191,.20)}
+html[data-theme-pref="light"] .hist-tab[aria-selected="true"]{color:#fff}
+.hist-tab-count{font-size:11.5px;font-weight:850;line-height:1;border-radius:999px;padding:4px 7px;background:var(--card);color:var(--teal-dark);border:1px solid var(--line)}
+.hist-tab[aria-selected="true"] .hist-tab-count{background:rgba(255,255,255,.22);color:inherit;border-color:transparent}
+.hist-summary{font-size:13.5px;font-weight:700;color:var(--muted);line-height:1.45;margin:0 2px 12px}
+.hist-summary b{color:var(--ink)}
+/* Changes tab — one premium card per change: when, whose duty, what and why */
+.hist-change{display:flex;gap:12px;align-items:flex-start;padding:14px;border:1px solid var(--line);border-radius:18px;margin-bottom:10px;background:var(--card);box-shadow:var(--shadow-sm)}
+.hist-change .hc-av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:850;font-size:15px;flex:0 0 auto;background:var(--teal)}
+.hist-change .hc-av.hc-ic{background:var(--teal-bg);color:var(--teal)}
+.hist-change .hc-av svg{width:20px;height:20px;display:block}
 .hist-change .hc-main{flex:1 1 auto;min-width:0}
-.hist-change .hc-text{font-size:14.5px;font-weight:700;line-height:1.4}
-.hist-change .hc-when{font-size:12.5px;color:var(--muted);line-height:1.35;margin-top:2px}
+.hist-change .hc-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:5px}
+.hist-change .hc-date{font-size:12.5px;font-weight:850;letter-spacing:.02em;color:var(--teal-dark);white-space:nowrap}
+.hist-change .hc-tag{font-size:11px;font-weight:850;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);background:var(--tile-bg);border:1px solid var(--line);border-radius:999px;padding:3px 8px;white-space:nowrap}
+.hist-change .hc-text{font-size:15px;font-weight:700;line-height:1.5;color:var(--ink);overflow-wrap:break-word}
+.hist-change .hc-when{font-size:12.5px;font-weight:650;color:var(--muted);line-height:1.4;margin-top:6px}
+.hist-empty-card{text-align:center;padding:26px 18px;border:1px dashed var(--line);border-radius:18px;background:var(--tile-bg)}
+.hist-empty-card .he-ic{width:46px;height:46px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;background:var(--card);color:var(--teal);box-shadow:var(--shadow-sm)}
+.hist-empty-card .he-ic svg{width:22px;height:22px;display:block}
+.hist-empty-card h4{font-size:15.5px;font-weight:800;line-height:1.35;margin:0}
+.hist-empty-card p{font-size:13.5px;font-weight:600;color:var(--muted);line-height:1.5;margin:5px auto 0;max-width:300px}
+.hist-earlier-note{font-size:13px;font-weight:650;color:var(--muted);line-height:1.45;margin:0 2px 10px}
 
 
 /* ===== Festival themes: auto-apply 7 days before, remove day after ===== */
@@ -480,14 +558,14 @@ html[data-festival="christmas"] main>section{position:relative}
 html[data-festival="christmas"] .btn-small.done,html[data-festival="christmas"] .miss-btn.primary,html[data-festival="christmas"] .adm-btn.primary{
  background:linear-gradient(120deg,#15803D,#DC2626);color:#fff;border-color:transparent;position:relative;
  box-shadow:inset 0 4px 0 rgba(255,255,255,.95),0 4px 14px rgba(220,38,38,.28)}
-#santaFly{position:fixed;top:118px;opacity:.55;left:-220px;z-index:2;pointer-events:none;display:none;animation:santaFly 26s linear infinite}
+#santaFly{position:fixed;top:118px;opacity:.32;left:-220px;z-index:2;pointer-events:none;display:none;animation:santaFly 26s linear infinite}
 html[data-festival="christmas"] #santaFly{display:block}
 @keyframes santaFly{0%{transform:translateX(0) translateY(0)}25%{transform:translateX(32vw) translateY(-8px)}50%{transform:translateX(58vw) translateY(4px)}75%{transform:translateX(86vw) translateY(-6px)}100%{transform:translateX(125vw) translateY(0)}}
 @media(prefers-reduced-motion:reduce){#santaFly{display:none!important}}
 
 #festLights{animation:lightsTwinkle 1.6s ease-in-out infinite alternate}
 @keyframes lightsTwinkle{from{opacity:.75}to{opacity:1}}
-#xmasCorner{position:fixed;right:6px;bottom:6px;z-index:2;pointer-events:none;display:none;filter:drop-shadow(0 4px 10px rgba(0,0,0,.18))}
+#xmasCorner{position:fixed;right:2px;bottom:2px;transform:scale(.62);transform-origin:bottom right;opacity:.92;z-index:2;pointer-events:none;display:none;filter:drop-shadow(0 4px 10px rgba(0,0,0,.18))}
 html[data-festival="christmas"] #xmasCorner{display:block}
 
 /* Batch: contacts, gate, tour, admin tiles, profile */
@@ -795,7 +873,8 @@ body.gate-open #appView,body.gate-open #drawer,body.gate-open #drawerScrim,body.
   </div>
   <nav class="drawer-items">
     <button class="drawer-item" id="miProfile" type="button"><span class="d-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span class="d-label">My profile<span class="d-sub">Rewards and account</span></span><span class="d-chev" aria-hidden="true">›</span></button>
-    <button class="drawer-item" id="miHistory" type="button"><span class="d-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg></span><span class="d-label">History<span class="d-sub">Duties and ratings, all saved</span></span><span class="d-chev" aria-hidden="true">›</span></button>
+    <button class="drawer-item" id="miHistory" type="button"><span class="d-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg></span><span class="d-label">History<span class="d-sub">Duties, ratings and changes</span></span><span class="d-chev" aria-hidden="true">›</span></button>
+    <button class="drawer-item" id="miSwapShift" type="button"><span class="d-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m17 1 4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="m7 23-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></span><span class="d-label">Swap or shift a duty<span class="d-sub">Exchange a turn or leave</span></span><span class="d-chev" aria-hidden="true">›</span></button>
     <button class="drawer-item" id="miEmail" type="button"><span class="d-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="m22 6-10 7L2 6"/></svg></span><span class="d-label">Reminder email<span class="d-sub" id="miEmailSub">Not set</span></span><span class="d-chev" aria-hidden="true">›</span></button>
 
     <button class="drawer-item" id="miContacts" type="button"><span class="d-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><span class="d-label">Important contacts<span class="d-sub">One-tap calling</span></span><span class="d-chev" aria-hidden="true">›</span></button>
@@ -897,7 +976,113 @@ function cellVal(row,i){if(!row||!row.c||!row.c[i])return"";var c=row.c[i];retur
 function parseGvizDate(v){var m=/Date\((\d+),(\d+),(\d+)/.exec(String(v||""));if(m)return new Date(Date.UTC(+m[1],+m[2],+m[3]));var d=new Date(v);return isNaN(d.getTime())?null:new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()))}
 function normStatus(s){s=String(s||"").trim().toLowerCase();if(s==="done")return"Done";if(s==="passed")return"Passed";if(s==="missed")return"Missed";return"Pending"}
 function loadLive(){liveError=false;return gvizLoad("Tracker").then(function(resp){if(resp&&resp.table&&resp.table.rows){resp.table.rows.forEach(function(row,idx){var mon=parseGvizDate(cellVal(row,12));if(!mon&&idx<12)mon=addDays(ANCHOR_GROC_MON,idx*7);if(!mon)return;var menu=[];for(var d=0;d<6;d++){menu.push(cellVal(row,3+d).trim())}var gp=cellVal(row,1).trim(),bp=cellVal(row,10).trim();if(PEOPLE.indexOf(gp)===-1&&BATH_CYCLE.indexOf(bp)===-1)return;var sheetMenu=menu.some(function(x){return x})?menu:null;var pendBathDate=pendingGet("bathDate:"+mon.getTime());var sheetBathDate=parseGvizDate(cellVal(row,13));if(pendBathDate&&sheetBathDate&&isoDay(sheetBathDate)===pendBathDate)pendingClear("bathDate:"+mon.getTime());liveByMonday[mon.getTime()]={groc:PEOPLE.indexOf(gp)!==-1?gp:"",grocStatus:normStatus(cellVal(row,2)),menu:pendingMenu(mon.getTime(),sheetMenu),bath:BATH_CYCLE.indexOf(bp)!==-1?bp:"",bathStatus:normStatus(cellVal(row,11)),bathDate:pendBathDate?parseGvizDate(pendBathDate):sheetBathDate}})}else{liveError=true}return gvizLoad("🏠 Flat Rota")}).then(function(resp){if(resp&&resp.table&&resp.table.rows){resp.table.rows.forEach(function(row){var n=cellVal(row,0).trim(),e=cellVal(row,2).trim();if(PEOPLE.indexOf(n)!==-1){var pe=pendingGet("email:"+n);if(pe&&e===pe)pendingClear("email:"+n);if(pe)sheetEmails[n]=pe;else if(e.indexOf("@")!==-1)sheetEmails[n]=e}})}liveLoaded=true}).catch(function(){liveError=true;liveLoaded=true})}
-function mergedWeek(wk){var live=liveByMonday[wk.monday.getTime()];if(!live)return wk;return{monday:wk.monday,groc:live.groc||wk.groc,grocStatus:live.grocStatus,menu:live.menu||wk.menu,bath:live.bath||wk.bath,bathStatus:live.bathStatus,bathDate:live.bathDate||null}}
+function rawMergedWeek(wk){var live=liveByMonday[wk.monday.getTime()];if(!live)return{monday:wk.monday,groc:wk.groc,grocStatus:wk.grocStatus,menu:wk.menu,bath:wk.bath,bathStatus:wk.bathStatus,bathDate:wk.bathDate||null};return{monday:wk.monday,groc:live.groc||wk.groc,grocStatus:live.grocStatus,menu:live.menu||wk.menu,bath:live.bath||wk.bath,bathStatus:live.bathStatus,bathDate:live.bathDate||null}}
+/* ===== Away makeup rule (Yash, 17 Dec 2026) =====
+   If the scheduled person is away on the duty date and has not swapped,
+   the duty goes to the next available person in the cycle. The away
+   person keeps their place at the front of the queue, so when they are
+   back their duty is put back the next week (makeup turn) and everyone
+   else shifts one week later. Nobody loses a turn. If they are still
+   away, the duty goes to the next person again, until they return.
+   Only away dates entered in the app/Admin count; announcements do not.
+   Past weeks and Done/Missed weeks are never changed. */
+var _effCache={sig:null,map:{}};
+function _effSig(){
+  var parts=[curMon.getTime()];
+  try{parts.push(JSON.stringify(typeof awayMap!=="undefined"?awayMap:{}))}catch(e){}
+  weeks.forEach(function(w){var r=rawMergedWeek(w);parts.push(r.groc+"/"+(r.grocStatus||"")+"/"+r.bath+"/"+(r.bathStatus||"")+"/"+(r.bathDate?r.bathDate.getTime():""))});
+  return parts.join("|");
+}
+function _queueFrom(cycle,person){
+  var i=cycle.indexOf(person);if(i===-1)i=0;
+  var q=[];for(var k=0;k<cycle.length;k++)q.push(cycle[mod(i+k,cycle.length)]);
+  return q;
+}
+function _effDuty(cycle,personKey,statusKey,dateOf,taskWord,map,noteKey){
+  var startIdx=-1;
+  for(var i=0;i<weeks.length;i++){if(weeks[i].monday.getTime()===curMon.getTime()){startIdx=i;break}}
+  if(startIdx===-1)return;
+  var first=rawMergedWeek(weeks[startIdx]);
+  var queue=_queueFrom(cycle,first[personKey]);
+  var skipped={}; /* people waiting for their makeup turn */
+  var shiftReason=null; /* first away person who caused the cascade */
+  for(var wi=startIdx;wi<weeks.length;wi++){
+    var wk=rawMergedWeek(weeks[wi]);
+    var base=wk[personKey], status=wk[statusKey]||"Pending";
+    var key=wk.monday.getTime();
+    if(!map[key])map[key]={};
+    if(cycle.indexOf(base)===-1){continue}
+    if(status==="Done"||status==="Missed"){
+      /* Finished weeks stay exactly as recorded; queue resyncs after them. */
+      map[key][personKey]=base;map[key][noteKey]="";
+      delete skipped[base];
+      queue=_queueFrom(cycle,cycle[mod(cycle.indexOf(base)+1,cycle.length)]);
+      continue;
+    }
+    if(status==="Passed"){
+      /* Already passed on: next person in cycle takes it (existing rule). */
+      var passedTo=cycle[mod(cycle.indexOf(base)+1,cycle.length)];
+      map[key][personKey]=passedTo;map[key][noteKey]="";
+      queue=_queueFrom(cycle,cycle[mod(cycle.indexOf(passedTo)+1,cycle.length)]);
+      continue;
+    }
+    /* Pending: first person in the queue who is not away on the duty date. */
+    var dutyDate=dateOf(wk);
+    var assigned=null,awaySkipped=[];
+    for(var qi=0;qi<queue.length;qi++){
+      if(isAwayOn(queue[qi],dutyDate)){awaySkipped.push(queue[qi])}
+      else{assigned=queue[qi];break}
+    }
+    var note="";
+    if(assigned===null){
+      /* Everyone is away: keep the scheduled person, never crash. */
+      assigned=queue[0];
+      note="Everyone is away that week, so "+dn(assigned)+"'s "+taskWord+" duty stays as it is.";
+    }else if(awaySkipped.length){
+      awaySkipped.forEach(function(p){skipped[p]=1});
+      if(!shiftReason)shiftReason=awaySkipped[0];
+      var names=awaySkipped.map(function(p){return dn(p)}).join(" and ");
+      note=names+(awaySkipped.length===1?" is":" are")+" away, so "+dn(assigned)+" will do the "+taskWord+" duty this week.";
+      /* Only promise the makeup week if they are back by then. */
+      var nextWk=weeks[wi+1]?rawMergedWeek(weeks[wi+1]):null;
+      var backNext=nextWk&&awaySkipped.every(function(p){return !isAwayOn(p,dateOf(nextWk))});
+      if(backNext)note+=" "+names+" will do it next week when back, and everyone else's turn moves one week later.";
+      else note+=" "+names+" will do it when back, and everyone else's turn moves later.";
+    }else if(skipped[assigned]&&assigned!==base){
+      note=dn(assigned)+" is back, so "+dn(assigned)+" will do the "+taskWord+" duty this week. Everyone else's turn moves one week later.";
+    }else if(assigned!==base&&shiftReason){
+      note="Turns moved later because "+dn(shiftReason)+" was away, so "+dn(assigned)+" will do the "+taskWord+" duty this week.";
+    }
+    if(skipped[assigned]&&!awaySkipped.length)delete skipped[assigned];
+    map[key][personKey]=assigned;
+    map[key][noteKey]=note;
+    /* Assigned person goes to the back; away people stay at the front. */
+    queue=queue.filter(function(p){return p!==assigned});
+    queue.push(assigned);
+  }
+}
+function effectiveMap(){
+  var sig=_effSig();
+  if(_effCache.sig===sig)return _effCache.map;
+  var map={};
+  _effDuty(BATH_CYCLE,"bath","bathStatus",function(wk){return wk.bathDate||addDays(wk.monday,6)},"bathroom",map,"bathNote");
+  _effDuty(GROC_CYCLE,"groc","grocStatus",function(wk){return addDays(wk.monday,-1)},"groceries",map,"grocNote");
+  _effCache={sig:sig,map:map};
+  return map;
+}
+function mergedWeek(wk){
+  var r=rawMergedWeek(wk);
+  var eff=effectiveMap()[wk.monday.getTime()];
+  var out={monday:r.monday,groc:r.groc,grocStatus:r.grocStatus,menu:r.menu,bath:r.bath,bathStatus:r.bathStatus,bathDate:r.bathDate,
+    grocBase:r.groc,bathBase:r.bath,grocNote:"",bathNote:""};
+  if(eff){
+    if(eff.groc)out.groc=eff.groc;
+    if(eff.bath)out.bath=eff.bath;
+    out.grocNote=eff.grocNote||"";
+    out.bathNote=eff.bathNote||"";
+  }
+  return out;
+}
 /* Reliability scores — sheet tab "Scores": Person | score | streak. Quiet no-op if it can't load. */
 function loadScores(){return gvizLoad("Scores").then(function(resp){var found=null;if(resp&&resp.table&&resp.table.rows){resp.table.rows.forEach(function(row){var n=cellVal(row,0).trim();if(PEOPLE.indexOf(n)===-1)return;var sc=parseFloat(cellVal(row,1));if(isNaN(sc))return;var st=parseInt(cellVal(row,2),10);if(!found)found={};found[n]={score:Math.round(sc),streak:isNaN(st)?0:st}})}if(found)scoresData=found}).catch(function(){})}
 /* Ratings — sheet tab "Ratings": Date | Type (Bathroom/Menu) | Person rated | Rated by | Stars | Week Monday.
@@ -1002,6 +1187,7 @@ scrimEl.addEventListener("click",function(){setDrawer(false)});
 document.getElementById("miProfile").addEventListener("click",function(){setDrawer(false);openProfile()});
 document.getElementById("fvAdmin").addEventListener("click",function(){openAdmin()});
 document.getElementById("miHistory").addEventListener("click",function(){setDrawer(false);openHistory()});
+document.getElementById("miSwapShift").addEventListener("click",function(){setDrawer(false);openSwapShift()});
 document.getElementById("tryBack").addEventListener("click",function(){tryTheme=null;document.getElementById("tryBar").hidden=true;render();toast("Back to original \u2713")});
 document.getElementById("miEmail").addEventListener("click",function(){setDrawer(false);emailEditing=true;render();var row=document.getElementById("emailRow");if(row)row.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(function(){try{emailInput.focus({preventScroll:true})}catch(e){}},400)});
 document.getElementById("miContacts").addEventListener("click",function(){setDrawer(false);openContacts()});
@@ -1101,6 +1287,11 @@ function suggestedKitchenDate(person,dutyDate){
   return best;
 }
 
+function swapTarget(cycle,person,date){
+  var i=cycle.indexOf(person);
+  for(var k=1;k<=cycle.length;k++){var cand=cycle[mod(i+k,cycle.length)];if(cand!==person&&!isAwayOn(cand,date))return cand}
+  return cycle[mod(i+1,cycle.length)];
+}
 function awayNext(cycle,person,date){
   if(!isAwayOn(person,date))return{person:person,away:null};
   var i=cycle.indexOf(person);
@@ -1186,6 +1377,7 @@ var TOUR_STEPS=[
  {t:"Duties this week",x:"Bathroom, groceries and kitchen duties sit at the top. The heading says Your turns only when one of them is yours. Tap a tile for details."},
  {t:"Today's menu",x:"See today's dish and the full week menu. Anyone can update the menu if the week's person is busy."},
  {t:"Ratings and rewards",x:"Rate a duty after it is done. Good ratings earn reward points \u2014 3 points move your bathroom turn ahead."},
+ {t:"Swap or shift a duty",x:"Cannot do your duty? Open the menu and tap Swap or shift a duty. Swap asks one person to exchange turns with you. Shift is for leave: your duty goes to the next person and you do it next week when you are back."},
  {t:"Menu and settings",x:"Tap the menu button for Important contacts, History, your profile and Settings & features — where you set away dates, cook/maid absence and how your home page looks."}
 ];
 var tourStep=0,tourMode="full";
@@ -1204,12 +1396,12 @@ function paintTour(){
 }
 function endTour(){
   document.getElementById("tourOv").hidden=true;
-  if(selected){try{localStorage.setItem("tourSeen_"+selected,"2")}catch(e){}}
+  if(selected){try{localStorage.setItem("tourSeen_"+selected,"3")}catch(e){}}
 }
 function maybeTour(){
   if(!selected||showFirst)return;
   var seen=null;try{seen=localStorage.getItem("tourSeen_"+selected)}catch(e){}
-  if(seen==="2")return;
+  if(seen==="3")return;
   if(!document.getElementById("emailGate").hidden)return;
   showTour(seen?"new":"full");
 }
@@ -1302,7 +1494,7 @@ function renderSettings(){
     +'<div class="set-row" style="flex-direction:column;align-items:stretch"><div class="set-main"><div class="set-title">I am away</div><div class="set-sub">Add travel dates. Your duties in between go to the next person automatically.</div></div>'
     +(away?'<p style="color:var(--ink);font-weight:750">Away: '+fmtDay(away.from)+' '+monthShort(away.from)+' \u2013 '+fmtDay(away.to)+' '+monthShort(away.to)+'</p>':"")
     +'<div class="date-pair"><label>From<input type="date" id="setAwayFrom" aria-label="Away from"></label><label>To<input type="date" id="setAwayTo" aria-label="Away to"></label></div>'
-    +'<div class="ov-btns"><button type="button" id="setAwayClear">Clear</button><button type="button" class="primary" id="setAwaySave">Save away dates</button></div></div>'
+    +'<div class="ov-btns"><button type="button" id="setAwayClear">Clear</button><button type="button" class="primary" id="setAwaySave">Save leave dates</button></div></div>'
     +'</div>';
 
   /* My shift and week off */
@@ -1350,6 +1542,18 @@ function renderSettings(){
     +'<button class="delete-btn" id="setDelete" type="button">Delete my account</button></div>'
     +'</section>';
   body.innerHTML=html;
+  var pathLeave=document.getElementById("ssPathLeave");
+  if(pathLeave)pathLeave.addEventListener("click",function(){
+    ssAwayOpen=true;ssSwapDuty=null;ssSwapTo=null;
+    if(!ssAwayFrom&&away){ssAwayFrom=isoDay(away.from);ssAwayTo=isoDay(away.to)}
+    renderSwapShift();
+    var lh=document.getElementById("ssLeaveHead");if(lh)lh.scrollIntoView({behavior:"smooth",block:"start"});
+  });
+  var pathSwap=document.getElementById("ssPathSwap");
+  if(pathSwap)pathSwap.addEventListener("click",function(){
+    var first=body.querySelector("[data-ss-swap]");
+    if(first)first.scrollIntoView({behavior:"smooth",block:"center"});
+  });
   body.querySelectorAll("[data-pref]").forEach(function(b){b.addEventListener("click",function(){
     var k=b.dataset.pref;setPref(k,!getPrefs()[k]);renderSettings();
   })});
@@ -1460,7 +1664,8 @@ function renderAdmin(){
     setTimeout(function(){try{inp.focus()}catch(e){}},300);
     return;
   }
-  var cur=mergedWeek(currentWeekData()), prev=mergedWeek(weeks[0]);
+  var cur=rawMergedWeek(currentWeekData()), prev=rawMergedWeek(weeks[0]);
+  var curEff=mergedWeek(currentWeekData());
   var html='<section class="card"><div class="hist-hero"><h2>Master control</h2><p>Pick a tile. Changes apply for everyone within minutes.</p></div>';
   var ADM_TILES=[["force","Force update","Push changes live for everyone"],["themes","Themes","Try or set festival themes"],["duties","Duties","Change person, done, reset"],["flat","Flat settings","Duties on/off, who is included"],["contacts","Contacts","Important numbers, one-tap call"],["announce","Announcement","Message for everyone"],["people","People & shifts","Shift, week off, away, names"],["emails","Reminder emails","Who gets email reminders"]];
   html+='<div class="adm-tiles">'+ADM_TILES.map(function(t){return '<button type="button" class="adm-tile'+(adminSection===t[0]?" on":"")+'" data-adm-tile="'+t[0]+'">'+t[1]+'<small>'+t[2]+'</small></button>'}).join("")+'</div>';
@@ -1479,19 +1684,21 @@ function renderAdmin(){
   html+='<div class="adm-row"><div class="a-main"><div class="a-title">Remove manual theme</div><div class="a-sub">Back to automatic festival themes</div></div>'
     +'<button class="adm-btn danger" id="themeRemove" type="button">Remove</button></div></div>';
   /* Duties */
-  function dutyRow(title,person,status,monday,task,people){
+  function dutyRow(title,person,status,monday,task,people,effPerson,effNote){
     var opts=people.map(function(p){return '<option value="'+p+'"'+(p===person?" selected":"")+'>'+esc(dn(p))+'</option>'}).join("");
-    return '<div class="adm-row"><div class="a-main"><div class="a-title">'+title+'</div><div class="a-sub">Now: '+esc(dn(person))+' \u00b7 '+esc(status)+'</div></div>'
+    var shiftLine=(effPerson&&effPerson!==person)?'<div class="a-sub">Away shift: '+esc(dn(effPerson))+' will do it. '+(effNote?esc(effNote):"")+'</div>':"";
+    return '<div class="adm-row"><div class="a-main"><div class="a-title">'+title+'</div><div class="a-sub">Now: '+esc(dn(person))+' \u00b7 '+esc(status)+'</div>'+shiftLine+'</div>'
       +'<label class="duty-change">Change to:<select class="adm-input" data-duty-person="'+task+'|'+isoDay(monday)+'" aria-label="Change duty person">'+opts+'</select></label>'
       +'<button class="adm-btn" data-duty-done="'+task+'|'+isoDay(monday)+'" type="button">Mark done</button>'
       +'<button class="adm-btn danger" data-duty-reset="'+task+'|'+isoDay(monday)+'" type="button" title="Back to Pending and clear any extended date">Reset</button></div>';
   }
   html+='<div class="adm-sec"><h3>Duties</h3><p>Pick a name under Change to: and it applies straight away. Reset puts the duty back to Pending and clears any extended date.</p>';
   html+=dutyRow("Bathroom \u00b7 "+fmtDay(bathDutyDate(prev))+" "+monthShort(bathDutyDate(prev)),prev.bath,prev.bathStatus||"Pending",prev.monday,"Bathroom",BATH_CYCLE);
-  html+=dutyRow("Bathroom \u00b7 "+fmtDay(bathDutyDate(cur))+" "+monthShort(bathDutyDate(cur)),cur.bath,cur.bathStatus||"Pending",cur.monday,"Bathroom",BATH_CYCLE);
-  html+=dutyRow("Groceries + menu \u00b7 order "+fmtDay(addDays(cur.monday,-1))+" "+monthShort(addDays(cur.monday,-1)),cur.groc,cur.grocStatus||"Pending",cur.monday,"Groceries",PEOPLE);
-  var nxt=mergedWeek(weeks[2]||cur);
-  html+=dutyRow("Groceries next \u00b7 order "+fmtDay(addDays(nxt.monday,-1))+" "+monthShort(addDays(nxt.monday,-1)),nxt.groc,nxt.grocStatus||"Pending",nxt.monday,"Groceries",PEOPLE);
+  html+=dutyRow("Bathroom \u00b7 "+fmtDay(bathDutyDate(cur))+" "+monthShort(bathDutyDate(cur)),cur.bath,cur.bathStatus||"Pending",cur.monday,"Bathroom",BATH_CYCLE,curEff.bath,curEff.bathNote);
+  html+=dutyRow("Groceries + menu \u00b7 order "+fmtDay(addDays(cur.monday,-1))+" "+monthShort(addDays(cur.monday,-1)),cur.groc,cur.grocStatus||"Pending",cur.monday,"Groceries",PEOPLE,curEff.groc,curEff.grocNote);
+  var nxt=rawMergedWeek(weeks[2]||cur);
+  var nxtEff=mergedWeek(weeks[2]||cur);
+  html+=dutyRow("Groceries next \u00b7 order "+fmtDay(addDays(nxt.monday,-1))+" "+monthShort(addDays(nxt.monday,-1)),nxt.groc,nxt.grocStatus||"Pending",nxt.monday,"Groceries",PEOPLE,nxtEff.groc,nxtEff.grocNote);
   html+='<div class="adm-row"><div class="a-main"><div class="a-title">Reset this week\'s menu</div><div class="a-sub">Menu becomes blank again</div></div>'
     +'<button class="adm-btn danger" id="menuReset" type="button">Reset menu</button></div></div>';
   html+='<div class="adm-sec"><h3>Flat settings</h3><p>Every flat is different. Turn duties on or off and choose who is included \u2014 set it your way.</p>'
@@ -1923,7 +2130,253 @@ function acceptSwap(){
     setTimeout(function(){settingSend("swap_request","",null)},400);
   }
 }
+
+/* ===== Swap or shift a duty (Yash, 17 Dec 2026) =====
+   One hamburger page that removes all confusion:
+   Swap  = ask one person to exchange turns. Nothing changes until
+           they accept (existing swap_request flow).
+   Shift = you are on leave. Your duty goes to the next person
+           automatically and you do it next week when back
+           (away-makeup engine). Save closes the editor at once. */
+var ssSwapDuty=null, ssSwapTo=null, ssAwayOpen=false, ssAwayFrom="", ssAwayTo="", ssSavedNote="", ssUndoAway=null;
+function openSwapShift(){
+  if(!selected)return;
+  viewMode="swapshift";profileOpen=true;document.body.classList.add("profile-open");
+  var pv=document.getElementById("profileView");pv.hidden=false;
+  document.getElementById("pvTitle").textContent="Swap or shift a duty";
+  renderSwapShift();window.scrollTo(0,0);
+}
+function ssDateLbl(d){return fmtDay(d)+" "+monthShort(d)}
+function ssDutyList(){
+  /* Viewer's next two effective duties of each kind, soonest first. */
+  var out=[],counts={Bathroom:0,Groceries:0};
+  for(var k=1;k<weeks.length;k++){
+    var wk=mergedWeek(weeks[k]);
+    if(wk.monday.getTime()<curMon.getTime())continue;
+    if(counts.Bathroom<2&&wk.bath===selected&&(wk.bathStatus||"Pending")==="Pending"){
+      out.push({task:"Bathroom",word:"bathroom",cycle:BATH_CYCLE,monday:wk.monday,date:wk.bathDate||addDays(wk.monday,6),note:wk.bathNote||""});
+      counts.Bathroom++;
+    }
+    if(counts.Groceries<2&&wk.groc===selected&&(wk.grocStatus||"Pending")==="Pending"){
+      out.push({task:"Groceries",word:"groceries",cycle:GROC_CYCLE,monday:wk.monday,date:addDays(wk.monday,-1),note:wk.grocNote||""});
+      counts.Groceries++;
+    }
+  }
+  out.sort(function(a,b){return a.date.getTime()-b.date.getTime()});
+  return out;
+}
+function ssNextTurnOf(person,task){
+  for(var k=1;k<weeks.length;k++){
+    var wk=mergedWeek(weeks[k]);
+    if(wk.monday.getTime()<curMon.getTime())continue;
+    if(task==="Bathroom"&&wk.bath===person&&(wk.bathStatus||"Pending")==="Pending")return wk.bathDate||addDays(wk.monday,6);
+    if(task==="Groceries"&&wk.groc===person&&(wk.grocStatus||"Pending")==="Pending")return addDays(wk.monday,-1);
+  }
+  return null;
+}
+function ssAwayPreview(fromStr,toStr){
+  /* Run the away-makeup engine with the draft dates and describe
+     exactly what moves, then restore the saved dates. */
+  var before={};
+  weeks.forEach(function(w){var m=mergedWeek(w);before[w.monday.getTime()]={bath:m.bath,groc:m.groc}});
+  var saved=awayMap[selected];
+  awayMap[selected]=fromStr+"|"+toStr;
+  var lines=[];
+  var previewUntil=parseGvizDate(toStr).getTime()+21*86400000;
+  weeks.forEach(function(w){
+    if(w.monday.getTime()<curMon.getTime())return;
+    if(w.monday.getTime()>previewUntil)return;
+    var m=mergedWeek(w),b=before[w.monday.getTime()];
+    if(!b)return;
+    if(m.bath!==b.bath){
+      if(b.bath===selected)lines.push("Your bathroom duty on "+ssDateLbl(m.bathDate||addDays(w.monday,6))+" will go to "+dn(m.bath)+".");
+      else if(m.bath===selected)lines.push("You will do the bathroom duty on "+ssDateLbl(m.bathDate||addDays(w.monday,6))+" when you are back. Everyone else's turn moves one week later.");
+      else lines.push("The bathroom duty on "+ssDateLbl(m.bathDate||addDays(w.monday,6))+" moves from "+dn(b.bath)+" to "+dn(m.bath)+".");
+    }
+    if(m.groc!==b.groc){
+      var od=addDays(w.monday,-1);
+      if(b.groc===selected)lines.push("Your groceries duty (order by "+ssDateLbl(od)+") will go to "+dn(m.groc)+".");
+      else if(m.groc===selected)lines.push("You will do the groceries duty (order by "+ssDateLbl(od)+") when you are back. Everyone else's turn moves one week later.");
+      else lines.push("The groceries duty (order by "+ssDateLbl(od)+") moves from "+dn(b.groc)+" to "+dn(m.groc)+".");
+    }
+  });
+  if(saved===undefined)delete awayMap[selected];else awayMap[selected]=saved;
+  return lines;
+}
+function renderSwapShift(){
+  var body=document.getElementById("profileBody");
+  if(!profileOpen||!selected||!body)return;
+  var duties=ssDutyList();
+  var away=awayRange(selected);
+  var html="";
+  html+='<div class="ss-hero"><h2>Cannot do your duty?</h2><p>There are two different situations. Pick yours — they work in completely different ways.</p></div>';
+  html+='<div class="ss-choices">'
+    +'<button type="button" class="ss-choice" id="ssPathLeave"><span class="ss-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><h3>I am going on leave</h3><p>Just mark your leave dates. Your duties shift to the next person automatically, and you do your turn next week when you are back. No swap is needed and nobody\'s permission is needed.</p><span class="ss-go">Mark my leave dates ›</span></button>'
+    +'<button type="button" class="ss-choice" id="ssPathSwap"><span class="ss-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m17 1 4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="m7 23-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></span><h3>I have some other work that day</h3><p>You are not on leave, but that day does not suit you. Ask one person to exchange turns with you. They can accept or decline, and nothing changes until they accept.</p><span class="ss-go">Request a swap ›</span></button>'
+    +'</div>';
+
+  /* Pending requests first when they need the viewer */
+  if(swapRequest&&(swapRequest.to===selected||swapRequest.from===selected)){
+    html+='<section class="ss-sec"><h3>Swap request</h3>';
+    if(swapRequest.to===selected){
+      html+='<div class="ss-req"><p>'+esc(dn(swapRequest.from))+' is asking you to take their '+esc(String(swapRequest.task||"").toLowerCase())+' duty on '+esc(swapRequest.dateLabel||"")+'. Accept only if you can do it that day.</p>'
+        +'<div class="ss-btns"><button type="button" class="ss-btn primary" id="ssAccept">Accept swap</button><button type="button" class="ss-btn quiet" id="ssDecline">Decline</button></div></div>';
+    }else{
+      html+='<div class="ss-req"><p>You asked '+esc(dn(swapRequest.to))+' to take your '+esc(String(swapRequest.task||"").toLowerCase())+' duty on '+esc(swapRequest.dateLabel||"")+'. Nothing has changed yet — you are waiting for their answer.</p>'
+        +'<div class="ss-btns"><button type="button" class="ss-btn quiet" id="ssCancelReq">Cancel my request</button></div></div>';
+    }
+    html+='</section>';
+  }
+
+  /* Step 1: your duties */
+  html+='<section class="ss-sec"><h3><span class="ss-step">1</span>Your upcoming duties</h3>'
+    +'<p class="ss-sub">These are your next turns. If you have some other work on that day, tap Request swap. If you are going on leave, do not swap — mark your leave dates below and your duties will shift by themselves.</p>';
+  if(ssSavedNote){
+    html+='<div class="ss-saved"><span>'+esc(ssSavedNote)+'</span>'+(ssUndoAway?'<button type="button" id="ssUndo">Undo</button>':"")+'</div>';
+  }
+  if(!duties.length){
+    html+='<div class="ss-empty">You have no upcoming duty right now, so there is nothing to swap. If you are going on leave, add your away dates below and future duties will shift by themselves.</div>';
+  }
+  duties.forEach(function(d,i){
+    var title=d.task==="Bathroom"?"Bathroom duty":"Groceries duty";
+    var sub=d.task==="Bathroom"?("Clean the bathroom on "+ssDateLbl(d.date)+"."):("Order groceries and set the menu by "+ssDateLbl(d.date)+".");
+    if(d.note)sub+=" "+d.note.split(dn(selected)+" will").join("you will").split(dn(selected)+" is back").join("You are back");
+    html+='<div class="ss-duty"><div class="ss-duty-top"><span class="h-av" style="background:var(--'+selected.toLowerCase()+'-dot)">'+esc(selected.charAt(0))+'</span>'
+      +'<div><div class="ss-duty-title">'+title+' · '+ssDateLbl(d.date)+'</div><div class="ss-duty-sub">'+esc(sub)+'</div></div></div>'
+      +'<div class="ss-btns"><button type="button" class="ss-btn primary" data-ss-swap="'+i+'">Request swap</button>'
+      +'<button type="button" class="ss-btn quiet" data-ss-away="'+i+'">I am going on leave</button></div></div>';
+    if(ssSwapDuty&&ssSwapDuty.task===d.task&&ssSwapDuty.monday.getTime()===d.monday.getTime()){
+      html+='<div class="ss-box"><h4><span class="ss-step">2</span>Who should take it?</h4>'
+        +'<p class="ss-note">Pick one person. We will ask them — they can accept or decline.</p><div class="ss-people">';
+      d.cycle.filter(function(p){return p!==selected}).forEach(function(p){
+        var awayThatDay=isAwayOn(p,d.date);
+        var nxt=ssNextTurnOf(p,d.task);
+        var small=awayThatDay?"Away that day — cannot take it":(nxt?("Their next turn: "+ssDateLbl(nxt)):"No turn coming up");
+        html+='<button type="button" class="ss-person" data-ss-person="'+esc(p)+'" aria-pressed="'+(ssSwapTo===p?"true":"false")+'"'+(awayThatDay?" disabled":"")+'>'+esc(dn(p))+'<small>'+esc(small)+'</small></button>';
+      });
+      html+='</div>';
+      if(ssSwapTo){
+        html+='<div class="ss-preview"><p>You have some other work that day, so you are asking '+esc(dn(ssSwapTo))+' to take your '+d.word+' duty on '+ssDateLbl(d.date)+'.</p>'
+          +'<p>'+esc(dn(ssSwapTo))+' can accept or decline. Nothing changes until '+esc(dn(ssSwapTo))+' accepts.</p></div>'
+          +'<div class="ss-btns"><button type="button" class="ss-btn primary" id="ssSendSwap">Send request to '+esc(dn(ssSwapTo))+'</button>'
+          +'<button type="button" class="ss-btn quiet" id="ssCloseSwap">Cancel</button></div>';
+      }else{
+        html+='<div class="ss-btns"><button type="button" class="ss-btn quiet" id="ssCloseSwap">Cancel</button></div>';
+      }
+      html+='</div>';
+    }
+  });
+  html+='</section>';
+
+  /* Step: leave / shift */
+  html+='<section class="ss-sec"><h3 id="ssLeaveHead"><span class="ss-step">2</span>I am going on leave</h3>'
+    +'<p class="ss-sub">Mark your leave dates once. Every duty in between shifts to the next person automatically, and you do your turn next week when you are back. No swap is needed, nobody\'s permission is needed, and nobody loses a turn.</p>';
+  if(away&&!ssAwayOpen){
+    html+='<div class="ss-req"><p>You are marked away from '+ssDateLbl(away.from)+' to '+ssDateLbl(away.to)+'. Duties in between shift to the next person, and your turn comes back after you return.</p>'
+      +'<div class="ss-btns"><button type="button" class="ss-btn quiet" id="ssChangeAway">Change dates</button>'
+      +'<button type="button" class="ss-btn quiet" id="ssClearAway">Clear away dates</button></div></div>';
+  }
+  if(ssAwayOpen){
+    var pv=(ssAwayFrom&&ssAwayTo&&ssAwayTo>=ssAwayFrom)?ssAwayPreview(ssAwayFrom,ssAwayTo):null;
+    html+='<div class="ss-box"><h4>Your leave dates</h4>'
+      +'<p class="ss-note">Pick the first and last day of your leave. As soon as you save, your duties in between shift to the next person automatically. We will show exactly what happens before you save.</p>'
+      +'<div class="ss-dates"><label>First day of leave<input type="date" id="ssFrom" value="'+esc(ssAwayFrom)+'"></label>'
+      +'<label>Last day of leave<input type="date" id="ssTo" value="'+esc(ssAwayTo)+'"></label></div>';
+    if(ssAwayFrom&&ssAwayTo&&ssAwayTo<ssAwayFrom){
+      html+='<div class="ss-preview"><p>The last day is before the first day. Please fix the dates.</p></div>';
+    }else if(pv){
+      html+='<div class="ss-preview">';
+      if(pv.length){pv.slice(0,5).forEach(function(l){html+='<p>'+esc(l)+'</p>'});if(pv.length>5)html+='<p>Later turns also move one week later, so nobody loses a turn.</p>'}
+      else html+='<p>No duty of yours falls in these dates, so nothing moves. Your away dates will still be saved.</p>';
+      html+='<p>No swap and nobody\'s permission is needed for this. You will not get reminders for duties that shift while you are away.</p></div>';
+    }
+    html+='<div class="ss-btns"><button type="button" class="ss-btn primary" id="ssSaveAway">Save away dates</button>'
+      +'<button type="button" class="ss-btn quiet" id="ssCloseAway">Cancel</button></div></div>';
+  }else if(!away){
+    html+='<div class="ss-btns" style="grid-template-columns:1fr"><button type="button" class="ss-btn primary" id="ssOpenAway">Mark my leave dates</button></div>';
+  }
+  html+='<p class="ss-sub" style="margin-top:14px">Remember: going on leave means mark your dates and duties shift by themselves. Some other work that day means request a swap.</p></section>';
+
+  body.innerHTML=html;
+
+  body.querySelectorAll("[data-ss-swap]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var d=duties[+b.dataset.ssSwap];
+      if(ssSwapDuty&&ssSwapDuty.task===d.task&&ssSwapDuty.monday.getTime()===d.monday.getTime()){ssSwapDuty=null;ssSwapTo=null}
+      else{ssSwapDuty=d;ssSwapTo=null;ssAwayOpen=false}
+      renderSwapShift();
+    });
+  });
+  body.querySelectorAll("[data-ss-away]").forEach(function(b){
+    b.addEventListener("click",function(){
+      ssAwayOpen=true;ssSwapDuty=null;ssSwapTo=null;
+      if(!ssAwayFrom&&away){ssAwayFrom=isoDay(away.from);ssAwayTo=isoDay(away.to)}
+      renderSwapShift();
+      var box=document.getElementById("ssFrom");if(box)box.scrollIntoView({behavior:"smooth",block:"center"});
+    });
+  });
+  body.querySelectorAll("[data-ss-person]").forEach(function(b){
+    b.addEventListener("click",function(){ssSwapTo=b.dataset.ssPerson;renderSwapShift()});
+  });
+  var closeSwap=document.getElementById("ssCloseSwap");
+  if(closeSwap)closeSwap.addEventListener("click",function(){ssSwapDuty=null;ssSwapTo=null;renderSwapShift()});
+  var sendSwap=document.getElementById("ssSendSwap");
+  if(sendSwap)sendSwap.addEventListener("click",function(){
+    var d=ssSwapDuty,to=ssSwapTo;
+    ssSwapDuty=null;ssSwapTo=null;
+    requestSwap(d.task,selected,to,isoDay(d.date),ssDateLbl(d.date),isoDay(d.monday));
+    renderSwapShift();
+  });
+  var acc=document.getElementById("ssAccept");
+  if(acc)acc.addEventListener("click",function(){acceptSwap();renderSwapShift()});
+  var dec=document.getElementById("ssDecline");
+  if(dec)dec.addEventListener("click",function(){declineSwap();renderSwapShift()});
+  var cancelReq=document.getElementById("ssCancelReq");
+  if(cancelReq)cancelReq.addEventListener("click",function(){
+    swapRequest=null;render();
+    settingSend("swap_request","","Swap request cancelled");
+    renderSwapShift();
+  });
+  var openAway=document.getElementById("ssOpenAway");
+  if(openAway)openAway.addEventListener("click",function(){ssAwayOpen=true;renderSwapShift()});
+  var changeAway=document.getElementById("ssChangeAway");
+  if(changeAway)changeAway.addEventListener("click",function(){
+    ssAwayOpen=true;if(away){ssAwayFrom=isoDay(away.from);ssAwayTo=isoDay(away.to)}renderSwapShift();
+  });
+  var clearAway=document.getElementById("ssClearAway");
+  if(clearAway)clearAway.addEventListener("click",function(){
+    ssUndoAway=awayMap[selected]||"";
+    awayMap[selected]="";ssSavedNote="Your away dates are cleared. Your duties are back to the normal turns.";
+    render();settingSend("away_"+selected,"","Away dates cleared");
+    renderSwapShift();
+  });
+  var closeAway=document.getElementById("ssCloseAway");
+  if(closeAway)closeAway.addEventListener("click",function(){ssAwayOpen=false;renderSwapShift()});
+  var fromIn=document.getElementById("ssFrom"),toIn=document.getElementById("ssTo");
+  if(fromIn)fromIn.addEventListener("change",function(){ssAwayFrom=fromIn.value;renderSwapShift()});
+  if(toIn)toIn.addEventListener("change",function(){ssAwayTo=toIn.value;renderSwapShift()});
+  var saveAway=document.getElementById("ssSaveAway");
+  if(saveAway)saveAway.addEventListener("click",function(){
+    if(!ssAwayFrom||!ssAwayTo){toast("Pick both away dates first");return}
+    if(ssAwayTo<ssAwayFrom){toast("Last day is before first day");return}
+    ssUndoAway=awayMap[selected]||"";
+    awayMap[selected]=ssAwayFrom+"|"+ssAwayTo;
+    ssAwayOpen=false; /* editor closes at once, result stays visible */
+    ssSavedNote="Leave dates saved. Your duties in between have shifted to the next person automatically, and your turn comes back after you return. No swap was needed.";
+    render();
+    settingSend("away_"+selected,ssAwayFrom+"|"+ssAwayTo,"Leave dates saved");
+    renderSwapShift();
+  });
+  var undo=document.getElementById("ssUndo");
+  if(undo)undo.addEventListener("click",function(){
+    var prev=ssUndoAway||"";
+    awayMap[selected]=prev;ssUndoAway=null;ssSavedNote="";
+    render();settingSend("away_"+selected,prev,"Undone");
+    renderSwapShift();
+  });
+}
 var histMonthOffset=0;
+var histTab="duties";
 function renderHistory(){
   var body=document.getElementById("profileBody");
   if(!profileOpen||!selected||!body)return;
@@ -1946,20 +2399,56 @@ function renderHistory(){
   bath=bath.filter(function(e){return inMonth(e.date)&&e.date.getTime()<=now.date.getTime()}).sort(function(a,b){return a.date-b.date});
   groc=groc.filter(function(e){return inMonth(e.date)&&e.date.getTime()<=now.date.getTime()}).sort(function(a,b){return a.date-b.date});
 
+  /* Changes for the selected month; undated rows are kept, never lost */
+  var monthChanges=activityRows.filter(function(a){return inMonth(a.dateObj)});
+  var undatedChanges=activityRows.filter(function(a){return !a.dateObj});
+  function changeCard(a){
+    var msg=String(a.message||"").trim();
+    if(msg&&!/[.!?]$/.test(msg))msg+=".";
+    var person=null;
+    var personAt=1e9;for(var pi=0;pi<PEOPLE.length;pi++){var pm=new RegExp("\\b"+PEOPLE[pi]+"\\b","i").exec(msg);if(pm&&pm.index<personAt){personAt=pm.index;person=PEOPLE[pi]}}
+    var duty=/bathroom/i.test(msg)?"Bathroom duty":(/grocer/i.test(msg)?"Groceries duty":(/kitchen/i.test(msg)?"Kitchen duty":(/menu/i.test(msg)?"Menu duty":"Duty change")));
+    var tag=person?(esc(dn(person))+" \u00b7 "+duty):duty;
+    var avatar=person?'<span class="hc-av" style="background:var(--'+person.toLowerCase()+'-dot)" aria-hidden="true">'+esc(dn(person).charAt(0))+'</span>'
+      :'<span class="hc-av hc-ic" aria-hidden="true">'+ICON_CLOCK+'</span>';
+    var dateTxt=a.dateObj?("Changed on "+fmtDay(a.dateObj)+" "+monthShort(a.dateObj)+" "+a.dateObj.getUTCFullYear()):"Date not saved";
+    return '<article class="hist-change">'+avatar+'<div class="hc-main">'
+      +'<div class="hc-top"><span class="hc-date">'+esc(dateTxt)+'</span><span class="hc-tag">'+tag+'</span></div>'
+      +'<div class="hc-text">'+esc(msg)+'</div></div></article>';
+  }
+
   var html='<section class="card">';
-  html+='<div class="hist-hero"><h2>History</h2><p>What happened in the flat, in plain words.</p></div>';
+  html+='<div class="hist-hero"><p>'
+    +(histTab==="changes"?"Why a duty changed, and when.":"What happened in the flat, in plain words.")
+    +'</p></div>';
+  html+='<div class="hist-tabs" role="tablist" aria-label="History sections">'
+    +'<button type="button" class="hist-tab" id="histTabDuties" role="tab" aria-selected="'+(histTab==="duties")+'" aria-pressed="'+(histTab==="duties")+'">Duties</button>'
+    +'<button type="button" class="hist-tab" id="histTabChanges" role="tab" aria-selected="'+(histTab==="changes")+'" aria-pressed="'+(histTab==="changes")+'">Changes'
+    +(monthChanges.length?'<span class="hist-tab-count" aria-label="'+monthChanges.length+(monthChanges.length===1?" change":" changes")+' this month">'+monthChanges.length+'</span>':"")
+    +'</button></div>';
   html+='<div class="month-nav"><button type="button" id="histPrev" aria-label="Previous month">\u2039</button><b>'+monthName+'</b>'
     +'<button type="button" id="histNext" aria-label="Next month"'+(histMonthOffset>=0?" disabled":"")+'>\u203a</button></div>';
 
-  /* Recent changes — why and when a duty changed, newest first */
-  html+='<div class="hist-sec"><div class="hist-sec-head"><span class="hs-ic">'+ICON_CLOCK+'</span><div><h3>Recent changes</h3><p>Why a duty changed, and when</p></div></div>';
-  if(!activityRows.length)html+='<p class="hist-empty">No duty changes yet.</p>';
-  activityRows.forEach(function(a){
-    var whenTxt=a.dateObj?("Changed on "+fmtDay(a.dateObj)+" "+monthShort(a.dateObj)+"."):"";
-    html+='<div class="hist-change"><span class="hc-dot" aria-hidden="true"></span><div class="hc-main"><div class="hc-text">'+esc(a.message)+'</div>'
-      +(whenTxt?'<div class="hc-when">'+whenTxt+'</div>':"")+'</div></div>';
-  });
-  html+='</div>';
+  if(histTab==="changes"){
+    html+='<div class="hist-sec" role="tabpanel" aria-label="Duty changes in '+monthName+'">';
+    if(monthChanges.length){
+      html+='<p class="hist-summary"><b>'+monthChanges.length+(monthChanges.length===1?" change":" changes")+' in '+monthName+'.</b> Newest first, so you can see what changed and why.</p>';
+      monthChanges.forEach(function(a){html+=changeCard(a)});
+    }else{
+      html+='<div class="hist-empty-card"><span class="he-ic" aria-hidden="true">'+ICON_CLOCK+'</span>'
+        +'<h4>No duty changes in '+monthName+'.</h4>'
+        +'<p>When a duty is changed, the reason and the date will appear here.</p></div>';
+    }
+    if(histMonthOffset===0&&undatedChanges.length){
+      html+='<div class="hist-next">Earlier changes</div>'
+        +'<p class="hist-earlier-note">These changes were saved without a date, so they are shown here instead of being hidden.</p>';
+      undatedChanges.forEach(function(a){html+=changeCard(a)});
+    }
+    html+='</div></section>';
+    body.innerHTML=html;
+    bindHistoryNav();
+    return;
+  }
 
   /* Bathroom */
   html+='<div class="hist-sec"><div class="hist-sec-head"><span class="hs-ic">'+ICON_BATH+'</span><div><h3>Bathroom cleaning</h3><p>Who cleaned, and when</p></div></div>';
@@ -2031,9 +2520,14 @@ function renderHistory(){
   });
   html+='</div></section>';
   body.innerHTML=html;
+  bindHistoryNav();
+}
+function bindHistoryNav(){
   document.getElementById("histPrev").addEventListener("click",function(){histMonthOffset--;renderHistory()});
   var nx=document.getElementById("histNext");
   if(nx)nx.addEventListener("click",function(){if(histMonthOffset<0){histMonthOffset++;renderHistory()}});
+  document.getElementById("histTabDuties").addEventListener("click",function(){if(histTab!=="duties"){histTab="duties";renderHistory()}});
+  document.getElementById("histTabChanges").addEventListener("click",function(){if(histTab!=="changes"){histTab="changes";renderHistory()}});
 }
 
 var selected=null;try{selected=localStorage.getItem("flatRotaName")||null}catch(e){}
@@ -2316,10 +2810,9 @@ function renderBathCard(){
      avatar on the right; the main line is the viewer's own next turn. */
   var myBath=effectiveStatus("bath");
   var bathPerson=cur.bath, bathStatus=cur.bathStatus||"Pending";
-  var bathAwayNote="";
-  if(bathStatus==="Pending"){var ba=awayNext(BATH_CYCLE,bathPerson,bathDutyDate(cur));if(ba.away){bathAwayNote=ba.away+" is away";bathPerson=ba.person}}
+  var bathAwayNote=cur.bathNote||"";
   if(selected&&cur.bath===selected)bathStatus=myBath;
-  if(bathStatus==="Passed"){bathPerson=BATH_CYCLE[mod(BATH_CYCLE.indexOf(cur.bath)+1,3)];bathStatus="Pending"}
+  if(bathStatus==="Passed")bathStatus="Pending";
   var sunLbl=weekendLabel(cur);
   document.getElementById("bathPill").innerHTML=statusPill(bathStatus==="Pending"&&bathDutyDate(cur).getTime()>now.date.getTime()?"Upcoming":bathStatus);
   setTileAvatar(document.getElementById("bathAvatar"),bathPerson);
@@ -2355,6 +2848,7 @@ function renderBathCard(){
     bSub.textContent="This weekend: "+bathPerson;
     bDet.textContent="This weekend it's "+bathPerson+"'s turn to clean the bathroom ("+sunLbl+").";
   }
+  if(bathAwayNote)bDet.textContent+=" "+bathAwayNote;
   bDet.textContent+=" If this duty is missed, "+bathPerson+" will do it again next Sunday.";
   var mdTile=(typeof missedBathDuty==="function")?missedBathDuty():null;
   if(mdTile){
@@ -2367,9 +2861,8 @@ function renderBathCard(){
   }
   /* Groceries tile — plain words, small status pill */
   var gStatus=effectiveStatus("groc"), gPerson=cur.groc;
-  var grocAwayNote="";
-  if(gStatus==="Pending"){var ga=awayNext(GROC_CYCLE,gPerson,addDays(cur.monday,-1));if(ga.away){grocAwayNote=ga.away+" is away";gPerson=ga.person}}
-  if(gStatus==="Passed"){gPerson=GROC_CYCLE[mod(GROC_CYCLE.indexOf(cur.groc)+1,4)];gStatus="Pending"}
+  var grocAwayNote=cur.grocNote||"";
+  if(gStatus==="Passed")gStatus="Pending";
   var filled=0;for(var fi=0;fi<5;fi++){if(cur.menu&&cur.menu[fi]&&String(cur.menu[fi]).trim())filled++}
   var menuDone=filled>=4, ordered=gStatus==="Done", gMine=!!selected&&gPerson===selected;
   var orderDate=addDays(cur.monday,-1);
@@ -2387,7 +2880,7 @@ function renderBathCard(){
   document.getElementById("grocPill").innerHTML=statusPill(ordered?"Done":(orderDate.getTime()>now.date.getTime()?"Upcoming":"Pending"));
   setTileAvatar(document.getElementById("grocAvatar"),gPerson);
   var gDetStatus;
-  document.getElementById("grocDetail").textContent="Next groceries turn: "+nw.groc+", order Sun "+fmt(addDays(nw.monday,-1))+". Anyone can update the menu if "+gPerson+" is busy.";
+  document.getElementById("grocDetail").textContent="Next groceries turn: "+nw.groc+", order Sun "+fmt(addDays(nw.monday,-1))+". Anyone can update the menu if "+gPerson+" is busy."+(grocAwayNote?" "+grocAwayNote:"")+(nw.grocNote?" "+nw.grocNote:"");
   /* Heading: Your turns only when a shown duty is the viewer's. */
   var prefsNow=getPrefs();
   var kdHead=(typeof kitchenDuty==="function")?kitchenDuty():null;
@@ -2398,8 +2891,8 @@ function renderBathCard(){
   if(turnsTitle)turnsTitle.textContent=mineShown?"Your turns":"How this week goes";
   var bathCardEl=document.getElementById("bathCard");
   if(bathCardEl)bathCardEl.setAttribute("aria-label",mineShown?"Your turns":"How this week goes");
-  if(bathAwayNote)bSub.textContent+=" \u00b7 "+bathAwayNote;
-  if(grocAwayNote)document.getElementById("grocSub2").textContent+=" "+grocAwayNote+".";
+  if(bathAwayNote&&cur.bathBase&&cur.bathBase!==bathPerson)bSub.textContent+=" \u00b7 "+dn(cur.bathBase)+" is away";
+  if(grocAwayNote&&cur.grocBase&&cur.grocBase!==gPerson)document.getElementById("grocSub2").textContent+=" "+dn(cur.grocBase)+" is away.";
   var gShift=shiftOf(gPerson);
   if(gShift&&gShift.off.length&&gShift.off.indexOf(0)===-1)
     document.getElementById("grocDetail").textContent+=" "+(gMine?"Your":dn(gPerson)+"'s")+" week off is "+weekOffNames(gPerson)+". Groceries order day stays Sunday.";
@@ -2623,7 +3116,7 @@ function renderActions(){
     }
     else if(st.confirm){any=true;var confirmText=isNext?("Away next week? Your groceries turn (order by "+esc(info.orderLabel)+") passes to the next person."):("Away "+when+"? Your "+displayName.toLowerCase()+" turn passes to the next person.");html+='<div class="action-row"><p class="a-confirm">'+confirmText+'</p><button class="btn-small yes" data-yes="'+prefix+'">Yes, pass it</button><button class="btn-small no" data-cancel="'+prefix+'">Cancel</button></div>'}
     else{any=true;html+='<div class="action-row"><span class="a-label">'+labelHTML+'</span><button class="btn-small done" data-done="'+prefix+'">Done</button><button class="btn-small away" data-pass="'+prefix+'">I\'m away</button>'+(prefix==="bath"?'<button class="btn-small away" data-resched="1">Extend date</button>':"")+'<button class="btn-small away" data-swapreq="'+prefix+'">Request swap</button></div>';
-      if(swapOpen===prefix){var cyc=prefix==="bath"?BATH_CYCLE:GROC_CYCLE;var nxtP=cyc[mod(cyc.indexOf(selected)+1,cyc.length)];html+='<div class="action-row"><div class="resched-box"><p>Ask '+esc(dn(nxtP))+' to take this duty. They can accept or decline on their home page.</p><button class="btn-small yes" data-swap-send="'+prefix+'">Send swap request to '+esc(dn(nxtP))+'</button><button class="btn-small no" data-swap-cancel="1">Cancel</button></div></div>'}
+      if(swapOpen===prefix){var cyc=prefix==="bath"?BATH_CYCLE:GROC_CYCLE;var nxtP=swapTarget(cyc,selected,taskInfo(prefix).dueDate);html+='<div class="action-row"><div class="resched-box"><p>Ask '+esc(dn(nxtP))+' to take this duty. They can accept or decline on their home page.</p><button class="btn-small yes" data-swap-send="'+prefix+'">Send swap request to '+esc(dn(nxtP))+'</button><button class="btn-small no" data-swap-cancel="1">Cancel</button></div></div>'}
       if(prefix==="bath"&&reschedOpen){var curW=mergedWeek(currentWeekData());var curD=bathDutyDate(curW);html+='<div class="action-row"><div class="resched-box"><p>Not well, or cleaned early? Pick your date \u2014 bathroom duty moves to that day (up to 3 days before or after Sunday).</p><input type="date" id="reschedDate" value="'+isoDay(curD)+'" min="'+isoDay(addDays(curW.monday,3))+'" max="'+isoDay(addDays(curW.monday,9))+'" aria-label="Bathroom duty date"/><button class="btn-small yes" data-resched-save="1">'+(reschedSending?"Sending\u2026":"Save date")+'</button><button class="btn-small no" data-resched-cancel="1">Cancel</button></div></div>'}}
   });
   /* Duty person's own pending duty (incl. last Sunday still pending):
@@ -2651,7 +3144,7 @@ function renderActions(){
   document.getElementById("calmLine").hidden=any||warningShown;
   wrap.querySelectorAll("[data-swapreq]").forEach(function(b){b.addEventListener("click",function(){swapOpen=swapOpen===b.dataset.swapreq?false:b.dataset.swapreq;render()})});
   wrap.querySelectorAll("[data-swap-cancel]").forEach(function(b){b.addEventListener("click",function(){swapOpen=false;render()})});
-  wrap.querySelectorAll("[data-swap-send]").forEach(function(b){b.addEventListener("click",function(){var prefix=b.dataset.swapSend;var info=taskInfo(prefix);var cyc=prefix==="bath"?BATH_CYCLE:GROC_CYCLE;var nxtP=cyc[mod(cyc.indexOf(selected)+1,cyc.length)];var mon=prefix==="grocNext"?isoDay(mergedWeek(weeks[2]).monday):isoDay(mergedWeek(currentWeekData()).monday);requestSwap(info.taskName==="GroceriesNext"?"Groceries":info.taskName,selected,nxtP,isoDay(info.dueDate),fmtDay(info.dueDate)+" "+monthShort(info.dueDate),mon)})});
+  wrap.querySelectorAll("[data-swap-send]").forEach(function(b){b.addEventListener("click",function(){var prefix=b.dataset.swapSend;var info=taskInfo(prefix);var cyc=prefix==="bath"?BATH_CYCLE:GROC_CYCLE;var nxtP=swapTarget(cyc,selected,info.dueDate);var mon=prefix==="grocNext"?isoDay(mergedWeek(weeks[2]).monday):isoDay(mergedWeek(currentWeekData()).monday);requestSwap(info.taskName==="GroceriesNext"?"Groceries":info.taskName,selected,nxtP,isoDay(info.dueDate),fmtDay(info.dueDate)+" "+monthShort(info.dueDate),mon)})});
   wrap.querySelectorAll("[data-swap-accept]").forEach(function(b){b.addEventListener("click",function(){acceptSwap()})});
   wrap.querySelectorAll("[data-swap-decline]").forEach(function(b){b.addEventListener("click",function(){declineSwap()})});
   wrap.querySelectorAll("[data-done]").forEach(function(b){b.addEventListener("click",function(){doSend(b.dataset.done,"Done")})});
@@ -2860,6 +3353,7 @@ function render(){
   document.getElementById("wWeek").textContent="Week of "+fmt(w.monday);
   if(profileOpen&&viewMode==="profile")renderProfile();
   else if(profileOpen&&viewMode==="history")renderHistory();
+  else if(profileOpen&&viewMode==="swapshift")renderSwapShift();
   else if(profileOpen&&viewMode==="contacts")openContacts();
   applyPrefs();
   maybeTour();
