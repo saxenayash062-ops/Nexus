@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/>
 <meta http-equiv="Pragma" content="no-cache"/>
 <meta http-equiv="Expires" content="0"/>
-<meta name="app-version" content="2026-12-17-away-from-flat-1"/>
+<meta name="app-version" content="2026-12-17-away-from-flat-2"/>
 <link rel="icon" href="data:,"/>
 <title>Flat Rota</title>
 <script id="hatch-space-target">
@@ -1342,7 +1342,7 @@ function attendanceHTML(){
     var absentN=absentCountMonth(which);
     return '<div class="adm-row"><div class="a-main"><div class="a-title">'+label+'</div><div class="a-sub">'+(today?"Not coming today":"Present today")+' \u00b7 '+absentN+(absentN===1?" absent day":" absent days")+' this month</div></div>'
       +(today?"":'<button class="adm-btn" data-absent-today="'+which+'" type="button">Not coming today</button>')+'</div>'
-      +'<div class="date-pair"><label>From<input type="date" id="'+which+'From" aria-label="'+label+' leave from"></label><label>To<input type="date" id="'+which+'To" aria-label="'+label+' leave to"></label>'
+      +'<div class="date-pair"><label>From<input type="date" id="'+which+'From" aria-label="'+label+' away from"></label><label>To<input type="date" id="'+which+'To" aria-label="'+label+' leave to"></label>'
       +'<button class="adm-btn primary" data-absent-range="'+which+'" type="button">Save leave dates</button></div>';
   }
   return block("cook","Cook")+block("maid","Maid");
