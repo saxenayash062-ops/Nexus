@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/>
 <meta http-equiv="Pragma" content="no-cache"/>
 <meta http-equiv="Expires" content="0"/>
-<meta name="app-version" content="2026-12-17-away-from-flat-2"/>
+<meta name="app-version" content="2026-12-17-away-from-flat-3"/>
 <link rel="icon" href="data:,"/>
 <title>Flat Rota</title>
 <script id="hatch-space-target">
@@ -1342,8 +1342,8 @@ function attendanceHTML(){
     var absentN=absentCountMonth(which);
     return '<div class="adm-row"><div class="a-main"><div class="a-title">'+label+'</div><div class="a-sub">'+(today?"Not coming today":"Present today")+' \u00b7 '+absentN+(absentN===1?" absent day":" absent days")+' this month</div></div>'
       +(today?"":'<button class="adm-btn" data-absent-today="'+which+'" type="button">Not coming today</button>')+'</div>'
-      +'<div class="date-pair"><label>From<input type="date" id="'+which+'From" aria-label="'+label+' away from"></label><label>To<input type="date" id="'+which+'To" aria-label="'+label+' leave to"></label>'
-      +'<button class="adm-btn primary" data-absent-range="'+which+'" type="button">Save leave dates</button></div>';
+      +'<div class="date-pair"><label>From<input type="date" id="'+which+'From" aria-label="'+label+' away from"></label><label>To<input type="date" id="'+which+'To" aria-label="'+label+' away to"></label>'
+      +'<button class="adm-btn primary" data-absent-range="'+which+'" type="button">Save away dates</button></div>';
   }
   return block("cook","Cook")+block("maid","Maid");
 }
@@ -1351,7 +1351,7 @@ function bindAttendance(body,rerender){
   body.querySelectorAll("[data-absent-today]").forEach(function(b){b.addEventListener("click",function(){var p=addAbsent(b.dataset.absentToday,isoDay(now.date),isoDay(now.date));closeProfile();render()})});
   body.querySelectorAll("[data-absent-range]").forEach(function(b){b.addEventListener("click",function(){
     var w=b.dataset.absentRange,f=document.getElementById(w+"From").value,t=document.getElementById(w+"To").value||f;
-    if(!f){toast("Pick leave dates first");return}if(t<f){toast("End date is before start date");return}
+    if(!f){toast("Pick away dates first");return}if(t<f){toast("End date is before start date");return}
     addAbsent(w,f,t);closeProfile();render();
   })});
 }
@@ -1494,7 +1494,7 @@ function renderSettings(){
     +'<div class="set-row" style="flex-direction:column;align-items:stretch"><div class="set-main"><div class="set-title">I am away</div><div class="set-sub">Add travel dates. Your duties in between go to the next person automatically.</div></div>'
     +(away?'<p style="color:var(--ink);font-weight:750">Away: '+fmtDay(away.from)+' '+monthShort(away.from)+' \u2013 '+fmtDay(away.to)+' '+monthShort(away.to)+'</p>':"")
     +'<div class="date-pair"><label>From<input type="date" id="setAwayFrom" aria-label="Away from"></label><label>To<input type="date" id="setAwayTo" aria-label="Away to"></label></div>'
-    +'<div class="ov-btns"><button type="button" id="setAwayClear">Clear</button><button type="button" class="primary" id="setAwaySave">Save leave dates</button></div></div>'
+    +'<div class="ov-btns"><button type="button" id="setAwayClear">Clear</button><button type="button" class="primary" id="setAwaySave">Save away dates</button></div></div>'
     +'</div>';
 
   /* My shift and week off */
@@ -1533,7 +1533,7 @@ function renderSettings(){
     +toggleRow("wAnnounce","Announcements","Messages posted for everyone, at the top of home.")
     +'</div>';
   /* Cook and maid — controls live only here */
-  html+='<div class="prof-sec"><h3>Cook and maid</h3><p>Both are present unless marked absent. Mark only the days they do not come, or save leave dates given in advance.</p>'
+  html+='<div class="prof-sec"><h3>Cook and maid</h3><p>Both are present unless marked absent. Mark only the days they do not come, or save away dates given in advance.</p>'
     +attendanceHTML()+'</div>';
   /* Guide + delete */
   html+='<div class="prof-sec"><h3>App guide</h3><p>New here, or want a refresher? Take the quick tour.</p>'
@@ -1730,7 +1730,7 @@ function renderAdmin(){
     +'<button class="adm-btn primary" id="kitchenOvSave" type="button">Save this month</button>';
   html+='</div>';
   html+='<div class="adm-sec"><h3>Announcement</h3><p>One message shown to everyone on the home page. It stays until you remove it. Each member has their own announcement from Make an announcement. It stays until that member removes it, and nobody can overwrite another member\u2019s announcement.</p>'
-    +'<div class="adm-row"><input class="adm-input" id="annInput" style="flex:1 1 180px;max-width:none" placeholder="e.g. Cook on leave tomorrow" value="'+esc(announcement)+'"/>'
+    +'<div class="adm-row"><input class="adm-input" id="annInput" style="flex:1 1 180px;max-width:none" placeholder="e.g. Cook will not come tomorrow" value="'+esc(announcement)+'"/>'
     +'<button class="adm-btn primary" id="annSave" type="button">Show announcement</button><button class="adm-btn danger" id="annClear" type="button">Remove</button></div></div>';
   html+='<div class="adm-sec"><h3>Reminder emails</h3><p>Who can receive reminder emails. Blank means no email reminders for them.</p>';
   PEOPLE.forEach(function(p){
@@ -2135,7 +2135,7 @@ function acceptSwap(){
    One hamburger page that removes all confusion:
    Swap  = ask one person to exchange turns. Nothing changes until
            they accept (existing swap_request flow).
-   Shift = you are on leave. Your duty goes to the next person
+   Shift = you are away from the flat. Your duty goes to the next person
            automatically and you do it next week when back
            (away-makeup engine). Save closes the editor at once. */
 var ssSwapDuty=null, ssSwapTo=null, ssAwayOpen=false, ssAwayFrom="", ssAwayTo="", ssSavedNote="", ssUndoAway=null;
@@ -2211,7 +2211,7 @@ function renderSwapShift(){
   var html="";
   html+='<div class="ss-hero"><h2>Cannot do your duty?</h2><p>There are two different situations. Pick yours — they work in completely different ways.</p></div>';
   html+='<div class="ss-choices">'
-    +'<button type="button" class="ss-choice" id="ssPathLeave"><span class="ss-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><h3>Away from the flat</h3><p>Just mark the dates you will be away. Your duties shift to the next person automatically, and you do your turn next week when you are back. No swap is needed and nobody\'s permission is needed.</p><span class="ss-go">Mark my leave dates ›</span></button>'
+    +'<button type="button" class="ss-choice" id="ssPathLeave"><span class="ss-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><h3>Away from the flat</h3><p>Just mark the dates you will be away. Your duties shift to the next person automatically, and you do your turn next week when you are back. No swap is needed and nobody\'s permission is needed.</p><span class="ss-go">Mark my away dates ›</span></button>'
     +'<button type="button" class="ss-choice" id="ssPathSwap"><span class="ss-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m17 1 4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="m7 23-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></span><h3>I have some other work that day</h3><p>You will be at home, but that day does not suit you. Ask one person to exchange turns with you. They can accept or decline, and nothing changes until they accept.</p><span class="ss-go">Request a swap ›</span></button>'
     +'</div>';
 
@@ -2244,7 +2244,7 @@ function renderSwapShift(){
     html+='<div class="ss-duty"><div class="ss-duty-top"><span class="h-av" style="background:var(--'+selected.toLowerCase()+'-dot)">'+esc(selected.charAt(0))+'</span>'
       +'<div><div class="ss-duty-title">'+title+' · '+ssDateLbl(d.date)+'</div><div class="ss-duty-sub">'+esc(sub)+'</div></div></div>'
       +'<div class="ss-btns"><button type="button" class="ss-btn primary" data-ss-swap="'+i+'">Request swap</button>'
-      +'<button type="button" class="ss-btn quiet" data-ss-away="'+i+'">I am going on leave</button></div></div>';
+      +'<button type="button" class="ss-btn quiet" data-ss-away="'+i+'">Away from the flat</button></div></div>';
     if(ssSwapDuty&&ssSwapDuty.task===d.task&&ssSwapDuty.monday.getTime()===d.monday.getTime()){
       html+='<div class="ss-box"><h4><span class="ss-step">2</span>Who should take it?</h4>'
         +'<p class="ss-note">Pick one person. We will ask them — they can accept or decline.</p><div class="ss-people">';
@@ -2270,7 +2270,7 @@ function renderSwapShift(){
 
   /* Step: leave / shift */
   html+='<section class="ss-sec"><h3 id="ssLeaveHead"><span class="ss-step">2</span>Away from the flat</h3>'
-    +'<p class="ss-sub">Mark your leave dates once. Every duty in between shifts to the next person automatically, and you do your turn next week when you are back. No swap is needed, nobody\'s permission is needed, and nobody loses a turn.</p>';
+    +'<p class="ss-sub">Mark your away dates once. Every duty in between shifts to the next person automatically, and you do your turn next week when you are back. No swap is needed, nobody\'s permission is needed, and nobody loses a turn.</p>';
   if(away&&!ssAwayOpen){
     html+='<div class="ss-req"><p>You are marked away from '+ssDateLbl(away.from)+' to '+ssDateLbl(away.to)+'. Duties in between shift to the next person, and your turn comes back after you return.</p>'
       +'<div class="ss-btns"><button type="button" class="ss-btn quiet" id="ssChangeAway">Change dates</button>'
@@ -2278,10 +2278,10 @@ function renderSwapShift(){
   }
   if(ssAwayOpen){
     var pv=(ssAwayFrom&&ssAwayTo&&ssAwayTo>=ssAwayFrom)?ssAwayPreview(ssAwayFrom,ssAwayTo):null;
-    html+='<div class="ss-box"><h4>Your leave dates</h4>'
+    html+='<div class="ss-box"><h4>Your away dates</h4>'
       +'<p class="ss-note">Pick the first and last day you will be away from the flat. As soon as you save, your duties in between shift to the next person automatically. We will show exactly what happens before you save.</p>'
       +'<div class="ss-dates"><label>First day away<input type="date" id="ssFrom" value="'+esc(ssAwayFrom)+'"></label>'
-      +'<label>Last day of leave<input type="date" id="ssTo" value="'+esc(ssAwayTo)+'"></label></div>';
+      +'<label>Last day away<input type="date" id="ssTo" value="'+esc(ssAwayTo)+'"></label></div>';
     if(ssAwayFrom&&ssAwayTo&&ssAwayTo<ssAwayFrom){
       html+='<div class="ss-preview"><p>The last day is before the first day. Please fix the dates.</p></div>';
     }else if(pv){
@@ -2293,7 +2293,7 @@ function renderSwapShift(){
     html+='<div class="ss-btns"><button type="button" class="ss-btn primary" id="ssSaveAway">Save away dates</button>'
       +'<button type="button" class="ss-btn quiet" id="ssCloseAway">Cancel</button></div></div>';
   }else if(!away){
-    html+='<div class="ss-btns" style="grid-template-columns:1fr"><button type="button" class="ss-btn primary" id="ssOpenAway">Mark my leave dates</button></div>';
+    html+='<div class="ss-btns" style="grid-template-columns:1fr"><button type="button" class="ss-btn primary" id="ssOpenAway">Mark my away dates</button></div>';
   }
   html+='<p class="ss-sub" style="margin-top:14px">Remember: away from the flat means mark your dates and duties shift by themselves. Some other work that day means request a swap.</p></section>';
 
@@ -2362,9 +2362,9 @@ function renderSwapShift(){
     ssUndoAway=awayMap[selected]||"";
     awayMap[selected]=ssAwayFrom+"|"+ssAwayTo;
     ssAwayOpen=false; /* editor closes at once, result stays visible */
-    ssSavedNote="Leave dates saved. Your duties in between have shifted to the next person automatically, and your turn comes back after you return. No swap was needed.";
+    ssSavedNote="Away dates saved. Your duties in between have shifted to the next person automatically, and your turn comes back after you return. No swap was needed.";
     render();
-    settingSend("away_"+selected,ssAwayFrom+"|"+ssAwayTo,"Leave dates saved");
+    settingSend("away_"+selected,ssAwayFrom+"|"+ssAwayTo,"Away dates saved");
     renderSwapShift();
   });
   var undo=document.getElementById("ssUndo");
