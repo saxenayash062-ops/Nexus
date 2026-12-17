@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/>
 <meta http-equiv="Pragma" content="no-cache"/>
 <meta http-equiv="Expires" content="0"/>
-<meta name="app-version" content="2026-12-17-swap-shift-1"/>
+<meta name="app-version" content="2026-12-17-away-from-flat-1"/>
 <link rel="icon" href="data:,"/>
 <title>Flat Rota</title>
 <script id="hatch-space-target">
@@ -874,7 +874,7 @@ body.gate-open #appView,body.gate-open #drawer,body.gate-open #drawerScrim,body.
   <nav class="drawer-items">
     <button class="drawer-item" id="miProfile" type="button"><span class="d-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span class="d-label">My profile<span class="d-sub">Rewards and account</span></span><span class="d-chev" aria-hidden="true">›</span></button>
     <button class="drawer-item" id="miHistory" type="button"><span class="d-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg></span><span class="d-label">History<span class="d-sub">Duties, ratings and changes</span></span><span class="d-chev" aria-hidden="true">›</span></button>
-    <button class="drawer-item" id="miSwapShift" type="button"><span class="d-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m17 1 4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="m7 23-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></span><span class="d-label">Swap or shift a duty<span class="d-sub">Exchange a turn or leave</span></span><span class="d-chev" aria-hidden="true">›</span></button>
+    <button class="drawer-item" id="miSwapShift" type="button"><span class="d-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m17 1 4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="m7 23-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></span><span class="d-label">Swap or shift a duty<span class="d-sub">Exchange a turn or away dates</span></span><span class="d-chev" aria-hidden="true">›</span></button>
     <button class="drawer-item" id="miEmail" type="button"><span class="d-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="m22 6-10 7L2 6"/></svg></span><span class="d-label">Reminder email<span class="d-sub" id="miEmailSub">Not set</span></span><span class="d-chev" aria-hidden="true">›</span></button>
 
     <button class="drawer-item" id="miContacts" type="button"><span class="d-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><span class="d-label">Important contacts<span class="d-sub">One-tap calling</span></span><span class="d-chev" aria-hidden="true">›</span></button>
@@ -1377,7 +1377,7 @@ var TOUR_STEPS=[
  {t:"Duties this week",x:"Bathroom, groceries and kitchen duties sit at the top. The heading says Your turns only when one of them is yours. Tap a tile for details."},
  {t:"Today's menu",x:"See today's dish and the full week menu. Anyone can update the menu if the week's person is busy."},
  {t:"Ratings and rewards",x:"Rate a duty after it is done. Good ratings earn reward points \u2014 3 points move your bathroom turn ahead."},
- {t:"Swap or shift a duty",x:"Cannot do your duty? Open the menu and tap Swap or shift a duty. Swap asks one person to exchange turns with you. Shift is for leave: your duty goes to the next person and you do it next week when you are back."},
+ {t:"Swap or shift a duty",x:"Cannot do your duty? Open the menu and tap Swap or shift a duty. Swap asks one person to exchange turns with you. Shift is for when you are away from the flat: your duty goes to the next person and you do it next week when you are back."},
  {t:"Menu and settings",x:"Tap the menu button for Important contacts, History, your profile and Settings & features — where you set away dates, cook/maid absence and how your home page looks."}
 ];
 var tourStep=0,tourMode="full";
@@ -2211,8 +2211,8 @@ function renderSwapShift(){
   var html="";
   html+='<div class="ss-hero"><h2>Cannot do your duty?</h2><p>There are two different situations. Pick yours — they work in completely different ways.</p></div>';
   html+='<div class="ss-choices">'
-    +'<button type="button" class="ss-choice" id="ssPathLeave"><span class="ss-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><h3>I am going on leave</h3><p>Just mark your leave dates. Your duties shift to the next person automatically, and you do your turn next week when you are back. No swap is needed and nobody\'s permission is needed.</p><span class="ss-go">Mark my leave dates ›</span></button>'
-    +'<button type="button" class="ss-choice" id="ssPathSwap"><span class="ss-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m17 1 4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="m7 23-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></span><h3>I have some other work that day</h3><p>You are not on leave, but that day does not suit you. Ask one person to exchange turns with you. They can accept or decline, and nothing changes until they accept.</p><span class="ss-go">Request a swap ›</span></button>'
+    +'<button type="button" class="ss-choice" id="ssPathLeave"><span class="ss-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><h3>Away from the flat</h3><p>Just mark the dates you will be away. Your duties shift to the next person automatically, and you do your turn next week when you are back. No swap is needed and nobody\'s permission is needed.</p><span class="ss-go">Mark my leave dates ›</span></button>'
+    +'<button type="button" class="ss-choice" id="ssPathSwap"><span class="ss-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m17 1 4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="m7 23-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></span><h3>I have some other work that day</h3><p>You will be at home, but that day does not suit you. Ask one person to exchange turns with you. They can accept or decline, and nothing changes until they accept.</p><span class="ss-go">Request a swap ›</span></button>'
     +'</div>';
 
   /* Pending requests first when they need the viewer */
@@ -2230,12 +2230,12 @@ function renderSwapShift(){
 
   /* Step 1: your duties */
   html+='<section class="ss-sec"><h3><span class="ss-step">1</span>Your upcoming duties</h3>'
-    +'<p class="ss-sub">These are your next turns. If you have some other work on that day, tap Request swap. If you are going on leave, do not swap — mark your leave dates below and your duties will shift by themselves.</p>';
+    +'<p class="ss-sub">These are your next turns. If you have some other work on that day, tap Request swap. If you will be away from the flat, do not swap — mark your away dates below and your duties will shift by themselves.</p>';
   if(ssSavedNote){
     html+='<div class="ss-saved"><span>'+esc(ssSavedNote)+'</span>'+(ssUndoAway?'<button type="button" id="ssUndo">Undo</button>':"")+'</div>';
   }
   if(!duties.length){
-    html+='<div class="ss-empty">You have no upcoming duty right now, so there is nothing to swap. If you are going on leave, add your away dates below and future duties will shift by themselves.</div>';
+    html+='<div class="ss-empty">You have no upcoming duty right now, so there is nothing to swap. If you will be away from the flat, add your away dates below and future duties will shift by themselves.</div>';
   }
   duties.forEach(function(d,i){
     var title=d.task==="Bathroom"?"Bathroom duty":"Groceries duty";
@@ -2269,7 +2269,7 @@ function renderSwapShift(){
   html+='</section>';
 
   /* Step: leave / shift */
-  html+='<section class="ss-sec"><h3 id="ssLeaveHead"><span class="ss-step">2</span>I am going on leave</h3>'
+  html+='<section class="ss-sec"><h3 id="ssLeaveHead"><span class="ss-step">2</span>Away from the flat</h3>'
     +'<p class="ss-sub">Mark your leave dates once. Every duty in between shifts to the next person automatically, and you do your turn next week when you are back. No swap is needed, nobody\'s permission is needed, and nobody loses a turn.</p>';
   if(away&&!ssAwayOpen){
     html+='<div class="ss-req"><p>You are marked away from '+ssDateLbl(away.from)+' to '+ssDateLbl(away.to)+'. Duties in between shift to the next person, and your turn comes back after you return.</p>'
@@ -2279,8 +2279,8 @@ function renderSwapShift(){
   if(ssAwayOpen){
     var pv=(ssAwayFrom&&ssAwayTo&&ssAwayTo>=ssAwayFrom)?ssAwayPreview(ssAwayFrom,ssAwayTo):null;
     html+='<div class="ss-box"><h4>Your leave dates</h4>'
-      +'<p class="ss-note">Pick the first and last day of your leave. As soon as you save, your duties in between shift to the next person automatically. We will show exactly what happens before you save.</p>'
-      +'<div class="ss-dates"><label>First day of leave<input type="date" id="ssFrom" value="'+esc(ssAwayFrom)+'"></label>'
+      +'<p class="ss-note">Pick the first and last day you will be away from the flat. As soon as you save, your duties in between shift to the next person automatically. We will show exactly what happens before you save.</p>'
+      +'<div class="ss-dates"><label>First day away<input type="date" id="ssFrom" value="'+esc(ssAwayFrom)+'"></label>'
       +'<label>Last day of leave<input type="date" id="ssTo" value="'+esc(ssAwayTo)+'"></label></div>';
     if(ssAwayFrom&&ssAwayTo&&ssAwayTo<ssAwayFrom){
       html+='<div class="ss-preview"><p>The last day is before the first day. Please fix the dates.</p></div>';
@@ -2295,7 +2295,7 @@ function renderSwapShift(){
   }else if(!away){
     html+='<div class="ss-btns" style="grid-template-columns:1fr"><button type="button" class="ss-btn primary" id="ssOpenAway">Mark my leave dates</button></div>';
   }
-  html+='<p class="ss-sub" style="margin-top:14px">Remember: going on leave means mark your dates and duties shift by themselves. Some other work that day means request a swap.</p></section>';
+  html+='<p class="ss-sub" style="margin-top:14px">Remember: away from the flat means mark your dates and duties shift by themselves. Some other work that day means request a swap.</p></section>';
 
   body.innerHTML=html;
 
