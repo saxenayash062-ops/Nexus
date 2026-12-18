@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/>
 <meta http-equiv="Pragma" content="no-cache"/>
 <meta http-equiv="Expires" content="0"/>
-<meta name="app-version" content="2026-12-18-swap-owner-only-1"/>
+<meta name="app-version" content="2026-12-18-menu-reminder-sat-1"/>
 <link rel="icon" href="data:,"/>
 <title>Flat Rota</title>
 <script id="hatch-space-target">
@@ -2732,7 +2732,7 @@ function menuAllBlank(w){if(!w||!w.menu)return true;return !w.menu.some(function
 function missingCase(){
   var cur=mergedWeek(currentWeekData());
   if(menuAllBlank(cur)&&(cur.grocStatus||"Pending")==="Pending")return{which:"A",person:cur.groc,task:"Groceries",menuTask:"MenuCurrent"};
-  if(now.dow===5||now.dow===6||now.dow===0){
+  if(now.dow===6||now.dow===0){
     var nw=mergedWeek(weeks[2]);
     if(menuAllBlank(nw)&&(nw.grocStatus||"Pending")==="Pending")return{which:"B",person:nw.groc,task:"GroceriesNext",menuTask:"MenuNext"};
   }
@@ -2754,7 +2754,13 @@ function renderMissingBanner(){
   }
   var isMe=!!selected&&selected===mc.person;
   var p=document.createElement("p");
-  p.textContent=isMe?"Your turn to order groceries — menu not uploaded yet.":mc.person+"'s turn to order groceries — menu not uploaded yet. Reminder is being sent.";
+  var hd=document.createElement("p");hd.style.cssText="font-size:11px;font-weight:850;letter-spacing:.09em;text-transform:uppercase;opacity:.75;margin-bottom:4px";hd.textContent="Reminder";box.appendChild(hd);
+  if(mc.which==="B"){var nw2=mergedWeek(weeks[2]);var od=addDays(nw2.monday,-1);
+    p.textContent=isMe?("Next week is your groceries turn. Please order groceries on "+fmtDay(od)+" "+monthShort(od)+" and upload next week\u2019s menu. It is not uploaded yet.")
+      :("Next week is "+mc.person+"\u2019s groceries turn. "+mc.person+" has to order groceries on "+fmtDay(od)+" "+monthShort(od)+" and upload next week\u2019s menu. It is not uploaded yet. A reminder has been sent to "+mc.person+".");
+  }else{
+    p.textContent=isMe?"This week is your groceries turn, and the menu is not uploaded yet.":"This week is "+mc.person+"\u2019s groceries turn, and the menu is not uploaded yet. A reminder has been sent to "+mc.person+".";
+  }
   box.appendChild(p);
   var btns=document.createElement("div");btns.className="miss-btns";
   if(bannerSending){
