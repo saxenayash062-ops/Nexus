@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/>
 <meta http-equiv="Pragma" content="no-cache"/>
 <meta http-equiv="Expires" content="0"/>
-<meta name="app-version" content="2026-12-18-premium-fix-1"/>
+<meta name="app-version" content="2026-12-18-smart-card-2"/>
 <link rel="icon" href="data:,"/>
 <title>Flat Rota</title>
 <script id="hatch-space-target">
@@ -788,6 +788,32 @@ html[data-festival="christmas"] #bottomNav button.on{color:#16A34A}
 #profileView header,body.profile-open header{background:none;animation:none}
 body.profile-open #smartBar,body.profile-open #bottomNav{display:none}
 #festLights{opacity:.55}
+
+/* Smart week card */
+#bathCard{padding:18px}
+#bathCard .card-title{font-size:19px;font-weight:850;letter-spacing:-.02em}
+#weekStrip{display:flex;gap:6px;margin:12px 0 4px}
+#weekStrip .ws-day{flex:1;text-align:center;padding:8px 0 7px;border-radius:14px;background:var(--tile-bg);border:1px solid var(--line)}
+#weekStrip .ws-day b{display:block;font-size:13px;color:var(--ink)}
+#weekStrip .ws-day span{font-size:10px;font-weight:750;letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+#weekStrip .ws-day.today{background:#15803D;border-color:#15803D}
+#weekStrip .ws-day.today b,#weekStrip .ws-day.today span{color:#fff}
+#weekStrip .ws-day.done-day{opacity:.45}
+.tile{border-radius:20px;padding:15px;margin-top:12px;border:1px solid var(--line);background:var(--tile-bg)}
+.tile-main{font-size:19px;font-weight:850;letter-spacing:-.015em}
+.tile-label{letter-spacing:.09em}
+.tile-quick{display:flex;gap:7px;margin-top:12px;flex-wrap:wrap}
+.tile-quick button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 13px;font-size:12.5px;font-weight:780;font-family:inherit;display:inline-flex;align-items:center;gap:5px}
+.tile-quick button.primary{background:#15803D;border-color:#15803D;color:#fff}
+.tile-quick button:active{transform:scale(.94)}
+.note-bar{border-radius:16px;padding:12px 12px 12px 14px}
+
+/* Flight-card columns */
+.tile-cols{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:13px;padding-top:12px;border-top:1px solid var(--line)}
+.tile-cols div span{display:block;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.tile-cols div b{display:block;font-size:13.5px;font-weight:800;color:var(--ink);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.week-progress{height:6px;border-radius:99px;background:var(--line);margin:10px 0 2px;overflow:hidden}
+.week-progress i{display:block;height:100%;background:#15803D;border-radius:99px;transition:width .6s cubic-bezier(.22,1,.36,1)}
 </style>
 </head>
 <body>
@@ -3450,6 +3476,7 @@ function render(){
   renderPersonalNote();
   renderRatings();
   renderSmartBar();
+  renderSmartCard();
   renderActions();
   /* How your month looks — only the viewer's duties this month. */
   var duties=[];
@@ -3536,6 +3563,59 @@ document.getElementById("tellSend").addEventListener("click",function(){
   render();
   settingSend("announcement_"+selected,annLocal[selected],"Sent to everyone");
 });
+/* Smart week card: week strip + one-tap options on each duty */
+function renderSmartCard(){
+  var card=document.getElementById("bathCard");if(!card||!selected)return;
+  var strip=document.getElementById("weekStrip");
+  if(!strip){strip=document.createElement("div");strip.id="weekStrip";
+    var head=card.querySelector(".card-head");head.parentNode.insertBefore(strip,head.nextSibling);}
+  var mon=currentWeekData().monday;var names=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];var html="";
+  for(var i=0;i<7;i++){var d=addDays(mon,i);var cls=d.getTime()===now.date.getTime()?"today":(d<now.date?"done-day":"");
+    html+='<div class="ws-day '+cls+'"><span>'+names[i]+'</span><b>'+d.getUTCDate()+'</b></div>';}
+  strip.innerHTML=html;
+  function quick(tileId,btns){
+    var t=document.getElementById(tileId);if(!t)return;
+    var old=t.querySelector(".tile-quick");if(old)old.remove();
+    var row=document.createElement("div");row.className="tile-quick";
+    btns.forEach(function(b){var btn=document.createElement("button");btn.type="button";btn.textContent=b[0];if(b[2])btn.className="primary";
+      btn.addEventListener("click",function(e){e.stopPropagation();b[1](btn)});row.appendChild(btn);});
+    t.appendChild(row);
+  }
+  function remind(task,label){return function(btn){
+    if(btn.dataset.arm!=="1"){btn.dataset.arm="1";btn.textContent="Tap again to remind";setTimeout(function(){btn.dataset.arm="";btn.textContent=label},3000);return}
+    btn.disabled=true;btn.textContent="Sending…";
+    sendToSheet(selected,"Remind",task,"").then(function(){btn.textContent="Reminder sent ✓";toast("Reminder sent ✓")})
+      .catch(function(){btn.disabled=false;btn.textContent=label;toast("Couldn't send — check connection")});
+  }}
+  var w=mergedWeek(currentWeekData());
+  var bathBtns=[];
+  if(w.bath!==selected&&(w.bathStatus||"Pending")==="Pending")bathBtns.push(["Remind "+dn(w.bath),remind("Bathroom","Remind "+dn(w.bath)),true]);
+  bathBtns.push(["Swap or shift",function(){document.getElementById("miSwapShift").click()}]);
+  bathBtns.push(["Details",function(){var t=document.getElementById("bathTile");t.classList.toggle("open")}]);
+  quick("bathTile",bathBtns);
+  var grocBtns=[];
+  var nw=mergedWeek(weeks[2]);
+  if(nw.groc!==selected) grocBtns.push(["Remind "+dn(nw.groc)+" for menu",remind("GroceriesNext","Remind "+dn(nw.groc)+" for menu"),true]);
+  grocBtns.push(["Today's menu",function(){var m=document.getElementById("menuCard");if(m)m.scrollIntoView({behavior:"smooth"})}]);
+  grocBtns.push(["Swap or shift",function(){document.getElementById("miSwapShift").click()}]);
+  quick("grocTile",grocBtns);
+
+  function cols(tileId,items){
+    var t=document.getElementById(tileId);if(!t)return;
+    var old=t.querySelector(".tile-cols");if(old)old.remove();
+    var d=document.createElement("div");d.className="tile-cols";
+    d.innerHTML=items.map(function(x){return "<div><span>"+x[0]+"</span><b>"+x[1]+"</b></div>"}).join("");
+    var q=t.querySelector(".tile-quick");t.insertBefore(d,q);
+  }
+  var bd=bathDutyDate(w);
+  cols("bathTile",[["Person",dn(w.bath)],["Date",fmtDay(bd)+" "+monthShort(bd)],["Status",w.bathStatus||"Pending"],["Next",dn(nextAfter("Bathroom",w.bath))]]);
+  var gd=addDays(nw.monday,-1);
+  cols("grocTile",[["This week",dn(w.groc)],["Status",w.grocStatus||"Pending"],["Next order",fmtDay(gd)+" "+monthShort(gd)],["Next",dn(nw.groc)]]);
+  var wp=document.getElementById("weekProgress");
+  if(!wp){wp=document.createElement("div");wp.id="weekProgress";wp.className="week-progress";wp.innerHTML="<i></i>";strip.parentNode.insertBefore(wp,strip.nextSibling);}
+  wp.firstChild.style.width=Math.round(((now.date-mon)/ (7*DAYMS))*100)+"%";
+}
+
 render();
 refreshLive();
 })();
@@ -3557,6 +3637,7 @@ document.querySelectorAll("#quickChips button").forEach(function(b){b.addEventLi
   else if(k==="swap")document.getElementById("miSwapShift").click();
   else if(k==="history")document.getElementById("miHistory").click();
 })});
+
 </script>
 </body>
 </html>
