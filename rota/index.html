@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/>
 <meta http-equiv="Pragma" content="no-cache"/>
 <meta http-equiv="Expires" content="0"/>
-<meta name="app-version" content="2026-12-18-stale-note-1"/>
+<meta name="app-version" content="2026-12-18-spacing-2"/>
 <link rel="icon" href="data:,"/>
 <title>Flat Rota</title>
 <script id="hatch-space-target">
@@ -816,7 +816,7 @@ body.profile-open #smartBar,body.profile-open #bottomNav{display:none}
 .week-progress i{display:block;height:100%;background:#15803D;border-radius:99px;transition:width .6s cubic-bezier(.22,1,.36,1)}
 #smartBar{display:none!important}body{padding-bottom:96px}
 .card-context{font-size:12.5px;line-height:1.5;color:var(--muted);font-weight:600;margin:4px 0 2px}
-</style>
+.tile-cols{grid-template-columns:1.05fr 1.25fr 1fr .8fr;gap:12px}.tile-cols div b{font-size:12.5px}</style>
 </head>
 <body>
 <div id="splash"><div class="sp-in"><div class="sp-logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="m9 21v-6h6v6"/></svg></div><b>Flat Rota</b><p>Your flat, sorted in seconds.</p></div></div>
@@ -1241,6 +1241,12 @@ function renderPersonalNote(){
   mine.sort(function(a,b){return b.time-a.time});
   var note=mine[0];
   if(note.time&&now.date.getTime()-note.time>7*DAYMS)return;
+  if(!note.message||String(note.message).trim().length<12)return;
+  var dm=/\b(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/.exec(String(note.message||""));
+  if(dm){var mi=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"].indexOf(dm[2]);
+    var nd=new Date(Date.UTC(now.date.getUTCFullYear(),mi,+dm[1]));
+    if(nd.getTime()<now.date.getTime()-DAYMS)return;}
+
   var key=noteDismissKey(note);
   var dismissed=false;try{dismissed=localStorage.getItem(key)==="1"}catch(e){}
   if(dismissed)return;
