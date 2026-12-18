@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/>
 <meta http-equiv="Pragma" content="no-cache"/>
 <meta http-equiv="Expires" content="0"/>
-<meta name="app-version" content="2026-12-18-zepto-smart-1"/>
+<meta name="app-version" content="2026-12-18-blinkit-smart-1"/>
 <link rel="icon" href="data:,"/>
 <title>Flat Rota</title>
 <script id="hatch-space-target">
@@ -751,9 +751,35 @@ button:active{transform:scale(.96)}
 html[data-festival] .ann-stack .fest-banner{background:var(--card);color:var(--ink);border:1px solid var(--line)}
 html[data-festival] .ann-stack .fest-banner span{color:var(--muted)}
 html[data-festival] #greetTitle{font-size:24px;white-space:normal;max-width:210px}
+
+/* Blinkit-smart: bottom nav, quick chips, splash */
+body{padding-bottom:172px}
+#smartBar{bottom:calc(76px + env(safe-area-inset-bottom))}
+#bottomNav{position:fixed;left:0;right:0;bottom:0;z-index:61;display:flex;background:var(--card);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -8px 28px rgba(0,0,0,.10)}
+#bottomNav button{flex:1;background:none;border:0;font-family:inherit;color:var(--muted);font-size:11px;font-weight:750;display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 0;border-radius:14px}
+#bottomNav button svg{width:21px;height:21px}
+#bottomNav button.on{color:var(--teal-dark)}
+html[data-festival="christmas"] #bottomNav button.on{color:#DC2626}
+#quickChips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 12px;scrollbar-width:none}
+#quickChips::-webkit-scrollbar{display:none}
+#quickChips button{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 15px;font-size:13px;font-weight:750;font-family:inherit;box-shadow:var(--shadow-sm)}
+#quickChips button:active{transform:scale(.95)}
+#splash{position:fixed;inset:0;z-index:200;background:var(--bg);display:grid;place-items:center;transition:opacity .45s cubic-bezier(.22,1,.36,1)}
+#splash.gone{opacity:0;pointer-events:none}
+#splash .sp-in{text-align:center;animation:riseIn .5s cubic-bezier(.22,1,.36,1) both}
+#splash .sp-logo{width:74px;height:74px;margin:0 auto 14px;border-radius:24px;background:linear-gradient(135deg,var(--teal),#0F766E);display:grid;place-items:center;color:#fff;box-shadow:0 16px 36px rgba(0,0,0,.22)}
+html[data-festival="christmas"] #splash .sp-logo{background:linear-gradient(135deg,#15803D,#DC2626)}
+#splash .sp-logo svg{width:38px;height:38px}
+#splash b{font-size:22px;letter-spacing:-.02em;color:var(--ink)}
+#splash p{font-size:13px;color:var(--muted);margin-top:4px;font-weight:600}
+.skel{position:relative;overflow:hidden}
+.skel::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);animation:shimmer 1.3s infinite}
+@keyframes shimmer{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
 </style>
 </head>
 <body>
+<div id="splash"><div class="sp-in"><div class="sp-logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="m9 21v-6h6v6"/></svg></div><b>Flat Rota</b><p>Your flat, sorted in seconds.</p></div></div>
+
 
 <section id="widgetView" aria-label="Flat Rota widget">
   <div class="w-title">Flat Rota</div>
@@ -793,6 +819,7 @@ html[data-festival] #greetTitle{font-size:24px;white-space:normal;max-width:210p
     <input id="tellInput" maxlength="120" placeholder="e.g. Cook will not come today" aria-label="Message for everyone">
     <div class="ov-btns"><button type="button" id="tellCancel">Cancel</button><button type="button" class="primary" id="tellSend">Post announcement</button></div>
   </div>
+  <div id="quickChips"><button type="button" data-qc="bath">Bathroom</button><button type="button" data-qc="groc">Groceries</button><button type="button" data-qc="menu">Today's menu</button><button type="button" data-qc="swap">Swap or shift</button><button type="button" data-qc="history">History</button></div>
   <main>
     <!-- PRIORITY 1: YOUR TURNS (bathroom + groceries) — seen first, never missed -->
     <section class="card" id="bathCard" aria-label="Duties this week">
@@ -972,6 +999,14 @@ html[data-festival] #greetTitle{font-size:24px;white-space:normal;max-width:210p
   <div class="ov-btns"><button type="button" id="deleteCancel">Cancel</button><button type="button" class="danger" id="deleteContinue">Continue</button></div>
 </div></div>
 <div id="tryBar" hidden><span id="tryLabel">Trying theme</span><button id="tryBack" type="button">Back to original</button></div>
+
+<nav id="bottomNav" aria-label="Main">
+<button type="button" class="on" data-bn="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Home</button>
+<button type="button" data-bn="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Menu</button>
+<button type="button" data-bn="swap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 1 4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="m7 23-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>Swap</button>
+<button type="button" data-bn="history"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 3"/></svg>History</button>
+<button type="button" data-bn="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Profile</button>
+</nav>
 <div id="smartBar" hidden></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -3491,6 +3526,24 @@ document.getElementById("tellSend").addEventListener("click",function(){
 render();
 refreshLive();
 })();
+
+setTimeout(function(){var sp=document.getElementById("splash");if(sp){sp.classList.add("gone");setTimeout(function(){sp.remove()},500)}},650);
+document.querySelectorAll("#bottomNav button").forEach(function(b){b.addEventListener("click",function(){
+  document.querySelectorAll("#bottomNav button").forEach(function(x){x.classList.remove("on")});b.classList.add("on");
+  var k=b.dataset.bn;
+  if(k==="home")window.scrollTo({top:0,behavior:"smooth"});
+  else if(k==="menu"){var m=document.getElementById("menuCard");if(m)m.scrollIntoView({behavior:"smooth"})}
+  else if(k==="swap"&&typeof openSwapShift==="function")openSwapShift();
+  else if(k==="history"&&typeof openHistory==="function")openHistory();
+  else if(k==="profile"&&typeof openProfile==="function")openProfile();
+})});
+document.querySelectorAll("#quickChips button").forEach(function(b){b.addEventListener("click",function(){
+  var k=b.dataset.qc;
+  if(k==="bath"||k==="groc"){var t=document.getElementById(k==="bath"?"bathTile":"grocTile");if(t){t.scrollIntoView({behavior:"smooth",block:"center"});t.click()}}
+  else if(k==="menu"){var m=document.getElementById("menuCard");if(m)m.scrollIntoView({behavior:"smooth"})}
+  else if(k==="swap"&&typeof openSwapShift==="function")openSwapShift();
+  else if(k==="history"&&typeof openHistory==="function")openHistory();
+})});
 </script>
 </body>
 </html>
