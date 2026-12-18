@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/>
 <meta http-equiv="Pragma" content="no-cache"/>
 <meta http-equiv="Expires" content="0"/>
-<meta name="app-version" content="2026-12-18-no-cart-bar-1"/>
+<meta name="app-version" content="2026-12-18-swap-owner-only-1"/>
 <link rel="icon" href="data:,"/>
 <title>Flat Rota</title>
 <script id="hatch-space-target">
@@ -3590,14 +3590,14 @@ function renderSmartCard(){
   var w=mergedWeek(currentWeekData());
   var bathBtns=[];
   if(w.bath!==selected&&(w.bathStatus||"Pending")==="Pending")bathBtns.push(["Remind "+dn(w.bath),remind("Bathroom","Remind "+dn(w.bath)),true]);
-  bathBtns.push(["Swap or shift",function(){document.getElementById("miSwapShift").click()}]);
+  if(w.bath===selected)bathBtns.push(["Swap or shift",function(){document.getElementById("miSwapShift").click()}]);
   bathBtns.push(["Details",function(){var t=document.getElementById("bathTile");t.classList.toggle("open")}]);
   quick("bathTile",bathBtns);
   var grocBtns=[];
   var nw=mergedWeek(weeks[2]);
   if(nw.groc!==selected) grocBtns.push(["Remind "+dn(nw.groc)+" for menu",remind("GroceriesNext","Remind "+dn(nw.groc)+" for menu"),true]);
   grocBtns.push(["Today's menu",function(){var m=document.getElementById("menuCard");if(m)m.scrollIntoView({behavior:"smooth"})}]);
-  grocBtns.push(["Swap or shift",function(){document.getElementById("miSwapShift").click()}]);
+  if(nw.groc===selected||w.groc===selected)grocBtns.push(["Swap or shift",function(){document.getElementById("miSwapShift").click()}]);
   quick("grocTile",grocBtns);
 
   function cols(tileId,items){
