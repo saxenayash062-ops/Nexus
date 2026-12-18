@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/>
 <meta http-equiv="Pragma" content="no-cache"/>
 <meta http-equiv="Expires" content="0"/>
-<meta name="app-version" content="2026-12-18-note-top-1"/>
+<meta name="app-version" content="2026-12-18-zepto-smart-1"/>
 <link rel="icon" href="data:,"/>
 <title>Flat Rota</title>
 <script id="hatch-space-target">
@@ -696,6 +696,61 @@ body.gate-open #appView,body.gate-open #drawer,body.gate-open #drawerScrim,body.
 .ann-bell svg{width:17px;height:17px}
 .ann-stack{display:grid;gap:8px;margin:2px 0 14px}.ann-stack .fest-banner{margin:0}.ann-remove{margin-left:auto;flex:0 0 auto;width:28px;height:28px;display:grid;place-items:center;border:1px solid var(--line);background:var(--tile-bg);color:var(--muted);border-radius:50%;font-size:16px;line-height:1;font-weight:700;padding:0}.ann-remove:active{transform:scale(.94)}.ann-undo{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:16px;border:1px dashed var(--line);color:var(--muted);font-size:12.5px;font-weight:700}.ann-undo button{margin-left:auto;border:1px solid var(--line);background:var(--tile-bg);color:var(--teal-dark);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:800}
 @media(prefers-reduced-motion:reduce){.announcement-banner{animation:none}.tile,button,a.call-btn,.adm-tile,.drawer-item{transition:none}}
+
+/* Zepto-smart batch 18 Dec: festival hero, sticky action bar, big dish */
+html[data-festival] header{background:linear-gradient(135deg,var(--hero1,#14532D),var(--hero2,#7F1D1D));border-radius:24px;padding:20px 18px 16px;margin-top:14px;color:#fff;box-shadow:0 14px 34px rgba(0,0,0,.22)}
+html[data-festival="christmas"]{--hero1:#7F1D1D;--hero2:#14532D}
+html[data-festival="diwali"]{--hero1:#451A03;--hero2:#92400E}
+html[data-festival="holi"]{--hero1:#831843;--hero2:#5B21B6}
+html[data-festival="newyear"]{--hero1:#1E1B4B;--hero2:#6D28D9}
+html[data-festival] #greetTitle{color:#fff}
+html[data-festival] #greetDate{color:rgba(255,255,255,.82)}
+html[data-festival] .name-chip,html[data-festival] .icon-btn{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.28);color:#fff;backdrop-filter:blur(6px)}
+html[data-festival] .fest-banner{background:linear-gradient(120deg,var(--hero2,#14532D),var(--hero1,#7F1D1D));border-color:transparent;color:#fff;margin-top:10px}
+html[data-festival] .fest-banner span{color:rgba(255,255,255,.85)}
+html[data-festival] .fest-banner .fb-ic{color:#FDE68A}
+#festLayer{height:360px;inset:auto;top:0;left:0;right:0}
+@keyframes festFall{0%{transform:translateY(-24px) rotate(0deg);opacity:0}8%{opacity:.9}92%{opacity:.85}100%{transform:translateY(370px) rotate(320deg);opacity:0}}
+#santaFly{top:150px;opacity:.5}
+.dish-pic{width:96px;height:96px;border-radius:26px}
+.dish-pic img{border-radius:26px}
+.card-title{font-size:17px;letter-spacing:-.01em}
+body{padding-bottom:104px}
+#smartBar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;width:min(560px,calc(100% - 24px));display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:10px 10px 10px 16px;box-shadow:0 16px 40px rgba(0,0,0,.22)}
+#smartBar .sb-main{flex:1 1 auto;min-width:0}
+#smartBar .sb-title{font-size:13.5px;font-weight:800;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#smartBar .sb-sub{font-size:11.5px;font-weight:650;color:var(--muted);margin-top:1px}
+#smartBar .sb-track{height:5px;border-radius:99px;background:var(--line);margin-top:6px;overflow:hidden}
+#smartBar .sb-track i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),#F59E0B);border-radius:99px;transition:width .5s}
+#smartBar .sb-btn{flex:0 0 auto;border:0;border-radius:14px;padding:13px 18px;background:var(--teal);color:#fff;font-size:14px;font-weight:850;font-family:inherit}
+#smartBar .sb-btn:active{transform:scale(.96)}
+html[data-festival="christmas"] #smartBar .sb-btn{background:linear-gradient(120deg,#15803D,#DC2626)}
+/* Motion polish: smooth, premium, never bouncy-cheap */
+html[data-festival] header{background-size:180% 180%;animation:heroShift 14s ease-in-out infinite alternate}
+@keyframes heroShift{0%{background-position:0% 50%}100%{background-position:100% 50%}}
+html[data-festival] #greetTitle{font-size:27px;line-height:1.12;white-space:nowrap}
+.ann-stack .fest-banner{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.ann-stack .fest-banner span{color:var(--muted)}
+#festLayer{opacity:.55}
+main>section{animation:riseIn .55s cubic-bezier(.22,1,.36,1) both}
+main>section:nth-of-type(2){animation-delay:.07s}
+main>section:nth-of-type(3){animation-delay:.14s}
+.tile{transition:transform .18s cubic-bezier(.22,1,.36,1),box-shadow .18s}
+.tile:active{transform:scale(.985)}
+.tile-detail-wrap{transition:grid-template-rows .32s cubic-bezier(.22,1,.36,1)}
+button{transition:transform .15s cubic-bezier(.22,1,.36,1),background .2s,box-shadow .2s}
+button:active{transform:scale(.96)}
+.day-chip{transition:all .22s cubic-bezier(.22,1,.36,1)}
+.dish-pic{transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.dish-row:active .dish-pic{transform:scale(1.04) rotate(-1deg)}
+#smartBar{animation:smartUp .5s cubic-bezier(.22,1,.36,1) both}
+@keyframes smartUp{from{transform:translate(-50%,24px);opacity:0}to{transform:translate(-50%,0);opacity:1}}
+.note-bar{animation:riseIn .45s cubic-bezier(.22,1,.36,1) both}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+html[data-festival] .ann-stack .fest-banner{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+html[data-festival] .ann-stack .fest-banner span{color:var(--muted)}
+html[data-festival] #greetTitle{font-size:24px;white-space:normal;max-width:210px}
 </style>
 </head>
 <body>
@@ -917,6 +972,7 @@ body.gate-open #appView,body.gate-open #drawer,body.gate-open #drawerScrim,body.
   <div class="ov-btns"><button type="button" id="deleteCancel">Cancel</button><button type="button" class="danger" id="deleteContinue">Continue</button></div>
 </div></div>
 <div id="tryBar" hidden><span id="tryLabel">Trying theme</span><button id="tryBack" type="button">Back to original</button></div>
+<div id="smartBar" hidden></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -3220,7 +3276,7 @@ function applyFestival(){
   if(banner){
     banner.hidden=false;
     var d=new Date(best.date);
-    banner.innerHTML='<span class="fb-ic">'+f.icon+'</span><b>'+f.greet+'</b><span>'+f.name+' \u00b7 '+fmtDay(d)+' '+monthShort(d)+'</span>';
+    banner.innerHTML='<span class="fb-ic">'+f.icon+'</span><b>'+f.greet+'</b><span>'+fmtDay(d)+' '+monthShort(d)+'</span>';
   }
   if(layer&&layer.dataset.done!==f.id){
     layer.dataset.done=f.id;var html="";
@@ -3231,6 +3287,34 @@ function applyFestival(){
     }
     layer.innerHTML=html;
   }
+}
+
+
+/* Sticky smart bar: viewer's next turn + reward progress, always at thumb */
+var smartConfirm=false;
+function renderSmartBar(){
+  var bar=document.getElementById("smartBar");if(!bar)return;
+  if(!selected||showFirst||selected==="Admin"){bar.hidden=true;return}
+  var best=null;
+  for(var k=1;k<weeks.length;k++){var mw=mergedWeek(weeks[k]);
+    if(mw.bath===selected&&(mw.bathStatus||"Pending")==="Pending"){var bd=bathDutyDate(mw);if(!best||bd<best.date)best={kind:"bath",label:"Bathroom turn",date:bd,prefix:"bath",cur:(k===1)}}
+    if(mw.groc===selected&&(mw.grocStatus||"Pending")==="Pending"){var gd=addDays(mw.monday,-1);if(!best||gd<best.date)best={kind:"groc",label:"Groceries order",date:gd,prefix:(k===1?"groc":"grocNext"),cur:(k<=2)}}
+  }
+  var prog=(typeof rewardProgress==="function")?rewardProgress(selected):0;
+  var title,sub;
+  if(best){var d=daysUntil(best.date);var when=d<0?"overdue":(d===0?"today":(d===1?"tomorrow":"in "+d+" days"));
+    title="Your "+best.label.toLowerCase()+" \u00b7 "+when;
+    sub=fmtDay(best.date)+" "+monthShort(best.date)+" \u00b7 Reward points "+prog+"/3";
+  }else{title="No turn coming up for you";sub="Reward points "+prog+"/3 \u00b7 3 points move your bathroom turn ahead"}
+  var dueSoon=best&&daysUntil(best.date)<=1&&best.cur;
+  bar.hidden=false;
+  bar.innerHTML='<div class="sb-main"><div class="sb-title">'+title+'</div><div class="sb-sub">'+sub+'</div><div class="sb-track"><i style="width:'+(prog*33.34)+'%"></i></div></div>'
+    +'<button type="button" class="sb-btn" id="smartBtn">'+(dueSoon?(smartConfirm?"Tap again to confirm":"Mark done"):"View turns")+'</button>';
+  document.getElementById("smartBtn").addEventListener("click",function(){
+    if(dueSoon){if(!smartConfirm){smartConfirm=true;renderSmartBar();setTimeout(function(){smartConfirm=false;renderSmartBar()},3500);return}
+      smartConfirm=false;doSend(best.prefix,"Done");return}
+    var el=document.getElementById("bathCard");if(el)el.scrollIntoView({behavior:"smooth",block:"start"});
+  });
 }
 
 function render(){
@@ -3317,6 +3401,7 @@ function render(){
   renderForgotBanner();
   renderPersonalNote();
   renderRatings();
+  renderSmartBar();
   renderActions();
   /* How your month looks — only the viewer's duties this month. */
   var duties=[];
