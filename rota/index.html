@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/>
 <meta http-equiv="Pragma" content="no-cache"/>
 <meta http-equiv="Expires" content="0"/>
-<meta name="app-version" content="2026-12-18-blinkit-smart-1"/>
+<meta name="app-version" content="2026-12-18-premium-fix-1"/>
 <link rel="icon" href="data:,"/>
 <title>Flat Rota</title>
 <script id="hatch-space-target">
@@ -775,6 +775,19 @@ html[data-festival="christmas"] #splash .sp-logo{background:linear-gradient(135d
 .skel{position:relative;overflow:hidden}
 .skel::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);animation:shimmer 1.3s infinite}
 @keyframes shimmer{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+
+/* Premium palette fix: deep pine + gold, no muddy red-green */
+html[data-festival="christmas"]{--hero1:#0B3D2E;--hero2:#14532D}
+html[data-festival] header{background:linear-gradient(135deg,#0B3D2E,#14532D)}
+html[data-festival] .fest-banner{background:#FFF7E6;color:#7C4A03;border:1px solid #F3DFA7}
+html[data-festival] .fest-banner span{color:#9A6B1F}
+html[data-festival] .fest-banner .fb-ic{color:#B8860B}
+html[data-festival="christmas"] .btn-small.done,html[data-festival="christmas"] .miss-btn.primary,html[data-festival="christmas"] .adm-btn.primary{background:#15803D;box-shadow:none}
+html[data-festival="christmas"] #smartBar .sb-btn{background:#15803D}
+html[data-festival="christmas"] #bottomNav button.on{color:#16A34A}
+#profileView header,body.profile-open header{background:none;animation:none}
+body.profile-open #smartBar,body.profile-open #bottomNav{display:none}
+#festLights{opacity:.55}
 </style>
 </head>
 <body>
@@ -3531,18 +3544,18 @@ setTimeout(function(){var sp=document.getElementById("splash");if(sp){sp.classLi
 document.querySelectorAll("#bottomNav button").forEach(function(b){b.addEventListener("click",function(){
   document.querySelectorAll("#bottomNav button").forEach(function(x){x.classList.remove("on")});b.classList.add("on");
   var k=b.dataset.bn;
-  if(k==="home")window.scrollTo({top:0,behavior:"smooth"});
+  if(k==="home"){var pv=document.getElementById("profileView");if(pv&&!pv.hidden){var bk=document.getElementById("pvBack");if(bk)bk.click()}window.scrollTo({top:0,behavior:"smooth"})} 
   else if(k==="menu"){var m=document.getElementById("menuCard");if(m)m.scrollIntoView({behavior:"smooth"})}
-  else if(k==="swap"&&typeof openSwapShift==="function")openSwapShift();
-  else if(k==="history"&&typeof openHistory==="function")openHistory();
-  else if(k==="profile"&&typeof openProfile==="function")openProfile();
+  else if(k==="swap")document.getElementById("miSwapShift").click();
+  else if(k==="history")document.getElementById("miHistory").click();
+  else if(k==="profile")document.getElementById("miProfile").click();
 })});
 document.querySelectorAll("#quickChips button").forEach(function(b){b.addEventListener("click",function(){
   var k=b.dataset.qc;
   if(k==="bath"||k==="groc"){var t=document.getElementById(k==="bath"?"bathTile":"grocTile");if(t){t.scrollIntoView({behavior:"smooth",block:"center"});t.click()}}
   else if(k==="menu"){var m=document.getElementById("menuCard");if(m)m.scrollIntoView({behavior:"smooth"})}
-  else if(k==="swap"&&typeof openSwapShift==="function")openSwapShift();
-  else if(k==="history"&&typeof openHistory==="function")openHistory();
+  else if(k==="swap")document.getElementById("miSwapShift").click();
+  else if(k==="history")document.getElementById("miHistory").click();
 })});
 </script>
 </body>
