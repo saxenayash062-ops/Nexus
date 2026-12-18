@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/>
 <meta http-equiv="Pragma" content="no-cache"/>
 <meta http-equiv="Expires" content="0"/>
-<meta name="app-version" content="2026-12-18-clarity-1"/>
+<meta name="app-version" content="2026-12-18-stale-note-1"/>
 <link rel="icon" href="data:,"/>
 <title>Flat Rota</title>
 <script id="hatch-space-target">
@@ -860,7 +860,7 @@ body.profile-open #smartBar,body.profile-open #bottomNav{display:none}
     <input id="tellInput" maxlength="120" placeholder="e.g. Cook will not come today" aria-label="Message for everyone">
     <div class="ov-btns"><button type="button" id="tellCancel">Cancel</button><button type="button" class="primary" id="tellSend">Post announcement</button></div>
   </div>
-  <div id="quickChips"><button type="button" data-qc="bath">Bathroom</button><button type="button" data-qc="groc">Groceries</button><button type="button" data-qc="menu">Today's menu</button><button type="button" data-qc="swap">Swap or shift</button><button type="button" data-qc="history">History</button></div>
+  <div id="quickChips"><button type="button" data-qc="bath">Bathroom</button><button type="button" data-qc="groc">Groceries</button><button type="button" data-qc="menu">Today's menu</button></div>
   <main>
     <!-- PRIORITY 1: YOUR TURNS (bathroom + groceries) — seen first, never missed -->
     <section class="card" id="bathCard" aria-label="Duties this week">
@@ -1240,6 +1240,7 @@ function renderPersonalNote(){
   if(!mine.length)return;
   mine.sort(function(a,b){return b.time-a.time});
   var note=mine[0];
+  if(note.time&&now.date.getTime()-note.time>7*DAYMS)return;
   var key=noteDismissKey(note);
   var dismissed=false;try{dismissed=localStorage.getItem(key)==="1"}catch(e){}
   if(dismissed)return;
@@ -2974,8 +2975,8 @@ function renderBathCard(){
     if(found){
       var d=daysUntil(addDays(found.monday,6));
       var when=d<=0?"this weekend":(d===1?"tomorrow":"in "+d+" days");
-      bMain.textContent=weekendLabel(found);
-      bSub.textContent="Your turn · "+when+" · This weekend: "+bathPerson;
+      bMain.textContent=sunLbl;
+      bSub.textContent="This weekend: "+bathPerson+" · Your turn "+weekendLabel(found)+", "+when;
       bDet.textContent="This weekend it's "+bathPerson+"'s turn to clean the bathroom ("+sunLbl+"). Your next turn is "+weekendLabel(found)+".";
     } else {
       bMain.textContent=sunLbl;
@@ -3015,7 +3016,7 @@ function renderBathCard(){
   var nw=mergedWeek(weeks[2]);
   document.getElementById("grocMain").textContent=gMine?"Your week":gPerson+"'s week";
   document.getElementById("grocSub").textContent=tail.charAt(0).toUpperCase()+tail.slice(1);
-  document.getElementById("grocSub2").textContent="Next: "+nw.groc+", order Sun "+fmt(addDays(nw.monday,-1))+".";
+  document.getElementById("grocSub2").textContent="";
   document.getElementById("grocPill").innerHTML=statusPill(ordered?"Done":(orderDate.getTime()>now.date.getTime()?"Upcoming":"Pending"));
   setTileAvatar(document.getElementById("grocAvatar"),gPerson);
   var gDetStatus;
@@ -3598,14 +3599,14 @@ function renderSmartCard(){
   var w=mergedWeek(currentWeekData());
   var bathBtns=[];
   if(w.bath!==selected&&(w.bathStatus||"Pending")==="Pending")bathBtns.push(["Remind "+dn(w.bath),remind("Bathroom","Remind "+dn(w.bath)),true]);
-  if(w.bath===selected)bathBtns.push(["Swap or shift",function(){document.getElementById("miSwapShift").click()}]);
+  if(w.bath===selected&&(w.bathStatus||"Pending")==="Pending")bathBtns.push(["Swap or shift",function(){document.getElementById("miSwapShift").click()}]);
   bathBtns.push(["Details",function(){var t=document.getElementById("bathTile");t.classList.toggle("open")}]);
   quick("bathTile",bathBtns);
   var grocBtns=[];
   var nw=mergedWeek(weeks[2]);
   if(nw.groc!==selected) grocBtns.push(["Remind "+dn(nw.groc)+" for menu",remind("GroceriesNext","Remind "+dn(nw.groc)+" for menu"),true]);
   grocBtns.push(["Today's menu",function(){var m=document.getElementById("menuCard");if(m)m.scrollIntoView({behavior:"smooth"})}]);
-  if(nw.groc===selected||w.groc===selected)grocBtns.push(["Swap or shift",function(){document.getElementById("miSwapShift").click()}]);
+  if((nw.groc===selected&&(nw.grocStatus||"Pending")==="Pending")||(w.groc===selected&&(w.grocStatus||"Pending")==="Pending"))grocBtns.push(["Swap or shift",function(){document.getElementById("miSwapShift").click()}]);
   quick("grocTile",grocBtns);
 
   function cols(tileId,items){
