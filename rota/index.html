@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/>
 <meta http-equiv="Pragma" content="no-cache"/>
 <meta http-equiv="Expires" content="0"/>
-<meta name="app-version" content="2026-12-17-swap-premium-1"/>
+<meta name="app-version" content="2026-12-18-note-top-1"/>
 <link rel="icon" href="data:,"/>
 <title>Flat Rota</title>
 <script id="hatch-space-target">
@@ -744,6 +744,7 @@ body.gate-open #appView,body.gate-open #drawer,body.gate-open #drawerScrim,body.
       <div class="card-head">
         <span class="card-title" id="turnsTitle">How this week goes</span>
       </div>
+      <div class="note-bar" id="personalNote" hidden></div>
       <div class="tile" id="bathTile" role="button" tabindex="0" aria-expanded="false" aria-label="Bathroom turn — tap for details">
         <div class="tile-row">
         <span class="tile-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6 6.5 3.5a1.5 1.5 0 0 0-1-.5C4.7 3 4 3.7 4 4.5V17a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><path d="M2 12h20"/><path d="M10 5 8 7"/><path d="M7 19v2"/><path d="M17 19v2"/></svg></span>
@@ -791,7 +792,6 @@ body.gate-open #appView,body.gate-open #drawer,body.gate-open #drawerScrim,body.
         <div id="kitchenAction" style="padding:0 4px 4px"></div>
       </div>
       <div id="bathForgotHolder"></div>
-      <div class="note-bar" id="personalNote" hidden></div>
     </section>
 
     <!-- PRIORITY 2: TODAY'S MENU -->
@@ -2881,7 +2881,13 @@ function renderBathCard(){
   document.getElementById("grocPill").innerHTML=statusPill(ordered?"Done":(orderDate.getTime()>now.date.getTime()?"Upcoming":"Pending"));
   setTileAvatar(document.getElementById("grocAvatar"),gPerson);
   var gDetStatus;
-  document.getElementById("grocDetail").textContent="Next groceries turn: "+nw.groc+", order Sun "+fmt(addDays(nw.monday,-1))+". Anyone can update the menu if "+gPerson+" is busy."+(grocAwayNote?" "+grocAwayNote:"")+(nw.grocNote?" "+nw.grocNote:"");
+  var gDetWho=gMine?"You":dn(gPerson);
+  var gDetTxt;
+  if(ordered&&menuDone)gDetTxt=gDetWho+(gMine?" have":" has")+" ordered the groceries and added this week's menu.";
+  else if(ordered)gDetTxt=gDetWho+(gMine?" have":" has")+" ordered the groceries. This week's menu is still to be added.";
+  else if(menuDone)gDetTxt="This week's menu is added. "+gDetWho+(gMine?" still need":" still needs")+" to order the groceries by "+orderLbl+".";
+  else gDetTxt=gDetWho+(gMine?" need":" needs")+" to order the groceries by "+orderLbl+" and add this week's menu.";
+  document.getElementById("grocDetail").textContent=gDetTxt+(grocAwayNote?" "+grocAwayNote:"")+(nw.grocNote?" "+nw.grocNote:"");
   /* Heading: Your turns only when a shown duty is the viewer's. */
   var prefsNow=getPrefs();
   var kdHead=(typeof kitchenDuty==="function")?kitchenDuty():null;
