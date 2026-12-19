@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/>
 <meta http-equiv="Pragma" content="no-cache"/>
 <meta http-equiv="Expires" content="0"/>
-<meta name="app-version" content="2026-12-19-day-pills-1"/>
+<meta name="app-version" content="2026-12-19-wording-1"/>
 <meta name="description" content="Flat Rota — bathroom, groceries, menu and kitchen turns for your flat, sorted in seconds."/><meta name="theme-color" content="#0B3D2E"/><meta property="og:title" content="Flat Rota"/><meta property="og:description" content="Your flat duties, menu and turns — sorted in seconds."/><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2724%27 fill=%27%230B3D2E%27/%3E%3Cpath d=%27M28 52 50 30l22 22v22H58V58H42v16H28z%27 fill=%27%23FFF7E6%27/%3E%3C/svg%3E"/><link rel="manifest" href='data:application/manifest+json,{"name":"Flat Rota","short_name":"Flat Rota","start_url":".","display":"standalone","background_color":"%23FAF7F3","theme_color":"%230B3D2E","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2724%27 fill=%27%230B3D2E%27/%3E%3C/svg%3E","sizes":"any","type":"image/svg+xml"}]}'/>
 <title>Flat Rota</title>
 <script id="hatch-space-target">
@@ -1243,6 +1243,7 @@ function addDays(d,n){var x=new Date(d.getTime());x.setUTCDate(x.getUTCDate()+n)
 function fmt(d){return new Intl.DateTimeFormat("en-IN",{timeZone:"UTC",day:"numeric",month:"short"}).format(d)}
 function fmtDay(d){return new Intl.DateTimeFormat("en-IN",{timeZone:"UTC",weekday:"short",day:"numeric"}).format(d)}
 function monthShort(d){return new Intl.DateTimeFormat("en-IN",{timeZone:"UTC",month:"short"}).format(d)}
+function weekRangeLbl(mon){var sun=addDays(mon,6);return mon.getUTCMonth()===sun.getUTCMonth()?mon.getUTCDate()+"\u2013"+sun.getUTCDate()+" "+monthShort(sun):fmt(mon)+"\u2013"+fmt(sun)}
 function daysUntil(d){return Math.round((d.getTime()-now.date.getTime())/DAYMS)}
 var DAYMS=86400000, ANCHOR_GROC_MON=new Date(Date.UTC(2026,11,7)), ANCHOR_BATH_MON=new Date(Date.UTC(2026,10,30));
 function weeksBetween(a,b){return Math.round((b.getTime()-a.getTime())/(7*DAYMS))}
@@ -1712,7 +1713,7 @@ function openContacts(){
 /* Guide tour */
 var TOUR_STEPS=[
  {t:"Your turns",x:"The first card shows this Sunday's bathroom duty, this week's groceries and the monthly kitchen duty. Every card says who does it and on which date, in a full sentence."},
- {t:"Today's food",x:"The Food button at the bottom shows today's dish and the full week menu. The person whose groceries week it is uploads the menu; if they are busy, anyone can help edit it."},
+ {t:"Today's food",x:"The Food button at the bottom shows today's dish and the full week menu. The person whose groceries week it is adds the menu; if they are busy, anyone can help edit it."},
  {t:"Ratings and rewards",x:"After a duty is done, flatmates rate it from 1 to 5. Tap a number, then tap again to send. Good ratings earn reward points; at 3 points a bathroom turn moves ahead."},
  {t:"Swap or shift a duty",x:"Tap Swap at the bottom. Away from the flat? Mark your away dates and duties shift by themselves, with your turn back when you return. Some other work that day? Request a swap — nothing changes until the other person accepts."},
  {t:"More options and settings",x:"The button at the top right opens contacts, reminder email and Settings. The bottom buttons are Home, Food, Swap, History and Profile."}
@@ -2046,7 +2047,7 @@ function renderAdmin(){
   var nxt=rawMergedWeek(weeks[2]||cur);
   var nxtEff=mergedWeek(weeks[2]||cur);
   html+=dutyRow("Groceries next \u00b7 order "+fmtDay(addDays(nxt.monday,-1))+" "+monthShort(addDays(nxt.monday,-1)),nxt.groc,nxt.grocStatus||"Pending",nxt.monday,"Groceries",PEOPLE,nxtEff.groc,nxtEff.grocNote);
-  html+='<div class="adm-row"><div class="a-main"><div class="a-title">Reset this week\'s menu</div><div class="a-sub">Menu becomes blank again</div></div>'
+  html+='<div class="adm-row"><div class="a-main"><div class="a-title">Reset menu for '+weekRangeLbl(cur.monday)+'</div><div class="a-sub">The menu becomes blank again</div></div>'
     +'<button class="adm-btn danger" id="menuReset" type="button">Reset menu</button></div></div>';
   html+='<div class="adm-sec"><h3>Flat settings</h3><p>Every flat is different. Turn duties on or off and choose who is included \u2014 set it your way.</p>'
     +'<div class="adm-row"><div class="a-main"><div class="a-title">Kitchen organise</div><div class="a-sub">Once a month, last Sunday</div></div>'
@@ -2845,7 +2846,7 @@ function renderHistory(){
     if(e.status==="Done")txt=name+" ordered the groceries on "+when(e.date)+".";
     else if(e.status==="Passed")txt=name+" was away, so the groceries order on "+when(e.date)+" passed to the next person.";
     else txt=name+" was to order the groceries on "+when(e.date)+". It is still pending.";
-    var sub=e.menu.length?("Menu for that week: "+esc(e.menu.join(", "))+"."):"No menu was uploaded for that week.";
+    var sub=e.menu.length?("Menu for "+weekRangeLbl(e.monday)+": "+esc(e.menu.join(", "))+"."):"No menu was added for "+weekRangeLbl(e.monday)+".";
     var agg=ratingAgg(e.person,"menu",e.monday.getTime());
     if(agg)sub+=" Rated "+agg.avg.toFixed(1)+" out of 5.";
     html+=sentence(txt,sub);
@@ -2931,7 +2932,7 @@ function nextAfter(taskName,assignee){if(taskName==="Bathroom")return BATH_CYCLE
 function doSend(prefix,action){
   if(prefix==="bath"&&action==="Done"){var cw=mergedWeek(currentWeekData());
     if(now.date.getTime()>bathDutyDate(cw).getTime()&&!doSend._lateOk){lateConfirm(function(){doSend._lateOk=true;doSend(prefix,action);doSend._lateOk=false});return}}
-  var st=taskState[prefix],info=taskInfo(prefix);st.confirm=false;st.undone=false;st.sending=true;render();sendToSheet(selected,action,info.taskName,"").then(function(){st.sending=false;st.sent=action;pendingSet("task:"+prefix,{sent:action,undone:false,monday:isoDay(mergedWeek(currentWeekData()).monday)});render();if(action==="Done")toast("✓ "+(info.displayName||info.taskName)+" done");else{var nx=nextAfter(info.taskName,info.assignee);toast("Turn shifted to "+nx+" — reminder will be sent to "+nx)}}).catch(function(){st.sending=false;render();toast("Couldn't send — check connection")})}
+  var st=taskState[prefix],info=taskInfo(prefix);st.confirm=false;st.undone=false;st.sending=true;render();sendToSheet(selected,action,info.taskName,"").then(function(){st.sending=false;st.sent=action;pendingSet("task:"+prefix,{sent:action,undone:false,monday:isoDay(mergedWeek(currentWeekData()).monday)});render();if(action==="Done")toast("✓ "+(info.displayName||info.taskName)+" done");else{var nx=nextAfter(info.taskName,info.assignee);toast("Turn shifted to "+nx+" — a reminder will be sent")}}).catch(function(){st.sending=false;render();toast("Couldn't send — check connection")})}
 function doUndo(prefix){var st=taskState[prefix],info=taskInfo(prefix);st.sending=true;render();sendToSheet(selected,"Undo",info.taskName,"").then(function(){st.sending=false;st.sent=null;st.undone=true;pendingSet("task:"+prefix,{sent:null,undone:true,monday:isoDay(mergedWeek(currentWeekData()).monday)});render();toast("Undone ✓")}).catch(function(){st.sending=false;render();toast("Couldn't send")})}
 
 /* Menu editors — built once, anyone can edit on behalf of the week's person */
@@ -2939,7 +2940,7 @@ function buildEditor(holder,taskLabel,saveLabel){var wrap=document.createElement
 function fillEditor(ed,wk){
   var head=ed.wrap.querySelector(".ed-head");
   if(!head){head=document.createElement("p");head.className="tile-sub ed-head";ed.wrap.insertBefore(head,ed.wrap.firstChild)}
-  head.textContent="Editing "+(selected===wk.groc?"your":dn(wk.groc)+"\u2019s")+" menu for the week of Mon "+fmt(wk.monday)+". Past days cannot be changed here.";
+  head.textContent="Editing "+(selected===wk.groc?"your":dn(wk.groc)+"\u2019s")+" menu for "+weekRangeLbl(wk.monday)+". Past days cannot be changed here.";
   ed.inputs.forEach(function(inp,i){
     var past=ed.taskLabel!=="Next"&&wk.monday.getTime()===curMon.getTime()&&i<todayIdx;
     inp.disabled=past;inp.title=past?"This day has passed":"";
@@ -2950,7 +2951,7 @@ function fillEditor(ed,wk){
 function editorWeek(ed){return ed.taskLabel==="Next"?mergedWeek(weeks[2]):mergedWeek(currentWeekData())}
 function saveMenu(ed){var wk=editorWeek(ed);var dishes=ed.inputs.map(function(i){return i.value.trim()});if(!dishes.some(function(x){return x})){toast("Type at least one dish first");return}var k=wk.monday.getTime();pendingSet("menu:"+k,dishes);if(!liveByMonday[k])liveByMonday[k]={};liveByMonday[k].menu=dishes;ed.inputs.forEach(function(i){delete i.dataset.dirty});ed.note.textContent="Saved \u2713 \u2014 everyone will see it in a few minutes.";if(ed.taskLabel==="Next"){nextMenuOpen=false}else{menuOpen=false;fullMenuOpen=true}toast("Menu saved \u2713");render();sendToSheet(selected,"Menu",ed.taskLabel,JSON.stringify(dishes)).catch(function(){if(ed.taskLabel==="Next"){nextMenuOpen=true}else{menuOpen=true}toast("Couldn\u2019t send \u2014 check connection and save again");render()})}
 var menuEd=buildEditor(document.getElementById("menuEditorHolder"),"Current","Save menu");
-var nextMenuEd=buildEditor(document.getElementById("nextEditorHolder"),"Next","Save next week's menu");
+var nextMenuEd=buildEditor(document.getElementById("nextEditorHolder"),"Next","Save menu for "+weekRangeLbl(mergedWeek(weeks[2]).monday));
 document.getElementById("dishReqBtn").addEventListener("click",function(){dishReqOpen=!dishReqOpen;render()});
 document.getElementById("menuEditBtn").addEventListener("click",function(){menuOpen=!menuOpen;if(menuOpen)fillEditor(menuEd,mergedWeek(currentWeekData()));render()});
 document.getElementById("fullMenuBtn").addEventListener("click",function(){fullMenuOpen=!fullMenuOpen;render()});
@@ -3009,10 +3010,12 @@ function renderMissingBanner(){
   var hd=document.createElement("p");hd.style.cssText="font-size:11px;font-weight:850;letter-spacing:.09em;text-transform:uppercase;opacity:.75;margin-bottom:4px";hd.textContent="Reminder";box.appendChild(hd);
   if(mc.which==="B"){var nw2=mergedWeek(weeks[2]);var od=addDays(nw2.monday,-1);
     var odToday=od.getTime()===now.date.getTime();
-    p.textContent=isMe?((odToday?"Order groceries today":"Order groceries on "+fmtDay(od)+" "+monthShort(od))+" and upload next week\u2019s menu — not uploaded yet.")
-      :((odToday?mc.person+" orders groceries today":mc.person+" orders groceries on "+fmtDay(od)+" "+monthShort(od))+" and uploads next week\u2019s menu — not uploaded yet.");
+    var menuRange=weekRangeLbl(nw2.monday);
+    p.textContent=isMe?((odToday?"Order groceries today":"Order groceries on "+fmtDay(od)+" "+monthShort(od))+" and add the menu for "+menuRange+". The menu is still missing.")
+      :((odToday?mc.person+" orders groceries today":mc.person+" orders groceries on "+fmtDay(od)+" "+monthShort(od))+" and adds the menu for "+menuRange+". The menu is still missing.");
   }else{
-    p.textContent=isMe?"This week is your groceries turn, and the menu is not uploaded yet.":"This week is "+mc.person+"\u2019s groceries turn, and the menu is not uploaded yet.";
+    var curRange=weekRangeLbl(mergedWeek(currentWeekData()).monday);
+    p.textContent=isMe?"This week ("+curRange+") is your groceries turn. The menu is still missing.":"This week ("+curRange+") is "+mc.person+"\u2019s groceries turn. The menu is still missing.";
   }
   box.appendChild(p);
   var btns=document.createElement("div");btns.className="miss-btns";
@@ -3107,13 +3110,13 @@ function renderDishRequests(){
   var line=document.getElementById("dishReqLine");if(!line)return;
   var curMon=isoDay(mergedWeek(currentWeekData()).monday),nxtMon=isoDay(mergedWeek(weeks[2]).monday);
   var rel=dishRequests.filter(function(r){return r.monday===curMon||r.monday===nxtMon});
-  line.innerHTML=rel.map(function(r){return '<p class="tile-sub" style="margin:8px 2px 0">Dish request: '+esc(dn(r.from))+' wants '+esc(r.dish)+' '+(r.monday===nxtMon?"next week":"this week")+'.</p>'}).join("");
+  line.innerHTML=rel.map(function(r){return '<p class="tile-sub" style="margin:8px 2px 0">Dish request: '+esc(dn(r.from))+' wants '+esc(r.dish)+' '+("for "+weekRangeLbl(new Date(r.monday+"T00:00:00Z")))+'.</p>'}).join("");
   var box=document.getElementById("dishReqBox");box.hidden=!dishReqOpen;
   if(dishReqOpen){
     var _nxt=mergedWeek(weeks[2]),_cur=mergedWeek(currentWeekData());
-    box.innerHTML='<div class="resched-box"><p>Want something special? Your request goes to the person who uploads that week\u2019s menu.</p>'
+    box.innerHTML='<div class="resched-box"><p>Want something special? Your request goes to the person who adds that week\u2019s menu.</p>'
       +'<input id="dishReqInput" placeholder="e.g. Veg Biryani" aria-label="Dish you want" style="width:100%;margin:6px 0">'
-      +'<select id="dishReqWeek" aria-label="Which week"><option value="next">Next week — '+esc(dn(_nxt.groc))+' uploads it</option><option value="current">This week — '+esc(dn(_cur.groc))+' uploads it</option></select> '
+      +'<select id="dishReqWeek" aria-label="Which week"><option value="next">Next week ('+weekRangeLbl(_nxt.monday)+') — '+esc(dn(_nxt.groc))+' adds it</option><option value="current">This week ('+weekRangeLbl(_cur.monday)+') — '+esc(dn(_cur.groc))+' adds it</option></select> '
       +'<select id="dishReqDay" aria-label="Which day"><option value="">Any day</option>'+SHORT.map(function(d,i){return '<option value="'+i+'">'+d+'</option>'}).join("")+'</select> '
       +'<button class="btn-small yes" type="button" id="dishReqSend">Send request</button> '
       +'<button class="btn-small no" type="button" id="dishReqCancel">Cancel</button></div>';
@@ -3177,7 +3180,7 @@ function renderMenuCard(){
   if(todayIdx===6){document.getElementById("dishName").textContent="Sunday — rest day";document.getElementById("dishSub").textContent="No dish today · menu restarts Monday"}
   else if(dish){document.getElementById("dishName").textContent=dish;document.getElementById("dishSub").textContent=DAYS[selectedDay]+" · "+fmt(addDays(w.monday,selectedDay))+(selectedDay===todayIdx?" · today":"")+(selectedDay===5?" · Saturday is optional, cook holiday":"")}
   else if(w.menu&&w.menu.some(function(x){return x})){document.getElementById("dishName").textContent="Nothing planned for "+DAYS[selectedDay];var nd=-1;for(var di2=selectedDay+1;di2<6;di2++){if(w.menu[di2]){nd=di2;break}}document.getElementById("dishSub").textContent=nd===-1?"The rest of the week\u2019s menu is set below.":(nd===selectedDay+1?"Tomorrow: "+w.menu[nd]:DAYS[nd]+": "+w.menu[nd])}
-  else{document.getElementById("dishName").textContent="No dish added yet";document.getElementById("dishSub").textContent=DAYS[selectedDay]+" · "+fmt(addDays(w.monday,selectedDay))+" · "+(selected===w.groc?"You upload this week\u2019s menu.":dn(w.groc)+" uploads this week\u2019s menu.")}
+  else{document.getElementById("dishName").textContent="No dish added yet";document.getElementById("dishSub").textContent=DAYS[selectedDay]+" · "+fmt(addDays(w.monday,selectedDay))+" · "+(selected===w.groc?"You add the menu for "+weekRangeLbl(w.monday)+".":dn(w.groc)+" adds the menu for "+weekRangeLbl(w.monday)+".")}
   var pic=document.getElementById("dishPic");
   if(todayIdx!==6&&dish){pic.hidden=false;pic.innerHTML="";var pim=document.createElement("img");pim.src=dishImg(dish);pim.alt=dish;pim.loading="lazy";pim.addEventListener("error",function(){pim.remove()});pic.appendChild(pim)}
   else{pic.hidden=true;pic.innerHTML=""}
@@ -3186,7 +3189,7 @@ function renderMenuCard(){
   menuEd.wrap.hidden=!menuOpen;
   var next=mergedWeek(weeks[2]);
   var showNext=selected&&selected===next.groc;
-  var nb=document.getElementById("nextMenuBtn");var _mc=missingCase();nb.hidden=!showNext||(_mc&&_mc.which==="B"&&!nextMenuOpen);nb.textContent=nextMenuOpen?"Cancel":(menuAllBlank(next)?"Add next week's menu":"Edit next week's menu");nb.setAttribute("aria-expanded",nextMenuOpen?"true":"false");
+  var nb=document.getElementById("nextMenuBtn");var _mc=missingCase();nb.hidden=!showNext||(_mc&&_mc.which==="B"&&!nextMenuOpen);nb.textContent=nextMenuOpen?"Cancel":(menuAllBlank(next)?"Add menu for "+weekRangeLbl(next.monday):"Edit menu for "+weekRangeLbl(next.monday));nb.setAttribute("aria-expanded",nextMenuOpen?"true":"false");
   nextMenuEd.wrap.hidden=!(nextMenuOpen&&(showNext||nextForceOpen));
   renderMissingBanner();
 }
@@ -3279,7 +3282,7 @@ function renderBathCard(){
     var nwMine=!!selected&&nw.groc===selected;
     var nwMenuBlank=menuAllBlank(nw);
     document.getElementById("grocMain").textContent=(nwMine?"You":dn(nw.groc))+" · order "+fmtDay(_nwOrder)+" "+monthShort(_nwOrder);
-    document.getElementById("grocSub").textContent=(daysUntil(_nwOrder)===0?"Order today":"Order tomorrow")+(nwMenuBlank?" — menu not uploaded yet.":" — menu is uploaded.");
+    document.getElementById("grocSub").textContent=(daysUntil(_nwOrder)===0?"Order today. ":"Order tomorrow. ")+(nwMenuBlank?"Menu for "+weekRangeLbl(nw.monday)+" is still missing.":"Menu for "+weekRangeLbl(nw.monday)+" is added.");
     document.getElementById("grocSub2").textContent="";
     document.getElementById("grocPill").innerHTML=statusPill((nw.grocStatus||"Pending")==="Done"?"Done":(daysUntil(_nwOrder)>0?"Upcoming":"Pending"));
     setTileAvatar(document.getElementById("grocAvatar"),nw.groc);
@@ -3293,10 +3296,10 @@ function renderBathCard(){
   var gDetStatus;
   var gDetWho=gMine?"You":dn(gPerson);
   var gDetTxt;
-  if(ordered&&menuDone)gDetTxt=gDetWho+(gMine?" have":" has")+" ordered the groceries and added this week's menu.";
-  else if(ordered)gDetTxt=gDetWho+(gMine?" have":" has")+" ordered the groceries. This week's menu is still to be added.";
-  else if(menuDone)gDetTxt="This week's menu is added. "+gDetWho+(gMine?" still need":" still needs")+" to order the groceries by "+orderLbl+".";
-  else gDetTxt=gDetWho+(gMine?" need":" needs")+" to order the groceries by "+orderLbl+" and add this week's menu.";
+  if(ordered&&menuDone)gDetTxt=gDetWho+(gMine?" have":" has")+" ordered the groceries and added the menu for "+weekRangeLbl(cur.monday)+".";
+  else if(ordered)gDetTxt=gDetWho+(gMine?" have":" has")+" ordered the groceries. The menu for "+weekRangeLbl(cur.monday)+" is still missing.";
+  else if(menuDone)gDetTxt="The menu for "+weekRangeLbl(cur.monday)+" is added. "+gDetWho+(gMine?" still need":" still needs")+" to order the groceries by "+orderLbl+".";
+  else gDetTxt=gDetWho+(gMine?" need":" needs")+" to order the groceries by "+orderLbl+" and add the menu for "+weekRangeLbl(cur.monday)+".";
   if(showNext){
     var _nwWho=(selected===nw.groc)?"You":dn(nw.groc);
     gDetTxt=nw.grocNote||"";
@@ -3353,7 +3356,7 @@ function renderForgotBanner(){
     btns0.appendChild(undo);box.appendChild(btns0);holder.appendChild(box);return;
   }
   if(selected===md.person){return}
-  p.textContent=md.person+" has still not cleaned the bathroom \u2014 duty was "+sunLbl+".";
+  p.textContent=md.person+" has not cleaned the bathroom yet \u2014 it was due "+sunLbl+".";
   box.appendChild(p);
   var btns=document.createElement("div");btns.className="miss-btns";
   if(bathPassSentKey===key){
@@ -3489,7 +3492,7 @@ function renderRatings(){
     var cur=mergedWeek(currentWeekData());
     if(PEOPLE.indexOf(cur.groc)!==-1&&!menuAllBlank(cur)&&selected!==cur.groc&&!hasRated("menu",cur.groc,"menu",cur.monday))
       rows.push({kind:"menu",type:"menu",person:cur.groc,monday:cur.monday,task:"Menu",icon:ICON_MENU,
-        question:"How was "+cur.groc+"'s menu for the week of Mon "+fmt(cur.monday)+"?"});
+        question:"How was "+cur.groc+"'s menu for "+weekRangeLbl(cur.monday)+"?"});
     var kd=(typeof kitchenDuty==="function")?kitchenDuty():null;
     if(kd&&kd.done){
       var kMon=mondayOf(kd.date,(kd.date.getUTCDay()));
@@ -3953,7 +3956,7 @@ function renderSmartCard(){
       }else if(shown.length===1){
         label="Your next duty";
         main=shown[0].task+" \u00b7 "+dLbl(shown[0].date);
-        sub=shown[0].task==="Groceries"?"Order the groceries and upload the menu that Sunday.":"Clean the bathroom that Sunday.";
+        sub=shown[0].task==="Groceries"?"Order the groceries and add that week\u2019s menu.":"Clean the bathroom that Sunday.";
       }else{
         label="Away from the flat";
         main=fmtDay(aw.from)+" "+monthShort(aw.from)+" \u2013 "+fmtDay(aw.to)+" "+monthShort(aw.to);
