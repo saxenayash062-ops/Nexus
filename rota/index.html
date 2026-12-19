@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/>
 <meta http-equiv="Pragma" content="no-cache"/>
 <meta http-equiv="Expires" content="0"/>
-<meta name="app-version" content="2026-12-19-compact-card-1"/>
+<meta name="app-version" content="2026-12-19-day-pills-1"/>
 <meta name="description" content="Flat Rota — bathroom, groceries, menu and kitchen turns for your flat, sorted in seconds."/><meta name="theme-color" content="#0B3D2E"/><meta property="og:title" content="Flat Rota"/><meta property="og:description" content="Your flat duties, menu and turns — sorted in seconds."/><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2724%27 fill=%27%230B3D2E%27/%3E%3Cpath d=%27M28 52 50 30l22 22v22H58V58H42v16H28z%27 fill=%27%23FFF7E6%27/%3E%3C/svg%3E"/><link rel="manifest" href='data:application/manifest+json,{"name":"Flat Rota","short_name":"Flat Rota","start_url":".","display":"standalone","background_color":"%23FAF7F3","theme_color":"%230B3D2E","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2724%27 fill=%27%230B3D2E%27/%3E%3C/svg%3E","sizes":"any","type":"image/svg+xml"}]}'/>
 <title>Flat Rota</title>
 <script id="hatch-space-target">
@@ -974,6 +974,22 @@ html[data-theme="dark"] #bathCard .info-pill.gold,:root[data-theme-pref="dark"] 
 #bathCard .action-row{padding:6px 2px}
 #menuMissingTop .miss-banner{padding:10px 14px}
 #menuMissingTop .miss-banner p{margin:0 0 8px}
+
+/* Day pills one row (19 Dec 2026): menu MON-SAT never wraps, any phone width.
+   Root cause was .day-chips{flex-wrap:wrap} for Settings overriding the menu grid. */
+#dayChips{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;flex-wrap:nowrap;margin-top:12px}
+#dayChips .chip{width:100%;min-width:0;padding:6px 0;min-height:48px}
+#dayChips .chip small{font-size:10px;letter-spacing:.04em}
+#dayChips .chip strong{font-size:15px}
+.day-chips:not(#dayChips){display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;flex-wrap:nowrap}
+.day-chips:not(#dayChips) button{min-width:0;padding:9px 0;font-size:12.5px;text-align:center}
+#weekStrip{gap:4px}
+#weekStrip .ws-day{flex:1 1 0;min-width:0}
+#bottomNav button{flex:1 1 0;min-width:0}
+.hist-tabs button,.seg button{flex:1 1 0;min-width:0}
+.num-btns button{flex:1 1 0;min-width:0}
+@media(max-width:360px){#bathCard .info-pill{font-size:.75rem;padding:3px 8px}#bathCard .compact-line{gap:5px}}
+.card-head{flex-wrap:wrap;row-gap:4px}.menu-status{white-space:normal;min-width:0}
 </style>
 </head>
 <body>
