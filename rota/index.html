@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/>
 <meta http-equiv="Pragma" content="no-cache"/>
 <meta http-equiv="Expires" content="0"/>
-<meta name="app-version" content="2026-12-19-one-smart-card-1"/>
+<meta name="app-version" content="2026-12-19-smart-rows-1"/>
 <meta name="description" content="Flat Rota — bathroom, groceries, menu and kitchen turns for your flat, sorted in seconds."/><meta name="theme-color" content="#0B3D2E"/><meta property="og:title" content="Flat Rota"/><meta property="og:description" content="Your flat duties, menu and turns — sorted in seconds."/><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2724%27 fill=%27%230B3D2E%27/%3E%3Cpath d=%27M28 52 50 30l22 22v22H58V58H42v16H28z%27 fill=%27%23FFF7E6%27/%3E%3C/svg%3E"/><link rel="manifest" href='data:application/manifest+json,{"name":"Flat Rota","short_name":"Flat Rota","start_url":".","display":"standalone","background_color":"%23FAF7F3","theme_color":"%230B3D2E","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2724%27 fill=%27%230B3D2E%27/%3E%3C/svg%3E","sizes":"any","type":"image/svg+xml"}]}'/>
 <title>Flat Rota</title>
 <script id="hatch-space-target">
@@ -930,6 +930,16 @@ html[data-theme="dark"] #menuMissingTop .miss-banner{background:#173B2E;border-c
 #menuMissingTop .miss-btn{background:transparent;border:1px solid currentColor;color:inherit;border-radius:999px;padding:10px 16px;font-weight:800}
 #menuMissingTop .miss-btn.primary{background:#15803D;border-color:#15803D;color:#fff}
 #menuMissingTop .miss-banner p{font-size:.9375rem}
+
+/* Smart rows (19 Dec 2026): every info piece its own row, same style as duty rows */
+#bathCard .smart-row{background:transparent;border:0;border-radius:0;box-shadow:none;margin:0;padding:14px 2px 12px;border-top:1px solid var(--line);display:block}
+#bathCard .smart-row .tile-main{font-size:1.0625rem}
+#bathCard .smart-row .tile-sub{font-size:.8125rem}
+#bathCard .smart-row .when-pill{display:inline-block;font-size:.6875rem;font-weight:850;letter-spacing:.05em;text-transform:uppercase;color:#8A5A12;background:#FFF3D6;border:1px solid #E7C87A;border-radius:999px;padding:3px 9px;white-space:nowrap}
+html[data-theme="dark"] #bathCard .smart-row .when-pill,:root[data-theme-pref="dark"] #bathCard .smart-row .when-pill{color:#F3DFA7;background:#2A2110;border-color:#7A6228}
+@media(prefers-color-scheme:dark){:root:not([data-theme-pref="light"]) #bathCard .smart-row .when-pill{color:#F3DFA7;background:#2A2110;border-color:#7A6228}}
+#bathCard .smart-row .note-dismiss{min-width:44px;min-height:44px;margin:-10px -12px 0 0}
+#bathCard .smart-row .away-line{margin-top:3px}
 </style>
 </head>
 <body>
@@ -983,7 +993,7 @@ html[data-theme="dark"] #menuMissingTop .miss-banner{background:#173B2E;border-c
       <div class="card-head">
         <h2 class="card-title" id="turnsTitle">How this week goes</h2></div><p class="card-context">Every Sunday — bathroom, then groceries.</p><div class="card-head" hidden>
       </div>
-      <div class="note-bar" id="personalNote" hidden></div><div class="my-next" id="myNext" hidden></div>
+      <div class="smart-row" id="personalNote" hidden></div><div class="smart-row" id="myNext" hidden></div>
       <div class="tile" id="bathTile" aria-label="Bathroom duty">
         <div class="tile-row">
         <span class="tile-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6 6.5 3.5a1.5 1.5 0 0 0-1-.5C4.7 3 4 3.7 4 4.5V17a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><path d="M2 12h20"/><path d="M10 5 8 7"/><path d="M7 19v2"/><path d="M17 19v2"/></svg></span>
@@ -1361,10 +1371,20 @@ function renderPersonalNote(){
   var key=noteDismissKey(note);
   var dismissed=false;try{dismissed=localStorage.getItem(key)==="1"}catch(e){}
   if(dismissed)return;
-  var txt=document.createElement("span");txt.className="note-text";txt.innerHTML=/^turn shifted/i.test(note.message)?esc(note.message):"<b>Turn shifted.</b> "+esc(note.message);
+  var msg=String(note.message||"");
+  var label="Note for you",main="",sub=msg;
+  var awayM=/([A-Z][a-z]+) is away from the flat/.exec(msg);
+  if(/^turn shifted/i.test(msg)){
+    label="Turn shifted to you";
+    var task=/grocer/i.test(msg)?"Groceries":(/bathroom/i.test(msg)?"Bathroom":"A duty");
+    main=task+" is yours this time";
+    sub=(awayM?awayM[1]+" is away from the flat, so this turn shifted to you.":"This turn shifted to you.");
+    if(/next week when back/i.test(msg))sub+=" "+(awayM?awayM[1]:"They")+" will do it next week when back.";
+  }
+  holder.innerHTML='<div class="tile-row"><span class="tile-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></span><div class="tile-body"><span class="tile-label">'+esc(label)+'</span>'+(main?'<p class="tile-main">'+esc(main)+'</p>':'')+'<p class="tile-sub">'+esc(sub)+'</p></div></div>';
   var btn=document.createElement("button");btn.type="button";btn.className="note-dismiss";btn.textContent="×";btn.setAttribute("aria-label","Dismiss note");
   btn.addEventListener("click",function(){try{localStorage.setItem(key,"1")}catch(e){}holder.hidden=true;holder.innerHTML=""});
-  holder.appendChild(txt);holder.appendChild(btn);
+  holder.querySelector(".tile-row").appendChild(btn);
   holder.hidden=false;
 }
 setInterval(function(){if(!document.hidden&&typeof refreshLive==="function")refreshLive()},45000);
@@ -3162,7 +3182,7 @@ function renderBathCard(){
       var when=d<=0?"this weekend":(d===1?"tomorrow":"in "+d+" days");
       bMain.textContent=dn(bathPerson)+" · "+sunLbl;
       bSub.textContent=dn(bathPerson)+" cleans the bathroom this Sunday.";
-      bDet.textContent="Your next bathroom turn is "+weekendLabel(found)+", "+when+".";
+      bDet.textContent=""; /* your date lives in Your next duties row */
     } else {
       bMain.textContent=dn(bathPerson)+" · "+sunLbl;
       bSub.textContent=dn(bathPerson)+" cleans the bathroom this Sunday.";
@@ -3851,28 +3871,46 @@ function renderSmartCard(){
   var wp=document.getElementById("weekProgress");
   if(!wp){wp=document.createElement("div");wp.id="weekProgress";wp.className="week-progress";wp.innerHTML="<i></i>";strip.parentNode.insertBefore(wp,strip.nextSibling);}
   wp.firstChild.style.width=Math.round(((now.date-mon)/ (7*DAYMS))*100)+"%";
-  /* Your next duties, always on home (never only in a dismissible note) */
+  /* Your next duties: its own smart row, same style as bathroom/groceries.
+     Each date once, "in X days" once, no dense paragraph line. */
   var mn=document.getElementById("myNext");
   if(mn&&selected){
     var mine=[];
     for(var k=1;k<weeks.length;k++){var mw=mergedWeek(weeks[k]);
       if(BATH_CYCLE.indexOf(selected)!==-1&&mw.bath===selected&&(mw.bathStatus||"Pending")==="Pending")mine.push({task:"Bathroom",date:bathDutyDate(mw)});
-      if(mw.groc===selected&&(mw.grocStatus||"Pending")==="Pending")mine.push({task:"Groceries order + menu",date:addDays(mw.monday,-1)});
+      if(mw.groc===selected&&(mw.grocStatus||"Pending")==="Pending")mine.push({task:"Groceries",date:addDays(mw.monday,-1)});
     }
     mine.sort(function(a,b){return a.date-b.date});
-    var seen={},lines=[];
-    mine.forEach(function(d){var key=d.task;if(seen[key])return;seen[key]=1;
-      var dd=daysUntil(d.date);var when=dd===0?"today":(dd===1?"tomorrow":(dd>1?"in "+dd+" days":(-dd)+" days ago"));
-      lines.push(d.task+" "+fmtDay(d.date)+" "+monthShort(d.date)+" ("+when+")");});
-    var byDate={};mine.forEach(function(d){var kk=isoDay(d.date);byDate[kk]=(byDate[kk]||0)+1});
-    Object.keys(byDate).forEach(function(kk){if(byDate[kk]>1){var dd2=parseGvizDate(kk);lines.push('<span class="both">Both duties the same day.</span>')}});
+    var seenT={},shown=[];
+    mine.forEach(function(d){if(seenT[d.task])return;seenT[d.task]=1;shown.push(d)});
     var aw=awayRange(selected);
-    if(aw&&aw.to.getTime()>=now.date.getTime()){
-      lines.push("Away "+fmtDay(aw.from)+" "+monthShort(aw.from)+"–"+fmtDay(aw.to)+" "+monthShort(aw.to)+" — duties go to the next person.");
+    var awayLine=(aw&&aw.to.getTime()>=now.date.getTime())?("Away "+fmtDay(aw.from)+" "+monthShort(aw.from)+"\u2013"+fmtDay(aw.to)+" "+monthShort(aw.to)+" \u2014 your duties go to the next person."):"";
+    var allNear=shown.length&&shown.every(function(d){return daysUntil(d.date)<=1});
+    if((!shown.length&&!awayLine)||allNear){mn.hidden=true;mn.innerHTML=""}
+    else{
+      function dLbl(d){return fmtDay(d)+" "+monthShort(d)}
+      function whenPill(d){var dd=daysUntil(d);return dd===0?"Today":(dd===1?"Tomorrow":(dd>1?"In "+dd+" days":""))}
+      var label="Your next duties",main="",sub="";
+      if(shown.length===2&&isoDay(shown[0].date)===isoDay(shown[1].date)){
+        main=dLbl(shown[0].date)+" \u00b7 both duties";
+        sub="Bathroom and groceries are both yours that Sunday.";
+      }else if(shown.length===2){
+        main=shown[0].task+" \u00b7 "+dLbl(shown[0].date);
+        sub="Then "+shown[1].task.toLowerCase()+" on "+dLbl(shown[1].date)+".";
+      }else if(shown.length===1){
+        label="Your next duty";
+        main=shown[0].task+" \u00b7 "+dLbl(shown[0].date);
+        sub=shown[0].task==="Groceries"?"Order the groceries and upload the menu that Sunday.":"Clean the bathroom that Sunday.";
+      }else{
+        label="Away from the flat";
+        main=fmtDay(aw.from)+" "+monthShort(aw.from)+" \u2013 "+fmtDay(aw.to)+" "+monthShort(aw.to);
+        sub="Your duties go to the next person while you are away.";
+        awayLine="";
+      }
+      var pill=shown.length?whenPill(shown[0].date):"";
+      mn.innerHTML='<div class="tile-row"><span class="tile-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg></span><div class="tile-body"><span class="tile-label">'+label+'</span><p class="tile-main">'+main+'</p><p class="tile-sub">'+sub+'</p>'+(awayLine?'<p class="tile-sub away-line">'+awayLine+'</p>':'')+'</div>'+(pill?'<span class="when-pill">'+pill+'</span>':'')+'</div>';
+      mn.hidden=false;
     }
-    var _seenT={},_shown=mine.filter(function(d){if(_seenT[d.task])return false;_seenT[d.task]=1;return true});var _allNear=_shown.length&&_shown.every(function(d){return daysUntil(d.date)<=1});
-    if(lines.length&&!_allNear){mn.hidden=false;mn.innerHTML="<b>Your next duties:</b> "+lines.join(" \u00b7 ")}
-    else mn.hidden=true;
   }
 }
 
