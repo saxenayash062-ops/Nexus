@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/>
 <meta http-equiv="Pragma" content="no-cache"/>
 <meta http-equiv="Expires" content="0"/>
-<meta name="app-version" content="2026-12-20-sunday-menu-1"/>
+<meta name="app-version" content="2026-12-20-turn-shift-remind-1"/>
 <meta name="description" content="Flat Rota — bathroom, groceries, menu and kitchen turns for your flat, sorted in seconds."/><meta name="theme-color" content="#0B3D2E"/><meta property="og:title" content="Flat Rota"/><meta property="og:description" content="Your flat duties, menu and turns — sorted in seconds."/><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2724%27 fill=%27%230B3D2E%27/%3E%3Cpath d=%27M28 52 50 30l22 22v22H58V58H42v16H28z%27 fill=%27%23FFF7E6%27/%3E%3C/svg%3E"/><link rel="manifest" href='data:application/manifest+json,{"name":"Flat Rota","short_name":"Flat Rota","start_url":".","display":"standalone","background_color":"%23FAF7F3","theme_color":"%230B3D2E","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2724%27 fill=%27%230B3D2E%27/%3E%3C/svg%3E","sizes":"any","type":"image/svg+xml"}]}'/>
 <title>Flat Rota</title>
 <script id="hatch-space-target">
@@ -322,6 +322,11 @@ main>section+section{margin-top:12px}
 
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:999px;font-weight:700;font-size:14px;box-shadow:0 16px 32px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:calc(100vw - 32px);text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
+.remind-pill{position:fixed;top:calc(env(safe-area-inset-top,0px) + 14px);left:50%;transform:translate(-50%,-180%);background:#123f2c;color:#f7ecd2;padding:11px 18px 12px;border-radius:999px;box-shadow:0 18px 38px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:transform .45s cubic-bezier(.2,.9,.25,1.2),opacity .3s;z-index:95;text-align:center;max-width:calc(100vw - 32px);border:1px solid rgba(247,236,210,.35)}
+.remind-pill.show{opacity:1;transform:translate(-50%,0)}
+.remind-pill b{display:block;font-size:14.5px;white-space:nowrap;font-weight:850;letter-spacing:.01em}
+.remind-pill span{display:block;font-size:12.5px;opacity:.85;margin-top:1px}
+button.reminded{opacity:.75!important;cursor:default!important}
 footer{margin-top:20px;text-align:center;color:var(--muted);font-size:12px;font-weight:600}
 
 /* HEADER ACTIONS + HAMBURGER */
@@ -1220,7 +1225,7 @@ html[data-theme="dark"] #bathCard .info-pill.gold,:root[data-theme-pref="dark"] 
 <button type="button" data-bn="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Profile</button>
 </nav>
 <div id="smartBar" hidden></div>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div><div class="remind-pill" id="remindPill" role="status" aria-live="polite"></div>
 
 <script>
 (function(){
@@ -1347,16 +1352,17 @@ function _effDuty(cycle,personKey,statusKey,dateOf,taskWord,map,noteKey){
       awaySkipped.forEach(function(p){skipped[p]=1});
       if(!shiftReason)shiftReason=awaySkipped[0];
       var names=awaySkipped.map(function(p){return dn(p)}).join(" and ");
-      note=names+(awaySkipped.length===1?" is":" are")+" away, so "+dn(assigned)+" will do the "+taskWord+" duty on "+fmtDay(dutyDate)+" "+monthShort(dutyDate)+"."
+      var _verb=taskWord==="groceries"?"order groceries":"clean the bathroom";
+      note=names+(awaySkipped.length===1?" is":" are")+" away from the flat that week, so "+dn(assigned)+" will "+_verb+" on "+fmtDay(dutyDate)+" "+monthShort(dutyDate)+" instead."
       /* Only promise the makeup week if they are back by then. */
       var nextWk=weeks[wi+1]?rawMergedWeek(weeks[wi+1]):null;
       var backNext=nextWk&&awaySkipped.every(function(p){return !isAwayOn(p,dateOf(nextWk))});
-      if(backNext)note+=" "+names+" will do it on "+fmtDay(dateOf(nextWk))+" "+monthShort(dateOf(nextWk))+" when back, and everyone else's turn moves one week later.";
-      else note+=" "+names+" will do it when back, and everyone else's turn moves later.";
+      if(backNext)note+=" "+names+" will "+_verb+" on "+fmtDay(dateOf(nextWk))+" "+monthShort(dateOf(nextWk))+" when back, and everyone else's turn moves one week later.";
+      else note+=" "+names+" will "+_verb+" on the first duty date after returning, and everyone else's turn moves later.";
     }else if(skipped[assigned]&&assigned!==base){
-      note=dn(assigned)+" is back, so "+dn(assigned)+" will do the "+taskWord+" duty on "+fmtDay(dutyDate)+" "+monthShort(dutyDate)+" (the makeup turn). Everyone else's turn moves one week later.";
+      note=dn(assigned)+" is back, so "+dn(assigned)+" will "+(taskWord==="groceries"?"order groceries":"clean the bathroom")+" on "+fmtDay(dutyDate)+" "+monthShort(dutyDate)+" (the makeup turn). Everyone else's turn moves one week later.";
     }else if(assigned!==base&&shiftReason){
-      note="Turns moved later because "+dn(shiftReason)+" was away, so "+dn(assigned)+" will do the "+taskWord+" duty on "+fmtDay(dutyDate)+" "+monthShort(dutyDate)+"."
+      note="Turns moved later because "+dn(shiftReason)+" was away, so "+dn(assigned)+" will "+(taskWord==="groceries"?"order groceries":"clean the bathroom")+" on "+fmtDay(dutyDate)+" "+monthShort(dutyDate)+"."
     }
     if(skipped[assigned]&&!awaySkipped.length)delete skipped[assigned];
     map[key][personKey]=assigned;
@@ -1428,9 +1434,37 @@ function renderPersonalNote(){
   if(/^turn shifted/i.test(msg)){
     label="Turn shifted to you";
     var task=/grocer/i.test(msg)?"Groceries":(/bathroom/i.test(msg)?"Bathroom":"A duty");
-    main=task+" is yours this time";
-    sub=(awayM?awayM[1]+" is away from the flat.":"");
-    if(/next week when back/i.test(msg))sub+=" "+(awayM?awayM[1]:"They")+" does it next week when back.";
+    var away=awayM?awayM[1]:"";
+    var dutyDate=null,makeupDate=null;
+    /* Find this shifted duty in the effective rotation so the message
+       itself carries the real dates, not a vague "this time/next week". */
+    for(var wi=1;wi<weeks.length&&!dutyDate;wi++){
+      var mw=mergedWeek(weeks[wi]);
+      var eff=task==="Groceries"?mw.groc:mw.bath;
+      var base=task==="Groceries"?mw.grocBase:mw.bathBase;
+      var st=task==="Groceries"?mw.grocStatus:mw.bathStatus;
+      var dd=task==="Groceries"?addDays(mw.monday,-1):bathDutyDate(mw);
+      if(eff===selected&&base!==selected&&(st||"Pending")==="Pending"&&dd.getTime()>=now.date.getTime()-DAYMS){
+        dutyDate=dd;if(!away)away=base;
+        for(var wj=wi+1;wj<weeks.length;wj++){
+          var mw2=mergedWeek(weeks[wj]);
+          var eff2=task==="Groceries"?mw2.groc:mw2.bath;
+          if(eff2===away){makeupDate=task==="Groceries"?addDays(mw2.monday,-1):bathDutyDate(mw2);break}
+        }
+      }
+    }
+    if(!dutyDate){var dm2=/\b(Sun|Mon|Tue|Wed|Thu|Fri|Sat) (\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/.exec(msg);
+      if(dm2){var mi2=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"].indexOf(dm2[3]);
+        dutyDate=new Date(Date.UTC(now.date.getUTCFullYear(),mi2,+dm2[2]));
+        if(dutyDate.getTime()<now.date.getTime()-30*DAYMS)dutyDate=new Date(Date.UTC(now.date.getUTCFullYear()+1,mi2,+dm2[2]));
+        if(/next week when back/i.test(msg))makeupDate=addDays(dutyDate,7);}}
+    var verb=task==="Groceries"?"order":"clean";
+    var verb3=task==="Groceries"?"orders":"cleans";
+    var dlbl=function(d){return fmtDay(d)+" "+monthShort(d)};
+    main=dutyDate?(task+" on "+dlbl(dutyDate)+" is yours"):(task+" is yours");
+    sub=(away?away+" is away from the flat that week, so you "+verb+" instead.":"You "+verb+" instead.");
+    if(away&&makeupDate)sub+=" "+away+" "+verb3+" on "+dlbl(makeupDate)+" when back.";
+    else if(away)sub+=" "+away+" will "+verb+" on the first duty date after returning.";
   }
   var line;
   if(main){line='<b>'+esc(main)+'.</b> '+esc(sub)}
@@ -2918,6 +2952,20 @@ var taskState={groc:{confirm:false,sending:false,sent:null,undone:false},bath:{c
 ["groc","bath","grocNext"].forEach(function(p){var pt=pendingGet("task:"+p);if(pt&&pt.monday===isoDay(currentWeekData().monday)){taskState[p].sent=pt.sent;taskState[p].undone=!!pt.undone}});
 
 var toastTimer=null;function toast(msg){var t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show")},3400)}
+/* Remind feedback (Yash, 20 Dec 2026): a tap must visibly work. Pill drops
+   from the top, button stays "Reminded ✓" for the rest of that day on this
+   phone, so an accidental second tap cannot send a second email or cut
+   score again. Next day the button is live again. */
+var remindPillTimer=null;
+function remindPill(who,what){var el=document.getElementById("remindPill");if(!el)return;
+  el.innerHTML="<b>\u2713 Reminder Sent Successfully</b>"+(who?"<span>"+esc(who)+(what?" \u00b7 "+esc(what):"")+"</span>":"");
+  el.classList.remove("show");void el.offsetWidth;el.classList.add("show");
+  clearTimeout(remindPillTimer);remindPillTimer=setTimeout(function(){el.classList.remove("show")},3800)}
+function _remindedMap(){try{return JSON.parse(localStorage.getItem("flatRotaReminded")||"{}")}catch(e){return{}}}
+function wasReminded(key){return _remindedMap()[key]===isoDay(now.date)}
+function markReminded(key){var m=_remindedMap();m[key]=isoDay(now.date);
+  Object.keys(m).forEach(function(k){if(m[k]!==isoDay(now.date))delete m[k]});
+  try{localStorage.setItem("flatRotaReminded",JSON.stringify(m))}catch(e){}}
 function sendToSheet(name,action,task,value){var b=new URLSearchParams();b.append(ENTRY.name,name||"");b.append(ENTRY.action,action);b.append(ENTRY.task,task||"");b.append(ENTRY.value,value||"");return fetch(FORM_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:b.toString()})}
 
 /* First visit grid */
@@ -3037,8 +3085,15 @@ function renderMissingBanner(){
     });
     btns.appendChild(up);
     if(!isMe){
-      var rem=document.createElement("button");rem.type="button";rem.className="miss-btn";rem.textContent=remindSending?"Sending…":"Remind "+mc.person;rem.disabled=remindSending;
-      rem.addEventListener("click",function(){remindSending=true;render();sendToSheet(selected,"Remind",mc.menuTask,mc.person).then(function(){remindSending=false;render();toast("Reminder sent ✓")}).catch(function(){remindSending=false;render();toast("Couldn't send — check connection")})});
+      var rem=document.createElement("button");rem.type="button";rem.className="miss-btn";
+      var remKey="menu:"+mc.person+":"+mc.menuTask;
+      var remDone=wasReminded(remKey);
+      rem.textContent=remindSending?"Sending…":(remDone?"Reminded \u2713":"Remind "+mc.person);
+      rem.disabled=remindSending||remDone;if(remDone)rem.classList.add("reminded");
+      rem.setAttribute("aria-label",remDone?("Reminder already sent to "+mc.person+" today"):("Remind "+mc.person+" about groceries and the menu"));
+      rem.addEventListener("click",function(){if(wasReminded(remKey))return;remindSending=true;rem.disabled=true;rem.textContent="Sending…";
+        sendToSheet(selected,"Remind",mc.menuTask,mc.person).then(function(){remindSending=false;markReminded(remKey);render();remindPill(mc.person,"groceries and menu")})
+        .catch(function(){remindSending=false;render();toast("Couldn't send — check connection")})});
       btns.appendChild(rem);
     }
     var away=document.createElement("button");away.type="button";away.className="miss-btn";away.textContent="I'm away — pass to next";
@@ -3373,9 +3428,15 @@ function renderForgotBanner(){
     btns.appendChild(yes);btns.appendChild(no);
   } else {
     var rb=document.createElement("button");rb.type="button";rb.className="miss-btn primary";
-    rb.textContent=bathRemindSentKey===key?"Reminder sent \u2713":"Remind "+md.person;
-    rb.disabled=bathRemindSentKey===key;
-    rb.addEventListener("click",function(){rb.disabled=true;rb.textContent="Sending\u2026";sendToSheet(selected,"Remind","Bathroom",JSON.stringify({person:md.person,monday:isoDay(md.monday)})).then(function(){bathRemindSentKey=key;render();toast("Reminder sent to "+md.person)}).catch(function(){render();toast("Couldn't send \u2014 check connection")})});
+    var rbKey="bathroom:"+md.person+":"+isoDay(md.monday);
+    var rbDone=bathRemindSentKey===key||wasReminded(rbKey);
+    rb.textContent=rbDone?"Reminded \u2713":"Remind "+md.person;
+    rb.disabled=rbDone;if(rbDone)rb.classList.add("reminded");
+    rb.setAttribute("aria-label",rbDone?("Reminder already sent to "+md.person+" today"):("Remind "+md.person+" about the bathroom"));
+    rb.addEventListener("click",function(){if(wasReminded(rbKey))return;rb.disabled=true;rb.textContent="Sending\u2026";
+      sendToSheet(selected,"Remind","Bathroom",JSON.stringify({person:md.person,monday:isoDay(md.monday)}))
+      .then(function(){bathRemindSentKey=key;markReminded(rbKey);render();remindPill(md.person,"bathroom")})
+      .catch(function(){render();toast("Couldn't send \u2014 check connection")})});
     var pb=document.createElement("button");pb.type="button";pb.className="miss-btn ghost";
     pb.textContent="Mark away \u2014 pass to next";
     pb.addEventListener("click",function(){bathPassConfirm=true;render()});
@@ -3895,19 +3956,24 @@ function renderSmartCard(){
     var old=t.querySelector(".tile-quick");if(old)old.remove();
     var row=document.createElement("div");row.className="tile-quick";
     btns.forEach(function(b){var btn=document.createElement("button");btn.type="button";btn.textContent=b[0];if(b[2])btn.className="primary";
+      if(/^Reminded/.test(b[0])){btn.disabled=true;btn.classList.add("reminded");btn.setAttribute("aria-label","Reminder already sent today")}
       btn.addEventListener("click",function(e){e.stopPropagation();b[1](btn)});row.appendChild(btn);});
     t.appendChild(row);
   }
-  function remind(task,label){return function(btn){
-    if(btn.dataset.arm!=="1"){btn.dataset.arm="1";btn.textContent="Tap again to remind";setTimeout(function(){btn.dataset.arm="";btn.textContent=label},3000);return}
+  function remind(task,label,who,what,key){return function(btn){
+    if(wasReminded(key))return;
     btn.disabled=true;btn.textContent="Sending…";
-    sendToSheet(selected,"Remind",task,"").then(function(){btn.textContent="Reminder sent ✓";toast("Reminder sent ✓")})
+    sendToSheet(selected,"Remind",task,"").then(function(){markReminded(key);btn.textContent="Reminded \u2713";btn.classList.add("reminded");btn.disabled=true;remindPill(who,what)})
       .catch(function(){btn.disabled=false;btn.textContent=label;toast("Couldn't send — check connection")});
   }}
   var w=mergedWeek(currentWeekData());
   var bathBtns=[];
   var _bd=bathDutyDate(w);
-  if(!liveError&&w.bath!==selected&&(w.bathStatus||"Pending")==="Pending"&&daysUntil(_bd)<=1)bathBtns.push(["Remind "+dn(w.bath)+" — bathroom",remind("Bathroom","Remind "+dn(w.bath)+" — bathroom"),true]);
+  if(!liveError&&w.bath!==selected&&(w.bathStatus||"Pending")==="Pending"&&daysUntil(_bd)<=1){
+    var _rk="bathroom:"+w.bath+":"+isoDay(w.monday);
+    if(wasReminded(_rk))bathBtns.push(["Reminded \u2713",function(){},true]);
+    else bathBtns.push(["Remind "+dn(w.bath)+" — bathroom",remind("Bathroom","Remind "+dn(w.bath)+" — bathroom",dn(w.bath),"bathroom",_rk),true]);
+  }
   if(w.bath===selected&&(w.bathStatus||"Pending")==="Pending")bathBtns.push(["Swap or shift my "+fmtDay(_bd)+" "+monthShort(_bd)+" duty",function(){document.getElementById("miSwapShift").click()}]);
   quick("bathTile",bathBtns);
   var grocBtns=[];
