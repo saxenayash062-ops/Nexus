@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/>
 <meta http-equiv="Pragma" content="no-cache"/>
 <meta http-equiv="Expires" content="0"/>
-<meta name="app-version" content="2026-12-19-wording-1"/>
+<meta name="app-version" content="2026-12-20-sunday-menu-1"/>
 <meta name="description" content="Flat Rota — bathroom, groceries, menu and kitchen turns for your flat, sorted in seconds."/><meta name="theme-color" content="#0B3D2E"/><meta property="og:title" content="Flat Rota"/><meta property="og:description" content="Your flat duties, menu and turns — sorted in seconds."/><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2724%27 fill=%27%230B3D2E%27/%3E%3Cpath d=%27M28 52 50 30l22 22v22H58V58H42v16H28z%27 fill=%27%23FFF7E6%27/%3E%3C/svg%3E"/><link rel="manifest" href='data:application/manifest+json,{"name":"Flat Rota","short_name":"Flat Rota","start_url":".","display":"standalone","background_color":"%23FAF7F3","theme_color":"%230B3D2E","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2724%27 fill=%27%230B3D2E%27/%3E%3C/svg%3E","sizes":"any","type":"image/svg+xml"}]}'/>
 <title>Flat Rota</title>
 <script id="hatch-space-target">
@@ -1097,7 +1097,7 @@ html[data-theme="dark"] #bathCard .info-pill.gold,:root[data-theme-pref="dark"] 
     <!-- PRIORITY 2: TODAY'S MENU -->
     <section class="card" id="menuCard" aria-label="Today's menu">
       <div class="card-head">
-        <h2 class="card-title">Today's food</h2>
+        <h2 class="card-title" id="menuCardTitle">Today's food</h2>
         <span class="menu-status"><span class="live-dot" id="menuDot"></span><span id="menuStatusText">Checking…</span></span>
       </div>
       <div id="menuLoading"><div class="skel" style="height:38px;width:65%;margin-top:2px"></div><div class="skel" style="height:15px;width:45%;margin-top:10px"></div></div>
@@ -2906,7 +2906,7 @@ function bindHistoryNav(){
 var selected=null;try{selected=localStorage.getItem("flatRotaName")||null}catch(e){}
 if(selected&&PEOPLE.indexOf(selected)===-1)selected=null;
 var showFirst=!selected;
-var selectedDay=todayIdx<6?todayIdx:0;
+var selectedDay=todayIdx<6?todayIdx:-1;
 var weeksOpen=false, menuOpen=false, nextMenuOpen=false, nextForceOpen=false, fullMenuOpen=false, emailEditing=false, emailDirty=false, scoresOpen=false;
 var bannerConfirm=false, bannerSending=false, remindSending=false, bannerPassedInfo=null;
 var forgotConfirm=false, forgotSending=false, forgotSentKey=null;
@@ -2940,7 +2940,7 @@ function buildEditor(holder,taskLabel,saveLabel){var wrap=document.createElement
 function fillEditor(ed,wk){
   var head=ed.wrap.querySelector(".ed-head");
   if(!head){head=document.createElement("p");head.className="tile-sub ed-head";ed.wrap.insertBefore(head,ed.wrap.firstChild)}
-  head.textContent="Editing "+(selected===wk.groc?"your":dn(wk.groc)+"\u2019s")+" menu for "+weekRangeLbl(wk.monday)+". Past days cannot be changed here.";
+  head.textContent="Editing "+(selected===wk.groc?"your":dn(wk.groc)+"\u2019s")+" menu for "+weekRangeLbl(wk.monday)+"."+(wk.monday.getTime()===curMon.getTime()&&todayIdx>0?" Past days cannot be changed here.":"");
   ed.inputs.forEach(function(inp,i){
     var past=ed.taskLabel!=="Next"&&wk.monday.getTime()===curMon.getTime()&&i<todayIdx;
     inp.disabled=past;inp.title=past?"This day has passed":"";
@@ -2953,7 +2953,7 @@ function saveMenu(ed){var wk=editorWeek(ed);var dishes=ed.inputs.map(function(i)
 var menuEd=buildEditor(document.getElementById("menuEditorHolder"),"Current","Save menu");
 var nextMenuEd=buildEditor(document.getElementById("nextEditorHolder"),"Next","Save menu for "+weekRangeLbl(mergedWeek(weeks[2]).monday));
 document.getElementById("dishReqBtn").addEventListener("click",function(){dishReqOpen=!dishReqOpen;render()});
-document.getElementById("menuEditBtn").addEventListener("click",function(){menuOpen=!menuOpen;if(menuOpen)fillEditor(menuEd,mergedWeek(currentWeekData()));render()});
+document.getElementById("menuEditBtn").addEventListener("click",function(){if(todayIdx===6){nextMenuOpen=!nextMenuOpen;nextForceOpen=nextMenuOpen;if(nextMenuOpen)fillEditor(nextMenuEd,mergedWeek(weeks[2]))}else{menuOpen=!menuOpen;if(menuOpen)fillEditor(menuEd,mergedWeek(currentWeekData()))}render()});
 document.getElementById("fullMenuBtn").addEventListener("click",function(){fullMenuOpen=!fullMenuOpen;render()});
 document.getElementById("nextMenuBtn").addEventListener("click",function(){nextMenuOpen=!nextMenuOpen;if(nextMenuOpen)fillEditor(nextMenuEd,mergedWeek(weeks[2]));render()});
 
@@ -2975,7 +2975,7 @@ document.addEventListener("visibilitychange",function(){if(!document.hidden)refr
 window.addEventListener("focus",function(){refreshLive()});
 
 /* Menu status: Mon–Fri dishes filled? */
-function menuStatus(w){if(!liveLoaded)return{cls:"",text:"Checking…"};if(liveError)return{cls:"missing",text:"Live data not loaded"};var filled=0,missing=[],futureMissing=[];for(var i=0;i<5;i++){if(w.menu&&w.menu[i]&&String(w.menu[i]).trim())filled++;else{missing.push(SHORT[i]);if(i>=todayIdx)futureMissing.push(SHORT[i])}}if(filled===5)return{cls:"set",text:"Menu set"};if(filled>0&&!futureMissing.length)return{cls:"set",text:"Menu set for the rest of the week"};if(filled>0)return{cls:"set",text:"Menu partly set — "+futureMissing.join(", ")+" still missing"};return{cls:"missing",text:"Menu not added yet"}}
+function menuStatus(w){if(!liveLoaded)return{cls:"",text:"Checking…"};if(liveError)return{cls:"missing",text:"Live data not loaded"};var isNext=w.monday.getTime()>curMon.getTime();var filled=0,futureMissing=[];for(var i=0;i<5;i++){if(w.menu&&w.menu[i]&&String(w.menu[i]).trim())filled++;else if(isNext||i>=todayIdx)futureMissing.push(SHORT[i])}var rng=weekRangeLbl(w.monday);if(isNext){if(filled===5)return{cls:"set",text:"Menu set for "+rng};if(filled>0)return{cls:"set",text:"Menu for "+rng+" partly set — "+futureMissing.join(", ")+" still missing"};return{cls:"missing",text:"Menu for "+rng+" is still missing"}}if(filled===5)return{cls:"set",text:"Menu set"};if(filled>0&&!futureMissing.length)return{cls:"set",text:todayIdx>=5?"This week\u2019s menu is set":"Menu set for the rest of the week"};if(filled>0)return{cls:"set",text:"Menu partly set — "+futureMissing.join(", ")+" still missing"};return{cls:"missing",text:"Menu not added yet"}}
 
 /* Menu-missing banner: shows only while a week's menu is completely blank.
    Case A: current week's menu blank → current groceries person.
@@ -3074,7 +3074,7 @@ function dishImg(name){var n=String(name||"").toLowerCase();for(var i=0;i<DISH_I
 function renderFullMenu(w){
   var holder=document.getElementById("fullMenuHolder");
   var btn=document.getElementById("fullMenuBtn");
-  document.getElementById("fullMenuBtnLabel").textContent=fullMenuOpen?"Hide menu":"View full menu";
+  document.getElementById("fullMenuBtnLabel").textContent=(fullMenuOpen?"Hide menu":"View full menu")+(w.monday.getTime()>curMon.getTime()?" for "+weekRangeLbl(w.monday):"");
   btn.setAttribute("aria-expanded",fullMenuOpen?"true":"false");
   holder.innerHTML="";
   if(!fullMenuOpen)return;
@@ -3099,8 +3099,8 @@ function renderFullMenu(w){
     row.appendChild(text);
     list.appendChild(row);
   });
-  var sunRow=document.createElement("div");sunRow.className="fm-row"+(todayIdx===6?" is-today":"");
-  sunRow.innerHTML='<span class="fm-pic"></span><div class="fm-text"><div class="fm-day">Sun '+fmt(addDays(w.monday,6))+(todayIdx===6?'<span class="fm-tag">Today</span>':"")+'</div><div class="fm-dish empty">Cook is off on Sunday — no menu needed.</div></div>';
+  var sunIsToday=todayIdx===6&&w.monday.getTime()===curMon.getTime();var sunRow=document.createElement("div");sunRow.className="fm-row"+(sunIsToday?" is-today":"");
+  sunRow.innerHTML='<span class="fm-pic"></span><div class="fm-text"><div class="fm-day">Sun '+fmt(addDays(w.monday,6))+(sunIsToday?'<span class="fm-tag">Today</span>':"")+'</div><div class="fm-dish empty">Cook is off on Sunday — no menu needed.</div></div>';
   list.appendChild(sunRow);
   holder.appendChild(list);
 }
@@ -3109,14 +3109,14 @@ function saveDishRequests(msg){settingSend("dish_requests",JSON.stringify(dishRe
 function renderDishRequests(){
   var line=document.getElementById("dishReqLine");if(!line)return;
   var curMon=isoDay(mergedWeek(currentWeekData()).monday),nxtMon=isoDay(mergedWeek(weeks[2]).monday);
-  var rel=dishRequests.filter(function(r){return r.monday===curMon||r.monday===nxtMon});
+  var rel=dishRequests.filter(function(r){return r.monday===nxtMon||(todayIdx!==6&&r.monday===curMon)});
   line.innerHTML=rel.map(function(r){return '<p class="tile-sub" style="margin:8px 2px 0">Dish request: '+esc(dn(r.from))+' wants '+esc(r.dish)+' '+("for "+weekRangeLbl(new Date(r.monday+"T00:00:00Z")))+'.</p>'}).join("");
   var box=document.getElementById("dishReqBox");box.hidden=!dishReqOpen;
   if(dishReqOpen){
     var _nxt=mergedWeek(weeks[2]),_cur=mergedWeek(currentWeekData());
     box.innerHTML='<div class="resched-box"><p>Want something special? Your request goes to the person who adds that week\u2019s menu.</p>'
       +'<input id="dishReqInput" placeholder="e.g. Veg Biryani" aria-label="Dish you want" style="width:100%;margin:6px 0">'
-      +'<select id="dishReqWeek" aria-label="Which week"><option value="next">Next week ('+weekRangeLbl(_nxt.monday)+') — '+esc(dn(_nxt.groc))+' adds it</option><option value="current">This week ('+weekRangeLbl(_cur.monday)+') — '+esc(dn(_cur.groc))+' adds it</option></select> '
+      +'<select id="dishReqWeek" aria-label="Which week"><option value="next">Next week ('+weekRangeLbl(_nxt.monday)+') — '+esc(dn(_nxt.groc))+' adds it</option>'+(todayIdx===6?"":'<option value="current">This week ('+weekRangeLbl(_cur.monday)+') — '+esc(dn(_cur.groc))+' adds it</option>')+'</select> '
       +'<select id="dishReqDay" aria-label="Which day"><option value="">Any day</option>'+SHORT.map(function(d,i){return '<option value="'+i+'">'+d+'</option>'}).join("")+'</select> '
       +'<button class="btn-small yes" type="button" id="dishReqSend">Send request</button> '
       +'<button class="btn-small no" type="button" id="dishReqCancel">Cancel</button></div>';
@@ -3163,7 +3163,9 @@ function renderDishRequests(){
 }
 function renderMenuCard(){
   renderDishRequests();
-  var w=mergedWeek(currentWeekData());
+  var isSun=todayIdx===6;
+  var w=isSun?mergedWeek(weeks[2]):mergedWeek(currentWeekData());
+  document.getElementById("menuCardTitle").textContent=isSun?"Next week\u2019s food":"Today\u2019s food";
   document.getElementById("menuLoading").hidden=liveLoaded;
   document.getElementById("menuContent").hidden=!liveLoaded;
   var st=menuStatus(w);
@@ -3172,24 +3174,23 @@ function renderMenuCard(){
   if(!liveLoaded)return;
   if(selectedDay!==lastDishDay){lastDishDay=selectedDay;var dr=document.getElementById("dishRow");if(dr&&dr.animate&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches)dr.animate([{opacity:.3,transform:"translateY(3px)"},{opacity:1,transform:"none"}],{duration:220,easing:"ease-out"})}
   var chips=document.getElementById("dayChips");var html="";
-  DAYS.forEach(function(d,i){html+='<button type="button" role="tab" class="chip'+(i===todayIdx?" today":"")+'" data-day="'+i+'" aria-selected="'+(selectedDay===i?"true":"false")+'"><small>'+SHORT[i]+'</small><strong>'+addDays(w.monday,i).getUTCDate()+'</strong></button>'});
+  DAYS.forEach(function(d,i){html+='<button type="button" role="tab" class="chip'+(!isSun&&i===todayIdx?" today":"")+'" data-day="'+i+'" aria-selected="'+(selectedDay===i?"true":"false")+'"><small>'+SHORT[i]+'</small><strong>'+addDays(w.monday,i).getUTCDate()+'</strong></button>'});
   chips.innerHTML=html;
   chips.querySelectorAll("[data-day]").forEach(function(b){b.addEventListener("click",function(){selectedDay=+b.dataset.day;renderMenuCard()})});
-  if(todayIdx===6&&selectedDay===todayIdx){/* unreachable guard */}
-  var dish=(w.menu&&w.menu[selectedDay])?w.menu[selectedDay]:"";
-  if(todayIdx===6){document.getElementById("dishName").textContent="Sunday — rest day";document.getElementById("dishSub").textContent="No dish today · menu restarts Monday"}
+  var dish=(selectedDay>=0&&w.menu&&w.menu[selectedDay])?w.menu[selectedDay]:"";
+  if(isSun&&selectedDay<0){document.getElementById("dishName").textContent="Sunday — rest day";var _rng=weekRangeLbl(w.monday);document.getElementById("dishSub").textContent=menuAllBlank(w)?("No dish today. "+(selected===w.groc?"You add":dn(w.groc)+" adds")+" the menu for "+_rng+". The menu is still missing."):("No dish today. The menu for "+_rng+" is below — tap a day to see it.")}
   else if(dish){document.getElementById("dishName").textContent=dish;document.getElementById("dishSub").textContent=DAYS[selectedDay]+" · "+fmt(addDays(w.monday,selectedDay))+(selectedDay===todayIdx?" · today":"")+(selectedDay===5?" · Saturday is optional, cook holiday":"")}
-  else if(w.menu&&w.menu.some(function(x){return x})){document.getElementById("dishName").textContent="Nothing planned for "+DAYS[selectedDay];var nd=-1;for(var di2=selectedDay+1;di2<6;di2++){if(w.menu[di2]){nd=di2;break}}document.getElementById("dishSub").textContent=nd===-1?"The rest of the week\u2019s menu is set below.":(nd===selectedDay+1?"Tomorrow: "+w.menu[nd]:DAYS[nd]+": "+w.menu[nd])}
+  else if(w.menu&&w.menu.some(function(x){return x})){document.getElementById("dishName").textContent="Nothing planned for "+DAYS[selectedDay];var nd=-1;for(var di2=selectedDay+1;di2<6;di2++){if(w.menu[di2]){nd=di2;break}}document.getElementById("dishSub").textContent=nd===-1?"No later day is planned in this menu.":DAYS[nd]+": "+w.menu[nd]}
   else{document.getElementById("dishName").textContent="No dish added yet";document.getElementById("dishSub").textContent=DAYS[selectedDay]+" · "+fmt(addDays(w.monday,selectedDay))+" · "+(selected===w.groc?"You add the menu for "+weekRangeLbl(w.monday)+".":dn(w.groc)+" adds the menu for "+weekRangeLbl(w.monday)+".")}
   var pic=document.getElementById("dishPic");
-  if(todayIdx!==6&&dish){pic.hidden=false;pic.innerHTML="";var pim=document.createElement("img");pim.src=dishImg(dish);pim.alt=dish;pim.loading="lazy";pim.addEventListener("error",function(){pim.remove()});pic.appendChild(pim)}
+  if(dish){pic.hidden=false;pic.innerHTML="";var pim=document.createElement("img");pim.src=dishImg(dish);pim.alt=dish;pim.loading="lazy";pim.addEventListener("error",function(){pim.remove()});pic.appendChild(pim)}
   else{pic.hidden=true;pic.innerHTML=""}
   renderFullMenu(w);
-  var eb=document.getElementById("menuEditBtn");document.getElementById("menuEditBtnLabel").textContent=menuOpen?"Cancel":(menuAllBlank(w)?"Add menu":"Edit menu ("+(selected===w.groc?"your week":dn(w.groc)+"\u2019s week")+")");eb.setAttribute("aria-expanded",menuOpen?"true":"false");
+  var eb=document.getElementById("menuEditBtn");document.getElementById("menuEditBtnLabel").textContent=isSun?(nextMenuOpen?"Cancel":((menuAllBlank(w)?"Add ":"Edit ")+(selected===w.groc?"your menu":dn(w.groc)+"\u2019s menu")+" · "+weekRangeLbl(w.monday))):(menuOpen?"Cancel":(menuAllBlank(w)?"Add menu":"Edit menu ("+(selected===w.groc?"your week":dn(w.groc)+"\u2019s week")+")"));eb.setAttribute("aria-expanded",(isSun?nextMenuOpen:menuOpen)?"true":"false");
   menuEd.wrap.hidden=!menuOpen;
   var next=mergedWeek(weeks[2]);
   var showNext=selected&&selected===next.groc;
-  var nb=document.getElementById("nextMenuBtn");var _mc=missingCase();nb.hidden=!showNext||(_mc&&_mc.which==="B"&&!nextMenuOpen);nb.textContent=nextMenuOpen?"Cancel":(menuAllBlank(next)?"Add menu for "+weekRangeLbl(next.monday):"Edit menu for "+weekRangeLbl(next.monday));nb.setAttribute("aria-expanded",nextMenuOpen?"true":"false");
+  var nb=document.getElementById("nextMenuBtn");var _mc=missingCase();nb.hidden=isSun||!showNext||(_mc&&_mc.which==="B"&&!nextMenuOpen);nb.textContent=nextMenuOpen?"Cancel":(menuAllBlank(next)?"Add menu for "+weekRangeLbl(next.monday):"Edit menu for "+weekRangeLbl(next.monday));nb.setAttribute("aria-expanded",nextMenuOpen?"true":"false");
   nextMenuEd.wrap.hidden=!(nextMenuOpen&&(showNext||nextForceOpen));
   renderMissingBanner();
 }
