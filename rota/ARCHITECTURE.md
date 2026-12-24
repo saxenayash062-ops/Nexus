@@ -1,15 +1,15 @@
 # Flat Rota — Architecture
 
-Version: 2026-12-24-flat-chat-1
+Version: 2026-12-24-flat-bugfix-2
 
 ## How it works (labelled diagram)
 
 ```
  Phone (app)                Bridge                 Backend + Database        Email
 ┌──────────────┐  writes   ┌─────────────┐  reads  ┌──────────────────┐
-│ GitHub Pages │ ────────► │ Google Form │ ──────► │ Google Apps      │ ──► Gmail
-│ rota/        │           │ (4 fields:  │         │ Script (1-min    │     (reminders,
-│ index.html   │ ◄──────── │ Name/Action │         │ trigger, bound   │      duty mail)
+│ GitHub Pages │ ────────► │ Google Form │ ──────► │ Google Apps      │ ──► FCM push
+│ rota/        │           │ (4 fields:  │         │ Script (1-min    │     (when set up)
+│ index.html   │ ◄──────── │ Name/Action │         │ trigger, bound   │
 └──────────────┘  reads    │ /Task/Value)│         │ to the sheet)    │
         ▲        (gviz,    └─────────────┘         └────────┬─────────┘
         │         45s poll,                                 │ reads/writes
@@ -27,7 +27,7 @@ Version: 2026-12-24-flat-chat-1
 - **Backend**: Google Apps Script bound to the sheet (free). A 1-minute
   time trigger runs `runAll()`: process form actions → fire reminders →
   bot scan → expire swap requests. Idempotent via processed markers.
-- **Database**: the Google Sheet. Tabs: `🏠 Flat Rota` (dashboard+emails),
+- **Database**: the Google Sheet. Tabs: `🏠 Flat Rota` (dashboard),
   `Tracker` (weeks/duties), `Scores`, `Ratings`, `Notes` (history),
   `Money`, `Payments`, `Admin` (settings), `Chat` (messages),
   `BackendState` (markers), `BackendLogs` (debugging).
@@ -44,9 +44,9 @@ Version: 2026-12-24-flat-chat-1
 | Duties.gs | Current-week duty data from Tracker |
 | Chat.gs | Chat tab append/read |
 | Bot.gs | @flatrota autonomous replies + intervention (dedupe, cooldown) |
-| Reminders.gs | Fire due reminders (chat + email, once only) |
+| Reminders.gs | Fire due reminders (bot chat + push, once only; no email) |
 | Approvals.gs | Swap request expiry (approval itself is in-app) |
-| Email.gs | All outgoing mail |
+| Email.gs | Removed channel: no-op guard so email cannot be sent |
 | Main.gs | setup() once + runAll() loop + form processing |
 
 ## Reliability rules
@@ -60,7 +60,7 @@ Version: 2026-12-24-flat-chat-1
 ## Free-tier limits (honest)
 
 - Apps Script trigger: minimum 1 minute; daily runtime quota is generous
-  for one flat. GmailApp: ~100 emails/day (consumer account).
+  for one flat. Email alerts are removed; push + in-app/bot/badge only.
 - Chat latency: sender instant; others after backend run + poll
   (about 1–2 minutes with Apps Script, up to ~5 with Muse processor).
 - tmpfiles media links are public-if-known and may expire; chat text,
@@ -83,11 +83,11 @@ people/profiles, duties + rotation + away-makeup, data bridge
 (Form → backend → Sheet), settings/feature flags, shared services.
 
 **Shared services** (modules plug in, never wire their own path):
-- Email service (Email.gs / processor mail) — one sender, logged.
+- Alert service — push + in-app/bot/badge; email removed 24 Dec 2026.
 - Approvals service — anything affecting another person needs their
   Approve tap (swap popup today; reuse for future modules).
 - Storage service — sheet tabs for data; tmpfiles links for media.
-- Notifications — chat bot messages + email; one place decides.
+- Notifications — push + chat bot messages + badge; one place decides.
 
 **Feature modules** (each labelled, each removable):
 chat, bot, reminders, media/voice, stickers/GIFs, notifications,
@@ -110,7 +110,7 @@ the Message tab; home/duties/swap keep working (verified 24 Dec 2026).
    processed markers make it idempotent.
 4. Data: new sheet tab or additive JSON fields only — never rename or
    remove existing fields (old data must keep reading correctly).
-5. Reuse shared services (email/approvals/notifications/storage).
+5. Reuse shared services (approvals/notifications/storage).
 6. Bump version, add CHANGELOG entry, screenshot light/dark/mobile,
    click-test, deploy once to the same link.
 
@@ -135,14 +135,10 @@ Platform: Chrome/Android works in browser; iPhone needs iOS 16.4+ and
 the app added to Home Screen (manifest.json, standalone) — UI explains
 this in one plain line. Notification tap deep-links to chat/duty.
 
-**Channel logic (Yash):** notification is primary for reminders, duty,
-mention and swap-approval alerts. Email becomes a labelled settings
-option ("Email alerts") that defaults OFF for a person once their
-notifications are verified on a device. A person with no active
-subscription keeps email fallback automatically, and settings shows
-that state plainly per member ("Vishal: notifications not on yet, email
-still used"). Once all active members are subscribed, the email option
-can be hidden. Nobody is silently cut off.
+**Channel logic (Yash, 24 Dec 2026):** email is removed. Alerts are
+push notification + in-app/bot message + badge only. Settings shows
+who has notifications off; a member without a subscription still sees
+the alert in app/chat. No email fallback and no email settings option.
 
 ## Platform check rule (Yash, 24 Dec 2026) — Android AND iOS, every batch
 Always check Flat Rota for BOTH platforms before delivery:
@@ -153,3 +149,34 @@ Always check Flat Rota for BOTH platforms before delivery:
   permission prompt, 100dvh, install prompt.
 Test matrix per batch: both platforms (emulated UA/viewport +
 behaviours), light + dark, widths 320 / 360 / 390.
+
+## Visual check gate (Yash, 24 Dec 2026) — deploy blocker
+Automated click tests alone are NOT checking. Before every deploy:
+- Real-phone look at every screen/card/menu/popup/toast: overflow,
+  cut text, wrapped labels, overlapping buttons, ragged alignment,
+  content hidden under floating nav/composer. Premium-client grade
+  (deep pine + cream/gold), light + dark, 320/360/390, Android + iOS.
+- Long-press message menu: open/close repeatedly (outside tap, scroll,
+  tab switch, keyboard, another message) — exactly one menu ever.
+- Sound actually fires: instrument oscillator start + AudioContext
+  state in tests; Test sound button in chat settings for device check.
+- Screenshot-read each screen and each bot card type by eye; fix
+  anything below premium bar, or simplify the feature.
+- No stacked menus/toasts/popups anywhere (scan the pattern class).
+
+
+## Media expiry honesty
+
+Photos, videos and voice messages use tmpfiles.org free links and may
+stop opening after some weeks. Chat settings says this plainly and
+tells users to save important files on their phone. Chat text,
+stickers and GIF links stay in the sheet record. No longer-lived free
+route was verified in this batch, so storage was not switched blindly.
+
+## Icons
+
+The deployable manifest references `icon.svg` only. Local PNG icons
+exist in the workspace, but the GitHub snapshot route is UTF-8-only
+and cannot push binary PNG files; broken PNG manifest entries were
+removed rather than left to 404. The Apple touch icon is embedded as
+a data URI in `index.html`.

@@ -1,46 +1,118 @@
-# Flat Rota Backend — one-time setup (owner, about 5 minutes)
+# Flat Rota backend + Firebase setup
 
-This switches the app to its own autonomous backend. Do it on a laptop.
+Version prepared: `2026-12-24-flat-bugfix-2`
 
-1. Open the Google Sheet **Flat Rota**.
-2. Menu: **Extensions → Apps Script**.
-3. Delete the sample code. For each file in `backend/` (Config, Data,
-   Duties, Chat, Bot, Reminders, Approvals, Email, Notifications, Main): click **+**
-   next to Files → Script, name it the same, paste the file's contents.
-4. In the function dropdown choose **setup**, click **Run**.
-5. Google asks for authorisation (this is the one tap only the owner can
-   do): **Review permissions → choose your account → Advanced →
-   Go to project → Allow**. It needs sheet + Gmail + triggers access.
-6. Check the sheet: new tabs `BackendState` and `BackendLogs` appear,
-   and BackendLogs says "Setup complete".
-7. Test checklist (before cutover): send a chat message from the app and
-   see it land in the Chat tab within ~1 minute; set a reminder 2
-   minutes ahead and see the bot message + email; ask @flatrota with
-   the app closed on all phones and see one bot reply.
-8. Only after tests pass: set `CONFIG.cutover = true` in Main.gs, and
-   tell Muse to retire its 5-minute processor to audit-only.
+Owner approval recorded by the parent agent: Yash approved backend +
+Firebase setup with his Google account on 24 Dec 2026. Free tier only:
+do not enable billing, do not upgrade to a paid plan, and do not create
+any other account.
 
-## Push notifications — one-time Firebase setup (owner, about 5 minutes)
+## Current honest state
 
-Notifications are free (Firebase Cloud Messaging, no per-message fee).
-Until this is done, the app honestly shows "setup pending" and sends no
-notifications; alerts still show in app/chat with badge.
+- The live app is https://saxenayash062-ops.github.io/Nexus/rota/
+- The Muse five-minute processor is still the live engine until the
+  Apps Script test checklist below passes.
+- `CONFIG.cutover` must stay `false` until duty actions are ported and
+  verified. The current `applyDutyAction_` in `Main.gs` is deliberately
+  a labelled stub; flipping cutover before porting it would stop duty
+  actions being applied.
+- Push is not live until Firebase public config is in `PUSH_CONFIG`,
+  the service-account secret is in Apps Script Script Properties, and
+  each phone grants notification permission. iPhone also needs Add to
+  Home Screen first.
 
-1. Go to console.firebase.google.com, sign in with your Google account,
-   **Add project** → name it `Flat Rota` → create (Analytics optional/off).
-2. Project overview → **Web** icon (`</>`) → register app `Flat Rota`.
-   Copy the config values shown (apiKey, authDomain, projectId,
-   messagingSenderId, appId) and give them to Muse to paste into
-   `PUSH_CONFIG.firebase` in rota/index.html.
-3. Project Settings (gear) → **Cloud Messaging** tab → Web Push
-   certificates → **Generate key pair**. Copy the public key to Muse
-   for `PUSH_CONFIG.vapidPublicKey`.
-4. Project Settings → **Service accounts** → Generate new private key.
-   In Apps Script: Project Settings → Script Properties → add
-   `FCM_PROJECT_ID` (your project id) and `FCM_SERVICE_ACCOUNT`
-   (the whole downloaded JSON as one line). Never share this file in
-   chat or commit it to GitHub.
-5. On each phone: open Flat Rota → Message → gear → Turn on
-   notifications. iPhone: first Share → Add to Home Screen, open from
-   that icon, then turn on. Send a test @mention and check the phone
-   notification arrives; tap it — it should open flat chat.
+## A. Apps Script backend — exact browser steps
+
+1. Sign in to Google as `saxenayash062@gmail.com`.
+2. Open the Flat Rota sheet:
+   https://docs.google.com/spreadsheets/d/1j_v7xvirHNBPAeEcCOVTAy3wUkxhpjspdD4ofGn2sS4/edit
+3. Choose **Extensions → Apps Script**.
+4. Name the project `Flat Rota Backend` if Google asks.
+5. Create/paste these files from `rota/backend/`, with exactly these
+   names: `Config`, `Data`, `Duties`, `Chat`, `Bot`, `Reminders`,
+   `Approvals`, `Email`, `Notifications`, `Main`.
+   `Email.gs` is now a no-op: email alerts were removed on 24 Dec 2026.
+6. In the function dropdown choose **`setup`**, then **Run**.
+7. If Google shows authorisation, use **Review permissions → choose
+   `saxenayash062@gmail.com` → Advanced → Go to Flat Rota Backend →
+   Allow**. Stop and report the exact screen if it asks for a password,
+   OTP, recovery step, billing, or anything beyond normal Apps Script
+   authorisation.
+8. Confirm the sheet now has `BackendState`, `BackendLogs`, and
+   `PushSubscriptions`; `BackendLogs` should say `Setup complete`.
+9. Confirm **Triggers** shows one time-driven trigger for `runAll`
+   every minute. Do not create duplicates.
+10. No web-app deployment is required for the current design: the app
+    writes through the existing Google Form bridge and reads the sheet;
+    Apps Script runs from the sheet-bound trigger.
+
+## B. Backend test checklist before cutover
+
+Do these in order. Keep the Muse processor running during all tests.
+
+1. Send one clearly labelled chat test message from the app. It must
+   appear once in the `Chat` tab within about one minute and once in
+   another profile. Delete the test message from the app afterwards.
+2. Set a reminder two minutes ahead. Exactly one bot reminder message
+   must appear; no email must be sent.
+3. Ask `@flatrota` a duty question with the app closed on other
+   phones. Exactly one bot reply must appear; no duplicate reply.
+4. Verify the live `Tracker` column order against `Duties.gs` before
+   trusting duty answers: A Week Monday, B Bathroom person,
+   C Bathroom status, D Groceries person, E Groceries status,
+   F Menu, G Kitchen person. If the live order differs, fix `Duties.gs`
+   first and retest.
+5. Port `applyDutyAction_` from the processor rules as one reviewed
+   unit: Done/Passed/Menu/Remind/Rate/Admin, away-makeup, scores,
+   history notes, one-reminder-per-person-per-duty-per-day,
+   DeleteAccount/leave reassignment, announcement clearing, reminder
+   cancellation, push-subscription removal, and Admin restore.
+6. Test duty actions only with reversible/mock-safe actions first.
+   Do not change Sunday 27 Dec 2026 real duties during setup testing.
+7. Only after chat, reminder, bot, Tracker order, and duty actions all
+   pass: set `CONFIG.cutover = true`, run one controlled check, then
+   retire the Muse processor to audit-only.
+8. Rollback: set `CONFIG.cutover = false`, disable the `runAll`
+   trigger if duplicates appear, and keep/restart the Muse processor.
+   Do not delete sheet rows to hide a failed test; log what happened.
+
+## C. Firebase push — exact browser steps
+
+1. Open https://console.firebase.google.com/ signed in as
+   `saxenayash062@gmail.com`.
+2. **Add project** → name `flat-rota` → continue. Analytics may be off.
+   If Google asks for billing or a paid plan, stop: free only.
+3. Project overview → **Web** (`</>`) → register app nickname
+   `Flat Rota Web`. Do not add Firebase Hosting.
+4. Copy only these public web config values into `PUSH_CONFIG.firebase`
+   in `rota/index.html`: `apiKey`, `authDomain`, `projectId`,
+   `messagingSenderId`, `appId`.
+5. Project settings → **Cloud Messaging** → Web Push certificates →
+   **Generate key pair**. Copy the public key into
+   `PUSH_CONFIG.vapidPublicKey` in `rota/index.html`.
+6. Project settings → **Service accounts** → **Generate new private
+   key**. Treat the downloaded JSON as a secret.
+7. In Apps Script: **Project Settings → Script Properties → Add script
+   property**:
+   - `FCM_PROJECT_ID` = the Firebase `projectId`
+   - `FCM_SERVICE_ACCOUNT` = the whole service-account JSON as one line
+8. Never put `FCM_SERVICE_ACCOUNT`, the private key, or the downloaded
+   JSON in chat, GitHub, memory, screenshots, or this document.
+9. Deploy the public config update to the same live link, then test:
+   subscription capture row appears in `PushSubscriptions`; a test
+   mention/reminder sends one push; tapping it opens Flat Rota chat.
+10. Real-device step still needed on each phone: allow notifications.
+    Android Chrome asks in the browser. iPhone: Share → Add to Home
+    Screen, open Flat Rota from the icon, then allow notifications.
+
+## D. Remaining owner/browser card
+
+Until a browser agent completes A–C, the exact remaining steps are:
+
+1. Apps Script paste + `setup` run + normal Google authorisation.
+2. Backend checklist, Tracker-order verification, duty-action port.
+3. Firebase free project + Web app + Web Push public key.
+4. Public config into `PUSH_CONFIG`; secret only into Script Properties.
+5. Phone notification permission on each device; iPhone Home Screen
+   install first.
+6. Cutover only after verified tests; otherwise processor stays live.

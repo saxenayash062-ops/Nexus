@@ -35,3 +35,14 @@ function currentWeek_() {
   }
   return null;
 }
+
+/**
+ * LEAVE / DELETE ACCOUNT (24 Dec 2026) — implement at backend cutover:
+ * Action=DeleteAccount {person,leftDate} + Admin left_<person>=date.
+ * Reassign future Pending bathroom/groceries/menu/kitchen duties to the
+ * next available person in cycle (skip left/away), shift later turns,
+ * add change note; past Done/history unchanged. Clear announcement,
+ * cancel reminders, remove push subscriptions, post one bot chat
+ * message naming the nearest reassigned duty. Admin restore clears
+ * left_<person>; no back-filling. Never delete chat/ratings/history.
+ */

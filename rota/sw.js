@@ -4,7 +4,7 @@
    stale cache; cache is only an offline fallback. Push payloads are
    standard Web Push JSON: {title, body, url, tag}. Every push shows a
    visible notification (required on iOS). */
-var SW_VERSION = "2026-12-24-flat-chat-3";
+var SW_VERSION = "2026-12-24-flat-bugfix-2";
 var CACHE = "flat-rota-" + SW_VERSION;
 
 self.addEventListener("install", function (event) {
@@ -47,8 +47,8 @@ self.addEventListener("push", function (event) {
   var title = data.title || "Flat Rota";
   var options = {
     body: data.body || "",
-    icon: "icon-192.png",
-    badge: "icon-192.png",
+    icon: "icon.svg",
+    badge: "icon.svg",
     tag: data.tag || "flat-rota",
     renotify: !!data.tag,
     silent: false,

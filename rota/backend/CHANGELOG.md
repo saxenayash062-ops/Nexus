@@ -83,3 +83,32 @@
 - Autonomous backend package (backend/*.gs, Apps Script) written and
   syntax-checked; awaits owner authorisation + cutover tests (SETUP.md).
 - Processor instructions updated for Action=Chat + reminder firing.
+
+## 2026-12-24-flat-bugfix-2
+- One message action menu only (unique per-message identity; identical
+  same-minute messages no longer share a menu), outside-tap/scroll/tab/
+  keyboard/Escape close, single-row reaction bar, bot card presentation,
+  History segmented/label overflow, sound unlock+volume+Test sound,
+  tour never stacks over approval popup, swipe crash guard.
+- Leave/delete-account: left_<person> setting, future duties reassigned
+  by processor/backend to next available, announcement/reminders/push
+  off, picker/member row show Left, Admin restore. History/chat/ratings stay.
+- Full audit gate: 67/67 audit checks and menu regression suite across
+  Android/iOS, light/dark, 320/360/390 and four profiles. Audit-found
+  fixes included hold-tab flag swallowing the next tab tap, toast Undo
+  pointer-events, pending-reaction shield against poll wipe, composer
+  focus-restore closing the menu, date-pill/jump-button overlap, and
+  320px greeting truncation.
+- 19 Dec findings: verified against current code; bulk minimal fixes
+  applied for presentation, inputs, tour/deep links, menu/dish-request/
+  announcement editors, groceries Remind, share button, kitchen tile,
+  History menu record and related items. Remaining larger logic items
+  are reported honestly rather than claimed fixed.
+- Backend preparation: email removed from backend reminders, Email.gs
+  is a no-op guard, setup creates PushSubscriptions, PushSubscribe is
+  captured pre-cutover, SETUP.md has exact Apps Script/Firebase steps,
+  rollback and cutover gates. Backend/Firebase are not claimed live
+  until browser setup and device tests pass.
+- Media expiry note added in chat settings. Manifest PNG entries
+  removed because binary PNGs cannot be deployed by the UTF-8 snapshot
+  route; SVG icon remains and Apple touch icon is embedded.

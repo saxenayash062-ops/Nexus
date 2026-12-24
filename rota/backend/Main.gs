@@ -16,11 +16,12 @@
 CONFIG.cutover = false;
 
 function setup() {
-  [CONFIG.tabs.chat, CONFIG.tabs.state, CONFIG.tabs.logs].forEach(function (name) {
+  [CONFIG.tabs.chat, CONFIG.tabs.state, CONFIG.tabs.logs, CONFIG.tabs.pushSubscriptions].forEach(function (name) {
     var sh = tab_(name);
     if (sh.getLastRow() === 0) {
       var headers = name === CONFIG.tabs.chat ? ['Sent at', 'Name', 'Message']
         : name === CONFIG.tabs.state ? ['Key', 'Value']
+        : name === CONFIG.tabs.pushSubscriptions ? ['Person', 'Endpoint or token', 'Platform', 'Standalone', 'Prefs JSON', 'Updated at']
         : ['Time', 'Level', 'Module', 'Message'];
       sh.appendRow(headers);
     }
@@ -73,6 +74,13 @@ function processFormActions_() {
       appendRow_(CONFIG.tabs.chat, [
         Utilities.formatDate(resp.getTimestamp(), CONFIG.timezone, 'yyyy-MM-dd HH:mm'),
         name, JSON.stringify(payload)
+      ]);
+    } else if (action === 'PushSubscribe') {
+      var sub; try { sub = JSON.parse(value); } catch (e) { sub = {}; }
+      appendRow_(CONFIG.tabs.pushSubscriptions, [
+        name, sub.endpoint || sub.token || '', sub.platform || '',
+        sub.standalone ? 'yes' : 'no', JSON.stringify(sub.prefs || {}),
+        Utilities.formatDate(resp.getTimestamp(), CONFIG.timezone, 'yyyy-MM-dd HH:mm')
       ]);
     } else if (!CONFIG.cutover) {
       log_('info', 'Main', 'Pre-cutover: would apply ' + action + '/' + task + ' from ' + name);

@@ -1,7 +1,7 @@
 /**
  * Flat Rota Backend — Reminders module
  * ------------------------------------
- * Fires due chat reminders: bot message in group chat + email.
+ * Fires due chat reminders: bot message in group chat + push notification when subscribed. Email is removed.
  * The reminder-fired row is the marker, so a reminder can never
  * fire twice even if runs overlap.
  */
@@ -26,8 +26,7 @@ function fireDueReminders_() {
       text: 'Reminder time ho gaya sir 🔔 @' + r.data.who + ', ' + r.data.what + '. Der mat karna, main dekh raha hu 😄',
       mentions: [r.data.who], actions: []
     });
-    sendEmail_(r.data.who, 'Flat rota: reminder — ' + r.data.what,
-      'Hi ' + r.data.who + ',\n\nThis is your Flat Rota reminder: ' + r.data.what + '.');
+    queueNotification_(r.data.who, reminderPayload_(r.data.what));
     fired++;
   });
   if (fired) log_('info', 'Reminders', 'Fired ' + fired + ' reminder(s).');
