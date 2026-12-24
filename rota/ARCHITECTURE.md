@@ -121,7 +121,7 @@ migrations only add tabs/columns, never move existing ones.
 
 ## Notifications module + alert channel logic (24 Dec 2026)
 
-Push notifications (like Facebook) via standard Web Push service worker
+Push notifications via standard Web Push service worker
 (`rota/sw.js`, versioned cache, network-first shell) + Firebase Cloud
 Messaging delivery (free; backend/Notifications.gs sends via FCM HTTP v1,
 OAuth RS256 signed natively in Apps Script). One-time owner setup:

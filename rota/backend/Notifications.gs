@@ -1,7 +1,7 @@
 /**
  * Flat Rota Backend — Notifications module (attachment)
  * ------------------------------------------------------
- * Phone/browser push notifications, like Facebook. Delivery route:
+ * Phone/browser push notifications. Delivery route:
  * Firebase Cloud Messaging (FCM) HTTP v1 — free, no per-message fee.
  * The app captures a per-device Web Push subscription (sw.js +
  * PushManager) and sends it through the sheet bridge as

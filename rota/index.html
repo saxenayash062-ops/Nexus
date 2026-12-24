@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/>
 <meta http-equiv="Pragma" content="no-cache"/>
 <meta http-equiv="Expires" content="0"/>
-<meta name="app-version" content="2026-12-24-flat-chat-3"/>
+<meta name="app-version" content="2026-12-24-flat-nav-1"/>
 <meta name="description" content="Flat Rota — bathroom, groceries, menu and kitchen turns for your flat, sorted in seconds."/><meta name="theme-color" content="#0B3D2E"/><meta property="og:title" content="Flat Rota"/><meta property="og:description" content="Your flat duties, menu and turns — sorted in seconds."/><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2724%27 fill=%27%230B3D2E%27/%3E%3Cpath d=%27M28 52 50 30l22 22v22H58V58H42v16H28z%27 fill=%27%23FFF7E6%27/%3E%3C/svg%3E"/><link rel="manifest" href="manifest.json"/>
 <title>Flat Rota</title>
 <script id="hatch-space-target">
@@ -1297,6 +1297,53 @@ body.chat-open .pv-head{display:none}
 .ann-remove:active{transform:scale(.9);color:var(--ink)}
 .ann-undo{animation:chatIn .25s both}
 
+
+/* ===== Navigation module 24 Dec 2026 (reel: 10 app navigations) =====
+   Core stays same; this is an attachment: body.nav-pill gates every rule,
+   Settings > Floating pill navigation turns it off (old flat bar returns). */
+#bottomNav{transition:transform .35s cubic-bezier(.22,1,.36,1),border-radius .35s,margin .35s,box-shadow .35s}
+#navIndicator{display:none}
+body.nav-pill{padding-bottom:112px}
+body.nav-pill #bottomNav{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));border:1px solid var(--line);border-radius:999px;padding:6px;box-shadow:0 18px 44px rgba(11,61,46,.28),0 4px 14px rgba(0,0,0,.14);background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);max-width:560px;margin:0 auto}
+body.nav-pill #bottomNav button{position:relative;z-index:1;padding:7px 0 6px;border-radius:999px;transition:color .25s,transform .18s}
+body.nav-pill #bottomNav button:active{transform:scale(.92)}
+body.nav-pill #navIndicator{display:block;position:absolute;top:6px;bottom:6px;left:0;width:60px;border-radius:999px;background:linear-gradient(135deg,#0B3D2E,#14532D);box-shadow:0 8px 20px rgba(11,61,46,.35);transition:transform .45s cubic-bezier(.34,1.4,.4,1),width .45s cubic-bezier(.34,1.4,.4,1);z-index:0}
+body.nav-pill #bottomNav button.on{color:#F5E7C6}
+@keyframes navIconPop{0%{transform:scale(1)}40%{transform:scale(1.35) translateY(-2px) rotate(-4deg)}70%{transform:scale(.92)}100%{transform:scale(1)}}
+body.nav-pill #bottomNav button.nav-pop svg{animation:navIconPop .45s cubic-bezier(.34,1.56,.64,1)}
+body.nav-pill #bottomNav button .nav-lbl{transition:opacity .25s,max-height .3s,transform .3s;max-height:16px;overflow:hidden}
+body.nav-pill.nav-mini #bottomNav{transform:scale(.88) translateY(6px);opacity:.96}
+body.nav-pill.nav-mini #bottomNav button{padding:9px 0}
+body.nav-pill.nav-mini #bottomNav button .nav-lbl{opacity:0;max-height:0;transform:translateY(4px)}
+body.nav-pill.chat-open .chat-composer{bottom:calc(82px + env(safe-area-inset-bottom))}
+body.nav-pill.chat-open #profileView{padding-bottom:215px}
+/* Collapsing title */
+body.nav-pill header.greet{position:sticky;top:0;z-index:40;transition:padding .3s,border-radius .3s}
+body.nav-pill.title-collapsed header.greet{padding-top:8px;padding-bottom:8px}
+body.nav-pill.title-collapsed #greetTitle{font-size:17px!important}
+body.nav-pill.title-collapsed #greetDate{display:none}
+body.nav-pill.chat-open.title-collapsed .chat-hero{padding-top:2px;padding-bottom:2px}
+body.nav-pill.chat-open.title-collapsed .chat-members{display:none}
+/* Push-over drawer */
+#appView,#profileView{transition:transform .38s cubic-bezier(.22,1,.36,1),border-radius .38s,box-shadow .38s}
+body.nav-pill.drawer-push #appView,body.nav-pill.drawer-push #profileView{transform:translateX(-26px) scale(.965);border-radius:26px;box-shadow:24px 0 60px rgba(0,0,0,.28);overflow:hidden}
+/* Hold shortcuts + grown quick menu */
+#navSheet{position:fixed;left:12px;right:12px;bottom:calc(86px + env(safe-area-inset-bottom));z-index:63;max-width:560px;margin:0 auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:26px;box-shadow:0 24px 60px rgba(0,0,0,.30);padding:14px;transform-origin:50% 100%;transform:scale(.7) translateY(24px);opacity:0;pointer-events:none;transition:transform .38s cubic-bezier(.34,1.3,.4,1),opacity .25s}
+#navSheet.open{transform:none;opacity:1;pointer-events:auto}
+#navSheet h3{margin:0 2px 10px;font-size:15px;font-weight:850}
+.nav-sheet-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.nav-sheet-grid button{border:1px solid var(--line);background:var(--tile-bg);color:var(--ink);border-radius:16px;padding:13px 12px;font:inherit;font-size:14px;font-weight:780;text-align:left;min-height:50px}
+.nav-sheet-grid button:active{transform:scale(.97)}
+#navSearchRow{margin-top:10px;display:flex;gap:8px}
+#navSearch{flex:1;min-width:0;border:1px solid var(--line);background:var(--tile-bg);color:var(--ink);border-radius:999px;padding:12px 16px;font:inherit;font-size:15px}
+#navSearchResults{display:flex;flex-direction:column;gap:6px;margin-top:8px;max-height:220px;overflow-y:auto}
+#navSearchResults button{border:0;background:var(--tile-bg);color:var(--ink);border-radius:14px;padding:11px 14px;font:inherit;font-size:14px;font-weight:720;text-align:left}
+#navScrim{position:fixed;inset:0;z-index:62;background:rgba(0,0,0,.28);opacity:0;pointer-events:none;transition:opacity .25s}
+#navScrim.open{opacity:1;pointer-events:auto}
+body.swipe-drag #appView,body.swipe-drag #profileView{transition:none}
+@media(max-width:360px){body.nav-pill #greetTitle{font-size:19px}body.nav-pill #greetDate{font-size:13px}}
+@media(prefers-reduced-motion:reduce){#bottomNav,#navIndicator,#navSheet,#appView,#profileView{transition:none!important}body.nav-pill #bottomNav button.nav-pop svg{animation:none}}
+
 </style>
 </head>
 <body>
@@ -1473,7 +1520,7 @@ body.chat-open .pv-head{display:none}
     </div>
     <button class="icon-btn drawer-close" id="drawerClose" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
   </div>
-  <nav class="drawer-items"><button class="drawer-item" id="miProfile" type="button" hidden><span class="d-label">My profile</span></button><button class="drawer-item" id="miHistory" type="button" hidden><span class="d-label">History</span></button><button class="drawer-item" id="miSwapShift" type="button"><span class="d-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m17 1 4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="m7 23-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></span><span class="d-label">Swap or shift a duty<span class="d-sub">Away dates and duty swaps</span></span><span class="d-chev" aria-hidden="true">›</span></button><button class="drawer-item" id="miChat" type="button" hidden><span class="d-label">Flat chat</span></button>
+  <nav class="drawer-items"><button class="drawer-item" id="miProfile" type="button" hidden><span class="d-label">My profile</span></button><button class="drawer-item" id="miHistory" type="button" hidden><span class="d-label"><span class="nav-lbl">History</span></span></button><button class="drawer-item" id="miSwapShift" type="button"><span class="d-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m17 1 4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="m7 23-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></span><span class="d-label">Swap or shift a duty<span class="d-sub">Away dates and duty swaps</span></span><span class="d-chev" aria-hidden="true">›</span></button><button class="drawer-item" id="miChat" type="button" hidden><span class="d-label">Flat chat</span></button>
     
     
     
@@ -1491,7 +1538,7 @@ body.chat-open .pv-head{display:none}
   <div class="pv-inner">
     <header class="pv-head">
       <button class="icon-btn pv-back" id="pvBack" type="button" aria-label="Back to dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg></button>
-      <span class="pv-title" id="pvTitle">Profile</span>
+      <span class="pv-title" id="pvTitle"><span class="nav-lbl">Profile</span></span>
     </header>
     <div id="profileBody"></div>
   </div>
@@ -1519,13 +1566,14 @@ body.chat-open .pv-head{display:none}
 </div></div>
 <div id="tryBar" hidden><span id="tryLabel">Trying theme</span><button id="tryBack" type="button">Back to original</button></div>
 
-<nav id="bottomNav" aria-label="Main">
-<button type="button" class="on" data-bn="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Home</button>
-<button type="button" data-bn="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>Food</button>
-<button type="button" data-bn="chat" id="bnChat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Message<span class="chat-badge" id="chatBadge" hidden></span></button>
+<nav id="bottomNav" aria-label="Main"><span id="navIndicator" aria-hidden="true"></span>
+<button type="button" class="on" data-bn="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span class="nav-lbl">Home</span></button>
+<button type="button" data-bn="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg><span class="nav-lbl">Food</span></button>
+<button type="button" data-bn="chat" id="bnChat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span class="nav-lbl">Message</span><span class="chat-badge" id="chatBadge" hidden></span></button>
 <button type="button" data-bn="history"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 3"/></svg>History</button>
 <button type="button" data-bn="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Profile</button>
 </nav>
+<div id="navScrim"></div><section id="navSheet" aria-label="Quick menu" hidden><h3 id="navSheetTitle">Quick menu</h3><div class="nav-sheet-grid" id="navSheetGrid"></div><div id="navSearchRow"><input id="navSearch" type="search" placeholder="Search the app — duty, menu, chat…" aria-label="Search the app"></div><div id="navSearchResults"></div></section>
 <div id="smartBar" hidden></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div><div class="remind-pill" id="remindPill" role="status" aria-live="polite"></div>
 
@@ -3305,11 +3353,10 @@ function pushPromptHTML(){
   if(dismissed)return"";
   var iosNote=(pushIsIOS()&&!pushIsStandalone())
     ?"On iPhone, first add Flat Rota to your Home Screen (Share button, then Add to Home Screen), open it from that icon, then turn notifications on here.":"";
-  return '<div class="chat-push-card" id="pushPrompt"><b>Get notified like Facebook</b>'
-    +'<p>Flat Rota can send a phone notification when someone mentions you, a reminder is due, your duty is near, or a swap needs your approval. '
-    +(iosNote?esc(iosNote):"You choose each type in chat settings.")+'</p>'
+  return '<div class="chat-push-card" id="pushPrompt"><b>Notifications are not on</b>'
+    +'<p>'+(iosNote?esc(iosNote):"You have not turned on notifications. Please allow notifications so you get all app alerts — mentions, reminders, duties and swap approvals.")+'</p>'
     +'<div class="ov-btns"><button type="button" id="pushPromptNo">Not now</button>'
-    +'<button type="button" class="primary" id="pushPromptYes">Turn on notifications</button></div></div>';
+    +'<button type="button" class="primary" id="pushPromptYes">Allow notifications</button></div></div>';
 }
 function pushBindPrompt(body){
   var yes=body.querySelector("#pushPromptYes"),no=body.querySelector("#pushPromptNo");
@@ -3326,7 +3373,7 @@ function pushEnable(){
   }
   if(!pushSupported()){toast("This browser does not support notifications. Chrome on Android works best.");return}
   Notification.requestPermission().then(function(perm){
-    if(perm!=="granted"){toast("Notifications are off. You can allow them anytime in chat settings.");return}
+    if(perm!=="granted"){pushShowSteps();return}
     return pushRegisterSW().then(function(reg){
       if(!reg){toast("Notifications could not start on this device.");return}
       if(!PUSH_CONFIG.vapidPublicKey){
@@ -3348,6 +3395,62 @@ function pushEnable(){
       });
     });
   }).catch(function(){toast("Notifications could not start — please try again.")});
+}
+
+function pushStepsText(){
+  if(pushIsIOS()&&!pushIsStandalone())return "Add Flat Rota to your Home Screen to turn on notifications: tap the Share button, then Add to Home Screen, then open Flat Rota from that icon.";
+  if(pushIsIOS())return "Notifications are blocked for Flat Rota. Please allow them: open iPhone Settings, then Notifications, then Flat Rota, and turn on Allow Notifications.";
+  return "Notifications are blocked for this site. Please allow them: tap the lock icon in the address bar, then Permissions, then Notifications, and choose Allow.";
+}
+function pushShowSteps(){
+  var b=document.getElementById("pushHomeBanner");
+  if(b){var t=b.querySelector(".push-banner-text");if(t)t.textContent=pushStepsText();
+    var btn=b.querySelector(".push-banner-yes");if(btn)btn.textContent="Allow notifications";}
+  else pushHomeBanner(true);
+  toast("Notifications are off — please allow them so you get all app alerts.");
+}
+function pushBannerDismissedToday(){
+  try{return localStorage.getItem("pushBannerDay_"+selected)===new Date().toDateString()}catch(e){return false}
+}
+function pushHomeBanner(force){
+  if(!selected||!getPrefs().notifications)return;
+  if(pushPermission()==="granted"){var old=document.getElementById("pushHomeBanner");if(old)old.remove();return;}
+  if(!force&&pushBannerDismissedToday())return;
+  if(document.getElementById("pushHomeBanner"))return;
+  var iosTab=pushIsIOS()&&!pushIsStandalone();
+  var b=document.createElement("div");b.id="pushHomeBanner";b.className="chat-push-card";
+  b.style.cssText="margin:12px 0";
+  b.innerHTML="<b>Notifications</b><p class=\"push-banner-text\">"
+    +(iosTab?esc(pushStepsText()):"You have not turned on notifications. Please allow notifications so you get all app alerts — mentions, reminders, duties and swap approvals.")
+    +"</p><div class=\"ov-btns\"><button type=\"button\" class=\"push-banner-no\">Not now</button>"
+    +"<button type=\"button\" class=\"primary push-banner-yes\">"+(iosTab?"Got it":"Allow notifications")+"</button></div>";
+  var app=document.getElementById("appView"),head=app?app.querySelector("header.greet"):null;
+  if(head&&head.parentNode)head.parentNode.insertBefore(b,head.nextSibling);else if(app)app.insertBefore(b,app.firstChild);
+  b.querySelector(".push-banner-no").addEventListener("click",function(){
+    try{localStorage.setItem("pushBannerDay_"+selected,new Date().toDateString())}catch(e){}
+    b.remove();});
+  b.querySelector(".push-banner-yes").addEventListener("click",function(){
+    if(iosTab){try{localStorage.setItem("pushBannerDay_"+selected,new Date().toDateString())}catch(e){}b.remove();return;}
+    pushEnable();});
+}
+/* First open: browser asks permission directly (no in-app card first).
+   Android/Chrome and iPhone Home-Screen app. Chrome may suppress the
+   prompt without a tap; then the polite banner below is the single
+   tap target that triggers it. iPhone Safari tab cannot ask, so it
+   gets the Add to Home Screen guidance banner instead. */
+function pushFirstOpen(){
+  if(!selected||!getPrefs().notifications)return;
+  if(pushPermission()==="granted"){pushRegisterSW();return;}
+  if(pushIsIOS()&&!pushIsStandalone()){pushHomeBanner();return;}
+  if(!pushSupported())return;
+  var asked=false;try{asked=localStorage.getItem("pushAsked_"+selected)==="1"}catch(e){}
+  if(!asked){
+    try{localStorage.setItem("pushAsked_"+selected,"1")}catch(e){}
+    pushEnable();
+    setTimeout(function(){if(pushPermission()!=="granted")pushHomeBanner()},1600);
+  }else{
+    pushHomeBanner();
+  }
 }
 function pushUrlB64ToUint8(b64){
   var pad="=".repeat((4-b64.length%4)%4);
@@ -3482,7 +3585,7 @@ function maybeTour(){
    Stored on this phone per person: prefs_<name>. Nothing is hard-coded
    for one flat — every user turns features/widgets on or off for
    themselves only. */
-var PREF_DEFAULTS={bath:true,groc:true,kitchen:true,ratings:true,announceBtn:true,cookmaid:true,festival:true,chat:true,chatSounds:true,chatWallpaper:"plain",chatFont:"medium",chatBotWelcome:true,chatMentionBadge:true,chatShowMedia:true,chatPhotoQuality:"balanced",chatBotJoin:true,chatVoice:true,notifications:true,pushMention:true,pushReminder:true,pushDuty:true,pushSwap:true,notifSound:true,notifSoundChoice:"chime",
+var PREF_DEFAULTS={bath:true,groc:true,kitchen:true,ratings:true,announceBtn:true,cookmaid:true,festival:true,chat:true,chatSounds:true,chatWallpaper:"plain",chatFont:"medium",chatBotWelcome:true,chatMentionBadge:true,chatShowMedia:true,chatPhotoQuality:"balanced",chatBotJoin:true,chatVoice:true,notifications:true,pushMention:true,pushReminder:true,pushDuty:true,pushSwap:true,notifSound:true,notifSoundChoice:"chime",navPill:true,
   theme:"auto",order:"turns",wDish:true,wMonth:true,wAnnounce:true};
 var prefsCache={};
 function getPrefs(){
@@ -3594,6 +3697,7 @@ function renderSettings(){
     +toggleRow("announceBtn","Make an announcement button","The button to post your own message for everyone. It stays until you remove it.")
     +toggleRow("cookmaid","Cook and maid line","Shows on home only on days the cook or maid is not coming.")
     +toggleRow("festival","Festival themes","Colours and decorations around festivals, like Christmas and Diwali.")
+    +toggleRow("navPill","Floating pill navigation","The bottom bar floats as a pill and shrinks when you scroll. Hold a tab for shortcuts, swipe sideways to change tab, swipe up on the bar for quick menu and search. Turn off for the old flat bar.")
     +toggleRow("chat","Flat chat (Message button)","One group chat for all flatmates, from the Message button at the bottom. Turning this off hides the button only for you.")
     +toggleRow("chatSounds","Chat sounds","A soft sound when you send a message, and when a new message from someone else arrives while the app is open.")
     +toggleRow("pushMention","Phone notification when mentioned","Someone mentions you with @ in flat chat. Turn notifications on inside chat settings (gear button).")
@@ -5796,18 +5900,19 @@ if(selected&&location.hash==="#history")openHistory();
 else if(selected&&location.hash==="#profile")openProfile();
 else if(selected&&location.hash==="#swap")openSwapShift();
 else if(selected&&location.hash==="#chat")openChat();
-if(getPrefs().notifications)pushRegisterSW();
+pushFirstOpen();
 refreshLive();
 })();
 
 setTimeout(function(){var sp=document.getElementById("splash");if(sp){sp.classList.add("gone");setTimeout(function(){sp.remove()},500)}},650);
 document.querySelectorAll("#bottomNav button").forEach(function(b){b.addEventListener("click",function(){
-  document.querySelectorAll("#bottomNav button").forEach(function(x){x.classList.remove("on");x.removeAttribute("aria-current")});
-  b.classList.add("on");b.setAttribute("aria-current","page");
   var k=b.dataset.bn;
   function closeSub(){var pv=document.getElementById("profileView");if(pv&&!pv.hidden){var bk=document.getElementById("pvBack");if(bk)bk.click()}}
-  if(k==="home"){closeSub();window.scrollTo({top:0,behavior:"smooth"})}
-  else if(k==="menu"){closeSub();setTimeout(function(){var m=document.getElementById("menuCard");if(m)m.scrollIntoView({behavior:"smooth",block:"start"})},60)}
+  if(k==="home"||k==="menu")closeSub();
+  document.querySelectorAll("#bottomNav button").forEach(function(x){x.classList.remove("on");x.removeAttribute("aria-current")});
+  b.classList.add("on");b.setAttribute("aria-current","page");
+  if(k==="home"){window.scrollTo({top:0,behavior:"smooth"})}
+  else if(k==="menu"){setTimeout(function(){var m=document.getElementById("menuCard");if(m)m.scrollIntoView({behavior:"smooth",block:"start"})},60)}
   else if(k==="chat")document.getElementById("miChat").click();
   else if(k==="history")document.getElementById("miHistory").click();
   else if(k==="profile")document.getElementById("miProfile").click();
@@ -5815,5 +5920,172 @@ document.querySelectorAll("#bottomNav button").forEach(function(b){b.addEventLis
 
 
 </script>
+
+<script>
+/* Navigation module (attachment) — floating pill, shrink on scroll, animated
+   icons + sliding indicator, swipe between tabs, hold-tab shortcuts, bottom
+   bar grows into quick menu with search at bottom, push-over drawer,
+   collapsing title, swipe-back for panels. Gated by navPill pref. */
+(function(){
+"use strict";
+var nav=document.getElementById("bottomNav"); if(!nav)return;
+var tabs=[].slice.call(nav.querySelectorAll("button[data-bn]"));
+var order=tabs.map(function(b){return b.dataset.bn});
+var sheet=document.getElementById("navSheet"),scrim=document.getElementById("navScrim"),
+    grid=document.getElementById("navSheetGrid"),title=document.getElementById("navSheetTitle"),
+    search=document.getElementById("navSearch"),results=document.getElementById("navSearchResults");
+function prefOn(){try{var sel=localStorage.getItem("flatRotaName")||"";
+  /* prefs are per person; fall back to any stored prefs with navPill */
+  var keys=Object.keys(localStorage).filter(function(k){return k.indexOf("prefs_")===0});
+  for(var i=0;i<keys.length;i++){var o=JSON.parse(localStorage.getItem(keys[i])||"{}");
+    if("navPill" in o && keys[i]==="prefs_"+sel)return o.navPill!==false;}
+  for(var j=0;j<keys.length;j++){var q=JSON.parse(localStorage.getItem(keys[j])||"{}");
+    if(q.navPill===false)return false;}
+}catch(e){} return true;}
+function applyGate(){document.body.classList.toggle("nav-pill",prefOn());moveIndicator();}
+function activeKey(){var b=nav.querySelector("button.on");return b?b.dataset.bn:"home";}
+function moveIndicator(){var ind=document.getElementById("navIndicator");if(!ind)return;
+  var b=nav.querySelector("button.on");if(!b){ind.style.opacity="0";return;}
+  ind.style.opacity="1";ind.style.width=b.offsetWidth+"px";
+  ind.style.transform="translateX("+b.offsetLeft+"px)";}
+var lastActive="";
+new MutationObserver(function(){var k=activeKey();if(k===lastActive)return;lastActive=k;moveIndicator();
+  var b=nav.querySelector("button.on");
+  if(b&&document.body.classList.contains("nav-pill")){b.classList.remove("nav-pop");void b.offsetWidth;b.classList.add("nav-pop");}
+}).observe(nav,{attributes:true,subtree:true,attributeFilter:["class"]});
+window.addEventListener("resize",moveIndicator);
+
+/* Shrink on scroll down, expand on scroll up / near top; collapsing title */
+var lastY=0,miniTimer=null;
+window.addEventListener("scroll",function(){
+  if(!document.body.classList.contains("nav-pill"))return;
+  var y=window.scrollY||0;
+  document.body.classList.toggle("title-collapsed",y>90);
+  if(y>140&&y>lastY+6)document.body.classList.add("nav-mini");
+  else if(y<lastY-6||y<60)document.body.classList.remove("nav-mini");
+  lastY=y;clearTimeout(miniTimer);
+  miniTimer=setTimeout(function(){document.body.classList.remove("nav-mini")},1400);
+},{passive:true});
+
+/* Push-over drawer */
+var drawer=document.getElementById("drawer");
+if(drawer)new MutationObserver(function(){
+  document.body.classList.toggle("drawer-push",drawer.classList.contains("open"));
+}).observe(drawer,{attributes:true,attributeFilter:["class"]});
+
+/* Actions (existing entry points only) */
+function clickId(id){var el=document.getElementById(id);if(el)el.click();}
+function goTab(k){var b=nav.querySelector('[data-bn="'+k+'"]');if(b)b.click();}
+function later(fn){setTimeout(fn,350);}
+var ACTIONS={
+ announce:{label:"Make an announcement",run:function(){goTab("home");later(function(){clickId("tellBtn")});}},
+ swap:{label:"Swap or shift a duty",run:function(){clickId("miSwapShift")}},
+ settings:{label:"Settings & features",run:function(){clickId("miSettings")}},
+ contacts:{label:"Important contacts",run:function(){clickId("miContacts")}},
+ guide:{label:"App guide",run:function(){clickId("miGuide")}},
+ editMenu:{label:"Add or edit menu",run:function(){goTab("menu");later(function(){clickId("menuEditBtn")});}},
+ dish:{label:"Request a dish",run:function(){goTab("menu");later(function(){clickId("dishReqBtn")});}},
+ reminder:{label:"Set a reminder",run:function(){goTab("chat");later(function(){clickId("chatRemindBtn")});}},
+ askBot:{label:"Ask FlatRota Bot",run:function(){goTab("chat");later(function(){var m=document.querySelector('[data-chat-member="flatrota"]');if(m)m.click();});}},
+ searchChat:{label:"Search chat",run:function(){goTab("chat");later(function(){clickId("chatSearchBtn")});}},
+ chatSettings:{label:"Chat settings",run:function(){goTab("chat");later(function(){clickId("chatSettingsBtn")});}},
+ home:{label:"Home — duties this week",run:function(){goTab("home")}},
+ food:{label:"Food — menu this week",run:function(){goTab("menu")}},
+ chat:{label:"Flat chat",run:function(){goTab("chat")}},
+ history:{label:"History",run:function(){goTab("history")}},
+ profile:{label:"My profile",run:function(){goTab("profile")}}
+};
+var SHORTCUTS={
+ home:["announce","swap","settings","guide"],
+ menu:["editMenu","dish","food","askBot"],
+ chat:["reminder","askBot","searchChat","chatSettings"],
+ history:["history","swap","announce","guide"],
+ profile:["profile","settings","contacts","guide"]
+};
+function openSheet(heading,keys,showSearch){
+  title.textContent=heading;grid.innerHTML="";
+  keys.forEach(function(k){var a=ACTIONS[k];if(!a)return;
+    var b=document.createElement("button");b.type="button";b.textContent=a.label;
+    b.addEventListener("click",function(){closeSheet();a.run();});grid.appendChild(b);});
+  document.getElementById("navSearchRow").style.display=showSearch?"flex":"none";
+  results.innerHTML="";if(search)search.value="";
+  sheet.hidden=false;requestAnimationFrame(function(){sheet.classList.add("open");scrim.classList.add("open");});
+}
+function closeSheet(){sheet.classList.remove("open");scrim.classList.remove("open");
+  setTimeout(function(){sheet.hidden=true},300);}
+scrim.addEventListener("click",closeSheet);
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeSheet();});
+if(search)search.addEventListener("input",function(){
+  var q=search.value.trim().toLowerCase();results.innerHTML="";if(!q)return;
+  Object.keys(ACTIONS).forEach(function(k){var a=ACTIONS[k];
+    if(a.label.toLowerCase().indexOf(q)===-1)return;
+    var b=document.createElement("button");b.type="button";b.textContent=a.label;
+    b.addEventListener("click",function(){closeSheet();a.run();});results.appendChild(b);});
+  if(!results.children.length)results.innerHTML='<button type="button" disabled>Nothing found — try duty, menu or chat</button>';
+});
+
+/* Hold tab for shortcuts; swipe up on bar grows into quick menu */
+var holdTimer=null,held=false;
+tabs.forEach(function(b){
+  b.addEventListener("pointerdown",function(){
+    if(!document.body.classList.contains("nav-pill"))return;held=false;
+    holdTimer=setTimeout(function(){held=true;
+      if(navigator.vibrate)navigator.vibrate(12);
+      openSheet(b.textContent.trim()+" shortcuts",SHORTCUTS[b.dataset.bn]||[],false);},480);});
+  ["pointerup","pointerleave","pointercancel"].forEach(function(ev){
+    b.addEventListener(ev,function(){clearTimeout(holdTimer)});});
+  b.addEventListener("click",function(e){if(held){e.preventDefault();e.stopImmediatePropagation();held=false;}},true);
+  b.addEventListener("contextmenu",function(e){if(document.body.classList.contains("nav-pill"))e.preventDefault();});
+});
+var navTouchY=null;
+nav.addEventListener("touchstart",function(e){navTouchY=e.touches[0].clientY},{passive:true});
+nav.addEventListener("touchend",function(e){
+  if(navTouchY==null||!document.body.classList.contains("nav-pill"))return;
+  var dy=e.changedTouches[0].clientY-navTouchY;navTouchY=null;
+  if(dy<-36)openSheet("Quick menu",["announce","swap","reminder","askBot"],true);
+},{passive:true});
+
+/* Swipe sideways between tabs + swipe-back for sub-panels */
+var sx=0,sy=0,tracking=false,dragEl=null;
+function swipeBlocked(t){
+  return !document.body.classList.contains("nav-pill")||document.body.classList.contains("drawer-push")
+   ||sheet.classList.contains("open")
+   ||t.closest("input,textarea,select,.chat-composer,.chat-members,.chat-chips,#weekStrip,.menu-days,.day-chips,.seg,.hist-tabs,#navSheet,#drawer,.overlay,[data-no-swipe]");
+}
+document.addEventListener("touchstart",function(e){
+  if(e.touches.length!==1||swipeBlocked(e.target)){tracking=false;return;}
+  sx=e.touches[0].clientX;sy=e.touches[0].clientY;tracking=true;
+},{passive:true});
+document.addEventListener("touchmove",function(e){
+  if(!tracking)return;var dx=e.touches[0].clientX-sx,dy=e.touches[0].clientY-sy;
+  if(Math.abs(dx)>24&&Math.abs(dx)>Math.abs(dy)*1.6){
+    dragEl=document.body.classList.contains("profile-open")?document.getElementById("profileView"):document.getElementById("appView");
+    if(dragEl){document.body.classList.add("swipe-drag");
+      var resist=Math.sign(dx)*Math.min(Math.abs(dx)*.35,44);
+      dragEl.style.transform="translateX("+resist+"px)";}}
+},{passive:true});
+document.addEventListener("touchend",function(e){
+  if(!tracking)return;tracking=false;
+  if(dragEl){dragEl.style.transform="";dragEl=null;document.body.classList.remove("swipe-drag");}
+  var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
+  if(Math.abs(dx)<72||Math.abs(dy)>56)return;
+  var sub=document.body.classList.contains("profile-open")&&!document.body.classList.contains("chat-open");
+  var cur=order.indexOf(activeKey());
+  if(dx>0&&sub&&cur===-1){clickId("pvBack");return;} /* swipe back anywhere in sub-panels */
+  var next=dx<0?cur+1:cur-1;
+  if(next>=0&&next<order.length)goTab(order[next]);
+},{passive:true});
+/* Drawer swipe-right to close */
+var drX=null;
+if(drawer){drawer.addEventListener("touchstart",function(e){drX=e.touches[0].clientX},{passive:true});
+ drawer.addEventListener("touchend",function(e){
+   if(drX!=null&&e.changedTouches[0].clientX-drX>64)clickId("drawerClose");drX=null;},{passive:true});}
+
+applyGate();setTimeout(moveIndicator,300);setTimeout(applyGate,1200);
+document.addEventListener("click",function(e){
+  if(e.target.closest&&e.target.closest("[data-pref='navPill']"))setTimeout(applyGate,60);});
+})();
+</script>
+
 </body>
 </html>

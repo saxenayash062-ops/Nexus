@@ -1,5 +1,22 @@
 # Flat Rota Changelog
 
+## 2026-12-24-flat-nav-1
+- Navigation module (reel: 10 app navigations), feature-flagged
+  (Settings > Floating pill navigation, off = old flat bar):
+  floating pill tab bar with sliding indicator + animated icons,
+  shrinks on scroll down / expands on scroll up, swipe sideways
+  between tabs (edge resistance, chat/horizontal controls excluded),
+  hold a tab for shortcuts, swipe up on bar grows into quick menu
+  with search at the bottom, push-over drawer, collapsing greeting
+  title, swipe-right back in sub-panels + drawer swipe-to-close.
+- Notification permission: browser asks directly on first open
+  (Android/Chrome + iPhone Home-Screen app), no double-asking.
+  If not allowed, polite banner once/day: "Please allow
+  notifications so you get all app alerts" + Allow button; hard-denied
+  shows exact browser/iPhone Settings steps. iPhone Safari tab gets
+  Add to Home Screen guidance card. "Facebook-like" wording removed.
+- Fix: Food tab from chat/profile now keeps Food highlighted.
+
 ## 2026-12-24-flat-chat-3
 - Generative-UI bot cards: duty/menu/week/reminder/swap answers as
   interactive cards in chat (payload card field, all profiles),
