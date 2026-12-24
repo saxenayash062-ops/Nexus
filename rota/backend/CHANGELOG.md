@@ -1,5 +1,18 @@
 # Flat Rota Changelog
 
+## 2026-12-24-flat-bugfix-1
+- Yash video fixes: sheet chat time parsed as IST wall time (new
+  messages no longer sort above older bot messages), opaque nav/
+  composer (no ghosting), no shrink/collapse/drag layout shifts,
+  no full chat re-render/animation on poll, horizontal overflow
+  clipped, suggestion pills swipe horizontally, iOS long-press no
+  longer selects/copies (action menu: Reply/Copy/Delete), composer
+  plain text with enterkeyhint=send, search inputs plain text.
+- Delete own message (Admin any): confirm popup, Undo toast,
+  tombstone payload type=delete removes it for all profiles.
+- Platform rule: check Android AND iOS every batch (see
+  ARCHITECTURE.md platform checklist).
+
 ## 2026-12-24-flat-nav-1
 - Navigation module (reel: 10 app navigations), feature-flagged
   (Settings > Floating pill navigation, off = old flat bar):

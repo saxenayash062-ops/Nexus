@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/>
 <meta http-equiv="Pragma" content="no-cache"/>
 <meta http-equiv="Expires" content="0"/>
-<meta name="app-version" content="2026-12-24-flat-nav-1"/>
+<meta name="app-version" content="2026-12-24-flat-bugfix-1"/>
 <meta name="description" content="Flat Rota — bathroom, groceries, menu and kitchen turns for your flat, sorted in seconds."/><meta name="theme-color" content="#0B3D2E"/><meta property="og:title" content="Flat Rota"/><meta property="og:description" content="Your flat duties, menu and turns — sorted in seconds."/><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2724%27 fill=%27%230B3D2E%27/%3E%3Cpath d=%27M28 52 50 30l22 22v22H58V58H42v16H28z%27 fill=%27%23FFF7E6%27/%3E%3C/svg%3E"/><link rel="manifest" href="manifest.json"/>
 <title>Flat Rota</title>
 <script id="hatch-space-target">
@@ -1344,6 +1344,50 @@ body.swipe-drag #appView,body.swipe-drag #profileView{transition:none}
 @media(max-width:360px){body.nav-pill #greetTitle{font-size:19px}body.nav-pill #greetDate{font-size:13px}}
 @media(prefers-reduced-motion:reduce){#bottomNav,#navIndicator,#navSheet,#appView,#profileView{transition:none!important}body.nav-pill #bottomNav button.nav-pop svg{animation:none}}
 
+
+/* ===== Bug-fix batch 24 Dec 2026 (Yash video) =====
+   Root causes: translucent blur bars ghosting over scroll, layout-shifting
+   shrink/collapse/drag transforms, full chat re-render+animation on poll,
+   horizontal overflow, iOS text-selection callout on long-press. */
+html,body{overflow-x:clip;max-width:100%}
+body{-webkit-touch-callout:none}
+body *:not(input):not(textarea):not(select):not([contenteditable]){-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,select{-webkit-user-select:text;user-select:text;font-size:16px}
+body.nav-pill #bottomNav{background:var(--card);backdrop-filter:none;-webkit-backdrop-filter:none}
+.chat-composer{background:var(--bg)!important;backdrop-filter:none;-webkit-backdrop-filter:none;width:100%;box-sizing:border-box}
+body.chat-open .pv-head{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--bg)}
+.chat-day{background:var(--card);backdrop-filter:none;-webkit-backdrop-filter:none}
+body.nav-pill header.greet{position:static}
+body.nav-pill.title-collapsed header.greet{padding-top:inherit;padding-bottom:inherit}
+body.nav-pill.title-collapsed #greetTitle{font-size:inherit!important}
+body.nav-pill.title-collapsed #greetDate{display:block}
+body.nav-pill.nav-mini #bottomNav{transform:none;opacity:1}
+body.nav-pill.nav-mini #bottomNav button{padding:7px 0 6px}
+body.nav-pill.nav-mini #bottomNav button .nav-lbl{opacity:1;max-height:16px;transform:none}
+body.nav-pill.drawer-push #appView,body.nav-pill.drawer-push #profileView{transform:none;border-radius:0;box-shadow:none;overflow:visible}
+.chat-row{animation:none}
+.chat-row.chat-new{animation:chatIn .3s cubic-bezier(.22,1,.36,1) both}
+.chat-chips,.chat-members{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;touch-action:pan-x;overscroll-behavior-x:contain;scroll-snap-type:x proximity;max-width:100%;box-sizing:border-box}
+.chat-chips button,.chat-member{scroll-snap-align:start}
+.chat-col{min-width:0}
+.chat-bubble{overflow-wrap:anywhere;word-break:break-word}
+.bot-card{min-width:0}
+.chat-react-row{max-width:calc(100vw - 28px);flex-wrap:wrap;justify-content:center}
+.chat-hero{min-width:0}
+.chat-searchwrap:not(.open){display:none}
+.chat-action-menu{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.chat-row.mine .chat-action-menu{justify-content:flex-end}
+.chat-action-menu button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 13px;font:inherit;font-size:12.5px;font-weight:800;min-height:36px;box-shadow:var(--shadow-sm)}
+.chat-action-menu button.danger{color:#C0392B;border-color:rgba(192,57,43,.4)}
+.chat-action-menu button:active{transform:scale(.95)}
+.chat-del-modal{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.45);display:grid;place-items:center;padding:20px}
+.chat-del-card{background:var(--card);color:var(--ink);border-radius:22px;padding:20px;max-width:360px;width:100%;box-shadow:var(--shadow)}
+.chat-del-card b{font-size:16px}
+.chat-del-card p{color:var(--muted);font-weight:650;font-size:13.5px;line-height:1.5}
+.chat-del-card .row{display:flex;gap:8px;margin-top:14px}
+.chat-del-card .row button{flex:1;min-height:46px;border-radius:999px;border:1px solid var(--line);background:var(--tile-bg);color:var(--ink);font:inherit;font-weight:850}
+.chat-del-card .row button.danger{background:#C0392B;color:#fff;border-color:#C0392B}
+
 </style>
 </head>
 <body>
@@ -1573,7 +1617,7 @@ body.swipe-drag #appView,body.swipe-drag #profileView{transition:none}
 <button type="button" data-bn="history"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 3"/></svg>History</button>
 <button type="button" data-bn="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Profile</button>
 </nav>
-<div id="navScrim"></div><section id="navSheet" aria-label="Quick menu" hidden><h3 id="navSheetTitle">Quick menu</h3><div class="nav-sheet-grid" id="navSheetGrid"></div><div id="navSearchRow"><input id="navSearch" type="search" placeholder="Search the app — duty, menu, chat…" aria-label="Search the app"></div><div id="navSearchResults"></div></section>
+<div id="navScrim"></div><section id="navSheet" aria-label="Quick menu" hidden><h3 id="navSheetTitle">Quick menu</h3><div class="nav-sheet-grid" id="navSheetGrid"></div><div id="navSearchRow"><input id="navSearch" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="Search the app — duty, menu, chat…" aria-label="Search the app"></div><div id="navSearchResults"></div></section>
 <div id="smartBar" hidden></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div><div class="remind-pill" id="remindPill" role="status" aria-live="polite"></div>
 
@@ -2154,33 +2198,42 @@ function chatMentionsIn(text){
 function chatParsePayload(msg){
   if(msg.charAt(0)==="{"){
     try{var o=JSON.parse(msg);if(o&&(typeof o.text==="string"||o.type))
-      return{type:o.type||"text",text:(o.text||"").trim(),mentions:Array.isArray(o.mentions)?o.mentions:chatMentionsIn(o.text||""),
+      return{id:o.id||"",type:o.type||"text",text:(o.text||"").trim(),mentions:Array.isArray(o.mentions)?o.mentions:chatMentionsIn(o.text||""),
         replyTo:o.replyTo||null,url:o.url||"",sticker:o.sticker||"",actions:Array.isArray(o.actions)?o.actions:[],
         target:o.target||null,emoji:o.emoji||"",fileName:o.fileName||"",fileSize:o.fileSize||0,reminder:o.reminder||null,duration:o.duration||0,card:(o.card&&typeof o.card==="object")?o.card:null};}catch(e){}
   }
-  return{type:"text",text:msg,mentions:chatMentionsIn(msg),replyTo:null,url:"",sticker:"",actions:[],target:null,emoji:"",fileName:"",fileSize:0,reminder:null,duration:0,card:null};
+  return{id:"",type:"text",text:msg,mentions:chatMentionsIn(msg),replyTo:null,url:"",sticker:"",actions:[],target:null,emoji:"",fileName:"",fileSize:0,reminder:null,duration:0,card:null};
 }
 function loadChat(){
   return gvizLoad("Chat").then(function(resp){
-    var rows=[],reactions=[],reminders=[];
+    var rows=[],reactions=[],reminders=[],deletes=[];
     if(resp&&resp.table&&resp.table.rows){
       resp.table.rows.forEach(function(row){
         var name=cellVal(row,1).trim(),msg=cellVal(row,2).trim();
         if(!msg||(PEOPLE.indexOf(name)===-1&&name!==CHAT_BOT))return;
         var parsed=chatParsePayload(msg);
-        if(parsed.type!=="reaction"&&!parsed.text&&!parsed.url&&!parsed.sticker)return;
+        if(parsed.type!=="reaction"&&parsed.type!=="delete"&&!parsed.text&&!parsed.url&&!parsed.sticker)return;
         var raw=cellVal(row,0).trim();
+        /* Sheet "Sent at" is Asia/Kolkata wall time. Gviz returns those
+           components as-is; treating them as UTC pushed messages 5.5h
+           into the future, so new pending messages sorted ABOVE them. */
         var d=null,m=/Date\((\d+),(\d+),(\d+),(\d+),(\d+)/.exec(raw);
-        if(m)d=new Date(Date.UTC(+m[1],+m[2],+m[3],+m[4],+m[5]));
-        else{var pd=new Date(raw.replace(" ","T"));if(!isNaN(pd.getTime()))d=pd}
-        var rec={name:name,at:d?d.getTime():0,type:parsed.type,text:parsed.text,mentions:parsed.mentions,
+        if(m)d=new Date(Date.UTC(+m[1],+m[2],+m[3],+m[4],+m[5])-330*60000);
+        else{var nm=/(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/.exec(raw);
+          if(nm)d=new Date(Date.UTC(+nm[1],+nm[2]-1,+nm[3],+nm[4],+nm[5])-330*60000);
+          else{var pd=new Date(raw);if(!isNaN(pd.getTime()))d=pd}}
+        var rec={id:parsed.id||"",name:name,at:d?d.getTime():0,type:parsed.type,text:parsed.text,mentions:parsed.mentions,
           replyTo:parsed.replyTo,url:parsed.url,sticker:parsed.sticker,actions:parsed.actions,
           target:parsed.target,emoji:parsed.emoji,fileName:parsed.fileName,fileSize:parsed.fileSize,reminder:parsed.reminder,duration:parsed.duration,card:parsed.card};
-        if(parsed.type==="reaction")reactions.push(rec);
+        if(parsed.type==="delete")deletes.push(rec);
+        else if(parsed.type==="reaction")reactions.push(rec);
         else if(parsed.type==="reminder"||parsed.type==="reminder-cancel"||parsed.type==="reminder-fired")reminders.push(rec);
         else rows.push(rec);
       });
     }
+    var delKeys={};deletes.forEach(function(x){if(x.target)delKeys[x.target.id||(x.target.name+"|"+x.target.at+"|"+String(x.target.text||"").slice(0,40))]=1});
+    rows=rows.filter(function(r){return !delKeys[r.id]&&!delKeys[chatMsgKey(r)]});
+    window.__chatDelKeys=delKeys;
     rows.sort(function(a,b){return a.at-b.at});
     var wasLoaded=chatLoaded,prevMax=chatSeenMax;
     chatRows=rows.slice(-200);chatReactions=reactions;chatReminderRows=reminders;chatLoaded=true;chatCheckReminders();checkSwapPopup();
@@ -2200,9 +2253,14 @@ function loadChat(){
   }).catch(function(){chatLoaded=true});
 }
 function chatAllMessages(){
+  var delKeys=window.__chatDelKeys||{};
+  var localDel={};try{localDel=JSON.parse(localStorage.getItem("chatDeletedLocal")||"{}")}catch(e){}
   var all=chatRows.map(function(r){var o=Object.assign({},r);o.pending=false;return o});
-  chatPending().forEach(function(p){all.push({name:p.name,type:p.type||"text",text:p.text||"",mentions:p.mentions||chatMentionsIn(p.text||""),
+  var seenIds={};all.forEach(function(r){if(r.id)seenIds[r.id]=1});
+  chatPending().forEach(function(p){if(p.id&&seenIds[p.id])return;
+    all.push({id:p.id||"",name:p.name,type:p.type||"text",text:p.text||"",mentions:p.mentions||chatMentionsIn(p.text||""),
     replyTo:p.replyTo||null,url:p.url||"",sticker:p.sticker||"",actions:p.actions||[],card:p.card||null,fileName:p.fileName||"",fileSize:p.fileSize||0,at:p.at,pending:true})});
+  all=all.filter(function(r){return !delKeys[r.id]&&!delKeys[chatMsgKey(r)]&&!localDel[r.id]&&!localDel[chatMsgKey(r)]});
   chatPendingMedia.forEach(function(p){all.push(p)});
   all.sort(function(a,b){return a.at-b.at});
   return all;
@@ -2330,6 +2388,11 @@ function renderChat(scrollBottom){
   var body=document.getElementById("profileBody");
   if(!profileOpen||viewMode!=="chat"||!body)return;
   var msgs=chatAllMessages();
+  var sig=msgs.length+"|"+(msgs.length?chatMsgKey(msgs[msgs.length-1]):"")+"|"+chatReactions.length+"|"+chatSearch+"|"+chatReactFor+"|"+chatBotTyping+"|"+selected;
+  if(scrollBottom===false&&window.__chatSig===sig&&document.getElementById("chatInput"))return;
+  window.__chatSig=sig;
+  var nearBottom=window.innerHeight+window.scrollY>document.body.scrollHeight-420;
+  var keepY=window.scrollY;
   if(chatSearch){
     var q=chatSearch.toLowerCase();
     msgs=msgs.filter(function(m){return (m.text||"").toLowerCase().indexOf(q)!==-1||m.name.toLowerCase().indexOf(q)!==-1});
@@ -2346,7 +2409,7 @@ function renderChat(scrollBottom){
     +'<div class="chat-members" aria-label="Flat members">'+PEOPLE.map(function(p){
         return '<button type="button" class="chat-member" data-chat-member="'+esc(p)+'" style="--mc:var(--'+p.toLowerCase()+'-dot)" aria-label="Mention '+esc(dn(p))+' in a message"><span class="mring"><span class="mav">'+esc(dn(p).charAt(0))+'</span></span><span>'+esc(p===selected?"You":dn(p))+'</span></button>'}).join("")
       +'<button type="button" class="chat-member" data-chat-member="flatrota" style="--mc:#0B3D2E" aria-label="Ask FlatRota Bot"><span class="mring"><span class="mav">F</span></span><span>Bot</span></button></div>'
-    +'<div class="chat-searchwrap'+(chatSearch?" open":"")+'" id="chatSearchWrap"><input class="chat-search" id="chatSearch" type="search" placeholder="Search messages…" aria-label="Search messages" value="'+esc(chatSearch)+'"></div>'
+    +'<div class="chat-searchwrap'+(chatSearch?" open":"")+'" id="chatSearchWrap"><input class="chat-search" id="chatSearch" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="Search messages…" aria-label="Search messages" value="'+esc(chatSearch)+'"></div>'
     +pushPromptHTML()
     +'<div class="chat-list" style="padding-bottom:0"><div class="chat-system">Flat chat is on — everyone in the flat can read and write here. Tap @ to mention someone.</div>'
     +chatBotWelcomeHTML()+'</div>';
@@ -2411,12 +2474,16 @@ function renderChat(scrollBottom){
             var pop=chatReactPop&&chatReactPop.key===chatMsgKey(m)&&chatReactPop.emoji===e&&Date.now()-chatReactPop.at<900;
             return '<span class="'+(e===myReact?"mine-pill":"")+(pop?" pop":"")+'" data-react-pill="'+esc(e)+'">'+e+' '+counts[e]+'</span>'}).join("")+'</div>':"";
       var key=chatMsgKey(m);
-      html+='<div class="chat-row'+(mine?" mine":"")+(isBot?" bot":"")+(groupStart?" group-start":"")+(groupEnd?" group-end":"")+'" data-chat-key="'+esc(key)+'">'
+      html+='<div class="chat-row'+(mine?" mine":"")+(isBot?" bot":"")+(groupStart?" group-start":"")+(groupEnd?" group-end":"")+(m.pending?" chat-new":"")+'" data-chat-key="'+esc(key)+'" data-chat-id="'+esc(m.id||"")+'" data-chat-name="'+esc(m.name)+'">'
         +(mine?"":(groupEnd?'<span class="chat-av" style="background:'+dot+'" aria-hidden="true">'+esc(isBot?"F":dn(m.name).charAt(0))+'</span>':'<span class="chat-av-spacer" aria-hidden="true"></span>'))
         +'<div class="chat-col"><div class="chat-bubble'+(mentionsMe?" mentions-me":"")+'">'+inner+'</div>'
         +reactHtml
         +(chatReactFor===key?'<div class="chat-react-row" role="group" aria-label="Pick a reaction">'+["❤️","👍","😂","😮","😢","🙏","🔥"].map(function(e){
             return '<button type="button" class="'+(e===myReact?"picked":"")+'" data-chat-react="'+e+'" data-chat-target="'+esc(key)+'" aria-label="React '+e+(e===myReact?' (tap again to remove)':'')+'" aria-pressed="'+(e===myReact)+'">'+e+'</button>'}).join("")+'</div>':"")
+        +(chatReactFor===key?'<div class="chat-action-menu"><button type="button" data-chat-reply="'+esc(m.name)+'|'+esc(String(m.text||m.type).slice(0,80))+'">Reply</button>'
+          +(m.text?'<button type="button" data-chat-copy="'+esc(m.text)+'">Copy</button>':"")
+          +((mine||selected==="Admin")&&!isBot?'<button type="button" class="danger" data-chat-delete="'+esc(key)+'">Delete</button>':"")
+          +'</div>':"")
         +'<div class="chat-msg-tools"><button type="button" class="chat-reply-btn" data-chat-reply="'+esc(m.name)+'|'+esc(String(m.text||m.type).slice(0,80))+'">Reply</button>'
         +'<button type="button" class="chat-reply-btn" data-chat-reactopen="'+esc(key)+'">React</button></div>'
         +'</div></div>';
@@ -2433,7 +2500,7 @@ function renderChat(scrollBottom){
     +'<div id="chatPickerWrap"></div><div id="chatReplyWrap"></div><div id="chatPanelWrap"></div><div id="chatRecWrap"></div>'
     +'<div class="chat-composer-in"><div class="chat-input-wrap">'
     +'<button type="button" class="chat-in-btn" id="chatStickerBtn" aria-label="Send a sticker or GIF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg></button>'
-    +'<textarea class="chat-input" id="chatInput" rows="1" maxlength="500" placeholder="Message everyone…" aria-label="Write a message to everyone in the flat">'+esc(chatDraft)+'</textarea>'
+    +'<textarea class="chat-input" id="chatInput" rows="1" maxlength="500" enterkeyhint="send" autocomplete="off" autocapitalize="sentences" spellcheck="true" placeholder="Message everyone…" aria-label="Write a message to everyone in the flat">'+esc(chatDraft)+'</textarea>'
     +'<button type="button" class="chat-in-btn" id="chatAttachBtn" aria-label="Send a photo, video or file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg></button>'
     +'</div>'
     +'<button type="button" class="chat-fab" id="chatFab" aria-label="Send message">'
@@ -2454,7 +2521,7 @@ function renderChat(scrollBottom){
   var input=document.getElementById("chatInput");
   if(hadFocus&&input){input.focus();input.setSelectionRange(input.value.length,input.value.length)}
   if(searchFocus){var sb=document.getElementById("chatSearch");sb.focus();sb.setSelectionRange(sb.value.length,sb.value.length)}
-  if(scrollBottom!==false)requestAnimationFrame(function(){window.scrollTo(0,document.body.scrollHeight)});
+  requestAnimationFrame(function(){if(scrollBottom!==false||nearBottom)window.scrollTo(0,document.body.scrollHeight);else window.scrollTo(0,keepY)});
   chatPaintPanel();
 }
 function chatBindComposer(body){
@@ -2524,12 +2591,28 @@ function chatBindComposer(body){
       chatReactFor=chatReactFor===k?null:k;renderChat(false);
     });
   });
+  body.querySelectorAll("[data-chat-copy]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var t=b.getAttribute("data-chat-copy");
+      function done(){toast("Message copied ✓");chatReactFor=null;renderChat(false)}
+      if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done).catch(done);
+      else{var ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();
+        try{document.execCommand("copy")}catch(e){}ta.remove();done()}
+    });
+  });
+  body.querySelectorAll("[data-chat-delete]").forEach(function(b){
+    b.addEventListener("click",function(){chatDeleteFlow(b.getAttribute("data-chat-delete"))});
+  });
   body.querySelectorAll(".chat-row").forEach(function(row){
-    var timer=null;
-    row.addEventListener("touchstart",function(){
-      timer=setTimeout(function(){var k=row.getAttribute("data-chat-key");chatReactFor=k;renderChat(false);if(navigator.vibrate)navigator.vibrate(12)},450);
+    var timer=null,sx0=0,sy0=0;
+    row.addEventListener("touchstart",function(e){
+      sx0=e.touches[0].clientX;sy0=e.touches[0].clientY;
+      timer=setTimeout(function(){var k=row.getAttribute("data-chat-key");chatReactFor=k;window.__chatSig="";renderChat(false);if(navigator.vibrate)navigator.vibrate(12)},450);
     },{passive:true});
-    ["touchend","touchmove","touchcancel"].forEach(function(ev){row.addEventListener(ev,function(){clearTimeout(timer)},{passive:true})});
+    row.addEventListener("touchmove",function(e){
+      if(Math.abs(e.touches[0].clientX-sx0)>10||Math.abs(e.touches[0].clientY-sy0)>10)clearTimeout(timer);
+    },{passive:true});
+    ["touchend","touchcancel"].forEach(function(ev){row.addEventListener(ev,function(){clearTimeout(timer)},{passive:true})});
     row.addEventListener("contextmenu",function(e){e.preventDefault();chatReactFor=row.getAttribute("data-chat-key");renderChat(false)});
   });
   body.querySelectorAll("[data-chat-react]").forEach(function(b){
@@ -2602,7 +2685,7 @@ function chatPaintPanel(){
     html+='<div class="sticker-grid">'+CHAT_STICKERS.map(function(st){
       return '<button type="button" class="sticker-cell" data-sticker="'+st.id+'" style="background:'+st.bg+'" aria-label="Send '+esc(st.label)+' sticker"><span class="st-ic">'+st.icon+'</span><span class="st-lb">'+esc(st.label)+'</span></button>'}).join("")+'</div>';
   }else if(chatGifTab==="gifs"){
-    html+='<div class="gif-search-row"><input id="gifSearchInput" type="search" placeholder="Search GIFs, like happy or party…" aria-label="Search GIFs"><button type="button" id="gifSearchBtn">Search</button></div>';
+    html+='<div class="gif-search-row"><input id="gifSearchInput" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="Search GIFs, like happy or party…" aria-label="Search GIFs"><button type="button" id="gifSearchBtn">Search</button></div>';
     if(chatGifBusy)html+='<p style="color:var(--muted);font-weight:650;font-size:13.5px">Loading GIFs…</p>';
     else if(!chatGifResults.length)html+='<p style="color:var(--muted);font-weight:650;font-size:13.5px">No GIFs loaded. Check your internet and tap Search again.</p>';
     else html+='<div class="gif-grid">'+chatGifResults.map(function(g,i){
@@ -2652,12 +2735,49 @@ function chatLoadGifs(q){
     chatGifBusy=false;chatPaintPanel();
   }).catch(function(){chatGifBusy=false;chatGifResults=[];chatPaintPanel();toast("GIFs could not load — check internet")});
 }
+function chatDeleteFlow(key){
+  var parts=key.split("|");
+  var target={name:parts[0],at:+parts[1],text:parts.slice(2).join("|")};
+  var row=document.querySelector('[data-chat-key="'+CSS.escape(key)+'"]');
+  if(row&&row.getAttribute("data-chat-id"))target.id=row.getAttribute("data-chat-id");
+  var modal=document.createElement("div");modal.className="chat-del-modal";
+  modal.innerHTML='<div class="chat-del-card" role="alertdialog" aria-label="Delete message"><b>Delete this message?</b>'
+    +'<p>It will be removed for everyone in the flat. You get a few seconds to undo.</p>'
+    +'<div class="row"><button type="button" data-del-cancel>Cancel</button><button type="button" class="danger" data-del-yes>Delete</button></div></div>';
+  document.body.appendChild(modal);
+  modal.querySelector("[data-del-cancel]").addEventListener("click",function(){modal.remove()});
+  modal.addEventListener("click",function(e){if(e.target===modal)modal.remove()});
+  modal.querySelector("[data-del-yes]").addEventListener("click",function(){
+    modal.remove();chatReactFor=null;
+    var localDel={};try{localDel=JSON.parse(localStorage.getItem("chatDeletedLocal")||"{}")}catch(e){}
+    localDel[target.id||key]=1;
+    try{localStorage.setItem("chatDeletedLocal",JSON.stringify(localDel))}catch(e){}
+    window.__chatSig="";renderChat(false);
+    var undone=false;
+    var t=document.getElementById("toast");
+    if(t){t.innerHTML='Message deleted &nbsp;<button type="button" id="chatDelUndo" style="background:none;border:0;color:#7DD3C8;font:inherit;font-weight:900;padding:4px">Undo</button>';
+      t.classList.add("show");
+      var ub=document.getElementById("chatDelUndo");
+      if(ub)ub.addEventListener("click",function(){undone=true;
+        delete localDel[target.id||key];
+        try{localStorage.setItem("chatDeletedLocal",JSON.stringify(localDel))}catch(e){}
+        t.classList.remove("show");window.__chatSig="";renderChat(false);toast("Message restored ✓")});
+      setTimeout(function(){if(!undone)t.classList.remove("show")},6000);}
+    setTimeout(function(){
+      if(undone)return;
+      sendToSheet(selected,"Chat","Group",JSON.stringify({type:"delete",target:target,text:""}))
+        .then(function(){setTimeout(loadChat,4000)})
+        .catch(function(){toast("Couldn't delete for everyone — check connection")});
+    },6000);
+  });
+}
 function chatSendPayload(payload){
   if(!selected)return;
+  if(!payload.id)payload.id="m"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
   payload.mentions=payload.mentions||chatMentionsIn(payload.text||"");
   payload.replyTo=payload.replyTo||chatReplyTo;chatReplyTo=null;
   var pend=chatPending();
-  pend.push({name:selected,type:payload.type,text:payload.text||"",mentions:payload.mentions,replyTo:payload.replyTo,
+  pend.push({id:payload.id,name:selected,type:payload.type,text:payload.text||"",mentions:payload.mentions,replyTo:payload.replyTo,
     url:payload.url||"",sticker:payload.sticker||"",actions:payload.actions||[],fileName:payload.fileName||"",fileSize:payload.fileSize||0,at:Date.now()});
   chatPendingSave(pend);
   chatSound("send");
@@ -6058,11 +6178,7 @@ document.addEventListener("touchstart",function(e){
 },{passive:true});
 document.addEventListener("touchmove",function(e){
   if(!tracking)return;var dx=e.touches[0].clientX-sx,dy=e.touches[0].clientY-sy;
-  if(Math.abs(dx)>24&&Math.abs(dx)>Math.abs(dy)*1.6){
-    dragEl=document.body.classList.contains("profile-open")?document.getElementById("profileView"):document.getElementById("appView");
-    if(dragEl){document.body.classList.add("swipe-drag");
-      var resist=Math.sign(dx)*Math.min(Math.abs(dx)*.35,44);
-      dragEl.style.transform="translateX("+resist+"px)";}}
+  /* No drag transform: moving the whole screen felt like shaking. */
 },{passive:true});
 document.addEventListener("touchend",function(e){
   if(!tracking)return;tracking=false;

@@ -143,3 +143,13 @@ subscription keeps email fallback automatically, and settings shows
 that state plainly per member ("Vishal: notifications not on yet, email
 still used"). Once all active members are subscribed, the email option
 can be hidden. Nobody is silently cut off.
+
+## Platform check rule (Yash, 24 Dec 2026) — Android AND iOS, every batch
+Always check Flat Rota for BOTH platforms before delivery:
+- iOS Safari: visualViewport/keyboard resize, safe-area insets,
+  -webkit-touch-callout / text-selection on long-press, 100dvh,
+  PWA standalone (Add to Home Screen) behaviour, form accessory bar.
+- Android Chrome: keyboard resize, back gesture, notification
+  permission prompt, 100dvh, install prompt.
+Test matrix per batch: both platforms (emulated UA/viewport +
+behaviours), light + dark, widths 320 / 360 / 390.
