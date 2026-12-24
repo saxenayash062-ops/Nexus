@@ -1,6 +1,6 @@
 # Flat Rota — Architecture
 
-Version: 2026-12-24-flat-bugfix-2
+Version: 2026-12-24-flat-firebase-1
 
 ## How it works (labelled diagram)
 
@@ -65,6 +65,8 @@ Version: 2026-12-24-flat-bugfix-2
   (about 1–2 minutes with Apps Script, up to ~5 with Muse processor).
 - tmpfiles media links are public-if-known and may expire; chat text,
   stickers and GIF links in the sheet are permanent.
+
+Firebase project `flat-rota-ac441`: public config wired into `PUSH_CONFIG` 24 Dec 2026; delivery waits on the service-account secret in Script Properties + phone permission.
 
 ## Cutover state (24 Dec 2026)
 

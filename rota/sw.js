@@ -4,7 +4,7 @@
    stale cache; cache is only an offline fallback. Push payloads are
    standard Web Push JSON: {title, body, url, tag}. Every push shows a
    visible notification (required on iOS). */
-var SW_VERSION = "2026-12-24-flat-partial-1";
+var SW_VERSION = "2026-12-24-flat-firebase-1";
 var CACHE = "flat-rota-" + SW_VERSION;
 
 self.addEventListener("install", function (event) {
@@ -40,10 +40,14 @@ self.addEventListener("fetch", function (event) {
 });
 
 self.addEventListener("push", function (event) {
-  var data = {};
-  try { data = event.data ? event.data.json() : {}; } catch (e) {
-    data = { title: "Flat Rota", body: event.data ? event.data.text() : "" };
+  var raw = {};
+  try { raw = event.data ? event.data.json() : {}; } catch (e) {
+    raw = { title: "Flat Rota", body: event.data ? event.data.text() : "" };
   }
+  /* Accept both plain {title,body,url,tag} and FCM payloads
+     {notification:{title,body}, data:{url,tag,type}}. */
+  var data = Object.assign({}, raw.data || {}, raw.notification || {}, raw);
+  delete data.notification; delete data.data;
   var title = data.title || "Flat Rota";
   var options = {
     body: data.body || "",

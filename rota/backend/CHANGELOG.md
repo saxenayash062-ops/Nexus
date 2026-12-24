@@ -1,3 +1,16 @@
+# Changelog
+
+## 2026-12-24-flat-firebase-1
+- Firebase project `flat-rota-ac441` public web config + Web Push
+  public key wired into `PUSH_CONFIG` (rota/index.html). App now
+  captures an FCM registration token via Firebase Messaging getToken
+  (lazy SDK load, raw Web Push endpoint fallback) and sends
+  token/endpoint + per-type prefs via Action=PushSubscribe, matching
+  backend Notifications.gs FCM HTTP v1 send. Service worker parses
+  both plain and FCM payload shapes. Delivery still needs the
+  service-account secret in Apps Script Script Properties and phone
+  notification permission; no secret in repo.
+
 # Flat Rota Changelog
 
 ## 2026-12-24-flat-bugfix-1

@@ -1,6 +1,6 @@
 # Flat Rota backend + Firebase setup
 
-Version prepared: `2026-12-24-flat-bugfix-2`
+Version prepared: `2026-12-24-flat-firebase-1`
 
 Owner approval recorded by the parent agent: Yash approved backend +
 Firebase setup with his Google account on 24 Dec 2026. Free tier only:
@@ -16,9 +16,16 @@ any other account.
   verified. The current `applyDutyAction_` in `Main.gs` is deliberately
   a labelled stub; flipping cutover before porting it would stop duty
   actions being applied.
-- Push is not live until Firebase public config is in `PUSH_CONFIG`,
-  the service-account secret is in Apps Script Script Properties, and
-  each phone grants notification permission. iPhone also needs Add to
+- Firebase project `flat-rota-ac441` created 24 Dec 2026; its public
+  web config + Web Push public key are wired into `PUSH_CONFIG` in
+  `rota/index.html` (version `2026-12-24-flat-firebase-1`). The app
+  captures an FCM registration token (Firebase Messaging `getToken`,
+  raw Web Push endpoint only as fallback) and sends it as
+  `token`/`endpoint` with per-type `prefs` via Action=PushSubscribe.
+- Push delivery is still not live until the service-account secret is
+  in Apps Script Script Properties (`FCM_PROJECT_ID=flat-rota-ac441`,
+  `FCM_SERVICE_ACCOUNT` secret JSON — never in repo/chat) and each
+  phone grants notification permission. iPhone also needs Add to
   Home Screen first.
 
 ## A. Apps Script backend — exact browser steps
@@ -94,7 +101,7 @@ Do these in order. Keep the Muse processor running during all tests.
    key**. Treat the downloaded JSON as a secret.
 7. In Apps Script: **Project Settings → Script Properties → Add script
    property**:
-   - `FCM_PROJECT_ID` = the Firebase `projectId`
+   - `FCM_PROJECT_ID` = `flat-rota-ac441`
    - `FCM_SERVICE_ACCOUNT` = the whole service-account JSON as one line
 8. Never put `FCM_SERVICE_ACCOUNT`, the private key, or the downloaded
    JSON in chat, GitHub, memory, screenshots, or this document.
