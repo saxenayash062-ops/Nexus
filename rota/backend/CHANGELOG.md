@@ -133,3 +133,17 @@
 - Premium settings redesign: chat settings grouped/labelled (Sound, FlatRota Bot, Media, Notifications, Appearance, Reminders) with icons, opaque sheet, close button; main Settings/Profile/Admin sections as grouped cards; smaller pine/cream toggles (fixed 44px min-height making them giant circles), premium pine/gold buttons and segmented controls.
 - Glitch root cause: every toggle re-created the settings sheet and re-rendered chat (ghost/double layers, scroll jump). Toggles/segments now update in place; sheets/modals/drawer opaque isolated, no backdrop blur compositing.
 - Bot direct actions: change name opens name editor focused; sound/wallpaper/notifications/theme/media/reminders open exact section, no steps text.
+
+## 2026-12-24-flat-bot-1
+- Bot history intent: "Mujhse pehle kisne bathroom saaf kia tha" and
+  Hinglish/English past variants (pehle/pichli baar/last time/kisne/
+  who did/history) now answer the previous Done duty + next turn for
+  bathroom/groceries/kitchen/menu from live data; upcoming intent
+  (next/agli/kab/baari) unchanged; jokes/sarcasm handled; unknown
+  questions get clarifying chips, never a wrong answer. Intent matrix
+  test-bot-matrix.js (48 cases x iOS/Android).
+- Instant chat transport: Firestore `flatRotaChat` listener primary
+  (<~2s to other phones), Sheet bridge backup/sync, id dedupe,
+  offline queue + persistence, 3s poll fallback. Needs one-time
+  Firestore database + rules publish in Firebase console (free);
+  see SETUP.md section E and firestore.rules security note.

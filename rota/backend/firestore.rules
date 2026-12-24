@@ -1,0 +1,31 @@
+rules_version = '2';
+// Flat Rota realtime chat (project flat-rota-ac441, Spark free plan).
+// Only ONE collection is reachable, only small well-shaped chat
+// documents, no updates/deletes of existing documents, no reads of
+// anything else. The Google Sheet remains the backup/history store.
+//
+// Security note (honest): there is no per-user login yet (identity/PIN
+// is an owner decision, deferred 24 Dec 2026), so anyone who has the
+// public web config could post a chat-shaped document — the same trust
+// level as the existing Google Form bridge. Rules cap size/shape to
+// prevent abuse of storage. When login/PIN ships, tighten these rules
+// to request.auth != null and name == the signed-in flatmate.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /flatRotaChat/{docId} {
+      allow read: if true;
+      allow create: if request.resource.data.keys().hasOnly(['id', 'name', 'at', 'payload'])
+        && request.resource.data.id == docId
+        && request.resource.data.id is string
+        && request.resource.data.id.size() <= 40
+        && request.resource.data.name in ['Yash', 'Nayanika', 'Vishal', 'Abhishek', 'FlatRota Bot']
+        && request.resource.data.at is number
+        && request.resource.data.payload is string
+        && request.resource.data.payload.size() <= 8000;
+      allow update, delete: if false;
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

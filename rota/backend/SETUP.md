@@ -123,3 +123,29 @@ Until a browser agent completes A–C, the exact remaining steps are:
 5. Phone notification permission on each device; iPhone Home Screen
    install first.
 6. Cutover only after verified tests; otherwise processor stays live.
+
+## E. Instant chat — Firestore realtime (24 Dec 2026)
+
+Chat must be instant (owner requirement). The app now writes every chat
+payload to Firestore collection `flatRotaChat` AND to the Sheet bridge
+(backup/history), and listens with `onSnapshot`, so other phones see
+messages/reactions/deletes/reminders in under ~2 seconds. Dedupe is by
+message id; offline sends queue in the pending shield + Firestore
+persistence and flush on reconnect. If Firestore is unavailable the app
+falls back to a 3-second sheet poll while chat is open (still faster
+than the old 15s poll + up-to-5-minute processor path, but not instant).
+
+One-time console step (owner account, free Spark plan, no billing):
+1. Firebase console → project `flat-rota-ac441` → **Firestore Database**
+   → **Create database** → Production mode → location `asia-south1`
+   (Mumbai) if offered.
+2. **Rules** tab → replace with `rota/backend/firestore.rules` → Publish.
+3. Open Flat Rota chat on two phones; send from one — the other must
+   show it in under ~2 seconds. That is the acceptance test.
+
+Security note: no per-user login yet (identity/PIN deferred by owner),
+so rules only allow small well-shaped chat documents in one collection
+and nothing else; see comments in `firestore.rules`. Tighten to
+authenticated flatmates when login ships. Never enable billing for
+this; Spark free quotas (50k reads/20k writes per day) are far above
+one flat's chat volume.
