@@ -72,3 +72,47 @@ Muse's 5-minute processor is still the live engine. The Apps Script
 backend is written and ready; it needs Yash's one-time authorisation
 (SETUP.md), then the test checklist, then `CONFIG.cutover = true` and
 the Muse processor retires to audit-only.
+
+## Attachment model (core + modules) — future-proofing
+
+Like a gun with attachments: the core stays the same, feature modules
+attach, change or detach without colliding with older features.
+
+**Stable core** (changes rarely, everything depends on it):
+people/profiles, duties + rotation + away-makeup, data bridge
+(Form → backend → Sheet), settings/feature flags, shared services.
+
+**Shared services** (modules plug in, never wire their own path):
+- Email service (Email.gs / processor mail) — one sender, logged.
+- Approvals service — anything affecting another person needs their
+  Approve tap (swap popup today; reuse for future modules).
+- Storage service — sheet tabs for data; tmpfiles links for media.
+- Notifications — chat bot messages + email; one place decides.
+
+**Feature modules** (each labelled, each removable):
+chat, bot, reminders, media/voice, stickers/GIFs, ratings,
+announcements, money (later), history. Frontend modules live in
+labelled sections of rota/index.html; backend modules are backend/*.gs.
+
+**Feature flags** (Settings, per person/phone; main + chat settings sync):
+Flat chat on/off, Chat sounds, Mention badge, Bot welcome,
+Bot can join chats, Voice messages, Show photos/GIFs automatically,
+Chat wallpaper, Message size, Photo quality. Turning chat off hides
+the Message tab; home/duties/swap keep working (verified 24 Dec 2026).
+
+**Adding a new module, step by step:**
+1. Add a labelled flag in settings (default on) + PREF_DEFAULTS entry.
+2. Frontend: new labelled section; read live data, write only through
+   sendToSheet(name, action, task, value) with a new Action name.
+3. Backend: new backend/<Module>.gs; handle the Action in Main.gs;
+   processed markers make it idempotent.
+4. Data: new sheet tab or additive JSON fields only — never rename or
+   remove existing fields (old data must keep reading correctly).
+5. Reuse shared services (email/approvals/notifications/storage).
+6. Bump version, add CHANGELOG entry, screenshot light/dark/mobile,
+   click-test, deploy once to the same link.
+
+**Schema versioning:** payloads are JSON with a `type` field; new types
+and fields are additive. Unknown types render as plain text, never
+crash. Sheet tabs/columns are documented in Data.gs + this file;
+migrations only add tabs/columns, never move existing ones.
