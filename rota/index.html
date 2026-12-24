@@ -7,8 +7,8 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/>
 <meta http-equiv="Pragma" content="no-cache"/>
 <meta http-equiv="Expires" content="0"/>
-<meta name="app-version" content="2026-12-24-flat-chat-1"/>
-<meta name="description" content="Flat Rota — bathroom, groceries, menu and kitchen turns for your flat, sorted in seconds."/><meta name="theme-color" content="#0B3D2E"/><meta property="og:title" content="Flat Rota"/><meta property="og:description" content="Your flat duties, menu and turns — sorted in seconds."/><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2724%27 fill=%27%230B3D2E%27/%3E%3Cpath d=%27M28 52 50 30l22 22v22H58V58H42v16H28z%27 fill=%27%23FFF7E6%27/%3E%3C/svg%3E"/><link rel="manifest" href='data:application/manifest+json,{"name":"Flat Rota","short_name":"Flat Rota","start_url":".","display":"standalone","background_color":"%23FAF7F3","theme_color":"%230B3D2E","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2724%27 fill=%27%230B3D2E%27/%3E%3C/svg%3E","sizes":"any","type":"image/svg+xml"}]}'/>
+<meta name="app-version" content="2026-12-24-flat-chat-2"/>
+<meta name="description" content="Flat Rota — bathroom, groceries, menu and kitchen turns for your flat, sorted in seconds."/><meta name="theme-color" content="#0B3D2E"/><meta property="og:title" content="Flat Rota"/><meta property="og:description" content="Your flat duties, menu and turns — sorted in seconds."/><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2724%27 fill=%27%230B3D2E%27/%3E%3Cpath d=%27M28 52 50 30l22 22v22H58V58H42v16H28z%27 fill=%27%23FFF7E6%27/%3E%3C/svg%3E"/><link rel="manifest" href="manifest.json"/>
 <title>Flat Rota</title>
 <script id="hatch-space-target">
     (() => {
@@ -1140,6 +1140,150 @@ body.chat-font-large .chat-text{font-size:17px}
 .num-btns button{flex:1 1 0;min-width:0}
 @media(max-width:360px){#bathCard .info-pill{font-size:.75rem;padding:3px 8px}#bathCard .compact-line{gap:5px}}
 .card-head{flex-wrap:wrap;row-gap:4px}.menu-status{white-space:normal;min-width:0}
+
+/* ===== Flat chat v2 interface (24 Dec 2026) =====
+   Best-of combination: WhatsApp bubbles/tails/ticks/composer morph,
+   Telegram header/panels/jump button, iMessage grouping/tapback,
+   Instagram DM rounded composer + avatar rings. Pine+cream/gold kept. */
+body.chat-open{background:var(--bg)}
+body.chat-open #profileView{background:
+  radial-gradient(560px 300px at 85% -60px,rgba(184,134,11,.10),transparent 70%),
+  radial-gradient(520px 320px at 0% 30%,rgba(15,118,110,.07),transparent 70%),var(--bg)}
+body.chat-open.chat-wall-dots #profileView{background-image:radial-gradient(rgba(15,118,110,.14) 1.4px,transparent 1.5px);background-size:22px 22px}
+body.chat-open .pv-head{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 82%,transparent)}
+.chat-hero{display:flex;align-items:center;gap:12px;padding:10px 4px 12px}
+.chat-hero-av{position:relative;width:52px;height:52px;flex:0 0 auto}
+.chat-hero-av .ring{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 210deg,#0B3D2E,#B8860B,#15803D,#F3DFA7,#0B3D2E);padding:2.5px;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.chat-hero-av .core{position:absolute;inset:4px;border-radius:50%;background:linear-gradient(145deg,#14532D,#0B3D2E);color:#FFF7E6;display:grid;place-items:center;font-size:21px;font-weight:850;box-shadow:var(--shadow-sm)}
+.chat-hero-av .dot{position:absolute;right:1px;bottom:2px;width:13px;height:13px;border-radius:50%;background:#22C55E;border:2.5px solid var(--bg)}
+.chat-hero-main{flex:1;min-width:0}
+.chat-hero-name{font-size:18px;font-weight:850;letter-spacing:-.01em;line-height:1.2}
+.chat-hero-sub{font-size:12.5px;font-weight:650;color:var(--muted);line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat-hero-sub b{color:#15803D;font-weight:800}
+.chat-hero-actions{display:flex;gap:7px;flex:0 0 auto}
+.chat-hero-actions .chat-tool-btn{width:42px;height:42px;border-radius:50%;box-shadow:var(--shadow-sm);transition:transform .15s}
+.chat-hero-actions .chat-tool-btn:active{transform:scale(.92)}
+.chat-members{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 12px;scrollbar-width:none}
+.chat-members::-webkit-scrollbar{display:none}
+.chat-member{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;font-family:inherit;padding:0}
+.chat-member .mring{width:46px;height:46px;border-radius:50%;padding:2.5px;background:conic-gradient(from 200deg,var(--mc,#0F766E),#F3DFA7,var(--mc,#0F766E))}
+.chat-member .mav{width:100%;height:100%;border-radius:50%;background:var(--mc,#0F766E);color:#fff;display:grid;place-items:center;font-weight:850;font-size:16px;border:2px solid var(--bg)}
+.chat-member span{font-size:11px;font-weight:750;color:var(--ink2);max-width:56px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat-member:active{transform:scale(.94)}
+.chat-searchwrap{overflow:hidden;max-height:0;transition:max-height .28s cubic-bezier(.22,1,.36,1)}
+.chat-searchwrap.open{max-height:64px}
+.chat-searchwrap .chat-search{width:100%;border-radius:999px;margin-bottom:12px;box-shadow:var(--shadow-sm)}
+.chat-list{gap:3px}
+.chat-row{gap:7px;animation:chatIn .32s cubic-bezier(.22,1,.36,1) both}
+.chat-row.group-start{margin-top:13px}
+.chat-row:first-child{margin-top:0}
+@keyframes chatIn{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+.chat-av{width:29px;height:29px;font-size:12px;align-self:flex-end}
+.chat-av-spacer{width:29px;flex:0 0 auto}
+.chat-col{max-width:80%;position:relative}
+.chat-bubble{position:relative;border-radius:19px;padding:8px 12px 6px;box-shadow:0 1px 2px rgba(29,26,22,.07),0 4px 14px rgba(29,26,22,.05)}
+.chat-row:not(.mine) .chat-bubble{border-bottom-left-radius:19px}
+.chat-row:not(.mine).group-end .chat-bubble{border-bottom-left-radius:5px}
+.chat-row:not(.mine).group-end .chat-bubble::after{content:"";position:absolute;left:-5px;bottom:0;width:11px;height:13px;background:var(--card);clip-path:path("M11 0 L11 13 L0 13 Q7 10 9 4 Z")}
+.chat-row.mine .chat-bubble{background:linear-gradient(150deg,#14532D,#0B3D2E);border-color:transparent}
+.chat-row.mine.group-end .chat-bubble{border-bottom-right-radius:5px}
+.chat-row.mine.group-end .chat-bubble::after{content:"";position:absolute;right:-5px;bottom:0;width:11px;height:13px;background:#0B3D2E;clip-path:path("M0 0 L0 13 L11 13 Q4 10 2 4 Z")}
+html[data-theme-pref="dark"] .chat-row.mine .chat-bubble{background:linear-gradient(150deg,#1E6B3C,#14532D)}
+@media(prefers-color-scheme:dark){.chat-row.mine .chat-bubble{background:linear-gradient(150deg,#1E6B3C,#14532D)}
+ .chat-row.mine.group-end .chat-bubble::after{background:#14532D}}
+.chat-row.bot .chat-bubble{background:linear-gradient(160deg,var(--teal-bg),var(--card));border-color:var(--teal-soft)}
+.chat-row.bot.group-end .chat-bubble::after{background:var(--card)}
+.chat-head{margin-bottom:1px}
+.chat-who{font-size:12px}
+.chat-text{font-weight:560}
+.chat-stamp{float:right;display:inline-flex;align-items:center;gap:3px;margin:9px 0 0 10px;font-size:10.5px;font-weight:700;color:var(--muted);line-height:1;user-select:none}
+.chat-row.mine .chat-stamp{color:rgba(255,247,230,.78)}
+.chat-ticks{font-size:11px;letter-spacing:-3.5px;color:#7DD3C8;font-weight:900}
+.chat-ticks.sending{letter-spacing:0;color:rgba(255,247,230,.65);font-size:10px}
+.chat-quote{border-left:3px solid #B8860B;border-radius:9px;padding:6px 10px}
+.chat-reactions{position:relative;z-index:1;margin:-7px 8px 0;gap:4px}
+.chat-row.mine .chat-reactions{justify-content:flex-end}
+.chat-reactions span{box-shadow:var(--shadow-sm);padding:2px 8px;font-size:12.5px}
+.chat-react-row{position:absolute;top:-40px;left:0;z-index:5;box-shadow:var(--shadow);animation:chatIn .22s cubic-bezier(.22,1,.36,1) both}
+.chat-row.mine .chat-react-row{left:auto;right:0}
+.chat-react-row button{transition:transform .15s}
+.chat-react-row button:active{transform:scale(1.35)}
+.chat-msg-tools{display:flex;gap:2px;opacity:.75}
+.chat-row.mine .chat-msg-tools{justify-content:flex-end}
+.chat-reply-btn{font-size:11px;padding:2px 7px;border-radius:999px}
+.chat-reply-btn:active{background:var(--tile-bg)}
+.chat-day{position:sticky;top:64px;z-index:3;box-shadow:var(--shadow-sm);background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);text-transform:uppercase;letter-spacing:.06em;font-size:10.5px;padding:5px 13px}
+.chat-system{box-shadow:var(--shadow-sm);background:color-mix(in srgb,var(--tile-bg) 70%,var(--card))}
+.chat-typing{display:flex;gap:4px;align-items:center;padding:11px 14px}
+.chat-typing i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:chatTyping 1.1s ease-in-out infinite}
+.chat-typing i:nth-child(2){animation-delay:.15s}.chat-typing i:nth-child(3){animation-delay:.3s}
+@keyframes chatTyping{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-4px);opacity:1}}
+.chat-empty{border:0;background:linear-gradient(165deg,var(--teal-bg),var(--card));border-radius:26px;padding:34px 22px;box-shadow:var(--shadow-sm)}
+.chat-empty .ce-av{width:64px;height:64px;margin:0 auto 12px;border-radius:50%;background:linear-gradient(145deg,#14532D,#0B3D2E);color:#FFF7E6;display:grid;place-items:center;font-size:26px;font-weight:850;box-shadow:0 10px 24px rgba(11,61,46,.3)}
+.chat-composer{background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:0;padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
+.chat-chips{padding:2px 2px 9px}
+.chat-chips button{box-shadow:var(--shadow-sm);padding:9px 14px;transition:transform .15s;background:color-mix(in srgb,var(--card) 92%,transparent)}
+.chat-chips button:active{transform:scale(.95)}
+.chat-composer-in{gap:7px}
+.chat-input-wrap{flex:1 1 auto;min-width:0;display:flex;align-items:flex-end;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:4px 6px 4px 4px;box-shadow:var(--shadow-sm);transition:border-color .2s,box-shadow .2s}
+.chat-input-wrap:focus-within{border-color:var(--teal);box-shadow:0 0 0 3px color-mix(in srgb,var(--teal) 18%,transparent)}
+.chat-input{border:0;background:transparent;min-height:40px;padding:9px 8px;border-radius:22px}
+.chat-input:focus{outline:none}
+.chat-in-btn{flex:0 0 auto;width:40px;height:40px;border-radius:50%;border:0;background:transparent;color:var(--muted);display:grid;place-items:center;transition:transform .15s,color .15s}
+.chat-in-btn svg{width:22px;height:22px}
+.chat-in-btn:active{transform:scale(.9);color:var(--teal-dark)}
+.chat-fab{flex:0 0 auto;width:50px;height:50px;border-radius:50%;border:0;background:linear-gradient(145deg,#16A34A,#0B3D2E);color:#FFF7E6;display:grid;place-items:center;box-shadow:0 8px 20px rgba(11,61,46,.35);transition:transform .18s cubic-bezier(.22,1,.36,1)}
+.chat-fab svg{width:23px;height:23px}
+.chat-fab:active{transform:scale(.9)}
+.chat-fab .ic-send{display:none}
+.chat-fab.has-text .ic-send{display:block;animation:chatIn .2s both}
+.chat-fab.has-text .ic-mic{display:none}
+.chat-panel{border-radius:24px;animation:chatSheet .3s cubic-bezier(.22,1,.36,1) both}
+@keyframes chatSheet{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.chat-panel::before{content:"";display:block;width:42px;height:4.5px;border-radius:99px;background:var(--line);margin:0 auto 12px}
+.chat-picker{border-radius:20px;animation:chatSheet .25s both}
+.chat-picker button{padding:12px 14px}
+.chat-picker .chat-av{width:34px;height:34px}
+.chat-jump{bottom:calc(168px + env(safe-area-inset-bottom));box-shadow:var(--shadow);transition:transform .15s}
+.chat-jump:active{transform:scale(.92)}
+.chat-set-card{border-radius:28px 28px 0 0;animation:chatSheet .32s cubic-bezier(.22,1,.36,1) both}
+.chat-set-card::before{content:"";display:block;width:42px;height:4.5px;border-radius:99px;background:var(--line);margin:0 auto 14px}
+.chat-push-card{border:1px solid var(--teal-soft);background:linear-gradient(160deg,var(--teal-bg),var(--card));border-radius:20px;padding:14px;margin:0 0 12px;box-shadow:var(--shadow-sm)}
+.chat-push-card b{display:block;font-size:15px;margin-bottom:3px}
+.chat-push-card p{color:var(--ink2);font-size:13px;font-weight:600;line-height:1.55;margin:0 0 10px}
+.chat-push-card .ov-btns{display:flex;gap:8px}
+.chat-push-card .ov-btns button{flex:1;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:850;font-family:inherit}
+.chat-push-card .ov-btns button.primary{background:#15803D;color:#fff;border-color:#15803D}
+@media(max-width:360px){.chat-col{max-width:84%}.chat-hero-name{font-size:16.5px}}
+@media(prefers-reduced-motion:reduce){.chat-row,.chat-panel,.chat-picker,.chat-set-card,.chat-react-row{animation:none}.chat-typing i{animation:none}}
+/* Animated reactions (Muse-chat style) */
+.chat-react-row{padding:6px 8px;gap:1px;border-radius:999px;transform-origin:bottom left}
+.chat-row.mine .chat-react-row{transform-origin:bottom right}
+@keyframes reactBounce{0%{transform:scale(0) translateY(14px);opacity:0}55%{transform:scale(1.28) translateY(-5px);opacity:1}75%{transform:scale(.92) translateY(1px)}100%{transform:scale(1) translateY(0);opacity:1}}
+.chat-react-row button{font-size:23px;padding:4px 5px;border-radius:50%;animation:reactBounce .45s cubic-bezier(.22,1.4,.36,1) both;transition:transform .16s cubic-bezier(.22,1.4,.36,1),background .16s;will-change:transform}
+.chat-react-row button:nth-child(1){animation-delay:.02s}.chat-react-row button:nth-child(2){animation-delay:.06s}
+.chat-react-row button:nth-child(3){animation-delay:.10s}.chat-react-row button:nth-child(4){animation-delay:.14s}
+.chat-react-row button:nth-child(5){animation-delay:.18s}.chat-react-row button:nth-child(6){animation-delay:.22s}
+.chat-react-row button:nth-child(7){animation-delay:.26s}
+@media(hover:hover){.chat-react-row button:hover{transform:scale(1.45) translateY(-4px)}}
+.chat-react-row button:active{transform:scale(1.55) translateY(-4px)}
+.chat-react-row button.picked{background:color-mix(in srgb,var(--gold,#C79A3B) 26%,transparent);box-shadow:inset 0 0 0 1.5px var(--gold,#C79A3B)}
+@keyframes reactPop{0%{transform:scale(.3) rotate(-14deg);opacity:0}55%{transform:scale(1.35) rotate(5deg);opacity:1}75%{transform:scale(.9)}100%{transform:scale(1) rotate(0)}}
+.chat-reactions span.pop{animation:reactPop .5s cubic-bezier(.22,1.4,.36,1) both;position:relative}
+.chat-reactions span.mine-pill{border-color:var(--gold,#C79A3B);background:color-mix(in srgb,var(--gold,#C79A3B) 16%,var(--card))}
+@keyframes reactBurst{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(var(--bx),var(--by)) scale(.2);opacity:0}}
+.react-burst{position:absolute;left:50%;top:50%;width:6px;height:6px;border-radius:50%;pointer-events:none;animation:reactBurst .55s ease-out both;z-index:6}
+.chat-bubble{-webkit-touch-callout:none}
+body.chat-open .pv-head{display:none}
+.chat-hero{margin-top:2px}
+@media(prefers-reduced-motion:reduce){.chat-react-row button,.chat-reactions span.pop,.react-burst{animation:none}.chat-react-row button{transition:none}}
+
+/* Announcement cross (24 Dec): neat x top-right, no Hide/Remove text */
+.announcement-banner{padding-right:52px!important}
+.ann-remove{position:absolute;top:8px;right:8px;width:40px!important;height:40px;min-width:40px;min-height:40px;padding:0!important;border-radius:50%!important;font-size:19px!important;line-height:1;display:grid;place-items:center;color:var(--muted);background:color-mix(in srgb,var(--tile-bg) 80%,transparent);border:1px solid var(--line);z-index:2}
+.ann-remove:active{transform:scale(.9);color:var(--ink)}
+.ann-undo{animation:chatIn .25s both}
+
 </style>
 </head>
 <body>
@@ -1292,7 +1436,7 @@ body.chat-font-large .chat-text{font-size:17px}
     <div class="weeks-list" id="weeksList" hidden></div>
 
     <!-- EMAIL -->
-    <div class="email-row" id="emailRow">
+    <div class="email-row" id="emailRow" hidden>
       <span>Reminder email: <b id="emailText">not set</b></span>
       <button class="text-btn" type="button" id="emailEditBtn" style="margin-left:auto">Edit</button>
       <div class="email-form" id="emailForm" hidden>
@@ -1320,7 +1464,7 @@ body.chat-font-large .chat-text{font-size:17px}
     
     
     
-    <button class="drawer-item" id="miEmail" type="button"><span class="d-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="m22 6-10 7L2 6"/></svg></span><span class="d-label">Reminder email<span class="d-sub" id="miEmailSub">Not set</span></span><span class="d-chev" aria-hidden="true">›</span></button>
+    <button class="drawer-item" id="miEmail" type="button" hidden><span class="d-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="m22 6-10 7L2 6"/></svg></span><span class="d-label">Reminder email<span class="d-sub" id="miEmailSub">Not set</span></span><span class="d-chev" aria-hidden="true">›</span></button>
 
     <button class="drawer-item" id="miContacts" type="button"><span class="d-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><span class="d-label">Important contacts<span class="d-sub">One-tap calling</span></span><span class="d-chev" aria-hidden="true">›</span></button>
     <button class="drawer-item" id="miSettings" type="button"><span class="d-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span><span class="d-label">Settings &amp; features<span class="d-sub">Theme, away dates, shift and features</span></span><span class="d-chev" aria-hidden="true">›</span></button>
@@ -1357,7 +1501,7 @@ body.chat-font-large .chat-text{font-size:17px}
   <div class="ov-btns"><button type="button" id="lateCancel">Cancel</button><button type="button" class="primary" id="lateContinue">Continue</button></div>
 </div></div>
 <div class="overlay" id="deleteOv" hidden><div class="ov-card" role="alertdialog" aria-modal="true" aria-labelledby="deleteTitle">
-  <h2 id="deleteTitle">Delete your account?</h2><p id="deleteText">Your email and profile will be removed. Duty history stays for the flat record.</p>
+  <h2 id="deleteTitle">Delete your account?</h2><p id="deleteText">Your profile will be removed. Duty history stays for the flat record.</p>
   <div class="ov-btns"><button type="button" id="deleteCancel">Cancel</button><button type="button" class="danger" id="deleteContinue">Continue</button></div>
 </div></div>
 <div id="tryBar" hidden><span id="tryLabel">Trying theme</span><button id="tryBack" type="button">Back to original</button></div>
@@ -1426,7 +1570,9 @@ function pendingMenu(mondayTime,sheetMenu){
 
 var ratingsRows=[], ratingsLoaded=false, rateSending={}, memRates={}, rateThanks={};
 var notesRows=[];var activityRows=[];
-function gvizLoad(sheetName,noHeaders){return new Promise(function(resolve){var done=false;function finish(v){if(!done){done=true;resolve(v)}}window.google=window.google||{};window.google.visualization=window.google.visualization||{};window.google.visualization.Query=window.google.visualization.Query||{};window.google.visualization.Query.setResponse=function(r){finish(r)};var s=document.createElement("script");s.src="https://docs.google.com/spreadsheets/d/"+SHEET_ID+"/gviz/tq?tqx=out:json&sheet="+encodeURIComponent(sheetName)+(noHeaders?"&headers=0":"");s.onerror=function(){finish(null)};document.head.appendChild(s);setTimeout(function(){finish(null)},9000)})}
+var _gvizQueue=Promise.resolve();
+function gvizLoad(sheetName,noHeaders){var run=function(){return gvizLoadNow(sheetName,noHeaders)};var p=_gvizQueue.then(run,run);_gvizQueue=p.then(function(){},function(){});return p}
+function gvizLoadNow(sheetName,noHeaders){return new Promise(function(resolve){var done=false;function finish(v){if(!done){done=true;resolve(v)}}window.google=window.google||{};window.google.visualization=window.google.visualization||{};window.google.visualization.Query=window.google.visualization.Query||{};window.google.visualization.Query.setResponse=function(r){finish(r)};var s=document.createElement("script");s.src="https://docs.google.com/spreadsheets/d/"+SHEET_ID+"/gviz/tq?tqx=out:json&sheet="+encodeURIComponent(sheetName)+(noHeaders?"&headers=0":"");s.onerror=function(){finish(null)};document.head.appendChild(s);setTimeout(function(){finish(null)},9000)})}
 function cellVal(row,i){if(!row||!row.c||!row.c[i])return"";var c=row.c[i];return c.v==null?"":String(c.v)}
 function parseGvizDate(v){var m=/Date\((\d+),(\d+),(\d+)/.exec(String(v||""));if(m)return new Date(Date.UTC(+m[1],+m[2],+m[3]));var d=new Date(v);return isNaN(d.getTime())?null:new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()))}
 function normStatus(s){s=String(s||"").trim().toLowerCase();if(s==="done")return"Done";if(s==="passed")return"Passed";if(s==="missed")return"Missed";return"Pending"}
@@ -1742,9 +1888,25 @@ function dn(name){return displayNames[name]||name}
 
 /* ===== Batch: contacts, away, rewards, attendance, announcements ===== */
 var contactsList=[], userAnnouncement="", userAnnouncements={}, annLocal={}, annUndo=null, annHideUndo=null, cookAbsent="", maidAbsent="", awayMap={};
-function annSignature(x){return (x.poster||"Flat update")+"|"+(x.date||"")+"|"+x.text}
-function annHiddenKeys(viewer){try{var v=JSON.parse(localStorage.getItem("flatRotaHiddenAnnouncements_"+(viewer||"guest"))||"[]");return Array.isArray(v)?v:[]}catch(e){return[]}}
-function annSetHidden(viewer,keys){try{localStorage.setItem("flatRotaHiddenAnnouncements_"+(viewer||"guest"),JSON.stringify(keys.slice(-50)))}catch(e){}}
+var annHiddenMem={};
+function annNormDate(d){var pd=d?parseGvizDate(d):null;return pd?isoDay(pd):String(d||"").trim()}
+function annSignature(x){return (x.poster||"Flat update")+"|"+annNormDate(x.date)+"|"+String(x.text||"").trim().replace(/\s+/g," ").toLowerCase()}
+function annHiddenKeys(viewer){
+  viewer=viewer||"guest";var out=(annHiddenMem[viewer]||[]).slice();
+  [localStorage,sessionStorage].forEach(function(store){
+    try{var v=JSON.parse(store.getItem("flatRotaHiddenAnnouncements_"+viewer)||"[]");
+      if(Array.isArray(v))v.forEach(function(k){if(out.indexOf(k)===-1)out.push(k)})}catch(e){}
+  });
+  return out;
+}
+function annSetHidden(viewer,keys){
+  viewer=viewer||"guest";keys=keys.slice(-50);annHiddenMem[viewer]=keys.slice();
+  var raw=JSON.stringify(keys),ok=false;
+  try{localStorage.setItem("flatRotaHiddenAnnouncements_"+viewer,raw);
+      ok=localStorage.getItem("flatRotaHiddenAnnouncements_"+viewer)===raw}catch(e){}
+  if(!ok){try{sessionStorage.setItem("flatRotaHiddenAnnouncements_"+viewer,raw)}catch(e){}}
+  return ok;
+}
 var adminSection="force", emailGatePassed=false, lateCb=null;
 function settingSend(key,value,msg){pendingSet("setting:"+key,value);return sendToSheet(selected||"Admin","Admin","Setting",JSON.stringify({key:key,value:value})).then(function(){if(msg)toast(msg+" \u2713")}).catch(function(){toast("Couldn't send \u2014 check connection")})}
 function awayRange(person){var v=awayMap[person];if(!v)return null;var p=String(v).split("|");if(p.length<2)return null;var a=parseGvizDate(p[0]),b=parseGvizDate(p[1]);return(a&&b)?{from:a,to:b}:null}
@@ -1902,7 +2064,8 @@ function openContacts(){
    Photo/video/file upload: tmpfiles.org (no account, unguessable link;
    files may expire after some weeks — chat text itself is permanent). */
 var chatRows=[], chatReactions=[], chatReminderRows=[], chatLoaded=false, chatPollTimer=null, chatDraft="", chatReplyTo=null, chatSeenMax=0, chatAudioCtx=null, chatAudioReady=false;
-var chatPanel="", chatGifTab="stickers", chatGifResults=[], chatGifBusy=false, chatSearch="", chatReactFor=null, chatPendingMedia=[];
+var chatBotTyping=false;
+var chatPanel="", chatGifTab="stickers", chatGifResults=[], chatGifBusy=false, chatSearch="", chatReactFor=null, chatPendingMedia=[], chatReactPop=null;
 var CHAT_BOT="FlatRota Bot";
 var CHAT_STICKERS=[
  {id:"done",label:"Done",icon:"✓",bg:"linear-gradient(135deg,#15803D,#0B3D2E)"},
@@ -1961,7 +2124,8 @@ function loadChat(){
     var wasLoaded=chatLoaded,prevMax=chatSeenMax;
     chatRows=rows.slice(-200);chatReactions=reactions;chatReminderRows=reminders;chatLoaded=true;chatCheckReminders();checkSwapPopup();
     chatSeenMax=chatRows.length?chatRows[chatRows.length-1].at:0;
-    if(wasLoaded&&chatRows.some(function(r){return r.at>prevMax&&r.name!==selected&&r.name!==CHAT_BOT}))chatSound("receive");
+    if(wasLoaded&&chatRows.some(function(r){return r.at>prevMax&&r.name!==selected&&(r.mentions||[]).indexOf(selected)!==-1}))notifSoundPlay();
+    else if(wasLoaded&&chatRows.some(function(r){return r.at>prevMax&&r.name!==selected&&r.name!==CHAT_BOT}))chatSound("receive");
     if(profileOpen&&viewMode==="chat")chatMarkRead();
     chatUpdateBadge();
     var pend=chatPending(),kept=[];
@@ -1993,6 +2157,13 @@ function chatReactionsFor(m){
   var counts={};
   Object.keys(latest).forEach(function(n){if(latest[n])counts[latest[n]]=(counts[latest[n]]||0)+1});
   return counts;
+}
+function chatMyReaction(m){
+  var key=chatMsgKey(m),mine="";
+  chatReactions.forEach(function(r){
+    if(r.name===selected&&r.target&&(r.target.name+"|"+r.target.at+"|"+String(r.target.text||"").slice(0,40))===key)mine=r.emoji||"";
+  });
+  return mine;
 }
 function chatTimeLbl(at){
   if(!at)return"";
@@ -2090,30 +2261,44 @@ function renderChat(scrollBottom){
     msgs=msgs.filter(function(m){return (m.text||"").toLowerCase().indexOf(q)!==-1||m.name.toLowerCase().indexOf(q)!==-1});
   }
   var gearSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>';
-  var html='<p class="chat-sub">One group chat for everyone in the flat. Messages reach everyone within a few minutes.</p>'
-    +'<div class="chat-toolbar"><input class="chat-search" id="chatSearch" type="search" placeholder="Search messages…" aria-label="Search messages" value="'+esc(chatSearch)+'">'
+  var memberNames=PEOPLE.map(function(p){return p===selected?"You":dn(p)}).join(", ");
+  var html='<div class="chat-hero"><div class="chat-hero-av"><span class="ring"></span><span class="core">F</span><span class="dot"></span></div>'
+    +'<div class="chat-hero-main"><div class="chat-hero-name">Flat chat</div>'
+    +'<div class="chat-hero-sub"><b>Everyone in the flat</b> · '+esc(memberNames)+' + FlatRota Bot</div></div>'
+    +'<div class="chat-hero-actions">'
+    +'<button type="button" class="chat-tool-btn" id="chatSearchBtn" aria-label="Search messages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></button>'
     +'<button type="button" class="chat-tool-btn" id="chatRemindBtn" aria-label="Set a reminder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></button>'
-    +'<button type="button" class="chat-tool-btn" id="chatSettingsBtn" aria-label="Chat settings">'+gearSvg+'</button></div>'
+    +'<button type="button" class="chat-tool-btn" id="chatSettingsBtn" aria-label="Chat settings">'+gearSvg+'</button></div></div>'
+    +'<div class="chat-members" aria-label="Flat members">'+PEOPLE.map(function(p){
+        return '<button type="button" class="chat-member" data-chat-member="'+esc(p)+'" style="--mc:var(--'+p.toLowerCase()+'-dot)" aria-label="Mention '+esc(dn(p))+' in a message"><span class="mring"><span class="mav">'+esc(dn(p).charAt(0))+'</span></span><span>'+esc(p===selected?"You":dn(p))+'</span></button>'}).join("")
+      +'<button type="button" class="chat-member" data-chat-member="flatrota" style="--mc:#0B3D2E" aria-label="Ask FlatRota Bot"><span class="mring"><span class="mav">F</span></span><span>Bot</span></button></div>'
+    +'<div class="chat-searchwrap'+(chatSearch?" open":"")+'" id="chatSearchWrap"><input class="chat-search" id="chatSearch" type="search" placeholder="Search messages…" aria-label="Search messages" value="'+esc(chatSearch)+'"></div>'
+    +pushPromptHTML()
     +'<div class="chat-list" style="padding-bottom:0"><div class="chat-system">Flat chat is on — everyone in the flat can read and write here. Tap @ to mention someone.</div>'
     +chatBotWelcomeHTML()+'</div>';
   if(chatSearch&&!msgs.length){
     html+='<div class="chat-empty"><b>No message matches your search.</b>Try a different word, or clear the search box to see all messages again.</div>';
   }else if(!msgs.length){
-    html+='<div class="chat-empty"><b>No messages yet.</b>Write the first message below and tap Send. Everyone in the flat will see it here.</div>';
+    html+='<div class="chat-empty"><span class="ce-av">F</span><b>No messages yet.</b>Write the first message below. Everyone in the flat will see it here, and @flatrota can answer duty questions.</div>';
   }else{
     html+='<div class="chat-list" id="chatList">';
     var lastDay="";
     msgs.forEach(function(m,mi){
       var day=chatDayLbl(m.at);
-      if(day&&day!==lastDay){html+='<div class="chat-day">'+esc(day)+'</div>';lastDay=day}
+      var newDay=!!(day&&day!==lastDay);
+      if(newDay){html+='<div class="chat-day">'+esc(day)+'</div>';lastDay=day}
       var isBot=m.name===CHAT_BOT;
       var mine=m.name===selected;
       var dot=isBot?"#0B3D2E":"var(--"+m.name.toLowerCase()+"-dot)";
       var mentionsMe=!mine&&(m.mentions||[]).indexOf(selected)!==-1;
       var showMedia=getPrefs().chatShowMedia||m.localUrl;
-      var inner='<div class="chat-head"><span class="chat-who"'+(mine?"":' style="color:'+dot+'"')+'>'+esc(mine?"You":isBot?"FlatRota Bot":dn(m.name))+'</span>'
-        +(isBot?'<span class="chat-bot-badge">Bot</span>':"")
-        +'<span class="chat-htime">'+esc(chatTimeLbl(m.at))+(m.pending?" · Sending…":"")+'</span></div>';
+      var prev=msgs[mi-1],next=msgs[mi+1];
+      var groupStart=newDay||!prev||prev.name!==m.name||(m.at-prev.at)>10*60*1000;
+      var groupEnd=!next||next.name!==m.name||(next.at-m.at)>10*60*1000||chatDayLbl(next.at)!==day;
+      var stamp='<span class="chat-stamp">'+esc(chatTimeLbl(m.at))
+        +(mine?(m.pending?'<span class="chat-ticks sending" aria-label="Sending">◷</span>':'<span class="chat-ticks" aria-label="Sent">✓✓</span>'):"")+'</span>';
+      var inner=(groupStart&&!mine?'<div class="chat-head"><span class="chat-who" style="color:'+dot+'">'+esc(isBot?"FlatRota Bot":dn(m.name))+'</span>'
+        +(isBot?'<span class="chat-bot-badge">Bot</span>':"")+'</div>':"");
       if(m.replyTo)inner+='<div class="chat-quote"><b>'+esc(dn(m.replyTo.name||""))+'</b>'+esc(String(m.replyTo.text||"").slice(0,120))+'</div>';
       if(m.type==="sticker"&&chatSticker(m.sticker)){
         var st=chatSticker(m.sticker);
@@ -2139,24 +2324,29 @@ function renderChat(scrollBottom){
       }else{
         inner+='<div class="chat-text">'+chatTextHTML(m.text)+'</div>';
       }
+      inner+=stamp;
       if(m.actions&&m.actions.length){
         inner+='<div class="chat-actions">'+m.actions.map(function(a){
           return '<button type="button" data-bot-action="'+esc(a.id)+'">'+esc(a.label)+'</button>'}).join("")+'</div>';
       }
       var counts=chatReactionsFor(m);
+      var myReact=chatMyReaction(m);
       var reactHtml=Object.keys(counts).length
-        ?'<div class="chat-reactions">'+Object.keys(counts).map(function(e){return '<span>'+e+' '+counts[e]+'</span>'}).join("")+'</div>':"";
+        ?'<div class="chat-reactions">'+Object.keys(counts).map(function(e){
+            var pop=chatReactPop&&chatReactPop.key===chatMsgKey(m)&&chatReactPop.emoji===e&&Date.now()-chatReactPop.at<900;
+            return '<span class="'+(e===myReact?"mine-pill":"")+(pop?" pop":"")+'" data-react-pill="'+esc(e)+'">'+e+' '+counts[e]+'</span>'}).join("")+'</div>':"";
       var key=chatMsgKey(m);
-      html+='<div class="chat-row'+(mine?" mine":"")+(isBot?" bot":"")+'" data-chat-key="'+esc(key)+'">'
-        +(mine?"":'<span class="chat-av" style="background:'+dot+'" aria-hidden="true">'+esc(isBot?"F":dn(m.name).charAt(0))+'</span>')
+      html+='<div class="chat-row'+(mine?" mine":"")+(isBot?" bot":"")+(groupStart?" group-start":"")+(groupEnd?" group-end":"")+'" data-chat-key="'+esc(key)+'">'
+        +(mine?"":(groupEnd?'<span class="chat-av" style="background:'+dot+'" aria-hidden="true">'+esc(isBot?"F":dn(m.name).charAt(0))+'</span>':'<span class="chat-av-spacer" aria-hidden="true"></span>'))
         +'<div class="chat-col"><div class="chat-bubble'+(mentionsMe?" mentions-me":"")+'">'+inner+'</div>'
         +reactHtml
-        +(chatReactFor===key?'<div class="chat-react-row">'+["❤️","👍","😂","😮","😢","🙏"].map(function(e){
-            return '<button type="button" data-chat-react="'+e+'" data-chat-target="'+esc(key)+'" aria-label="React '+e+'">'+e+'</button>'}).join("")+'</div>':"")
-        +'<div><button type="button" class="chat-reply-btn" data-chat-reply="'+esc(m.name)+'|'+esc(String(m.text||m.type).slice(0,80))+'">Reply</button>'
+        +(chatReactFor===key?'<div class="chat-react-row" role="group" aria-label="Pick a reaction">'+["❤️","👍","😂","😮","😢","🙏","🔥"].map(function(e){
+            return '<button type="button" class="'+(e===myReact?"picked":"")+'" data-chat-react="'+e+'" data-chat-target="'+esc(key)+'" aria-label="React '+e+(e===myReact?' (tap again to remove)':'')+'" aria-pressed="'+(e===myReact)+'">'+e+'</button>'}).join("")+'</div>':"")
+        +'<div class="chat-msg-tools"><button type="button" class="chat-reply-btn" data-chat-reply="'+esc(m.name)+'|'+esc(String(m.text||m.type).slice(0,80))+'">Reply</button>'
         +'<button type="button" class="chat-reply-btn" data-chat-reactopen="'+esc(key)+'">React</button></div>'
         +'</div></div>';
     });
+    if(chatBotTyping)html+='<div class="chat-row bot group-start group-end"><span class="chat-av" style="background:#0B3D2E" aria-hidden="true">F</span><div class="chat-col"><div class="chat-bubble"><div class="chat-typing" aria-label="FlatRota Bot is typing"><i></i><i></i><i></i></div></div></div></div>';
     html+='</div>';
   }
   html+='<button type="button" class="chat-jump" id="chatJump" aria-label="Jump to latest message" hidden>↓</button>';
@@ -2166,12 +2356,16 @@ function renderChat(scrollBottom){
       return '<button type="button" data-bot-chip="'+esc(q)+'">@flatrota '+esc(q)+'</button>'}).join("")
     +'</div>'
     +'<div id="chatPickerWrap"></div><div id="chatReplyWrap"></div><div id="chatPanelWrap"></div><div id="chatRecWrap"></div>'
-    +'<div class="chat-composer-in">'
-    +'<button type="button" class="chat-icon-btn" id="chatAttachBtn" aria-label="Send a photo, video or file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg></button>'
-    +'<button type="button" class="chat-icon-btn" id="chatStickerBtn" aria-label="Send a sticker or GIF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg></button>'
-    +(getPrefs().chatVoice?'<button type="button" class="chat-icon-btn" id="chatMicBtn" aria-label="Record a voice message"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg></button>':"")
-    +'<textarea class="chat-input" id="chatInput" rows="1" maxlength="500" placeholder="Write a message…" aria-label="Write a message to everyone in the flat">'+esc(chatDraft)+'</textarea>'
-    +'<button type="button" class="chat-send" id="chatSend">Send</button>'
+    +'<div class="chat-composer-in"><div class="chat-input-wrap">'
+    +'<button type="button" class="chat-in-btn" id="chatStickerBtn" aria-label="Send a sticker or GIF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg></button>'
+    +'<textarea class="chat-input" id="chatInput" rows="1" maxlength="500" placeholder="Message everyone…" aria-label="Write a message to everyone in the flat">'+esc(chatDraft)+'</textarea>'
+    +'<button type="button" class="chat-in-btn" id="chatAttachBtn" aria-label="Send a photo, video or file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg></button>'
+    +'</div>'
+    +'<button type="button" class="chat-fab" id="chatFab" aria-label="Send message">'
+    +'<svg class="ic-send" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.4 20.4 21.8 12 3.4 3.6l-.01 6.53L14 12 3.39 13.87z"/></svg>'
+    +'<svg class="ic-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>'
+    +'</button>'
+    +(getPrefs().chatVoice?'<button type="button" id="chatMicBtn" hidden aria-hidden="true" tabindex="-1"></button>':"")
     +'</div>'
     +'<input type="file" id="chatFileInput" accept="image/*,video/*,.pdf,.doc,.docx,.xls,.xlsx,.txt" hidden>'
     +'</div>';
@@ -2189,14 +2383,38 @@ function renderChat(scrollBottom){
   chatPaintPanel();
 }
 function chatBindComposer(body){
-  var input=document.getElementById("chatInput"),sendBtn=document.getElementById("chatSend");
+  var input=document.getElementById("chatInput"),sendBtn=document.getElementById("chatFab");
   if(!input)return;
   input.value=chatDraft;
-  function grow(){input.style.height="auto";input.style.height=Math.min(input.scrollHeight,120)+"px";sendBtn.disabled=!input.value.trim()}
+  function grow(){input.style.height="auto";input.style.height=Math.min(input.scrollHeight,120)+"px";
+    var has=!!input.value.trim();
+    if(sendBtn){sendBtn.classList.toggle("has-text",has);
+      sendBtn.setAttribute("aria-label",has?"Send message":(getPrefs().chatVoice?"Record a voice message":"Send message"))}}
   input.addEventListener("input",function(){chatDraft=input.value;grow();paintPicker()});
   input.addEventListener("click",paintPicker);
   input.addEventListener("keydown",function(e){if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendChat()}});
-  sendBtn.addEventListener("click",sendChat);
+  if(sendBtn)sendBtn.addEventListener("click",function(){
+    if(input.value.trim())sendChat();
+    else if(getPrefs().chatVoice)chatStartRecording();
+    else input.focus();
+  });
+  pushBindPrompt(body);
+  var searchBtn=document.getElementById("chatSearchBtn");
+  if(searchBtn)searchBtn.addEventListener("click",function(){
+    var wrap=document.getElementById("chatSearchWrap");if(!wrap)return;
+    wrap.classList.toggle("open");
+    if(wrap.classList.contains("open")){var sb=document.getElementById("chatSearch");if(sb)sb.focus()}
+    else if(chatSearch){chatSearch="";renderChat(false)}
+  });
+  body.querySelectorAll("[data-chat-member]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var name=b.getAttribute("data-chat-member");
+      if(name===selected){input.focus();return}
+      input.value=(input.value?input.value.replace(/\s+$/,"")+" ":"")+"@"+name+" ";
+      chatDraft=input.value;grow();input.focus();
+      input.dispatchEvent(new Event("input",{bubbles:true}));
+    });
+  });
   grow();
   var search=document.getElementById("chatSearch");
   if(search)search.addEventListener("input",function(){chatSearch=search.value;renderChat(false)});
@@ -2230,6 +2448,14 @@ function chatBindComposer(body){
       var k=b.getAttribute("data-chat-reactopen");
       chatReactFor=chatReactFor===k?null:k;renderChat(false);
     });
+  });
+  body.querySelectorAll(".chat-row").forEach(function(row){
+    var timer=null;
+    row.addEventListener("touchstart",function(){
+      timer=setTimeout(function(){var k=row.getAttribute("data-chat-key");chatReactFor=k;renderChat(false);if(navigator.vibrate)navigator.vibrate(12)},450);
+    },{passive:true});
+    ["touchend","touchmove","touchcancel"].forEach(function(ev){row.addEventListener(ev,function(){clearTimeout(timer)},{passive:true})});
+    row.addEventListener("contextmenu",function(e){e.preventDefault();chatReactFor=row.getAttribute("data-chat-key");renderChat(false)});
   });
   body.querySelectorAll("[data-chat-react]").forEach(function(b){
     b.addEventListener("click",function(){chatSendReaction(b.getAttribute("data-chat-target"),b.getAttribute("data-chat-react"))});
@@ -2364,7 +2590,8 @@ function chatSendPayload(payload){
   sendToSheet(selected,"Chat","Group",JSON.stringify(payload)).then(function(){setTimeout(loadChat,4000)})
     .catch(function(){toast("Couldn't send — check connection")});
   if(payload.type==="text"&&(payload.mentions||[]).indexOf("flatrota")!==-1){
-    setTimeout(function(){chatBotReply(payload.text)},350);
+    chatBotTyping=true;renderChat(true);
+    setTimeout(function(){chatBotReply(payload.text)},900);
   }else if(payload.type==="text"){
     setTimeout(function(){chatBotMaybeJoin(payload.text)},600);
   }
@@ -2395,7 +2622,18 @@ function chatSendReaction(targetKey,emoji){
   });
   var sendEmoji=mine===emoji?"":emoji;
   chatReactions.push({name:selected,type:"reaction",target:target,emoji:sendEmoji,at:Date.now(),text:""});
+  chatReactPop=sendEmoji?{key:targetKey,emoji:sendEmoji,at:Date.now()}:null;
   renderChat(false);
+  if(sendEmoji&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+    var pill=document.querySelector('[data-chat-key="'+CSS.escape(targetKey)+'"] [data-react-pill="'+sendEmoji+'"]');
+    if(pill){var cols=["#C79A3B","#0B3D2E","#E4572E","#2E86AB","#F2C14E"];
+      for(var i=0;i<10;i++){var d=document.createElement("i");d.className="react-burst";
+        var ang=(i/10)*Math.PI*2,dist=26+Math.random()*16;
+        d.style.setProperty("--bx",Math.cos(ang)*dist+"px");
+        d.style.setProperty("--by",Math.sin(ang)*dist-8+"px");
+        d.style.background=cols[i%cols.length];pill.appendChild(d);
+        (function(el){setTimeout(function(){el.remove()},600)})(d);}}
+  }
   sendToSheet(selected,"Chat","Group",JSON.stringify({type:"reaction",target:target,emoji:sendEmoji,text:""}))
     .catch(function(){toast("Couldn't send reaction — check connection")});
 }
@@ -2556,7 +2794,7 @@ function chatBotAnswer(question){
       actions:[{id:"exec:done:"+dtask+":"+selected,label:"Yes, mark Done"},{id:"exec:cancel",label:"Cancel"}]};
   }
   if(/remind/.test(q)&&otherPerson){
-    return{text:"Confirm karo sir: "+dn(otherPerson)+" ko duty reminder email bhej du? Ek din mein ek hi reminder jata hai, spam nahi hoga.",
+    return{text:"Confirm karo sir: "+dn(otherPerson)+" ko duty reminder bhej du? Ek din mein ek hi reminder jata hai, spam nahi hoga.",
       actions:[{id:"exec:remindduty:"+otherPerson+":"+selected,label:"Yes, remind "+dn(otherPerson)},{id:"exec:cancel",label:"Cancel"}]};
   }
 
@@ -2678,6 +2916,7 @@ function chatBotExec(spec){
   }
 }
 function chatBotPost(text,actions){
+  chatBotTyping=false;
   var payload={type:"bot",text:text,mentions:chatMentionsIn(text),replyTo:null,actions:actions||[]};
   var pend=chatPending();
   pend.push({name:CHAT_BOT,type:"bot",text:text,mentions:payload.mentions,replyTo:null,url:"",sticker:"",actions:actions||[],fileName:"",fileSize:0,at:Date.now()});
@@ -2728,14 +2967,14 @@ function checkSwapPopup(){
     +'<div class="ov-btns"><button type="button" class="danger" id="chatSwapReject">Reject</button>'
     +'<button type="button" id="chatSwapLater">Later</button>'
     +'<button type="button" class="primary" id="chatSwapApprove">Approve</button></div></div>';
-  document.body.appendChild(ov);
+  document.body.appendChild(ov);notifSoundPlay();
   document.getElementById("chatSwapLater").addEventListener("click",function(){
     try{localStorage.setItem(dismissKey,String(Date.now()))}catch(e){}
     ov.remove();
   });
   document.getElementById("chatSwapApprove").addEventListener("click",function(){
     ov.remove();acceptSwap();
-    chatBotPost("Swap approve ho gaya sir 🎉 @"+r.from+" ki "+String(r.task).toLowerCase()+" duty ("+esc(r.dateLabel||r.date)+") ab @"+r.to+" karega. Dono ko email/history mein update mil jayega. "+botLine("praise"),[]);
+    chatBotPost("Swap approve ho gaya sir 🎉 @"+r.from+" ki "+String(r.task).toLowerCase()+" duty ("+esc(r.dateLabel||r.date)+") ab @"+r.to+" karega. History mein update mil jayega. "+botLine("praise"),[]);
     setTimeout(refreshLive,3000);
   });
   document.getElementById("chatSwapReject").addEventListener("click",function(){
@@ -2778,7 +3017,7 @@ function chatStoreReminder(rem){
   sendToSheet(selected,"Chat","Group",JSON.stringify({type:"reminder",text:"",reminder:rem}))
     .then(function(){setTimeout(loadChat,3000)}).catch(function(){toast("Reminder save nahi hua — connection check karo")});
   chatReminderRows.push({name:selected,type:"reminder",reminder:rem,at:Date.now(),text:""});
-  chatBotPost("Reminder set ho gaya sir 🔔 "+chatReminderLbl(rem)+". Reminder chat mein usi time ke aas-paas aayega, aur email bhi jayega agar email set hai.",[]);
+  chatBotPost("Reminder set ho gaya sir 🔔 "+chatReminderLbl(rem)+". Reminder chat mein usi time ke aas-paas aayega, aur phone notification bhi jayega agar notifications on hain.",[]);
 }
 function chatCancelReminder(id){
   sendToSheet(selected,"Chat","Group",JSON.stringify({type:"reminder-cancel",text:"",reminder:{id:id}}))
@@ -2789,7 +3028,7 @@ function chatCancelReminder(id){
 function chatCheckReminders(){
   if(!selected)return;
   chatActiveReminders().forEach(function(r){
-    /* Processor fires first (every 5 min, with email). App fires as backup
+    /* Processor fires first (every 5 min). App fires as backup
        6 minutes after due time, only from setter/target phone. */
     if(Date.now()<r.at+6*60*1000)return;
     if(r.by!==selected&&r.who!==selected)return;
@@ -2797,6 +3036,7 @@ function chatCheckReminders(){
     try{if(localStorage.getItem(key)==="1")return;localStorage.setItem(key,"1")}catch(e){}
     sendToSheet(CHAT_BOT,"Chat","Group",JSON.stringify({type:"reminder-fired",text:"",reminder:{id:r.id}})).catch(function(){});
     chatReminderRows.push({name:CHAT_BOT,type:"reminder-fired",reminder:{id:r.id},at:Date.now(),text:""});
+    if(r.who===selected)notifSoundPlay();
     chatBotPost("Reminder time ho gaya sir 🔔 @"+r.who+", "+r.what+". Der mat karna, main dekh raha hu 😄",[]);
   });
 }
@@ -2821,7 +3061,7 @@ function chatParseReminder(q,otherPerson){
 function chatPaintReminderPanel(wrap){
   var today=isoDay(now.date);
   wrap.innerHTML='<div class="chat-panel"><h4>Set a reminder</h4>'
-    +'<p style="color:var(--muted);font-size:13px;font-weight:650;line-height:1.5;margin:0 0 10px">FlatRota Bot will post the reminder in this chat around that time, and email the person if their email is set.</p>'
+    +'<p style="color:var(--muted);font-size:13px;font-weight:650;line-height:1.5;margin:0 0 10px">FlatRota Bot will post the reminder in this chat around that time, and send a phone notification if notifications are on.</p>'
     +'<div class="rem-form">'
     +'<label>Who should be reminded?<select id="remWho">'+PEOPLE.map(function(p){
         return '<option value="'+p+'"'+(p===selected?" selected":"")+'>'+esc(dn(p))+(p===selected?" (you)":"")+'</option>'}).join("")+'</select></label>'
@@ -2958,6 +3198,123 @@ function chatBotAction(id){
   else if(id==="open-chat-settings")openChatSettings();
 }
 /* ===== Chat settings panel (inside chat screen) ===== */
+
+/* ===== Push notifications module (24 Dec 2026) =====
+   Attachment module "notifications": standard Web Push service worker
+   (sw.js) + Firebase Cloud Messaging delivery (free). Until the owner
+   pastes Firebase config below (one-time, see backend/SETUP.md), the UI
+   explains setup honestly and no notification is faked. Subscriptions are
+   captured per device and sent through the existing sheet bridge
+   (Action=PushSubscribe) for the backend Notifications module. */
+var PUSH_CONFIG={
+  enabled:true,
+  firebase:null, /* {apiKey,authDomain,projectId,messagingSenderId,appId} — owner setup */
+  vapidPublicKey:"" /* Firebase console > Cloud Messaging > Web Push certificates */
+};
+function pushSupported(){return "serviceWorker" in navigator&&"PushManager" in window&&"Notification" in window}
+function pushIsIOS(){return /iPhone|iPad|iPod/.test(navigator.userAgent)}
+function pushIsStandalone(){return window.matchMedia("(display-mode: standalone)").matches||navigator.standalone===true}
+function pushPermission(){return ("Notification" in window)?Notification.permission:"unsupported"}
+function pushRegisterSW(){
+  if(!("serviceWorker" in navigator))return Promise.resolve(null);
+  return navigator.serviceWorker.register("sw.js").catch(function(){return null});
+}
+function notifSoundPlay(choice){
+  try{
+    var p=getPrefs();
+    if(!p.chatSounds||!p.notifSound)return;
+    choice=choice||p.notifSoundChoice;
+    if(choice==="silent"||!chatAudioReady||!chatAudioCtx)return;
+    var ctx=chatAudioCtx;if(ctx.state==="suspended")ctx.resume();
+    var notes=choice==="pop"?[520,780]:choice==="bell"?[1318,1760,1318]:[880,1174,1568];
+    notes.forEach(function(freq,i){
+      var o=ctx.createOscillator(),g=ctx.createGain();
+      o.type=choice==="pop"?"triangle":"sine";o.frequency.value=freq;
+      var t=ctx.currentTime+i*0.11;
+      g.gain.setValueAtTime(0.0001,t);
+      g.gain.exponentialRampToValueAtTime(0.05,t+0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001,t+0.32);
+      o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+0.36);
+    });
+  }catch(e){}
+}
+function pushPromptHTML(){
+  if(!getPrefs().notifications)return"";
+  if(pushPermission()==="granted")return"";
+  var dismissed=false;try{dismissed=localStorage.getItem("pushPromptDismissed_"+selected)==="1"}catch(e){}
+  if(dismissed)return"";
+  var iosNote=(pushIsIOS()&&!pushIsStandalone())
+    ?"On iPhone, first add Flat Rota to your Home Screen (Share button, then Add to Home Screen), open it from that icon, then turn notifications on here.":"";
+  return '<div class="chat-push-card" id="pushPrompt"><b>Get notified like Facebook</b>'
+    +'<p>Flat Rota can send a phone notification when someone mentions you, a reminder is due, your duty is near, or a swap needs your approval. '
+    +(iosNote?esc(iosNote):"You choose each type in chat settings.")+'</p>'
+    +'<div class="ov-btns"><button type="button" id="pushPromptNo">Not now</button>'
+    +'<button type="button" class="primary" id="pushPromptYes">Turn on notifications</button></div></div>';
+}
+function pushBindPrompt(body){
+  var yes=body.querySelector("#pushPromptYes"),no=body.querySelector("#pushPromptNo");
+  if(no)no.addEventListener("click",function(){
+    try{localStorage.setItem("pushPromptDismissed_"+selected,"1")}catch(e){}
+    var card=document.getElementById("pushPrompt");if(card)card.remove();
+  });
+  if(yes)yes.addEventListener("click",function(){pushEnable()});
+}
+function pushEnable(){
+  if(pushIsIOS()&&!pushIsStandalone()){
+    toast("On iPhone: Share → Add to Home Screen, open Flat Rota from that icon, then turn notifications on");
+    return;
+  }
+  if(!pushSupported()){toast("This browser does not support notifications. Chrome on Android works best.");return}
+  Notification.requestPermission().then(function(perm){
+    if(perm!=="granted"){toast("Notifications are off. You can allow them anytime in chat settings.");return}
+    return pushRegisterSW().then(function(reg){
+      if(!reg){toast("Notifications could not start on this device.");return}
+      if(!PUSH_CONFIG.vapidPublicKey){
+        toast("Permission saved ✓ One-time owner setup is pending, then notifications will start.");
+        sendToSheet(selected,"PushSubscribe","Device",JSON.stringify({
+          person:selected,permission:perm,platform:pushIsIOS()?"ios":"web",
+          standalone:pushIsStandalone(),at:Date.now(),subscription:null,pendingSetup:true
+        })).catch(function(){});
+        renderChat(false);return;
+      }
+      var key=pushUrlB64ToUint8(PUSH_CONFIG.vapidPublicKey);
+      return reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key}).then(function(sub){
+        sendToSheet(selected,"PushSubscribe","Device",JSON.stringify({
+          person:selected,permission:perm,platform:pushIsIOS()?"ios":"web",
+          standalone:pushIsStandalone(),at:Date.now(),subscription:sub.toJSON()
+        })).catch(function(){});
+        toast("Notifications on ✓ You will get mentions, reminders and duty alerts.");
+        renderChat(false);
+      });
+    });
+  }).catch(function(){toast("Notifications could not start — please try again.")});
+}
+function pushUrlB64ToUint8(b64){
+  var pad="=".repeat((4-b64.length%4)%4);
+  var raw=atob((b64+pad).replace(/-/g,"+").replace(/_/g,"/"));
+  var out=new Uint8Array(raw.length);
+  for(var i=0;i<raw.length;i++)out[i]=raw.charCodeAt(i);
+  return out;
+}
+
+var pushSubsCache=null;
+function loadPushMemberStates(){
+  var el=document.getElementById("pushMemberStates");if(!el)return;
+  function paint(subs){
+    el.innerHTML=PEOPLE.map(function(p){
+      var on=subs.indexOf(p)!==-1||(p===selected&&pushPermission()==="granted");
+      return esc(dn(p))+": "+(on?"notifications on":"notifications off — alerts show in app/chat only");
+    }).join("<br>");
+  }
+  if(pushSubsCache){paint(pushSubsCache);return}
+  gvizLoad("PushSubscriptions").then(function(resp){
+    var subs=[];
+    if(resp&&resp.table&&resp.table.rows)resp.table.rows.forEach(function(row){
+      var n=cellVal(row,0).trim();if(PEOPLE.indexOf(n)!==-1&&subs.indexOf(n)===-1)subs.push(n);
+    });
+    pushSubsCache=subs;paint(subs);
+  }).catch(function(){paint([])});
+}
 function openChatSettings(){
   var old=document.getElementById("chatSetOverlay");if(old)old.remove();
   var p=getPrefs();
@@ -2980,6 +3337,20 @@ function openChatSettings(){
     +toggleRow("chatBotJoin","Bot can join chats on its own","When flatmates discuss duties or menu, FlatRota Bot may join with the correct duty and date. It will not reply to every message.")
     +toggleRow("chatVoice","Voice messages","Show the mic button beside the message box so you can record voice messages.")
     +toggleRow("chatShowMedia","Show photos and GIFs automatically","Turn off to save data — photos, GIFs and videos then load only when you tap them.")
+    +'<div class="chat-set-row" style="flex-direction:column;align-items:stretch"><div class="cs-main"><div class="cs-title">Phone notifications</div><div class="cs-sub">'
+      +(pushPermission()==="granted"?"Notifications are allowed on this device."
+        :pushIsIOS()&&!pushIsStandalone()?"On iPhone, notifications work only after you add Flat Rota to your Home Screen (Share button, then Add to Home Screen) and open it from that icon."
+        :"Get a phone notification for mentions, reminders, duties and swap approvals, even when the app is closed.")
+      +'</div></div>'
+      +(pushPermission()==="granted"?"":'<button type="button" class="adm-btn primary" id="pushEnableBtn" style="width:100%;padding:12px;margin-top:8px">Turn on notifications on this device</button>')
+      +'</div>'
+    +'<div class="chat-set-row" style="flex-direction:column;align-items:stretch"><div class="cs-main"><div class="cs-title">Who gets notifications</div><div class="cs-sub" id="pushMemberStates">Checking each flatmate…</div></div></div>'
+    +toggleRow("notifSound","Notification sound","A distinct sound for mentions, reminders and swap approvals inside the app. Phone notification sound is controlled by your phone settings.")
+    +segRow("notifSoundChoice","Notification sound style","Tap a style to hear it. Silent means no in-app alert sound.",[["chime","Chime"],["pop","Pop"],["bell","Bell"],["silent","Silent"]])
+    +toggleRow("pushMention","Notify when mentioned","Someone writes @"+(selected||"you")+" in flat chat.")
+    +toggleRow("pushReminder","Notify for my reminders","A reminder you set with @flatrota or the bell button is due.")
+    +toggleRow("pushDuty","Notify for my duties","Your bathroom, groceries or kitchen duty is near, or your turn shifted.")
+    +toggleRow("pushSwap","Notify for swap approvals","Someone wants to shift a duty with you and needs your Approve or Reject.")
     +segRow("chatWallpaper","Chat wallpaper","The background colour of this chat screen.",[["plain","Plain"],["pine","Pine"],["cream","Cream"],["dots","Dots"]])
     +segRow("chatFont","Message size","How big message text looks in chat.",[["small","Small"],["medium","Medium"],["large","Large"]])
     +segRow("chatPhotoQuality","Photo quality","Photos are made smaller before sending, so they upload fast. Data saver uses the least internet.",[["saver","Data saver"],["balanced","Balanced"],["high","High"]])
@@ -2989,6 +3360,9 @@ function openChatSettings(){
   document.body.appendChild(ov);
   ov.addEventListener("click",function(e){if(e.target===ov)ov.remove()});
   document.getElementById("chatSetClose").addEventListener("click",function(){ov.remove()});
+  loadPushMemberStates();
+  var pushBtn=document.getElementById("pushEnableBtn");
+  if(pushBtn)pushBtn.addEventListener("click",function(){pushEnable()});
   ov.querySelectorAll("[data-rem-cancel]").forEach(function(b){
     b.addEventListener("click",function(){chatCancelReminder(b.getAttribute("data-rem-cancel"));openChatSettings()});
   });
@@ -3001,7 +3375,9 @@ function openChatSettings(){
   ov.querySelectorAll("[data-chat-seg]").forEach(function(b){
     b.addEventListener("click",function(){
       var parts=b.getAttribute("data-chat-seg").split(":");
-      setPref(parts[0],parts[1]);chatApplyLook();openChatSettings();renderChat(false);
+      setPref(parts[0],parts[1]);chatApplyLook();
+      if(parts[0]==="notifSoundChoice")notifSoundPlay(parts[1]);
+      openChatSettings();renderChat(false);
     });
   });
 }
@@ -3013,7 +3389,7 @@ var TOUR_STEPS=[
  {t:"Ratings and rewards",x:"After a duty is done, flatmates rate it from 1 to 5. Tap a number, then tap again to send. Good ratings earn reward points; at 3 points a bathroom turn moves ahead."},
  {t:"Flat chat",x:"Tap Message at the bottom to talk with all flatmates in one group chat. Send stickers, GIFs and photos, mention someone with @, or ask @flatrota who has duty today. Chat settings are behind the gear button inside chat."},
  {t:"Swap or shift a duty",x:"Tap the menu button at the top right, then Swap or shift a duty. Away from the flat? Mark your away dates and duties shift by themselves, with your turn back when you return. Some other work that day? Request a swap — nothing changes until the other person accepts."},
- {t:"More options and settings",x:"The button at the top right opens Swap or shift a duty, contacts, reminder email and Settings. The bottom buttons are Home, Food, Message, History and Profile."}
+ {t:"More options and settings",x:"The button at the top right opens Swap or shift a duty, contacts and Settings. The bottom buttons are Home, Food, Message, History and Profile."}
 ];
 var tourStep=0,tourMode="full";
 function showTour(mode){
@@ -3046,7 +3422,7 @@ function maybeTour(){
    Stored on this phone per person: prefs_<name>. Nothing is hard-coded
    for one flat — every user turns features/widgets on or off for
    themselves only. */
-var PREF_DEFAULTS={bath:true,groc:true,kitchen:true,ratings:true,announceBtn:true,cookmaid:true,festival:true,chat:true,chatSounds:true,chatWallpaper:"plain",chatFont:"medium",chatBotWelcome:true,chatMentionBadge:true,chatShowMedia:true,chatPhotoQuality:"balanced",chatBotJoin:true,chatVoice:true,
+var PREF_DEFAULTS={bath:true,groc:true,kitchen:true,ratings:true,announceBtn:true,cookmaid:true,festival:true,chat:true,chatSounds:true,chatWallpaper:"plain",chatFont:"medium",chatBotWelcome:true,chatMentionBadge:true,chatShowMedia:true,chatPhotoQuality:"balanced",chatBotJoin:true,chatVoice:true,notifications:true,pushMention:true,pushReminder:true,pushDuty:true,pushSwap:true,notifSound:true,notifSoundChoice:"chime",
   theme:"auto",order:"turns",wDish:true,wMonth:true,wAnnounce:true};
 var prefsCache={};
 function getPrefs(){
@@ -3095,7 +3471,7 @@ var deleteStep=0;
 function deleteAccountFlow(){
   deleteStep=1;
   document.getElementById("deleteTitle").textContent="Delete your account?";
-  document.getElementById("deleteText").textContent="Your email and profile will be removed. Duty history stays for the flat record.";
+  document.getElementById("deleteText").textContent="Your profile will be removed. Duty history stays for the flat record.";
   document.getElementById("deleteContinue").textContent="Continue";
   document.getElementById("deleteOv").hidden=false;
 }
@@ -3121,13 +3497,11 @@ function renderSettings(){
       +options.map(function(o){return '<button type="button" data-seg="'+key+':'+o[0]+'" class="'+(p[key]===o[0]?"on":"")+'" aria-pressed="'+(p[key]===o[0]?"true":"false")+'">'+o[1]+'</button>'}).join("")
       +'</div></div>';
   }
-  var html='<section class="card"><div class="hist-hero"><p>Some choices are only for you on this phone. A few — name, email, away dates, cook and maid — are for the whole flat and are marked so.</p></div>'+'<div class="set-nav"><button type="button" data-setnav="setSecProfile">My profile</button><button type="button" data-setnav="setSecShift">Shift</button><button type="button" data-setnav="setSecFeatures">Features</button><button type="button" data-setnav="setSecDash">Home page</button><button type="button" data-setnav="setSecCook">Cook and maid</button></div>';
+  var html='<section class="card"><div class="hist-hero"><p>Some choices are only for you on this phone. A few — name, away dates, cook and maid — are for the whole flat and are marked so.</p></div>'+'<div class="set-nav"><button type="button" data-setnav="setSecProfile">My profile</button><button type="button" data-setnav="setSecShift">Shift</button><button type="button" data-setnav="setSecFeatures">Features</button><button type="button" data-setnav="setSecDash">Home page</button><button type="button" data-setnav="setSecCook">Cook and maid</button></div>';
   /* My profile */
-  html+='<div class="prof-sec" id="setSecProfile"><h3>My profile — for the whole flat</h3><p>Your display name and reminder email are seen by everyone. Away dates shift your duties for everyone.</p>'
+  html+='<div class="prof-sec" id="setSecProfile"><h3>My profile — for the whole flat</h3><p>Your display name is seen by everyone. Away dates shift your duties for everyone.</p>'
     +'<div class="set-row" style="flex-direction:column;align-items:stretch"><div class="set-main"><div class="set-title">Display name</div><div class="set-sub">The name everyone sees for you in the app.</div></div>'
     +'<div class="set-input-row"><input id="setName" value="'+esc(dn(selected))+'" aria-label="Display name"><button class="adm-btn primary" id="setNameSave" type="button">Save name</button></div></div>'
-    +'<div class="set-row" style="flex-direction:column;align-items:stretch"><div class="set-main"><div class="set-title">Reminder email</div><div class="set-sub">Duty reminders are sent to this email.</div></div>'
-    +'<div class="set-input-row"><input type="email" id="setEmail" value="'+esc(sheetEmails[selected]||"")+'" placeholder="you@example.com" aria-label="Reminder email"><button class="adm-btn primary" id="setEmailSave" type="button">Save email</button></div></div>'
     +'<div class="set-row" style="flex-direction:column;align-items:stretch"><div class="set-main"><div class="set-title">I am away</div><div class="set-sub">Add travel dates. Your duties in between go to the next person automatically.</div></div>'
     +(away?'<p style="color:var(--ink);font-weight:750">Away: '+fmtDay(away.from)+' '+monthShort(away.from)+' \u2013 '+fmtDay(away.to)+' '+monthShort(away.to)+'</p>':"")
     +'<div class="date-pair"><label>From<input type="date" id="setAwayFrom" value="'+(away?isoDay(away.from):"")+'" aria-label="Away from"></label><label>To<input type="date" id="setAwayTo" value="'+(away?isoDay(away.to):"")+'" aria-label="Away to"></label></div>'
@@ -3162,6 +3536,10 @@ function renderSettings(){
     +toggleRow("festival","Festival themes","Colours and decorations around festivals, like Christmas and Diwali.")
     +toggleRow("chat","Flat chat (Message button)","One group chat for all flatmates, from the Message button at the bottom. Turning this off hides the button only for you.")
     +toggleRow("chatSounds","Chat sounds","A soft sound when you send a message, and when a new message from someone else arrives while the app is open.")
+    +toggleRow("pushMention","Phone notification when mentioned","Someone mentions you with @ in flat chat. Turn notifications on inside chat settings (gear button).")
+    +toggleRow("pushReminder","Phone notification for reminders","A reminder you set in chat is due.")
+    +toggleRow("pushDuty","Phone notification for my duties","Your duty is near, or your turn shifted.")
+    +toggleRow("pushSwap","Phone notification for swap approvals","Someone needs your Approve or Reject for a duty shift.")
     +'</div>';
   /* Dashboard */
   html+='<div class="prof-sec" id="setSecDash"><h3>My home page</h3><p>How your home page looks. Changes apply straight away.</p>'
@@ -3177,7 +3555,7 @@ function renderSettings(){
   /* Guide + delete */
   html+='<div class="prof-sec"><h3>App guide</h3><p>New here, or want a refresher? Take the quick tour.</p>'
     +'<button class="adm-btn primary" id="setGuide" type="button" style="width:100%;padding:13px">Start the app guide</button></div>'
-    +'<div class="prof-sec"><h3>Account</h3><p>Leaving the flat? This removes your email and profile. Duty history stays for the flat record.</p>'
+    +'<div class="prof-sec"><h3>Account</h3><p>Leaving the flat? This removes your profile. Duty history stays for the flat record.</p>'
     +'<button class="delete-btn" id="setDelete" type="button">Delete my account</button></div>'
     +'</section>';
   body.innerHTML=html;
@@ -3207,7 +3585,7 @@ function renderSettings(){
     displayNames[selected]=v;closeProfile();render();
     adminSend("Name",{person:selected,name:v},"Name changed");
   });
-  document.getElementById("setEmailSave").addEventListener("click",function(){
+  var _ses=document.getElementById("setEmailSave");if(_ses)_ses.addEventListener("click",function(){
     var v=document.getElementById("setEmail").value.trim();
     if(v.indexOf("@")===-1||v.indexOf(".")===-1){toast("That email doesn't look right");return}
     var b=this;b.disabled=true;b.textContent="Saving\u2026";
@@ -3628,7 +4006,7 @@ function renderProfile(){
     +PEOPLE.filter(function(p){return p!==selected}).map(function(p){
         return '<p style="margin-top:6px">'+esc(shiftSentence(p,false)||(dn(p)+"'s shift is not set yet."))+'</p>'}).join("")
     +'</div>'
-    +'<div class="prof-sec"><h3>Account</h3><p>Leaving the flat? This removes your email and profile. Duty history stays for the flat record.</p>'
+    +'<div class="prof-sec"><h3>Account</h3><p>Leaving the flat? This removes your profile. Duty history stays for the flat record.</p>'
     +'<button class="delete-btn" id="deleteAccount" type="button">Delete my account</button></div>'
     +'</section>';
   body.innerHTML=html;
@@ -5079,13 +5457,19 @@ function render(){
     var annHtml=visibleAnn.map(function(x,idx){
       var own=!!(x.poster&&selected&&x.poster===selected);
       var cross=own
-        ? '<button type="button" class="ann-remove" data-ann-remove="'+esc(x.poster)+'" aria-label="Remove your announcement" title="Remove your announcement for everyone">Remove</button>'
-        : '<button type="button" class="ann-remove" data-ann-hide="'+idx+'" aria-label="Hide this announcement" title="Hide this announcement only for you">Hide</button>';
+        ? '<button type="button" class="ann-remove" data-ann-remove="'+esc(x.poster)+'" aria-label="Remove your announcement for everyone" title="Remove your announcement for everyone">×</button>'
+        : '<button type="button" class="ann-remove" data-ann-hide="'+idx+'" aria-label="Hide this announcement for you" title="Hide this announcement only for you">×</button>';
       var _ad=x.date?parseGvizDate(x.date):null;var _adTxt=_ad?'<span class="ann-date">Posted '+fmtDay(_ad)+" "+monthShort(_ad)+"</span>":"";
       return '<div class="fest-banner announcement-banner">'+bell+"<b>"+esc(x.label)+"</b><span>"+esc(x.text)+_adTxt+"</span>"+cross+"</div>";
     }).join("");
-    if(annUndo&&Date.now()-annUndo.at<20000)annHtml+='<div class="ann-undo"><span>Your announcement was removed.</span><button type="button" id="annUndoBtn">Undo</button></div>';
-    else if(annHideUndo&&annHideUndo.viewer===(selected||"guest")&&Date.now()-annHideUndo.at<20000)annHtml+='<div class="ann-undo"><span>Announcement hidden for you.</span><button type="button" id="annHideUndoBtn">Undo</button></div>';
+    if(annUndo&&Date.now()-annUndo.at<6000)annHtml+='<div class="ann-undo"><span>Your announcement was removed.</span><button type="button" id="annUndoBtn">Undo</button></div>';
+    else if(annHideUndo&&annHideUndo.viewer===(selected||"guest")&&Date.now()-annHideUndo.at<6000)annHtml+='<div class="ann-undo"><span>Announcement hidden for you.</span><button type="button" id="annHideUndoBtn">Undo</button></div>';
+    if((annUndo||annHideUndo)&&!window.__annUndoTimer){window.__annUndoTimer=setTimeout(function(){
+      window.__annUndoTimer=null;
+      if(annUndo&&Date.now()-annUndo.at>=6000)annUndo=null;
+      if(annHideUndo&&Date.now()-annHideUndo.at>=6000)annHideUndo=null;
+      render();
+    },6200)}
     ab.hidden=!annHtml;ab.innerHTML=annHtml;
     ab.querySelectorAll("[data-ann-hide]").forEach(function(btn){btn.addEventListener("click",function(){
       var x=visibleAnn[Number(btn.getAttribute("data-ann-hide"))];if(!x)return;
@@ -5126,7 +5510,7 @@ function render(){
     if(isAbsentToday("maid")&&!annCovers("maid"))absentMsgs.push("Maid is not coming today");
     al.hidden=!absentMsgs.length;al.textContent=absentMsgs.join(" \u00b7 ")}
   var gate=document.getElementById("emailGate");
-  if(gate){var needGate=!!(selected&&liveLoaded&&!liveError&&!sheetEmails[selected]&&!emailGatePassed);
+  if(gate){var needGate=false; /* email removed as alert channel (Yash, 24 Dec 2026) */
     gate.hidden=!needGate;
     document.body.classList.toggle("gate-open",needGate);
     if(needGate)document.getElementById("gateTitle").textContent="Hi "+selected+", one last step";}
@@ -5352,6 +5736,7 @@ if(selected&&location.hash==="#history")openHistory();
 else if(selected&&location.hash==="#profile")openProfile();
 else if(selected&&location.hash==="#swap")openSwapShift();
 else if(selected&&location.hash==="#chat")openChat();
+if(getPrefs().notifications)pushRegisterSW();
 refreshLive();
 })();
 

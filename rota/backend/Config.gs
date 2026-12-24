@@ -6,7 +6,7 @@
  * file and the sheet. Version: see CHANGELOG.md.
  */
 var CONFIG = {
-  version: '2026-12-24-flat-chat-1',
+  version: '2026-12-24-flat-chat-2',
   timezone: 'Asia/Kolkata',
   appUrl: 'https://saxenayash062-ops.github.io/Nexus/rota/',
   formId: '1HRNkireqLvJCJN_bSvyMBUc3NaJ8TmW59TIY0NOY4lU',
@@ -20,6 +20,7 @@ var CONFIG = {
     dashboard: '🏠 Flat Rota', tracker: 'Tracker', scores: 'Scores',
     ratings: 'Ratings', notes: 'Notes', money: 'Money',
     payments: 'Payments', admin: 'Admin', chat: 'Chat',
-    state: 'BackendState', logs: 'BackendLogs'
+    state: 'BackendState', logs: 'BackendLogs',
+    pushSubscriptions: 'PushSubscriptions'
   }
 };

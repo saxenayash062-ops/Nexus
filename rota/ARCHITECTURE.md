@@ -90,14 +90,16 @@ people/profiles, duties + rotation + away-makeup, data bridge
 - Notifications — chat bot messages + email; one place decides.
 
 **Feature modules** (each labelled, each removable):
-chat, bot, reminders, media/voice, stickers/GIFs, ratings,
+chat, bot, reminders, media/voice, stickers/GIFs, notifications,
+ratings,
 announcements, money (later), history. Frontend modules live in
 labelled sections of rota/index.html; backend modules are backend/*.gs.
 
 **Feature flags** (Settings, per person/phone; main + chat settings sync):
 Flat chat on/off, Chat sounds, Mention badge, Bot welcome,
 Bot can join chats, Voice messages, Show photos/GIFs automatically,
-Chat wallpaper, Message size, Photo quality. Turning chat off hides
+Chat wallpaper, Message size, Photo quality, Phone notifications
+(mention/reminder/duty/swap toggles, notification sound style). Turning chat off hides
 the Message tab; home/duties/swap keep working (verified 24 Dec 2026).
 
 **Adding a new module, step by step:**
@@ -116,3 +118,28 @@ the Message tab; home/duties/swap keep working (verified 24 Dec 2026).
 and fields are additive. Unknown types render as plain text, never
 crash. Sheet tabs/columns are documented in Data.gs + this file;
 migrations only add tabs/columns, never move existing ones.
+
+## Notifications module + alert channel logic (24 Dec 2026)
+
+Push notifications (like Facebook) via standard Web Push service worker
+(`rota/sw.js`, versioned cache, network-first shell) + Firebase Cloud
+Messaging delivery (free; backend/Notifications.gs sends via FCM HTTP v1,
+OAuth RS256 signed natively in Apps Script). One-time owner setup:
+Firebase project + Web Push certificate (VAPID public key into
+PUSH_CONFIG in index.html) + Script Properties FCM_PROJECT_ID /
+FCM_SERVICE_ACCOUNT. Until then the UI says setup is pending and nothing
+is faked; subscriptions are captured per device through the sheet bridge
+(Action=PushSubscribe → PushSubscriptions tab, labelled columns).
+
+Platform: Chrome/Android works in browser; iPhone needs iOS 16.4+ and
+the app added to Home Screen (manifest.json, standalone) — UI explains
+this in one plain line. Notification tap deep-links to chat/duty.
+
+**Channel logic (Yash):** notification is primary for reminders, duty,
+mention and swap-approval alerts. Email becomes a labelled settings
+option ("Email alerts") that defaults OFF for a person once their
+notifications are verified on a device. A person with no active
+subscription keeps email fallback automatically, and settings shows
+that state plainly per member ("Vishal: notifications not on yet, email
+still used"). Once all active members are subscribed, the email option
+can be hidden. Nobody is silently cut off.

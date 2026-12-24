@@ -1,0 +1,76 @@
+/* Flat Rota service worker — notifications module (24 Dec 2026).
+   Versioned cache: bump SW_VERSION with each release. Strategy is
+   network-first for the app shell so updates are never stuck behind a
+   stale cache; cache is only an offline fallback. Push payloads are
+   standard Web Push JSON: {title, body, url, tag}. Every push shows a
+   visible notification (required on iOS). */
+var SW_VERSION = "2026-12-24-flat-chat-2";
+var CACHE = "flat-rota-" + SW_VERSION;
+
+self.addEventListener("install", function (event) {
+  self.skipWaiting();
+});
+
+self.addEventListener("activate", function (event) {
+  event.waitUntil(
+    caches.keys().then(function (keys) {
+      return Promise.all(keys.map(function (k) {
+        return k === CACHE ? null : caches.delete(k);
+      }));
+    }).then(function () { return self.clients.claim(); })
+  );
+});
+
+self.addEventListener("fetch", function (event) {
+  var req = event.request;
+  if (req.method !== "GET") return;
+  var url = new URL(req.url);
+  if (url.origin !== self.location.origin) return; // sheet/GIF/media: network only
+  event.respondWith(
+    fetch(req).then(function (res) {
+      var copy = res.clone();
+      caches.open(CACHE).then(function (c) { c.put(req, copy); });
+      return res;
+    }).catch(function () {
+      return caches.match(req).then(function (hit) {
+        return hit || caches.match("./index.html");
+      });
+    })
+  );
+});
+
+self.addEventListener("push", function (event) {
+  var data = {};
+  try { data = event.data ? event.data.json() : {}; } catch (e) {
+    data = { title: "Flat Rota", body: event.data ? event.data.text() : "" };
+  }
+  var title = data.title || "Flat Rota";
+  var options = {
+    body: data.body || "",
+    icon: "icon-192.png",
+    badge: "icon-192.png",
+    tag: data.tag || "flat-rota",
+    renotify: !!data.tag,
+    silent: false,
+    vibrate: [120, 60, 120],
+    data: { url: data.url || "./" }
+  };
+  event.waitUntil(self.registration.showNotification(title, options));
+});
+
+self.addEventListener("notificationclick", function (event) {
+  event.notification.close();
+  var target = (event.notification.data && event.notification.data.url) || "./";
+  var absolute = new URL(target, self.registration.scope).href;
+  event.waitUntil(
+    self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(function (list) {
+      for (var i = 0; i < list.length; i++) {
+        if (list[i].url.indexOf(self.registration.scope) === 0 && "focus" in list[i]) {
+          if ("navigate" in list[i]) list[i].navigate(absolute);
+          return list[i].focus();
+        }
+      }
+      return self.clients.openWindow(absolute);
+    })
+  );
+});
