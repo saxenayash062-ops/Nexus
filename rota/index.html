@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/>
 <meta http-equiv="Pragma" content="no-cache"/>
 <meta http-equiv="Expires" content="0"/>
-<meta name="app-version" content="2026-12-20-done-rows-1"/>
+<meta name="app-version" content="2026-12-24-flat-chat-1"/>
 <meta name="description" content="Flat Rota — bathroom, groceries, menu and kitchen turns for your flat, sorted in seconds."/><meta name="theme-color" content="#0B3D2E"/><meta property="og:title" content="Flat Rota"/><meta property="og:description" content="Your flat duties, menu and turns — sorted in seconds."/><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2724%27 fill=%27%230B3D2E%27/%3E%3Cpath d=%27M28 52 50 30l22 22v22H58V58H42v16H28z%27 fill=%27%23FFF7E6%27/%3E%3C/svg%3E"/><link rel="manifest" href='data:application/manifest+json,{"name":"Flat Rota","short_name":"Flat Rota","start_url":".","display":"standalone","background_color":"%23FAF7F3","theme_color":"%230B3D2E","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2724%27 fill=%27%230B3D2E%27/%3E%3C/svg%3E","sizes":"any","type":"image/svg+xml"}]}'/>
 <title>Flat Rota</title>
 <script id="hatch-space-target">
@@ -991,6 +991,151 @@ html[data-theme="dark"] #bathCard .info-pill.gold,:root[data-theme-pref="dark"] 
 #weekStrip{gap:4px}
 #weekStrip .ws-day{flex:1 1 0;min-width:0}
 #bottomNav button{flex:1 1 0;min-width:0}
+/* ===== Flat chat (24 Dec 2026) ===== */
+.chat-sub{font-size:13px;font-weight:650;color:var(--muted);margin:2px 2px 14px;line-height:1.5}
+.chat-list{display:flex;flex-direction:column;gap:10px;padding-bottom:8px}
+.chat-row{display:flex;gap:8px;align-items:flex-end;max-width:100%}
+.chat-row.mine{flex-direction:row-reverse}
+.chat-av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:12.5px;font-weight:800;flex:0 0 auto;box-shadow:var(--shadow-sm)}
+.chat-bubble{max-width:78%;background:var(--card);border:1px solid var(--line);border-radius:18px 18px 18px 6px;padding:9px 13px 7px;box-shadow:var(--shadow-sm)}
+.chat-row.mine .chat-bubble{background:#0B3D2E;border-color:#0B3D2E;border-radius:18px 18px 6px 18px;color:#FFF7E6}
+html[data-theme-pref="dark"] .chat-row.mine .chat-bubble{background:#14532D;border-color:#1E6B3C}
+@media(prefers-color-scheme:dark){.chat-row.mine .chat-bubble{background:#14532D;border-color:#1E6B3C}}
+.chat-who{font-size:11.5px;font-weight:800;letter-spacing:.01em;margin-bottom:2px}
+.chat-text{font-size:15px;line-height:1.45;font-weight:600;white-space:pre-wrap;word-break:break-word}
+.chat-meta{font-size:11px;font-weight:650;color:var(--muted);margin-top:3px;text-align:right}
+.chat-row.mine .chat-meta{color:rgba(255,247,230,.75)}
+.chat-empty{background:var(--card);border:1px dashed var(--line);border-radius:20px;padding:26px 20px;text-align:center;color:var(--ink2);font-size:14.5px;font-weight:650;line-height:1.6}
+.chat-empty b{display:block;font-size:16px;color:var(--ink);margin-bottom:4px}
+.chat-composer{position:fixed;left:0;right:0;bottom:calc(58px + env(safe-area-inset-bottom));z-index:62;background:var(--bg);border-top:1px solid var(--line);padding:10px 12px}
+.chat-composer-in{max-width:592px;margin:0 auto;display:flex;gap:8px;align-items:flex-end}
+.chat-input{flex:1 1 auto;min-width:0;min-height:48px;max-height:120px;resize:none;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);font:inherit;font-size:15px;font-weight:600;padding:12px 14px;line-height:1.4}
+.chat-input:focus{outline:2px solid var(--teal);outline-offset:0;border-color:var(--teal)}
+.chat-send{flex:0 0 auto;min-height:48px;padding:0 20px;border:0;border-radius:16px;background:#15803D;color:#fff;font-weight:800;font-size:15px;font-family:inherit;box-shadow:0 6px 16px rgba(21,128,61,.28)}
+.chat-send:active{transform:scale(.96)}
+.chat-send:disabled{opacity:.45;box-shadow:none}
+body.chat-open #profileView{padding-bottom:190px}
+body.chat-open #profileView{animation:none;transform:none}
+
+.chat-head{display:flex;align-items:baseline;gap:6px;margin-bottom:2px}
+.chat-head .chat-who{margin-bottom:0}
+.chat-head .chat-htime{font-size:11px;font-weight:650;color:var(--muted)}
+.chat-row.mine .chat-head{justify-content:flex-end}
+.chat-row.mine .chat-who{color:#F3DFA7}
+.chat-row.mine .chat-htime{color:rgba(255,247,230,.7)}
+.chat-mention{background:#F3DFA7;color:#7C4A03;border-radius:6px;padding:0 4px;font-weight:800}
+.chat-row.mine .chat-mention{background:rgba(243,223,167,.28);color:#FFF7E6}
+.chat-bubble.mentions-me{border-color:#B8860B;box-shadow:0 0 0 2px rgba(184,134,11,.35),var(--shadow-sm)}
+.chat-system{align-self:center;background:var(--tile-bg);border:1px solid var(--line);color:var(--muted);font-size:12px;font-weight:700;border-radius:999px;padding:6px 14px;margin:2px 0 6px;text-align:center;line-height:1.45;max-width:92%}
+.chat-quote{border-left:3px solid #B8860B;background:var(--tile-bg);border-radius:8px;padding:6px 9px;margin-bottom:6px;font-size:13px;line-height:1.4}
+.chat-row.mine .chat-quote{background:rgba(255,247,230,.14)}
+.chat-quote b{display:block;font-size:11.5px}
+.chat-reply-btn{background:none;border:0;color:var(--muted);font-size:11.5px;font-weight:750;padding:3px 6px;font-family:inherit}
+.chat-reply-btn:active{color:var(--teal-dark)}
+.chat-col{display:flex;flex-direction:column;max-width:78%}
+.chat-col .chat-bubble{max-width:100%}
+.chat-row.mine .chat-col{align-items:flex-end}
+.chat-picker{max-width:592px;margin:0 auto 8px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+.chat-picker button{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:11px 14px;font-family:inherit;font-size:15px;font-weight:750;color:var(--ink);text-align:left}
+.chat-picker button:last-child{border-bottom:0}
+.chat-picker button:active{background:var(--tile-bg)}
+.chat-replybar{max-width:592px;margin:0 auto 8px;display:flex;align-items:center;gap:8px;background:var(--tile-bg);border:1px solid var(--line);border-left:3px solid #B8860B;border-radius:12px;padding:8px 12px;font-size:13px;font-weight:650;color:var(--ink2)}
+.chat-replybar span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chat-replybar button{background:none;border:0;font-size:17px;color:var(--muted);padding:2px 6px;font-family:inherit}
+#bnChat{position:relative}
+.chat-badge{position:absolute;top:1px;right:calc(50% - 22px);min-width:18px;height:18px;border-radius:999px;background:#15803D;color:#fff;font-size:11px;font-weight:850;display:grid;place-items:center;padding:0 5px;line-height:1}
+.chat-badge.mention{background:#B8860B;color:#FFF7E6;box-shadow:0 0 0 2px var(--card)}
+
+/* ===== Flat chat batch 3 ===== */
+.chat-toolbar{display:flex;gap:8px;align-items:center;margin:0 0 12px}
+.chat-search{flex:1;min-width:0;min-height:44px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:inherit;font-size:14.5px;font-weight:600;padding:10px 13px}
+.chat-tool-btn{flex:0 0 auto;width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink2);display:grid;place-items:center}
+.chat-tool-btn svg{width:20px;height:20px}
+.chat-chips{display:flex;gap:7px;overflow-x:auto;padding:0 0 8px;scrollbar-width:none;max-width:592px;margin:0 auto}
+.chat-chips::-webkit-scrollbar{display:none}
+.chat-chips button{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--teal-dark);border-radius:999px;padding:8px 13px;font-size:12.5px;font-weight:780;font-family:inherit}
+.chat-icon-btn{flex:0 0 auto;width:48px;height:48px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--ink2);display:grid;place-items:center}
+.chat-icon-btn svg{width:22px;height:22px}
+.chat-icon-btn:active{transform:scale(.94)}
+.chat-panel{max-width:592px;margin:0 auto 8px;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:12px;max-height:46dvh;overflow-y:auto}
+.chat-panel h4{margin:2px 2px 10px;font-size:14px}
+.chat-tabs{display:flex;gap:6px;margin-bottom:10px}
+.chat-tabs button{flex:1;border:1px solid var(--line);background:var(--tile-bg);color:var(--ink2);border-radius:999px;padding:9px 6px;font-weight:800;font-size:13px;font-family:inherit}
+.chat-tabs button.on{background:#0B3D2E;color:#FFF7E6;border-color:#0B3D2E}
+.sticker-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.sticker-cell{border:0;border-radius:16px;padding:12px 4px 9px;color:#fff;font-family:inherit;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer}
+.sticker-cell:active{transform:scale(.94)}
+.sticker-cell .st-ic{font-size:26px;line-height:1;animation:stickerBob 2.2s ease-in-out infinite}
+.sticker-cell .st-lb{font-size:10.5px;font-weight:850;letter-spacing:.04em;text-transform:uppercase}
+@keyframes stickerBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.chat-sticker{width:132px;border-radius:20px;padding:18px 8px 13px;color:#fff;text-align:center;box-shadow:var(--shadow-sm)}
+.chat-sticker .st-ic{font-size:44px;line-height:1.1;display:block;animation:stickerBob 2.2s ease-in-out infinite}
+.chat-sticker .st-lb{font-size:12px;font-weight:850;letter-spacing:.05em;text-transform:uppercase}
+.gif-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.gif-grid button{border:0;padding:0;border-radius:12px;overflow:hidden;background:var(--tile-bg);cursor:pointer;aspect-ratio:1}
+.gif-grid img{width:100%;height:100%;object-fit:cover;display:block}
+.gif-search-row{display:flex;gap:7px;margin-bottom:10px}
+.gif-search-row input{flex:1;min-width:0;min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;font-size:14.5px;font-weight:600;padding:10px 12px}
+.gif-search-row button{border:0;border-radius:12px;background:#15803D;color:#fff;font-weight:800;padding:0 16px;font-family:inherit}
+.chat-media{border-radius:14px;overflow:hidden;max-width:260px}
+.chat-media img,.chat-media video{width:100%;display:block;border-radius:14px}
+.chat-file-card{display:flex;gap:10px;align-items:center;background:var(--tile-bg);border:1px solid var(--line);border-radius:14px;padding:11px 13px;color:var(--ink);text-decoration:none;font-weight:750;font-size:14px;max-width:260px}
+.chat-file-card small{display:block;color:var(--muted);font-weight:650}
+.chat-reactions{display:flex;gap:5px;flex-wrap:wrap;margin-top:2px}
+.chat-reactions span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:2px 8px;font-size:13px;font-weight:750}
+.chat-react-row{display:flex;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 6px;box-shadow:var(--shadow-sm);margin-top:2px}
+.chat-react-row button{background:none;border:0;font-size:19px;padding:3px 5px;cursor:pointer}
+.chat-bot-badge{background:#B8860B;color:#FFF7E6;font-size:9.5px;font-weight:850;letter-spacing:.05em;border-radius:5px;padding:2px 5px;text-transform:uppercase}
+.chat-row.bot .chat-bubble{background:var(--teal-bg);border-color:var(--teal-soft)}
+.chat-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chat-actions button{border:1px solid var(--teal);background:var(--card);color:var(--teal-dark);border-radius:999px;padding:8px 13px;font-size:12.5px;font-weight:800;font-family:inherit}
+.chat-jump{position:fixed;right:16px;bottom:calc(150px + env(safe-area-inset-bottom));z-index:63;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);box-shadow:var(--shadow);display:grid;place-items:center;font-size:19px}
+.chat-set-overlay{position:fixed;inset:0;z-index:90;background:rgba(10,10,10,.45);display:flex;align-items:flex-end;justify-content:center}
+.chat-set-card{background:var(--card);color:var(--ink);width:100%;max-width:620px;max-height:86dvh;overflow-y:auto;border-radius:24px 24px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+.chat-set-card h3{margin:0 0 4px;font-size:18px}
+.chat-set-card p{color:var(--muted);font-size:13.5px;font-weight:600;margin:0 0 12px;line-height:1.5}
+.chat-set-row{display:flex;align-items:center;gap:10px;padding:12px 2px;border-top:1px solid var(--line)}
+.chat-set-row .cs-main{flex:1;min-width:0}
+.chat-set-row .cs-title{font-weight:800;font-size:14.5px}
+.chat-set-row .cs-sub{color:var(--muted);font-size:12.5px;font-weight:600;line-height:1.45}
+.chat-seg{display:flex;gap:5px;flex-wrap:wrap}
+.chat-seg button{border:1px solid var(--line);background:var(--tile-bg);color:var(--ink2);border-radius:999px;padding:8px 12px;font-weight:780;font-size:12.5px;font-family:inherit}
+.chat-seg button.on{background:#0B3D2E;color:#FFF7E6;border-color:#0B3D2E}
+body.chat-open.chat-wall-pine #profileView{background:linear-gradient(180deg,#0B3D2E22,var(--bg) 340px)}
+body.chat-open.chat-wall-cream #profileView{background:linear-gradient(180deg,#F3DFA755,var(--bg) 340px)}
+body.chat-open.chat-wall-dots #profileView{background-image:radial-gradient(rgba(15,118,110,.16) 1.6px,transparent 1.7px);background-size:22px 22px}
+body.chat-font-small .chat-text{font-size:13.5px}
+body.chat-font-large .chat-text{font-size:17px}
+
+/* ===== Flat chat batch 4: voice, reminders, approval popup ===== */
+.chat-voice{display:flex;align-items:center;gap:10px;min-width:210px}
+.chat-voice-btn{flex:0 0 auto;width:42px;height:42px;border-radius:50%;border:0;background:#15803D;color:#fff;font-size:16px;display:grid;place-items:center}
+.chat-row.mine .chat-voice-btn{background:#FFF7E6;color:#0B3D2E}
+.chat-voice-track{flex:1;height:6px;border-radius:99px;background:rgba(127,127,127,.35);overflow:hidden}
+.chat-voice-fill{height:100%;width:0%;background:#B8860B;border-radius:99px}
+.chat-voice-dur{font-size:12px;font-weight:800;min-width:34px;text-align:right}
+.chat-recbar{max-width:592px;margin:0 auto;display:flex;align-items:center;gap:10px;background:#7C2D12;color:#FFF7E6;border-radius:16px;padding:10px 12px;font-weight:800}
+.chat-rec-dot{width:12px;height:12px;border-radius:50%;background:#F87171;animation:recPulse 1s ease-in-out infinite}
+@keyframes recPulse{0%,100%{opacity:1}50%{opacity:.3}}
+.chat-recbar button{border:0;border-radius:999px;padding:9px 15px;font-weight:850;font-family:inherit}
+.chat-rec-cancel{background:transparent;color:#FFF7E6;border:1px solid rgba(255,247,230,.5)!important}
+.chat-rec-send{background:#FFF7E6;color:#7C2D12;margin-left:auto}
+.chat-modal-overlay{position:fixed;inset:0;z-index:95;background:rgba(10,10,10,.5);display:flex;align-items:center;justify-content:center;padding:18px}
+.chat-modal{background:var(--card);color:var(--ink);border-radius:24px;max-width:420px;width:100%;padding:22px 20px;box-shadow:var(--shadow)}
+.chat-modal h3{margin:0 0 8px;font-size:18px}
+.chat-modal p{color:var(--ink2);font-weight:650;line-height:1.55;font-size:14.5px;margin:0 0 16px}
+.chat-modal .ov-btns{display:flex;gap:8px}
+.chat-modal .ov-btns button{flex:1;min-height:50px;border-radius:14px;border:1px solid var(--line);background:var(--tile-bg);color:var(--ink);font-weight:850;font-family:inherit;font-size:15px}
+.chat-modal .ov-btns button.primary{background:#15803D;color:#fff;border-color:#15803D}
+.chat-modal .ov-btns button.danger{background:#DC2626;color:#fff;border-color:#DC2626}
+.rem-form{display:grid;gap:8px}
+.rem-form label{font-size:12.5px;font-weight:800;color:var(--muted)}
+.rem-form input,.rem-form select{width:100%;min-height:46px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;font-size:14.5px;font-weight:650;padding:10px 12px}
+.rem-list-row{display:flex;gap:8px;align-items:center;padding:9px 2px;border-top:1px solid var(--line);font-size:13.5px;font-weight:650}
+.rem-list-row span{flex:1;min-width:0}
+.rem-list-row button{border:1px solid var(--line);background:var(--tile-bg);color:var(--ink);border-radius:999px;padding:7px 12px;font-weight:800;font-family:inherit}
+.chat-day{align-self:center;background:var(--tile-bg);border:1px solid var(--line);color:var(--muted);font-size:11.5px;font-weight:800;border-radius:999px;padding:4px 12px;margin:6px 0 2px}
+
 .hist-tabs button,.seg button{flex:1 1 0;min-width:0}
 .num-btns button{flex:1 1 0;min-width:0}
 @media(max-width:360px){#bathCard .info-pill{font-size:.75rem;padding:3px 8px}#bathCard .compact-line{gap:5px}}
@@ -1171,7 +1316,7 @@ html[data-theme="dark"] #bathCard .info-pill.gold,:root[data-theme-pref="dark"] 
     </div>
     <button class="icon-btn drawer-close" id="drawerClose" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
   </div>
-  <nav class="drawer-items"><button class="drawer-item" id="miProfile" type="button" hidden><span class="d-label">My profile</span></button><button class="drawer-item" id="miHistory" type="button" hidden><span class="d-label">History</span></button><button class="drawer-item" id="miSwapShift" type="button" hidden><span class="d-label">Swap or shift a duty</span></button>
+  <nav class="drawer-items"><button class="drawer-item" id="miProfile" type="button" hidden><span class="d-label">My profile</span></button><button class="drawer-item" id="miHistory" type="button" hidden><span class="d-label">History</span></button><button class="drawer-item" id="miSwapShift" type="button"><span class="d-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m17 1 4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="m7 23-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></span><span class="d-label">Swap or shift a duty<span class="d-sub">Away dates and duty swaps</span></span><span class="d-chev" aria-hidden="true">›</span></button><button class="drawer-item" id="miChat" type="button" hidden><span class="d-label">Flat chat</span></button>
     
     
     
@@ -1220,7 +1365,7 @@ html[data-theme="dark"] #bathCard .info-pill.gold,:root[data-theme-pref="dark"] 
 <nav id="bottomNav" aria-label="Main">
 <button type="button" class="on" data-bn="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Home</button>
 <button type="button" data-bn="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>Food</button>
-<button type="button" data-bn="swap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 1 4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="m7 23-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>Swap</button>
+<button type="button" data-bn="chat" id="bnChat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Message<span class="chat-badge" id="chatBadge" hidden></span></button>
 <button type="button" data-bn="history"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 3"/></svg>History</button>
 <button type="button" data-bn="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Profile</button>
 </nav>
@@ -1476,7 +1621,7 @@ function renderPersonalNote(){
   holder.hidden=false;
 }
 setInterval(function(){if(!document.hidden&&typeof refreshLive==="function")refreshLive()},45000);
-function refreshLive(){return loadLive().then(function(){return loadScores()}).then(function(){return loadRatings()}).then(function(){return loadNotes()}).then(function(){return loadAdmin()}).then(function(){return loadMoney()}).then(render)}
+function refreshLive(){return loadChat().then(function(){return loadLive()}).then(function(){return loadScores()}).then(function(){return loadRatings()}).then(function(){return loadNotes()}).then(function(){return loadAdmin()}).then(function(){return loadMoney()}).then(render)}
 
 /* Money — sheet tab "Money": Item | Amount | Split among (comma names) | Due day | Note.
    Sheet tab "Payments": Person | Item | Month (YYYY-MM) | Paid date.
@@ -1547,6 +1692,7 @@ document.getElementById("miProfile").addEventListener("click",function(){setDraw
 document.getElementById("fvAdmin").addEventListener("click",function(){openAdmin()});
 document.getElementById("miHistory").addEventListener("click",function(){setDrawer(false);openHistory()});
 document.getElementById("miSwapShift").addEventListener("click",function(){setDrawer(false);openSwapShift()});
+document.getElementById("miChat").addEventListener("click",function(){setDrawer(false);openChat()});
 document.getElementById("tryBack").addEventListener("click",function(){tryTheme=null;document.getElementById("tryBar").hidden=true;render();toast("Back to original \u2713")});
 document.getElementById("miEmail").addEventListener("click",function(){setDrawer(false);emailEditing=true;render();var row=document.getElementById("emailRow");if(row)row.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(function(){try{emailInput.focus({preventScroll:true})}catch(e){}},400)});
 document.getElementById("miContacts").addEventListener("click",function(){setDrawer(false);openContacts()});
@@ -1569,7 +1715,7 @@ function pushView(hash,title){
 }
 function openProfile(){if(!selected)return;viewMode="profile";profileOpen=true;document.body.classList.add("profile-open");var pv=document.getElementById("profileView");pv.hidden=false;document.getElementById("pvTitle").textContent="Profile";renderProfile();window.scrollTo(0,0);setNavState("profile");pushView("#profile","Profile")}
 function openHistory(){if(!selected)return;viewMode="history";profileOpen=true;document.body.classList.add("profile-open");var pv=document.getElementById("profileView");pv.hidden=false;document.getElementById("pvTitle").textContent="History";renderHistory();window.scrollTo(0,0);setNavState("history");pushView("#history","History")}
-function closeProfile(){profileOpen=false;document.body.classList.remove("profile-open");document.getElementById("profileView").hidden=true;window.scrollTo(0,0);document.title="Flat Rota";setNavState("home");
+function closeProfile(){profileOpen=false;if(typeof closeChatExtras==="function")closeChatExtras();document.body.classList.remove("profile-open");document.getElementById("profileView").hidden=true;window.scrollTo(0,0);document.title="Flat Rota";setNavState("home");
   if(location.hash&&location.hash.indexOf("#hatch")!==0){try{history.pushState({rotaView:""},"",location.pathname+location.search)}catch(e){}}}
 document.getElementById("pvBack").addEventListener("click",closeProfile);
 function billRowHTML(it,mk){
@@ -1744,13 +1890,1130 @@ function openContacts(){
   });
   html+='</div></section>';body.innerHTML=html;window.scrollTo(0,0);
 }
+
+/* ===== Flat chat — one group chat for all flatmates (24 Dec 2026) =====
+   Send: same Google Form bridge, Action=Chat, Task=Group, Value=JSON payload
+   {type:text|sticker|gif|photo|video|file|reaction|bot, ...}.
+   The processor appends it to the sheet "Chat" tab (Sent at | Name | Message)
+   within a few minutes; the page reads that tab via gviz. The sender sees
+   their message at once from a pending shield kept on this phone until the
+   sheet itself shows it. No emails are sent for chat messages.
+   GIF search: GifSnap public API (no key, best-effort) — gifsnap.com/docs.
+   Photo/video/file upload: tmpfiles.org (no account, unguessable link;
+   files may expire after some weeks — chat text itself is permanent). */
+var chatRows=[], chatReactions=[], chatReminderRows=[], chatLoaded=false, chatPollTimer=null, chatDraft="", chatReplyTo=null, chatSeenMax=0, chatAudioCtx=null, chatAudioReady=false;
+var chatPanel="", chatGifTab="stickers", chatGifResults=[], chatGifBusy=false, chatSearch="", chatReactFor=null, chatPendingMedia=[];
+var CHAT_BOT="FlatRota Bot";
+var CHAT_STICKERS=[
+ {id:"done",label:"Done",icon:"✓",bg:"linear-gradient(135deg,#15803D,#0B3D2E)"},
+ {id:"cooking",label:"Cooking",icon:"🍳",bg:"linear-gradient(135deg,#D97706,#92400E)"},
+ {id:"bathroom",label:"Bathroom",icon:"🚿",bg:"linear-gradient(135deg,#0E7490,#164E63)"},
+ {id:"groceries",label:"Groceries",icon:"🛒",bg:"linear-gradient(135deg,#65A30D,#365314)"},
+ {id:"sleep",label:"Sleeping",icon:"🌙",bg:"linear-gradient(135deg,#334155,#0F172A)"},
+ {id:"party",label:"Party",icon:"🎉",bg:"linear-gradient(135deg,#B8860B,#7C4A03)"},
+ {id:"thanks",label:"Thank you",icon:"🙏",bg:"linear-gradient(135deg,#A85D7E,#6D28D9)"},
+ {id:"sorry",label:"Sorry",icon:"😅",bg:"linear-gradient(135deg,#B06A3B,#7C2D12)"},
+ {id:"tea",label:"Chai time",icon:"☕",bg:"linear-gradient(135deg,#92400E,#451A03)"},
+ {id:"cleaning",label:"Cleaning",icon:"🧹",bg:"linear-gradient(135deg,#0F766E,#134E4A)"},
+ {id:"money",label:"Money",icon:"💸",bg:"linear-gradient(135deg,#3E6B8E,#1E3A5F)"},
+ {id:"home",label:"Home",icon:"🏠",bg:"linear-gradient(135deg,#14532D,#052E16)"}
+];
+function chatSticker(id){for(var i=0;i<CHAT_STICKERS.length;i++)if(CHAT_STICKERS[i].id===id)return CHAT_STICKERS[i];return null}
+function chatPending(){try{var v=JSON.parse(localStorage.getItem("flatRotaChatPending")||"[]");return Array.isArray(v)?v:[]}catch(e){return[]}}
+function chatPendingSave(list){try{localStorage.setItem("flatRotaChatPending",JSON.stringify(list.slice(-20)))}catch(e){}}
+function chatMentionsIn(text){
+  var out=[];
+  PEOPLE.forEach(function(p){if(new RegExp("@"+p+"\\b","i").test(text))out.push(p)});
+  if(/@flatrota\b/i.test(text))out.push("flatrota");
+  return out;
+}
+function chatParsePayload(msg){
+  if(msg.charAt(0)==="{"){
+    try{var o=JSON.parse(msg);if(o&&(typeof o.text==="string"||o.type))
+      return{type:o.type||"text",text:(o.text||"").trim(),mentions:Array.isArray(o.mentions)?o.mentions:chatMentionsIn(o.text||""),
+        replyTo:o.replyTo||null,url:o.url||"",sticker:o.sticker||"",actions:Array.isArray(o.actions)?o.actions:[],
+        target:o.target||null,emoji:o.emoji||"",fileName:o.fileName||"",fileSize:o.fileSize||0,reminder:o.reminder||null,duration:o.duration||0};}catch(e){}
+  }
+  return{type:"text",text:msg,mentions:chatMentionsIn(msg),replyTo:null,url:"",sticker:"",actions:[],target:null,emoji:"",fileName:"",fileSize:0,reminder:null,duration:0};
+}
+function loadChat(){
+  return gvizLoad("Chat").then(function(resp){
+    var rows=[],reactions=[],reminders=[];
+    if(resp&&resp.table&&resp.table.rows){
+      resp.table.rows.forEach(function(row){
+        var name=cellVal(row,1).trim(),msg=cellVal(row,2).trim();
+        if(!msg||(PEOPLE.indexOf(name)===-1&&name!==CHAT_BOT))return;
+        var parsed=chatParsePayload(msg);
+        if(parsed.type!=="reaction"&&!parsed.text&&!parsed.url&&!parsed.sticker)return;
+        var raw=cellVal(row,0).trim();
+        var d=null,m=/Date\((\d+),(\d+),(\d+),(\d+),(\d+)/.exec(raw);
+        if(m)d=new Date(Date.UTC(+m[1],+m[2],+m[3],+m[4],+m[5]));
+        else{var pd=new Date(raw.replace(" ","T"));if(!isNaN(pd.getTime()))d=pd}
+        var rec={name:name,at:d?d.getTime():0,type:parsed.type,text:parsed.text,mentions:parsed.mentions,
+          replyTo:parsed.replyTo,url:parsed.url,sticker:parsed.sticker,actions:parsed.actions,
+          target:parsed.target,emoji:parsed.emoji,fileName:parsed.fileName,fileSize:parsed.fileSize,reminder:parsed.reminder,duration:parsed.duration};
+        if(parsed.type==="reaction")reactions.push(rec);
+        else if(parsed.type==="reminder"||parsed.type==="reminder-cancel"||parsed.type==="reminder-fired")reminders.push(rec);
+        else rows.push(rec);
+      });
+    }
+    rows.sort(function(a,b){return a.at-b.at});
+    var wasLoaded=chatLoaded,prevMax=chatSeenMax;
+    chatRows=rows.slice(-200);chatReactions=reactions;chatReminderRows=reminders;chatLoaded=true;chatCheckReminders();checkSwapPopup();
+    chatSeenMax=chatRows.length?chatRows[chatRows.length-1].at:0;
+    if(wasLoaded&&chatRows.some(function(r){return r.at>prevMax&&r.name!==selected&&r.name!==CHAT_BOT}))chatSound("receive");
+    if(profileOpen&&viewMode==="chat")chatMarkRead();
+    chatUpdateBadge();
+    var pend=chatPending(),kept=[];
+    pend.forEach(function(p){
+      var found=chatRows.some(function(r){return r.name===p.name&&r.type===(p.type||"text")&&
+        (p.url?r.url===p.url:p.sticker?r.sticker===p.sticker&&Math.abs(r.at-p.at)<15*60*1000:r.text===p.text&&Math.abs(r.at-p.at)<15*60*1000)});
+      if(!found&&Date.now()-p.at<60*60*1000)kept.push(p);
+    });
+    if(kept.length!==pend.length)chatPendingSave(kept);
+    if(profileOpen&&viewMode==="chat")renderChat(false);
+  }).catch(function(){chatLoaded=true});
+}
+function chatAllMessages(){
+  var all=chatRows.map(function(r){var o=Object.assign({},r);o.pending=false;return o});
+  chatPending().forEach(function(p){all.push({name:p.name,type:p.type||"text",text:p.text||"",mentions:p.mentions||chatMentionsIn(p.text||""),
+    replyTo:p.replyTo||null,url:p.url||"",sticker:p.sticker||"",actions:p.actions||[],fileName:p.fileName||"",fileSize:p.fileSize||0,at:p.at,pending:true})});
+  chatPendingMedia.forEach(function(p){all.push(p)});
+  all.sort(function(a,b){return a.at-b.at});
+  return all;
+}
+function chatMsgKey(m){return m.name+"|"+m.at+"|"+String(m.text||m.url||m.sticker||"").slice(0,40)}
+function chatReactionsFor(m){
+  var key=chatMsgKey(m),latest={};
+  chatReactions.forEach(function(r){
+    if(!r.target)return;
+    var tk=r.target.name+"|"+r.target.at+"|"+String(r.target.text||"").slice(0,40);
+    if(tk===key)latest[r.name]=r.emoji;
+  });
+  var counts={};
+  Object.keys(latest).forEach(function(n){if(latest[n])counts[latest[n]]=(counts[latest[n]]||0)+1});
+  return counts;
+}
+function chatTimeLbl(at){
+  if(!at)return"";
+  return new Intl.DateTimeFormat("en-IN",{timeZone:"Asia/Kolkata",hour:"numeric",minute:"2-digit",hour12:true}).format(new Date(at)).toUpperCase();
+}
+function chatDayLbl(at){
+  if(!at)return"";
+  var fmtDay=function(d){return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kolkata",year:"numeric",month:"2-digit",day:"2-digit"}).format(d)};
+  var that=fmtDay(new Date(at));
+  if(that===fmtDay(new Date()))return"Today";
+  if(that===fmtDay(new Date(Date.now()-86400000)))return"Yesterday";
+  return new Intl.DateTimeFormat("en-IN",{timeZone:"Asia/Kolkata",weekday:"short",day:"numeric",month:"short"}).format(new Date(at));
+}
+function chatTextHTML(text){
+  var html=esc(text);
+  PEOPLE.concat(["flatrota"]).forEach(function(p){
+    html=html.replace(new RegExp("@"+p+"\\b","gi"),'<span class="chat-mention">@'+p+'</span>');
+  });
+  return html;
+}
+function chatLastRead(){try{return +localStorage.getItem("chatLastRead_"+selected)||0}catch(e){return 0}}
+function chatMarkRead(){if(!selected)return;try{localStorage.setItem("chatLastRead_"+selected,String(Date.now()))}catch(e){}chatUpdateBadge()}
+function chatUpdateBadge(){
+  var badge=document.getElementById("chatBadge");if(!badge)return;
+  if(!selected||(profileOpen&&viewMode==="chat")){badge.hidden=true;return}
+  var since=chatLastRead();
+  var unread=chatRows.filter(function(r){return r.name!==selected&&r.name!==CHAT_BOT&&r.at>since});
+  if(!unread.length){badge.hidden=true;return}
+  var mentioned=getPrefs().chatMentionBadge&&unread.some(function(r){return (r.mentions||[]).indexOf(selected)!==-1});
+  badge.hidden=false;
+  badge.textContent=mentioned?"@":String(Math.min(unread.length,99));
+  badge.classList.toggle("mention",!!mentioned);
+}
+function chatSound(kind){
+  try{
+    if(!getPrefs().chatSounds||!chatAudioReady||!chatAudioCtx)return;
+    var ctx=chatAudioCtx;if(ctx.state==="suspended")ctx.resume();
+    (kind==="send"?[880,1318]:[659,880]).forEach(function(freq,i){
+      var o=ctx.createOscillator(),g=ctx.createGain();
+      o.type="sine";o.frequency.value=freq;
+      var t=ctx.currentTime+i*0.09;
+      g.gain.setValueAtTime(0.0001,t);
+      g.gain.exponentialRampToValueAtTime(0.045,t+0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001,t+0.22);
+      o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+0.25);
+    });
+  }catch(e){}
+}
+document.addEventListener("pointerdown",function(){
+  if(chatAudioReady)return;
+  try{var AC=window.AudioContext||window.webkitAudioContext;
+    if(AC){chatAudioCtx=new AC();chatAudioReady=true;if(chatAudioCtx.state==="suspended")chatAudioCtx.resume()}}catch(e){}
+});
+function chatApplyLook(){
+  var p=getPrefs();
+  document.body.classList.toggle("chat-wall-pine",p.chatWallpaper==="pine");
+  document.body.classList.toggle("chat-wall-cream",p.chatWallpaper==="cream");
+  document.body.classList.toggle("chat-wall-dots",p.chatWallpaper==="dots");
+  document.body.classList.toggle("chat-font-small",p.chatFont==="small");
+  document.body.classList.toggle("chat-font-large",p.chatFont==="large");
+}
+function openChat(){
+  if(!selected)return;
+  viewMode="chat";profileOpen=true;document.body.classList.add("profile-open");document.body.classList.add("chat-open");
+  chatApplyLook();
+  var pv=document.getElementById("profileView");pv.hidden=false;
+  document.getElementById("pvTitle").textContent="Flat chat";
+  setNavState("chat");pushView("#chat","Flat chat");
+  chatMarkRead();renderChat(true);loadChat();
+  clearInterval(chatPollTimer);
+  chatPollTimer=setInterval(function(){if(profileOpen&&viewMode==="chat"&&!document.hidden)loadChat()},15000);
+}
+function closeChatExtras(){
+  document.body.classList.remove("chat-open","chat-wall-pine","chat-wall-cream","chat-wall-dots","chat-font-small","chat-font-large");
+  clearInterval(chatPollTimer);chatPollTimer=null;chatPanel="";chatReactFor=null;
+  var ov=document.getElementById("chatSetOverlay");if(ov)ov.remove();
+}
+function chatBotWelcomeHTML(){
+  if(!getPrefs().chatBotWelcome)return"";
+  var seen=false;try{seen=localStorage.getItem("chatBotWelcomed_"+selected)==="1"}catch(e){}
+  if(seen)return"";
+  return '<div class="chat-row bot"><span class="chat-av" style="background:#0B3D2E" aria-hidden="true">F</span>'
+    +'<div class="chat-col"><div class="chat-bubble">'
+    +'<div class="chat-head"><span class="chat-who" style="color:#0B3D2E">FlatRota Bot</span><span class="chat-bot-badge">Bot</span></div>'
+    +'<div class="chat-text">Welcome to flat chat, '+esc(dn(selected))+'. Everyone in the flat can read and write here. '
+    +'Mention <span class="chat-mention">@flatrota</span> and ask me anything, like who has bathroom duty or what is today\'s menu. '
+    +'Tap a question below to try.</div></div></div></div>';
+}
+function renderChat(scrollBottom){
+  var body=document.getElementById("profileBody");
+  if(!profileOpen||viewMode!=="chat"||!body)return;
+  var msgs=chatAllMessages();
+  if(chatSearch){
+    var q=chatSearch.toLowerCase();
+    msgs=msgs.filter(function(m){return (m.text||"").toLowerCase().indexOf(q)!==-1||m.name.toLowerCase().indexOf(q)!==-1});
+  }
+  var gearSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>';
+  var html='<p class="chat-sub">One group chat for everyone in the flat. Messages reach everyone within a few minutes.</p>'
+    +'<div class="chat-toolbar"><input class="chat-search" id="chatSearch" type="search" placeholder="Search messages…" aria-label="Search messages" value="'+esc(chatSearch)+'">'
+    +'<button type="button" class="chat-tool-btn" id="chatRemindBtn" aria-label="Set a reminder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></button>'
+    +'<button type="button" class="chat-tool-btn" id="chatSettingsBtn" aria-label="Chat settings">'+gearSvg+'</button></div>'
+    +'<div class="chat-list" style="padding-bottom:0"><div class="chat-system">Flat chat is on — everyone in the flat can read and write here. Tap @ to mention someone.</div>'
+    +chatBotWelcomeHTML()+'</div>';
+  if(chatSearch&&!msgs.length){
+    html+='<div class="chat-empty"><b>No message matches your search.</b>Try a different word, or clear the search box to see all messages again.</div>';
+  }else if(!msgs.length){
+    html+='<div class="chat-empty"><b>No messages yet.</b>Write the first message below and tap Send. Everyone in the flat will see it here.</div>';
+  }else{
+    html+='<div class="chat-list" id="chatList">';
+    var lastDay="";
+    msgs.forEach(function(m,mi){
+      var day=chatDayLbl(m.at);
+      if(day&&day!==lastDay){html+='<div class="chat-day">'+esc(day)+'</div>';lastDay=day}
+      var isBot=m.name===CHAT_BOT;
+      var mine=m.name===selected;
+      var dot=isBot?"#0B3D2E":"var(--"+m.name.toLowerCase()+"-dot)";
+      var mentionsMe=!mine&&(m.mentions||[]).indexOf(selected)!==-1;
+      var showMedia=getPrefs().chatShowMedia||m.localUrl;
+      var inner='<div class="chat-head"><span class="chat-who"'+(mine?"":' style="color:'+dot+'"')+'>'+esc(mine?"You":isBot?"FlatRota Bot":dn(m.name))+'</span>'
+        +(isBot?'<span class="chat-bot-badge">Bot</span>':"")
+        +'<span class="chat-htime">'+esc(chatTimeLbl(m.at))+(m.pending?" · Sending…":"")+'</span></div>';
+      if(m.replyTo)inner+='<div class="chat-quote"><b>'+esc(dn(m.replyTo.name||""))+'</b>'+esc(String(m.replyTo.text||"").slice(0,120))+'</div>';
+      if(m.type==="sticker"&&chatSticker(m.sticker)){
+        var st=chatSticker(m.sticker);
+        inner+='<div class="chat-sticker" style="background:'+st.bg+'"><span class="st-ic">'+st.icon+'</span><span class="st-lb">'+esc(st.label)+'</span></div>';
+      }else if((m.type==="gif"||m.type==="photo")&&(m.url||m.localUrl)){
+        inner+=showMedia
+          ?'<div class="chat-media"><a href="'+esc(m.url||m.localUrl)+'" target="_blank" rel="noopener"><img loading="lazy" src="'+esc(m.localUrl||m.url)+'" alt="'+(m.type==="gif"?"GIF":"Photo")+' sent by '+esc(dn(m.name))+'"></a></div>'
+          :'<button type="button" class="chat-file-card" data-chat-showmedia="1">🖼<span>Photo or GIF<small>Tap to load it</small></span></button>';
+        if(m.text)inner+='<div class="chat-text">'+chatTextHTML(m.text)+'</div>';
+      }else if(m.type==="video"&&(m.url||m.localUrl)){
+        inner+=showMedia
+          ?'<div class="chat-media"><video controls preload="metadata" src="'+esc(m.localUrl||m.url)+'"></video></div>'
+          :'<button type="button" class="chat-file-card" data-chat-showmedia="1">🎬<span>Video<small>Tap to load it</small></span></button>';
+        if(m.text)inner+='<div class="chat-text">'+chatTextHTML(m.text)+'</div>';
+      }else if(m.type==="voice"&&(m.url||m.localUrl)){
+        inner+='<div class="chat-voice"><button type="button" class="chat-voice-btn" data-voice-play="'+esc(m.localUrl||m.url)+'" aria-label="Play voice message">▶</button>'
+          +'<div class="chat-voice-track"><div class="chat-voice-fill"></div></div>'
+          +'<span class="chat-voice-dur">'+esc(chatDurLbl(m.duration))+'</span></div>';
+        if(m.text)inner+='<div class="chat-text">'+chatTextHTML(m.text)+'</div>';
+      }else if(m.type==="file"&&m.url){
+        inner+='<a class="chat-file-card" href="'+esc(m.url)+'" target="_blank" rel="noopener">📎<span>'+esc(m.fileName||"File")+'<small>Tap to download'+(m.fileSize?" · "+Math.max(1,Math.round(m.fileSize/1024))+" KB":"")+'</small></span></a>';
+        if(m.text)inner+='<div class="chat-text">'+chatTextHTML(m.text)+'</div>';
+      }else{
+        inner+='<div class="chat-text">'+chatTextHTML(m.text)+'</div>';
+      }
+      if(m.actions&&m.actions.length){
+        inner+='<div class="chat-actions">'+m.actions.map(function(a){
+          return '<button type="button" data-bot-action="'+esc(a.id)+'">'+esc(a.label)+'</button>'}).join("")+'</div>';
+      }
+      var counts=chatReactionsFor(m);
+      var reactHtml=Object.keys(counts).length
+        ?'<div class="chat-reactions">'+Object.keys(counts).map(function(e){return '<span>'+e+' '+counts[e]+'</span>'}).join("")+'</div>':"";
+      var key=chatMsgKey(m);
+      html+='<div class="chat-row'+(mine?" mine":"")+(isBot?" bot":"")+'" data-chat-key="'+esc(key)+'">'
+        +(mine?"":'<span class="chat-av" style="background:'+dot+'" aria-hidden="true">'+esc(isBot?"F":dn(m.name).charAt(0))+'</span>')
+        +'<div class="chat-col"><div class="chat-bubble'+(mentionsMe?" mentions-me":"")+'">'+inner+'</div>'
+        +reactHtml
+        +(chatReactFor===key?'<div class="chat-react-row">'+["❤️","👍","😂","😮","😢","🙏"].map(function(e){
+            return '<button type="button" data-chat-react="'+e+'" data-chat-target="'+esc(key)+'" aria-label="React '+e+'">'+e+'</button>'}).join("")+'</div>':"")
+        +'<div><button type="button" class="chat-reply-btn" data-chat-reply="'+esc(m.name)+'|'+esc(String(m.text||m.type).slice(0,80))+'">Reply</button>'
+        +'<button type="button" class="chat-reply-btn" data-chat-reactopen="'+esc(key)+'">React</button></div>'
+        +'</div></div>';
+    });
+    html+='</div>';
+  }
+  html+='<button type="button" class="chat-jump" id="chatJump" aria-label="Jump to latest message" hidden>↓</button>';
+  html+='<div class="chat-composer">'
+    +'<div class="chat-chips" id="chatChips">'
+    +["Who has bathroom duty?","What is today's menu?","Who orders groceries?","How do I swap?","Help"].map(function(q){
+      return '<button type="button" data-bot-chip="'+esc(q)+'">@flatrota '+esc(q)+'</button>'}).join("")
+    +'</div>'
+    +'<div id="chatPickerWrap"></div><div id="chatReplyWrap"></div><div id="chatPanelWrap"></div><div id="chatRecWrap"></div>'
+    +'<div class="chat-composer-in">'
+    +'<button type="button" class="chat-icon-btn" id="chatAttachBtn" aria-label="Send a photo, video or file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg></button>'
+    +'<button type="button" class="chat-icon-btn" id="chatStickerBtn" aria-label="Send a sticker or GIF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg></button>'
+    +(getPrefs().chatVoice?'<button type="button" class="chat-icon-btn" id="chatMicBtn" aria-label="Record a voice message"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg></button>':"")
+    +'<textarea class="chat-input" id="chatInput" rows="1" maxlength="500" placeholder="Message everyone in the flat…" aria-label="Write a message to everyone in the flat">'+esc(chatDraft)+'</textarea>'
+    +'<button type="button" class="chat-send" id="chatSend">Send</button>'
+    +'</div>'
+    +'<input type="file" id="chatFileInput" accept="image/*,video/*,.pdf,.doc,.docx,.xls,.xlsx,.txt" hidden>'
+    +'</div>';
+  var oldInput=document.getElementById("chatInput");
+  var hadFocus=oldInput&&document.activeElement===oldInput;
+  if(oldInput)chatDraft=oldInput.value;
+  var oldSearch=document.getElementById("chatSearch");
+  var searchFocus=oldSearch&&document.activeElement===oldSearch;
+  body.innerHTML=html;
+  chatBindComposer(body);
+  var input=document.getElementById("chatInput");
+  if(hadFocus&&input){input.focus();input.setSelectionRange(input.value.length,input.value.length)}
+  if(searchFocus){var sb=document.getElementById("chatSearch");sb.focus();sb.setSelectionRange(sb.value.length,sb.value.length)}
+  if(scrollBottom!==false)requestAnimationFrame(function(){window.scrollTo(0,document.body.scrollHeight)});
+  chatPaintPanel();
+}
+function chatBindComposer(body){
+  var input=document.getElementById("chatInput"),sendBtn=document.getElementById("chatSend");
+  if(!input)return;
+  input.value=chatDraft;
+  function grow(){input.style.height="auto";input.style.height=Math.min(input.scrollHeight,120)+"px";sendBtn.disabled=!input.value.trim()}
+  input.addEventListener("input",function(){chatDraft=input.value;grow();paintPicker()});
+  input.addEventListener("click",paintPicker);
+  input.addEventListener("keydown",function(e){if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendChat()}});
+  sendBtn.addEventListener("click",sendChat);
+  grow();
+  var search=document.getElementById("chatSearch");
+  if(search)search.addEventListener("input",function(){chatSearch=search.value;renderChat(false)});
+  var setBtn=document.getElementById("chatSettingsBtn");
+  if(setBtn)setBtn.addEventListener("click",openChatSettings);
+  var remBtn=document.getElementById("chatRemindBtn");
+  if(remBtn)remBtn.addEventListener("click",function(){chatPanel=chatPanel==="reminder"?"":"reminder";chatPaintPanel()});
+  var micBtn=document.getElementById("chatMicBtn");
+  if(micBtn)micBtn.addEventListener("click",chatStartRecording);
+  body.querySelectorAll("[data-voice-play]").forEach(function(b){
+    b.addEventListener("click",function(){chatPlayVoice(b)});
+  });
+  body.querySelectorAll("[data-bot-chip]").forEach(function(b){
+    b.addEventListener("click",function(){chatAskBot(b.getAttribute("data-bot-chip"))});
+  });
+  body.querySelectorAll("[data-bot-action]").forEach(function(b){
+    b.addEventListener("click",function(){chatBotAction(b.getAttribute("data-bot-action"))});
+  });
+  body.querySelectorAll("[data-chat-showmedia]").forEach(function(b){
+    b.addEventListener("click",function(){setPref("chatShowMedia",true);renderChat(false)});
+  });
+  body.querySelectorAll("[data-chat-reply]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var parts=b.getAttribute("data-chat-reply").split("|");
+      chatReplyTo={name:parts[0],text:parts.slice(1).join("|")};
+      paintReplyBar();input.focus();
+    });
+  });
+  body.querySelectorAll("[data-chat-reactopen]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var k=b.getAttribute("data-chat-reactopen");
+      chatReactFor=chatReactFor===k?null:k;renderChat(false);
+    });
+  });
+  body.querySelectorAll("[data-chat-react]").forEach(function(b){
+    b.addEventListener("click",function(){chatSendReaction(b.getAttribute("data-chat-target"),b.getAttribute("data-chat-react"))});
+  });
+  function paintReplyBar(){
+    var wrap=document.getElementById("chatReplyWrap");if(!wrap)return;
+    if(!chatReplyTo){wrap.innerHTML="";return}
+    wrap.innerHTML='<div class="chat-replybar"><span>Replying to <b>'+esc(dn(chatReplyTo.name))+'</b>: '+esc(chatReplyTo.text)+'</span><button type="button" id="chatReplyCancel" aria-label="Cancel reply">×</button></div>';
+    document.getElementById("chatReplyCancel").addEventListener("click",function(){chatReplyTo=null;paintReplyBar();input.focus()});
+  }
+  paintReplyBar();
+  function paintPicker(){
+    var wrap=document.getElementById("chatPickerWrap");if(!wrap)return;
+    var upto=input.value.slice(0,input.selectionStart||input.value.length);
+    var m=/@([A-Za-z]*)$/.exec(upto);
+    if(!m){wrap.innerHTML="";return}
+    var q=m[1].toLowerCase();
+    var names=PEOPLE.filter(function(p){return p!==selected&&p.toLowerCase().indexOf(q)===0})
+      .map(function(p){return{name:p,label:dn(p),initial:dn(p).charAt(0),dot:"var(--"+p.toLowerCase()+"-dot)"}});
+    if("flatrota".indexOf(q)===0)names.push({name:"flatrota",label:"FlatRota Bot — ask about duties",initial:"F",dot:"#0B3D2E"});
+    if(!names.length){wrap.innerHTML="";return}
+    wrap.innerHTML='<div class="chat-picker" role="listbox" aria-label="Mention a flatmate">'
+      +names.map(function(n){return '<button type="button" data-mention="'+esc(n.name)+'"><span class="chat-av" style="background:'+n.dot+'">'+esc(n.initial)+'</span>'+esc(n.label)+'</button>'}).join("")
+      +'</div>';
+    wrap.querySelectorAll("[data-mention]").forEach(function(b){
+      b.addEventListener("click",function(){
+        var name=b.getAttribute("data-mention");
+        var pos=input.selectionStart||input.value.length;
+        var before=input.value.slice(0,pos).replace(/@([A-Za-z]*)$/,"@"+name+" ");
+        input.value=before+input.value.slice(pos);
+        chatDraft=input.value;wrap.innerHTML="";grow();input.focus();
+        input.setSelectionRange(before.length,before.length);
+      });
+    });
+  }
+  var stickerBtn=document.getElementById("chatStickerBtn");
+  if(stickerBtn)stickerBtn.addEventListener("click",function(){
+    chatPanel=chatPanel==="stickers"?"":"stickers";chatPaintPanel();
+    if(chatPanel==="stickers"&&chatGifTab==="gifs"&&!chatGifResults.length)chatLoadGifs("");
+  });
+  var attachBtn=document.getElementById("chatAttachBtn"),fileInput=document.getElementById("chatFileInput");
+  if(attachBtn&&fileInput){
+    attachBtn.addEventListener("click",function(){fileInput.click()});
+    fileInput.addEventListener("change",function(){
+      if(fileInput.files&&fileInput.files[0])chatUploadFile(fileInput.files[0]);
+      fileInput.value="";
+    });
+  }
+  var jump=document.getElementById("chatJump");
+  if(jump){
+    jump.addEventListener("click",function(){window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"})});
+    var onScroll=function(){
+      if(!(profileOpen&&viewMode==="chat")){window.removeEventListener("scroll",onScroll);return}
+      var nearBottom=window.innerHeight+window.scrollY>document.body.scrollHeight-500;
+      jump.hidden=nearBottom;
+    };
+    window.addEventListener("scroll",onScroll,{passive:true});onScroll();
+  }
+}
+function chatPaintPanel(){
+  var wrap=document.getElementById("chatPanelWrap");if(!wrap)return;
+  if(chatPanel==="reminder"){chatPaintReminderPanel(wrap);return}
+  if(chatPanel!=="stickers"){wrap.innerHTML="";return}
+  var html='<div class="chat-panel"><div class="chat-tabs">'
+    +'<button type="button" data-giftab="stickers" class="'+(chatGifTab==="stickers"?"on":"")+'">Stickers</button>'
+    +'<button type="button" data-giftab="gifs" class="'+(chatGifTab==="gifs"?"on":"")+'">GIFs</button>'
+    +'<button type="button" data-giftab="link" class="'+(chatGifTab==="link"?"on":"")+'">GIF link</button></div>';
+  if(chatGifTab==="stickers"){
+    html+='<div class="sticker-grid">'+CHAT_STICKERS.map(function(st){
+      return '<button type="button" class="sticker-cell" data-sticker="'+st.id+'" style="background:'+st.bg+'" aria-label="Send '+esc(st.label)+' sticker"><span class="st-ic">'+st.icon+'</span><span class="st-lb">'+esc(st.label)+'</span></button>'}).join("")+'</div>';
+  }else if(chatGifTab==="gifs"){
+    html+='<div class="gif-search-row"><input id="gifSearchInput" type="search" placeholder="Search GIFs, like happy or party…" aria-label="Search GIFs"><button type="button" id="gifSearchBtn">Search</button></div>';
+    if(chatGifBusy)html+='<p style="color:var(--muted);font-weight:650;font-size:13.5px">Loading GIFs…</p>';
+    else if(!chatGifResults.length)html+='<p style="color:var(--muted);font-weight:650;font-size:13.5px">No GIFs loaded. Check your internet and tap Search again.</p>';
+    else html+='<div class="gif-grid">'+chatGifResults.map(function(g,i){
+      return '<button type="button" data-gif="'+i+'" aria-label="Send this GIF"><img loading="lazy" src="'+esc(g.preview)+'" alt=""></button>'}).join("")+'</div>'
+      +'<p style="color:var(--muted);font-size:11.5px;font-weight:650;margin:8px 2px 0">GIFs by GifSnap.</p>';
+  }else{
+    html+='<p style="color:var(--ink2);font-weight:650;font-size:13.5px;line-height:1.5">Paste a GIF link from any app and it will show here as a GIF.</p>'
+      +'<div class="gif-search-row"><input id="gifLinkInput" type="url" placeholder="Paste GIF link here…" aria-label="Paste GIF link"><button type="button" id="gifLinkBtn">Send GIF</button></div>';
+  }
+  html+='</div>';
+  wrap.innerHTML=html;
+  wrap.querySelectorAll("[data-giftab]").forEach(function(b){
+    b.addEventListener("click",function(){
+      chatGifTab=b.getAttribute("data-giftab");chatPaintPanel();
+      if(chatGifTab==="gifs"&&!chatGifResults.length)chatLoadGifs("");
+    });
+  });
+  wrap.querySelectorAll("[data-sticker]").forEach(function(b){
+    b.addEventListener("click",function(){chatSendPayload({type:"sticker",sticker:b.getAttribute("data-sticker"),text:""});chatPanel="";chatPaintPanel()});
+  });
+  wrap.querySelectorAll("[data-gif]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var g=chatGifResults[+b.getAttribute("data-gif")];if(!g)return;
+      chatSendPayload({type:"gif",url:g.url,text:""});chatPanel="";chatPaintPanel();
+    });
+  });
+  var gs=document.getElementById("gifSearchBtn"),gi=document.getElementById("gifSearchInput");
+  if(gs&&gi){
+    gs.addEventListener("click",function(){chatLoadGifs(gi.value.trim())});
+    gi.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();chatLoadGifs(gi.value.trim())}});
+  }
+  var gl=document.getElementById("gifLinkBtn"),gli=document.getElementById("gifLinkInput");
+  if(gl&&gli)gl.addEventListener("click",function(){
+    var url=gli.value.trim();
+    if(!/^https:\/\/[^\s]+$/i.test(url)){toast("That link does not look right — paste the full GIF link");return}
+    chatSendPayload({type:"gif",url:url,text:""});chatPanel="";chatPaintPanel();
+  });
+}
+function chatLoadGifs(q){
+  chatGifBusy=true;chatPaintPanel();
+  var url=q?"https://gifsnap.com/api/v1/gifs/search?q="+encodeURIComponent(q)+"&page=1&limit=18"
+           :"https://gifsnap.com/api/v1/gifs/trending?page=1&limit=18";
+  fetch(url).then(function(r){return r.json()}).then(function(j){
+    chatGifResults=((j&&j.data)||[]).map(function(g){
+      return{url:g.url,preview:g.preview_url||(g.animated_preview&&g.animated_preview.url)||g.url};
+    }).filter(function(g){return g.url});
+    chatGifBusy=false;chatPaintPanel();
+  }).catch(function(){chatGifBusy=false;chatGifResults=[];chatPaintPanel();toast("GIFs could not load — check internet")});
+}
+function chatSendPayload(payload){
+  if(!selected)return;
+  payload.mentions=payload.mentions||chatMentionsIn(payload.text||"");
+  payload.replyTo=payload.replyTo||chatReplyTo;chatReplyTo=null;
+  var pend=chatPending();
+  pend.push({name:selected,type:payload.type,text:payload.text||"",mentions:payload.mentions,replyTo:payload.replyTo,
+    url:payload.url||"",sticker:payload.sticker||"",actions:payload.actions||[],fileName:payload.fileName||"",fileSize:payload.fileSize||0,at:Date.now()});
+  chatPendingSave(pend);
+  chatSound("send");
+  renderChat(true);
+  sendToSheet(selected,"Chat","Group",JSON.stringify(payload)).then(function(){setTimeout(loadChat,4000)})
+    .catch(function(){toast("Couldn't send — check connection")});
+  if(payload.type==="text"&&(payload.mentions||[]).indexOf("flatrota")!==-1){
+    setTimeout(function(){chatBotReply(payload.text)},350);
+  }else if(payload.type==="text"){
+    setTimeout(function(){chatBotMaybeJoin(payload.text)},600);
+  }
+}
+function sendChat(){
+  var input=document.getElementById("chatInput");
+  if(!input||!selected)return;
+  var text=input.value.trim().slice(0,500);
+  if(!text){input.focus();return}
+  chatDraft="";input.value="";
+  try{localStorage.setItem("chatBotWelcomed_"+selected,"1")}catch(e){}
+  chatSendPayload({type:"text",text:text});
+}
+function chatAskBot(question){
+  if(!selected)return;
+  try{localStorage.setItem("chatBotWelcomed_"+selected,"1")}catch(e){}
+  chatSendPayload({type:"text",text:"@flatrota "+question});
+}
+function chatSendReaction(targetKey,emoji){
+  var parts=targetKey.split("|");
+  var target={name:parts[0],at:+parts[1],text:parts.slice(2).join("|")};
+  var counts=chatReactionsFor({name:target.name,at:target.at,text:target.text});
+  chatReactFor=null;
+  /* Tapping the same reaction again removes yours. */
+  var mine=null;
+  chatReactions.forEach(function(r){
+    if(r.name===selected&&r.target&&r.target.name===target.name&&r.target.at===target.at)mine=r.emoji;
+  });
+  var sendEmoji=mine===emoji?"":emoji;
+  chatReactions.push({name:selected,type:"reaction",target:target,emoji:sendEmoji,at:Date.now(),text:""});
+  renderChat(false);
+  sendToSheet(selected,"Chat","Group",JSON.stringify({type:"reaction",target:target,emoji:sendEmoji,text:""}))
+    .catch(function(){toast("Couldn't send reaction — check connection")});
+}
+function chatUploadFile(file){
+  if(!selected||!file)return;
+  var isImage=/^image\//.test(file.type),isVideo=/^video\//.test(file.type);
+  if(file.size>25*1024*1024){toast("That file is too big. Please send a file under 25 MB.");return}
+  var localUrl=URL.createObjectURL(file);
+  var temp={name:selected,type:isImage?"photo":isVideo?"video":"file",text:"",mentions:[],replyTo:null,
+    url:"",localUrl:isImage||isVideo?localUrl:"",sticker:"",actions:[],fileName:file.name,fileSize:file.size,at:Date.now(),pending:true};
+  chatPendingMedia.push(temp);renderChat(true);
+  function done(url){
+    chatPendingMedia=chatPendingMedia.filter(function(p){return p!==temp});
+    chatSendPayload({type:temp.type,url:url,text:"",fileName:file.name,fileSize:file.size});
+  }
+  function fail(){
+    chatPendingMedia=chatPendingMedia.filter(function(p){return p!==temp});
+    renderChat(false);
+    toast("Upload failed — check internet and try again");
+  }
+  function upload(blob,name){
+    var fd=new FormData();fd.append("file",blob,name);
+    fetch("https://tmpfiles.org/api/v1/upload",{method:"POST",body:fd})
+      .then(function(r){return r.json()})
+      .then(function(j){
+        var page=j&&j.data&&j.data.url;
+        if(!page)throw new Error("no url");
+        done(page.replace("tmpfiles.org/","tmpfiles.org/dl/"));
+      }).catch(fail);
+  }
+  if(isImage){
+    var q=getPrefs().chatPhotoQuality;
+    var maxDim=q==="saver"?800:q==="high"?1920:1280;
+    var quality=q==="saver"?0.7:q==="high"?0.9:0.82;
+    var img=new Image();
+    img.onload=function(){
+      var scale=Math.min(1,maxDim/Math.max(img.width,img.height));
+      var c=document.createElement("canvas");
+      c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);
+      c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+      c.toBlob(function(blob){if(blob)upload(blob,"photo.jpg");else fail()},"image/jpeg",quality);
+    };
+    img.onerror=fail;
+    img.src=localUrl;
+  }else{
+    upload(file,file.name);
+  }
+}
+/* ===== FlatRota Bot — rule-based, answers from live app data ===== */
+function chatBotDateLbl(d){return fmtDay(d)+" "+monthShort(d)}
+var BOT_LINES={
+ join:["Main tumhare messages padh raha tha, socha join kar lu taaki saare doubts clear kar du 😄",
+       "Ruko ruko, duty ki baat ho rahi hai aur main na aau? Aisa ho hi nahi sakta 😄",
+       "FlatRota Bot reporting sir! Duty ka sahi scene ye hai 👇"],
+ pending:["Duty abhi pending hai, bathroom khud saaf nahi hoga bhai 😄",
+          "Pending dekh ke mera dil dukhta hai, par ummeed abhi baki hai 😄"],
+ done:["Duty Done! Wah, flat mein ek zimmedaar insaan hai 😄",
+       "Done ho gaya? Party toh banti hai, chai meri taraf se (virtual wali) ☕"],
+ menuMissing:["Menu abhi tak missing hai, cook bhi confusion mein hoga 😄",
+              "Menu nahi aaya toh kal sabko surprise milega — aur surprise hamesha accha nahi hota 😄"],
+ away:["Away wala scene set hai, duty apne aap shift ho jayegi. Tension free raho 😄"],
+ swap:["Swap ka matlab hai: pehle dusre ki haan, phir duty change. Bina approval kuch nahi hoga, ye mera vaada hai 😄"],
+ praise:["Shabash! Aise hi chalta raha toh flat 5-star hotel ban jayega ⭐"],
+ roast:["Duty late hai, par main gussa nahi hu… bas thoda sa disappointed hu 😄"]
+};
+function botLine(kind){
+  var arr=BOT_LINES[kind]||[""];if(!arr.length)return"";
+  var seed=new Date().getDate()+(selected?selected.length:0)+chatRows.length;
+  return arr[seed%arr.length];
+}
+function chatMyNextDuty(task){
+  for(var k=1;k<weeks.length;k++){
+    var wk=mergedWeek(weeks[k]);
+    if(task==="Bathroom"&&wk.bath===selected&&(wk.bathStatus||"Pending")==="Pending")
+      return{task:"Bathroom",date:bathDutyDate(wk),monday:wk.monday};
+    if(task==="Groceries"&&wk.groc===selected&&(wk.grocStatus||"Pending")==="Pending")
+      return{task:"Groceries",date:addDays(wk.monday,-1),monday:wk.monday};
+  }
+  if(task==="Kitchen"){var kd=kitchenDuty();if(kd&&kd.person===selected&&!kd.done)return{task:"Kitchen",date:kd.date,monday:curMon}}
+  return null;
+}
+function chatParseDateWords(q){
+  var months={jan:0,feb:1,mar:2,apr:3,may:4,jun:5,jul:6,aug:7,sep:8,oct:9,nov:10,dec:11};
+  var dates=[];
+  var re=/(\d{1,2})\s*(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)/g,m;
+  while((m=re.exec(q))!==null){
+    var d=new Date(Date.UTC(now.date.getUTCFullYear(),months[m[2]],+m[1]));
+    if(d.getTime()<now.date.getTime()-30*86400000)d=new Date(Date.UTC(now.date.getUTCFullYear()+1,months[m[2]],+m[1]));
+    dates.push(d);
+  }
+  if(/tomorrow|kal/.test(q))dates.push(addDays(now.date,1));
+  else if(/today|aaj/.test(q))dates.push(now.date);
+  var days={sunday:0,monday:1,tuesday:2,wednesday:3,thursday:4,friday:5,saturday:6};
+  Object.keys(days).forEach(function(dn2){
+    if(new RegExp("\\b"+dn2+"\\b").test(q)&&!dates.length){
+      var diff=(days[dn2]-now.dow+7)%7;if(diff===0)diff=7;
+      dates.push(addDays(now.date,diff));
+    }
+  });
+  return dates;
+}
+function chatBotAnswer(question){
+  var q=question.toLowerCase().replace(/@flatrota/g,"").trim();
+  var help={text:"Main FlatRota Bot hu, flat ka sabse punctual member 😄 Mujhse pucho: bathroom duty kiski hai, groceries kaun layega, aaj ka menu kya hai, kitchen duty kab hai. Main kaam bhi kar sakta hu — swap request bhejna, away dates lagana, menu add karna, duty Done mark karna, reminder lagana. Bas @flatrota likh ke bolo.",
+    actions:[{id:"open-menu",label:"Open Food"},{id:"open-swap",label:"Open Swap"},{id:"open-guide",label:"Show app guide"},{id:"open-chat-settings",label:"Chat settings"}]};
+  if(!liveLoaded)return{text:"Ek second sir, latest flat data load ho raha hai. Thodi der mein phir puchna, galat jawab main deta nahi hu 😄",actions:[]};
+  var w=mergedWeek(currentWeekData());
+  var nw=mergedWeek(weeks[2]);
+  function who(person){return person===selected?"Tum":dn(person)}
+  var otherPerson=null;
+  PEOPLE.forEach(function(p){if(p!==selected&&new RegExp("\\b"+p.toLowerCase()+"\\b").test(q))otherPerson=p});
+
+  /* --- Commands that change things (confirmation first, always) --- */
+  if(/remind/.test(q)&&(/(remind me|remind @|reminder)/.test(q))){
+    var rem=chatParseReminder(q,otherPerson);
+    if(rem)return rem;
+  }
+  if(/my reminders|reminders dikhao|list reminders/.test(q)){
+    var mine=chatActiveReminders().filter(function(r){return r.who===selected||r.by===selected});
+    return{text:mine.length?("Tumhare reminders ye rahe:\n"+mine.map(function(r){return "• "+chatReminderLbl(r)}).join("\n")+"\nCancel karna hai toh chat settings (gear button) mein My reminders se kar sakte ho.")
+      :"Abhi tumhara koi reminder nahi hai. Bolna ho toh aise bolo: @flatrota remind me tomorrow 10am to order groceries.",
+      actions:[{id:"open-chat-settings",label:"Chat settings"}]};
+  }
+  if(/(swap|shift|exchange)/.test(q)&&/(my|meri|mera|duty|bathroom|groceries|kitchen)/.test(q)){
+    var task=/bathroom/.test(q)?"Bathroom":/groceries|grocery/.test(q)?"Groceries":/kitchen/.test(q)?"Kitchen":null;
+    if(!task){
+      return{text:"Kaunsi duty swap karni hai, sir? Ek choose karo, phir main request bhej dunga. Dusre ki approval ke bina kuch change nahi hoga, pakka.",
+        actions:["Bathroom","Groceries","Kitchen"].map(function(t){
+          return{id:"exec:swapask:"+t+":"+selected,label:"Swap my "+t.toLowerCase()+" duty"}})};
+    }
+    return chatBotSwapAsk(task,otherPerson);
+  }
+  if(/(away|bahar|ghar ja|travel|leave)/.test(q)&&/(mark|set|lagao|kar do|i am|main|me)/.test(q)){
+    var dates=chatParseDateWords(q);
+    if(!dates.length)return{text:"Away dates bata do sir, jaise: @flatrota mark me away from 27 Dec to 30 Dec. Phir main confirm karke laga dunga.",
+      actions:[{id:"open-swap",label:"Open Swap"}]};
+    var from=dates[0],to=dates[1]||dates[0];
+    if(to.getTime()<from.getTime()){var tmp=from;from=to;to=tmp}
+    return{text:"Confirm karo sir: tum "+chatBotDateLbl(from)+" se "+chatBotDateLbl(to)+" tak away rahoge. In dates mein tumhari duties next person ko shift ho jayengi, aur wapas aane par tumhari turn back milegi. "+botLine("away"),
+      actions:[{id:"exec:away:"+isoDay(from)+":"+isoDay(to)+":"+selected,label:"Yes, mark me away"},{id:"exec:cancel",label:"Cancel"}]};
+  }
+  if(/menu/.test(q)&&/(add|set|change|lagao|banao|update)/.test(q)){
+    var dishes=(w.menu||["","","","","",""]).slice();
+    var found=false;
+    DAYS.forEach(function(day,i){
+      var re=new RegExp(day.slice(0,3)+"[a-z]*\\s*[:\\-]\\s*([^,;]+)","i");
+      var mm=re.exec(question);
+      if(mm){dishes[i]=mm[1].trim();found=true}
+    });
+    if(!found)return{text:"Menu aise bolo sir: @flatrota add menu Monday: dal roti, Tuesday: aloo gobhi. Main confirm karke save kar dunga.",
+      actions:[{id:"open-menu",label:"Open Food"}]};
+    return{text:"Confirm karo sir, is week ka menu ye set kar du?\n"+DAYS.map(function(d,i){return d.slice(0,3)+": "+(dishes[i]||"not set")}).join(" · "),
+      actions:[{id:"exec:menu:"+encodeURIComponent(JSON.stringify(dishes))+":"+selected,label:"Yes, save this menu"},{id:"exec:cancel",label:"Cancel"}]};
+  }
+  if(/(done|ho gaya|kar diya|complete)/.test(q)&&/(bathroom|groceries|kitchen|duty)/.test(q)){
+    var dtask=/bathroom/.test(q)?"Bathroom":/groceries/.test(q)?"Groceries":"Kitchen";
+    return{text:"Confirm karo sir: tumhari "+dtask.toLowerCase()+" duty Done mark kar du? "+botLine("praise"),
+      actions:[{id:"exec:done:"+dtask+":"+selected,label:"Yes, mark Done"},{id:"exec:cancel",label:"Cancel"}]};
+  }
+  if(/remind/.test(q)&&otherPerson){
+    return{text:"Confirm karo sir: "+dn(otherPerson)+" ko duty reminder email bhej du? Ek din mein ek hi reminder jata hai, spam nahi hoga.",
+      actions:[{id:"exec:remindduty:"+otherPerson+":"+selected,label:"Yes, remind "+dn(otherPerson)},{id:"exec:cancel",label:"Cancel"}]};
+  }
+
+  /* --- Information questions (live data only) --- */
+  if(/bathroom|clean/.test(q)){
+    var bd=bathDutyDate(w);
+    var line=(w.bathStatus||"Pending")==="Done"?botLine("done"):botLine("pending");
+    return{text:who(w.bath)+(w.bath===selected?" ko":" ko")+" bathroom clean karna hai "+chatBotDateLbl(bd)+" ko. Status: "+(w.bathStatus||"Pending")+". Agli turn "+dn(nw.bath)+" ki hai "+chatBotDateLbl(bathDutyDate(nw))+" ko. "+line,
+      actions:[{id:"open-home",label:"Open Home"},{id:"open-swap",label:"Swap or shift"}]};
+  }
+  if(/grocer|order|sabzi|rashan/.test(q)){
+    return{text:who(w.groc)+" groceries order karega "+chatBotDateLbl(addDays(w.monday,-1))+" ko, week of "+chatBotDateLbl(w.monday)+" ke liye. Status: "+(w.grocStatus||"Pending")+". Agli turn "+dn(nw.groc)+" ki hai "+chatBotDateLbl(addDays(nw.monday,-1))+" ko.",
+      actions:[{id:"open-menu",label:"Open Food"},{id:"open-swap",label:"Swap or shift"}]};
+  }
+  if(/menu|food|eat|dish|cook|khana/.test(q)){
+    var menu=w.menu||[];
+    var today=todayIdx<6?menu[todayIdx]:"";
+    var weekTxt=DAYS.map(function(d,i){return d.slice(0,3)+": "+(menu[i]||"not set")}).join(" · ");
+    var missing=!menu.some(function(x){return x});
+    return{text:(todayIdx===6?"Aaj Sunday hai, cook ki chhutti. Khud kuch bana lo ya order kar lo 😄":today?"Aaj ka khana hai: "+today+". Pet khush, dil khush 😄":"Aaj ka dish abhi set nahi hai. "+dn(w.groc)+" is week ka menu add karega. "+(missing?botLine("menuMissing"):""))
+      +" Poora week — "+weekTxt+".",
+      actions:[{id:"open-menu",label:"Open Food"}]};
+  }
+  if(/kitchen/.test(q)){
+    var kd=kitchenDuty();
+    if(!kd)return{text:"Kitchen organising duty abhi is flat mein off hai sir.",actions:[{id:"open-home",label:"Open Home"}]};
+    return{text:who(kd.person)+" kitchen organise karega "+chatBotDateLbl(kd.date)+" ko. Status: "+(kd.done?"Done":"Pending")+".",
+      actions:[{id:"open-home",label:"Open Home"}]};
+  }
+  if(/swap|shift|away|leave|travel/.test(q)){
+    return{text:"Swap karna hai? Mujhe bolo: @flatrota swap my bathroom duty with Vishal. Main request bhej dunga, dusra Approve karega tabhi duty change hogi. Away ja rahe ho toh bolo: @flatrota mark me away from 27 Dec to 30 Dec. "+botLine("swap"),
+      actions:[{id:"open-swap",label:"Open Swap"}]};
+  }
+  if(/sound|wallpaper|font|sticker|gif|photo|voice|setting/.test(q)){
+    return{text:"Chat settings isi chat screen mein hain sir. Upar gear button dabao — sounds, wallpaper, message size, photo quality, bot welcome sab wahi milega. Stickers/GIF smile button se, photo/file paperclip se, voice message mic button se jata hai.",
+      actions:[{id:"open-chat-settings",label:"Chat settings"}]};
+  }
+  if(/guide|how|help|option|feature|use|kaise/.test(q))return help;
+  if(/^(hi|hello|hey|namaste)/.test(q)){
+    return{text:"Namaste "+dn(selected)+" sir 🙏 Duty, menu, groceries — jo puchna hai pucho, sahi jawab live data se dunga. Galat bola toh chai meri taraf se (virtual wali) ☕",
+      actions:[{id:"open-guide",label:"Show app guide"}]};
+  }
+  return help;
+}
+function chatBotSwapAsk(task,otherPerson){
+  var duty=chatMyNextDuty(task);
+  if(!duty)return{text:"Sir, tumhari upcoming "+task.toLowerCase()+" duty mujhe nahi mili, isliye swap request nahi bhej sakta. Home screen par apni turns dekh lo.",
+    actions:[{id:"open-home",label:"Open Home"}]};
+  if(!otherPerson){
+    var others=PEOPLE.filter(function(p){return p!==selected&&(task!=="Bathroom"||BATH_CYCLE.indexOf(p)!==-1)});
+    return{text:"Tumhari "+task.toLowerCase()+" duty "+chatBotDateLbl(duty.date)+" ko hai. Kiske saath swap karna hai? Choose karo, main request bhej dunga — unki approval ke bina kuch change nahi hoga.",
+      actions:others.map(function(p){return{id:"exec:swapreq:"+task+":"+p+":"+selected,label:"Swap with "+dn(p)}})};
+  }
+  return{text:"Confirm karo sir: tumhari "+task.toLowerCase()+" duty ("+chatBotDateLbl(duty.date)+") ke liye "+dn(otherPerson)+" ko swap request bheju? "+dn(otherPerson)+" Approve karega tabhi duty change hogi, Reject kiya toh kuch nahi badlega.",
+    actions:[{id:"exec:swapreq:"+task+":"+otherPerson+":"+selected,label:"Yes, send swap request"},{id:"exec:cancel",label:"Cancel"}]};
+}
+function chatBotExec(spec){
+  var parts=spec.split(":");
+  var kind=parts[0];
+  if(kind==="cancel"){toast("Cancelled — kuch change nahi hua");return}
+  var requester=parts[parts.length-1];
+  if(requester!==selected){toast("Ye button sirf "+dn(requester)+" ke liye hai");return}
+  if(kind==="swapask"){
+    var ans=chatBotSwapAsk(parts[1],null);
+    chatBotPost(ans.text,ans.actions);return;
+  }
+  if(kind==="swapreq"){
+    var task=parts[1],to=parts[2];
+    var duty=chatMyNextDuty(task);
+    if(!duty){toast("Duty nahi mili — swap request nahi gayi");return}
+    requestSwap(task,selected,to,isoDay(duty.date),ssDateLbl(duty.date),isoDay(duty.monday));
+    chatBotPost("Swap request bhej di hai sir 📨 "+dn(selected)+" ki "+task.toLowerCase()+" duty ("+chatBotDateLbl(duty.date)+") ke liye @"+to+" ko bola hai. "+dn(to)+", app khologe toh Approve / Reject ka popup milega. Approval ke bina duty change nahi hogi, ye mera vaada hai 😄",[]);
+    return;
+  }
+  if(kind==="away"){
+    awayMap[selected]=parts[1]+"|"+parts[2];render();
+    settingSend("away_"+selected,parts[1]+"|"+parts[2],"Away dates saved");
+    chatBotPost("Ho gaya sir ✈️ "+dn(selected)+" "+parts[1]+" se "+parts[2]+" tak away marked hai. Us beech ki duties next person ko shift ho jayengi, wapas aane par turn back milegi.",[]);
+    return;
+  }
+  if(kind==="menu"){
+    var dishes=JSON.parse(decodeURIComponent(parts.slice(1,-1).join(":")));
+    var wk=mergedWeek(currentWeekData());
+    pendingSet("menu:"+wk.monday.getTime(),dishes);
+    if(!liveByMonday[wk.monday.getTime()])liveByMonday[wk.monday.getTime()]={};
+    liveByMonday[wk.monday.getTime()].menu=dishes;render();
+    sendToSheet(selected,"Menu","Current",JSON.stringify(dishes)).catch(function(){toast("Menu save nahi hua — connection check karo")});
+    chatBotPost("Menu save ho gaya sir 🍽️ "+DAYS.map(function(d,i){return d.slice(0,3)+": "+(dishes[i]||"not set")}).join(" · ")+". Sabko kuch minutes mein dikh jayega.",[]);
+    return;
+  }
+  if(kind==="done"){
+    var dtask=parts[1];
+    if(dtask==="Bathroom"){
+      var bw=mergedWeek(currentWeekData());
+      sendToSheet(selected,"Done","Bathroom",JSON.stringify({person:selected,monday:isoDay(bw.monday)}));
+    }else if(dtask==="Groceries"){
+      sendToSheet(selected,"Done","Groceries","");
+    }else{
+      var kd=kitchenDuty();
+      if(kd)sendToSheet(selected,"Done","Kitchen",JSON.stringify({person:selected,month:kd.monthKey}));
+    }
+    chatBotPost(botLine("done")+" "+dn(selected)+" ki "+dtask.toLowerCase()+" duty Done mark kar di hai sir ✓",[]);
+    setTimeout(refreshLive,3000);
+    return;
+  }
+  if(kind==="remindduty"){
+    var person=parts[1],cw=mergedWeek(currentWeekData());
+    if(cw.bath===person&&(cw.bathStatus||"Pending")==="Pending")
+      sendToSheet(selected,"Remind","Bathroom",JSON.stringify({person:person,monday:isoDay(cw.monday)}));
+    else
+      sendToSheet(selected,"Remind","MenuCurrent",person);
+    chatBotPost("Reminder bhej diya sir 🔔 @"+person+", duty yaad hai na? Main toh bas pyaar se yaad dila raha hu 😄",[]);
+    return;
+  }
+  if(kind==="reminder"){
+    var rem=JSON.parse(decodeURIComponent(parts.slice(1,-1).join(":")));
+    chatStoreReminder(rem);
+    return;
+  }
+}
+function chatBotPost(text,actions){
+  var payload={type:"bot",text:text,mentions:chatMentionsIn(text),replyTo:null,actions:actions||[]};
+  var pend=chatPending();
+  pend.push({name:CHAT_BOT,type:"bot",text:text,mentions:payload.mentions,replyTo:null,url:"",sticker:"",actions:actions||[],fileName:"",fileSize:0,at:Date.now()});
+  chatPendingSave(pend);
+  if(profileOpen&&viewMode==="chat")renderChat(true);
+  sendToSheet(CHAT_BOT,"Chat","Group",JSON.stringify(payload)).then(function(){setTimeout(loadChat,4000)}).catch(function(){});
+}
+function chatBotMaybeJoin(text){
+  if(!getPrefs().chatBotJoin)return;
+  if(!/(bathroom|groceries|grocery|menu|kitchen|swap|away|duty|khana|cook)/i.test(text))return;
+  var lastJoin=0;try{lastJoin=+localStorage.getItem("chatBotLastJoin")||0}catch(e){}
+  if(Date.now()-lastJoin<10*60*1000)return;
+  var lastBot=0;chatRows.forEach(function(r){if(r.name===CHAT_BOT&&r.at>lastBot)lastBot=r.at});
+  if(Date.now()-lastBot<3*60*1000)return;
+  try{localStorage.setItem("chatBotLastJoin",String(Date.now()))}catch(e){}
+  var ans=chatBotAnswer(text);
+  chatBotPost(botLine("join")+"\n"+ans.text,ans.actions);
+}
+/* Approval popup for swap requests (affected user decides) */
+function checkSwapPopup(){
+  if(!selected||typeof swapRequest==="undefined"||!swapRequest)return;
+  var r=swapRequest;
+  var sig=r.from+"|"+r.to+"|"+r.task+"|"+r.date;
+  var dutyDate=new Date(r.date+"T00:00:00Z");
+  if(!isNaN(dutyDate)&&dutyDate.getTime()<now.date.getTime()){
+    if(r.to===selected){
+      var expKey="chatSwapExpired_"+sig;
+      var seen=false;try{seen=localStorage.getItem(expKey)==="1"}catch(e){}
+      if(!seen){
+        try{localStorage.setItem(expKey,"1")}catch(e){}
+        swapRequest=null;settingSend("swap_request","",null);
+        chatBotPost("Swap request expire ho gayi sir ⏰ "+dn(r.from)+" ki "+String(r.task).toLowerCase()+" duty ki date ("+chatBotDateLbl(dutyDate)+") nikal gayi, isliye request band kar di. Kuch change nahi hua.",[]);
+      }
+    }
+    return;
+  }
+  if(r.to!==selected)return;
+  if(document.getElementById("chatSwapModal"))return;
+  var dismissKey="chatSwapLater_"+sig;
+  var later=0;try{later=+localStorage.getItem(dismissKey)||0}catch(e){}
+  if(Date.now()-later<30*60*1000)return;
+  var ov=document.createElement("div");
+  ov.id="chatSwapModal";ov.className="chat-modal-overlay";
+  ov.innerHTML='<div class="chat-modal" role="alertdialog" aria-label="Swap request">'
+    +'<h3>Swap request for you</h3>'
+    +'<p><b>'+esc(dn(r.from))+'</b> wants to shift their <b>'+esc(String(r.task).toLowerCase())+' duty</b> on <b>'+esc(r.dateLabel||r.date)+'</b> to you. '
+    +'Please take action: Approve only if you can do this duty on that date. If you Reject, nothing changes.</p>'
+    +'<div class="ov-btns"><button type="button" class="danger" id="chatSwapReject">Reject</button>'
+    +'<button type="button" id="chatSwapLater">Later</button>'
+    +'<button type="button" class="primary" id="chatSwapApprove">Approve</button></div></div>';
+  document.body.appendChild(ov);
+  document.getElementById("chatSwapLater").addEventListener("click",function(){
+    try{localStorage.setItem(dismissKey,String(Date.now()))}catch(e){}
+    ov.remove();
+  });
+  document.getElementById("chatSwapApprove").addEventListener("click",function(){
+    ov.remove();acceptSwap();
+    chatBotPost("Swap approve ho gaya sir 🎉 @"+r.from+" ki "+String(r.task).toLowerCase()+" duty ("+esc(r.dateLabel||r.date)+") ab @"+r.to+" karega. Dono ko email/history mein update mil jayega. "+botLine("praise"),[]);
+    setTimeout(refreshLive,3000);
+  });
+  document.getElementById("chatSwapReject").addEventListener("click",function(){
+    ov.remove();declineSwap();
+    chatBotPost("Swap request reject ho gayi sir 😅 @"+r.to+" ne mana kar diya, isliye @"+r.from+" ki "+String(r.task).toLowerCase()+" duty ("+esc(r.dateLabel||r.date)+") unhi ke paas rahegi. Koi baat nahi, dosti bani rahe 😄",[]);
+  });
+}
+/* ===== Reminders ===== */
+function chatActiveReminders(){
+  var cancelled={},fired={};
+  chatReminderRows.forEach(function(r){
+    if(!r.reminder)return;
+    if(r.type==="reminder-cancel")cancelled[r.reminder.id]=true;
+    if(r.type==="reminder-fired")fired[r.reminder.id]=true;
+  });
+  var out=[];
+  chatReminderRows.forEach(function(r){
+    if(r.type!=="reminder"||!r.reminder)return;
+    if(cancelled[r.reminder.id]||fired[r.reminder.id])return;
+    out.push(r.reminder);
+  });
+  out.sort(function(a,b){return a.at-b.at});
+  return out;
+}
+function chatReminderLbl(r){
+  var d=new Date(r.at);
+  var when=new Intl.DateTimeFormat("en-IN",{timeZone:"Asia/Kolkata",weekday:"short",day:"numeric",month:"short",hour:"numeric",minute:"2-digit",hour12:true}).format(d);
+  return dn(r.who)+" — "+r.what+" ("+when+")";
+}
+function chatReminderListHTML(){
+  var mine=chatActiveReminders().filter(function(r){return r.who===selected||r.by===selected});
+  if(!mine.length)return '<p style="color:var(--muted);font-size:13px;font-weight:650">No reminders yet. Use the bell button in chat, or ask @flatrota to remind you.</p>';
+  return mine.map(function(r){
+    return '<div class="rem-list-row"><span>'+esc(chatReminderLbl(r))+'</span><button type="button" data-rem-cancel="'+esc(r.id)+'">Cancel</button></div>';
+  }).join("");
+}
+function chatStoreReminder(rem){
+  rem.id="rem"+Date.now()+Math.floor(Math.random()*9999);
+  rem.by=selected;
+  sendToSheet(selected,"Chat","Group",JSON.stringify({type:"reminder",text:"",reminder:rem}))
+    .then(function(){setTimeout(loadChat,3000)}).catch(function(){toast("Reminder save nahi hua — connection check karo")});
+  chatReminderRows.push({name:selected,type:"reminder",reminder:rem,at:Date.now(),text:""});
+  chatBotPost("Reminder set ho gaya sir 🔔 "+chatReminderLbl(rem)+". Reminder chat mein usi time ke aas-paas aayega, aur email bhi jayega agar email set hai.",[]);
+}
+function chatCancelReminder(id){
+  sendToSheet(selected,"Chat","Group",JSON.stringify({type:"reminder-cancel",text:"",reminder:{id:id}}))
+    .then(function(){setTimeout(loadChat,3000)}).catch(function(){});
+  chatReminderRows.push({name:selected,type:"reminder-cancel",reminder:{id:id},at:Date.now(),text:""});
+  toast("Reminder cancelled ✓");
+}
+function chatCheckReminders(){
+  if(!selected)return;
+  chatActiveReminders().forEach(function(r){
+    /* Processor fires first (every 5 min, with email). App fires as backup
+       6 minutes after due time, only from setter/target phone. */
+    if(Date.now()<r.at+6*60*1000)return;
+    if(r.by!==selected&&r.who!==selected)return;
+    var key="chatRemFired_"+r.id;
+    try{if(localStorage.getItem(key)==="1")return;localStorage.setItem(key,"1")}catch(e){}
+    sendToSheet(CHAT_BOT,"Chat","Group",JSON.stringify({type:"reminder-fired",text:"",reminder:{id:r.id}})).catch(function(){});
+    chatReminderRows.push({name:CHAT_BOT,type:"reminder-fired",reminder:{id:r.id},at:Date.now(),text:""});
+    chatBotPost("Reminder time ho gaya sir 🔔 @"+r.who+", "+r.what+". Der mat karna, main dekh raha hu 😄",[]);
+  });
+}
+function chatParseReminder(q,otherPerson){
+  var who=/remind me/.test(q)?selected:otherPerson;
+  if(!who)return null;
+  var dates=chatParseDateWords(q);
+  var timeM=/(\d{1,2})(?::(\d{2}))?\s*(am|pm)/.exec(q)||/(\d{1,2}):(\d{2})/.exec(q);
+  if(!dates.length&&!timeM)return{text:"Reminder kab bheju sir? Aise bolo: @flatrota remind me tomorrow 10am to order groceries.",actions:[]};
+  var base=dates.length?dates[0]:now.date;
+  var hour=10,min=0;
+  if(timeM){hour=+timeM[1];min=+(timeM[2]||0);if(timeM[3]==="pm"&&hour<12)hour+=12;if(timeM[3]==="am"&&hour===12)hour=0}
+  /* base is a UTC-midnight Kolkata date; build IST instant */
+  var at=Date.UTC(base.getUTCFullYear(),base.getUTCMonth(),base.getUTCDate(),hour-5,min-30);
+  if(at<Date.now()&&!dates.length)at+=86400000;
+  var whatM=/(?:to|for)\s+(.+)$/.exec(q);
+  var what=whatM?whatM[1].replace(/\?+$/,"").trim():"your flat duty";
+  var rem={who:who,what:what,at:at};
+  return{text:"Confirm karo sir: "+chatReminderLbl(rem)+" — reminder chat mein usi time ke aas-paas aayega. Set kar du?",
+    actions:[{id:"exec:reminder:"+encodeURIComponent(JSON.stringify(rem))+":"+selected,label:"Yes, set reminder"},{id:"exec:cancel",label:"Cancel"}]};
+}
+function chatPaintReminderPanel(wrap){
+  var today=isoDay(now.date);
+  wrap.innerHTML='<div class="chat-panel"><h4>Set a reminder</h4>'
+    +'<p style="color:var(--muted);font-size:13px;font-weight:650;line-height:1.5;margin:0 0 10px">FlatRota Bot will post the reminder in this chat around that time, and email the person if their email is set.</p>'
+    +'<div class="rem-form">'
+    +'<label>Who should be reminded?<select id="remWho">'+PEOPLE.map(function(p){
+        return '<option value="'+p+'"'+(p===selected?" selected":"")+'>'+esc(dn(p))+(p===selected?" (you)":"")+'</option>'}).join("")+'</select></label>'
+    +'<label>What should the reminder say?<input id="remWhat" type="text" maxlength="120" placeholder="e.g. Order groceries"></label>'
+    +'<label>Date<input id="remDate" type="date" value="'+today+'"></label>'
+    +'<label>Time<input id="remTime" type="time" value="10:00"></label>'
+    +'<button type="button" class="chat-send" id="remSetBtn" style="width:100%">Set reminder</button>'
+    +'</div></div>';
+  document.getElementById("remSetBtn").addEventListener("click",function(){
+    var who=document.getElementById("remWho").value;
+    var what=document.getElementById("remWhat").value.trim();
+    var date=document.getElementById("remDate").value;
+    var time=document.getElementById("remTime").value||"10:00";
+    if(!what){toast("Pehle likho reminder mein kya bolna hai");return}
+    if(!date){toast("Date choose karo sir");return}
+    var dp=date.split("-"),tp=time.split(":");
+    var at=Date.UTC(+dp[0],+dp[1]-1,+dp[2],+tp[0]-5,+tp[1]-30);
+    chatPanel="";chatPaintPanel();
+    chatStoreReminder({who:who,what:what,at:at});
+  });
+}
+/* ===== Voice messages ===== */
+function chatDurLbl(sec){
+  sec=Math.round(sec||0);
+  return Math.floor(sec/60)+":"+("0"+(sec%60)).slice(-2);
+}
+var chatRecorder=null,chatRecChunks=[],chatRecStart=0,chatRecTimer=null,chatRecStream=null;
+function chatStartRecording(){
+  if(!navigator.mediaDevices||!window.MediaRecorder){
+    toast("Voice recording is not supported in this browser. Text, stickers and photos still work.");
+    return;
+  }
+  navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+    chatRecStream=stream;chatRecChunks=[];
+    var mime="";
+    ["audio/mp4","audio/webm;codecs=opus","audio/webm","audio/ogg"].forEach(function(m){
+      if(!mime&&window.MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(m))mime=m;
+    });
+    chatRecorder=mime?new MediaRecorder(stream,{mimeType:mime}):new MediaRecorder(stream);
+    chatRecorder.ondataavailable=function(e){if(e.data&&e.data.size)chatRecChunks.push(e.data)};
+    chatRecorder.onstop=function(){chatFinishRecording(mime)};
+    chatRecStart=Date.now();
+    chatRecorder.start();
+    var wrap=document.getElementById("chatRecWrap");
+    if(wrap){
+      wrap.innerHTML='<div class="chat-recbar"><span class="chat-rec-dot"></span><span>Recording… <span id="chatRecTime">0:00</span> / 2:00</span>'
+        +'<button type="button" class="chat-rec-cancel" id="chatRecCancel">Cancel</button>'
+        +'<button type="button" class="chat-rec-send" id="chatRecSend">Send voice</button></div>';
+      document.getElementById("chatRecCancel").addEventListener("click",function(){chatCancelRecording()});
+      document.getElementById("chatRecSend").addEventListener("click",function(){if(chatRecorder&&chatRecorder.state!=="inactive")chatRecorder.stop()});
+    }
+    clearInterval(chatRecTimer);
+    chatRecTimer=setInterval(function(){
+      var sec=(Date.now()-chatRecStart)/1000;
+      var el=document.getElementById("chatRecTime");
+      if(el)el.textContent=chatDurLbl(sec);
+      if(sec>=120&&chatRecorder&&chatRecorder.state!=="inactive"){
+        toast("Voice message limit is 2 minutes — sending what you recorded.");
+        chatRecorder.stop();
+      }
+    },250);
+  }).catch(function(){
+    toast("Mic permission nahi mili sir. Browser settings mein microphone allow karo, phir voice message jayega. Text chat abhi bhi chalega.");
+  });
+}
+var chatRecCancelled=false;
+function chatCancelRecording(){
+  chatRecCancelled=true;
+  if(chatRecorder&&chatRecorder.state!=="inactive")chatRecorder.stop();
+  else chatCleanupRecording();
+}
+function chatCleanupRecording(){
+  clearInterval(chatRecTimer);
+  if(chatRecStream)chatRecStream.getTracks().forEach(function(t){t.stop()});
+  chatRecStream=null;chatRecorder=null;
+  var wrap=document.getElementById("chatRecWrap");if(wrap)wrap.innerHTML="";
+}
+function chatFinishRecording(mime){
+  var duration=(Date.now()-chatRecStart)/1000;
+  var chunks=chatRecChunks.slice();
+  var cancelled=chatRecCancelled;chatRecCancelled=false;
+  chatCleanupRecording();
+  if(cancelled){toast("Voice message cancelled");return}
+  if(duration<0.5||!chunks.length){toast("Recording bahut chhoti thi sir — phir se try karo");return}
+  var type=(mime||"audio/webm").split(";")[0];
+  var ext=type.indexOf("mp4")!==-1?"m4a":type.indexOf("ogg")!==-1?"ogg":"webm";
+  var blob=new Blob(chunks,{type:type});
+  var localUrl=URL.createObjectURL(blob);
+  var temp={name:selected,type:"voice",text:"",mentions:[],replyTo:null,url:"",localUrl:localUrl,
+    sticker:"",actions:[],fileName:"voice."+ext,fileSize:blob.size,duration:duration,at:Date.now(),pending:true};
+  chatPendingMedia.push(temp);renderChat(true);
+  var fd=new FormData();fd.append("file",blob,"voice."+ext);
+  fetch("https://tmpfiles.org/api/v1/upload",{method:"POST",body:fd})
+    .then(function(r){return r.json()})
+    .then(function(j){
+      var page=j&&j.data&&j.data.url;
+      if(!page)throw new Error("no url");
+      chatPendingMedia=chatPendingMedia.filter(function(p){return p!==temp});
+      chatSendPayload({type:"voice",url:page.replace("tmpfiles.org/","tmpfiles.org/dl/"),text:"",duration:Math.round(duration)});
+    }).catch(function(){
+      chatPendingMedia=chatPendingMedia.filter(function(p){return p!==temp});
+      renderChat(false);
+      toast("Voice upload failed — check internet and try again");
+    });
+}
+var chatAudioEl=null,chatAudioBtn=null;
+function chatPlayVoice(btn){
+  var url=btn.getAttribute("data-voice-play");
+  if(chatAudioEl&&chatAudioBtn===btn&&!chatAudioEl.paused){
+    chatAudioEl.pause();btn.textContent="▶";return;
+  }
+  if(chatAudioEl){chatAudioEl.pause();if(chatAudioBtn)chatAudioBtn.textContent="▶"}
+  chatAudioEl=new Audio(url);chatAudioBtn=btn;
+  btn.textContent="⏸";
+  var fill=btn.parentElement.querySelector(".chat-voice-fill");
+  chatAudioEl.addEventListener("timeupdate",function(){
+    if(fill&&chatAudioEl.duration)fill.style.width=(chatAudioEl.currentTime/chatAudioEl.duration*100)+"%";
+  });
+  chatAudioEl.addEventListener("ended",function(){btn.textContent="▶";if(fill)fill.style.width="0%"});
+  chatAudioEl.play().catch(function(){btn.textContent="▶";toast("Voice message play nahi hua — internet check karo")});
+}
+function chatBotReply(question){
+  var ans=chatBotAnswer(question);
+  chatBotPost(ans.text,ans.actions);
+}
+function chatBotAction(id){
+  if(id.indexOf("exec:")===0){chatBotExec(id.slice(5));return}
+  if(id==="open-menu"){closeProfile();setTimeout(function(){var m=document.getElementById("menuCard");if(m)m.scrollIntoView({behavior:"smooth",block:"start"})},80)}
+  else if(id==="open-swap")openSwapShift();
+  else if(id==="open-home")closeProfile();
+  else if(id==="open-history")openHistory();
+  else if(id==="open-profile")openProfile();
+  else if(id==="open-guide")showTour("full");
+  else if(id==="open-chat-settings")openChatSettings();
+}
+/* ===== Chat settings panel (inside chat screen) ===== */
+function openChatSettings(){
+  var old=document.getElementById("chatSetOverlay");if(old)old.remove();
+  var p=getPrefs();
+  function toggleRow(key,title,sub){
+    return '<div class="chat-set-row"><div class="cs-main"><div class="cs-title">'+title+'</div><div class="cs-sub">'+sub+'</div></div>'
+      +'<button type="button" class="switch'+(p[key]?" on":"")+'" data-chat-pref="'+key+'" role="switch" aria-checked="'+(p[key]?"true":"false")+'" aria-label="'+title+'"><i></i></button></div>';
+  }
+  function segRow(key,title,sub,options){
+    return '<div class="chat-set-row" style="flex-direction:column;align-items:stretch"><div class="cs-main"><div class="cs-title">'+title+'</div><div class="cs-sub">'+sub+'</div></div>'
+      +'<div class="chat-seg">'+options.map(function(o){
+        return '<button type="button" data-chat-seg="'+key+':'+o[0]+'" class="'+(p[key]===o[0]?"on":"")+'">'+o[1]+'</button>'}).join("")+'</div></div>';
+  }
+  var ov=document.createElement("div");
+  ov.id="chatSetOverlay";ov.className="chat-set-overlay";
+  ov.innerHTML='<div class="chat-set-card" role="dialog" aria-label="Chat settings">'
+    +'<h3>Chat settings</h3><p>These choices are only for you on this phone. The same sound and chat switches also appear in the main Settings, and both places stay in sync.</p>'
+    +toggleRow("chatSounds","Chat sounds","A soft sound when you send a message, and when a new message from someone else arrives while the app is open.")
+    +toggleRow("chatMentionBadge","Mention badge","When someone mentions you with @, the Message button shows a gold @ badge. Turn off for a plain count.")
+    +toggleRow("chatBotWelcome","Bot welcome message","FlatRota Bot greets you the first time you open flat chat.")
+    +toggleRow("chatBotJoin","Bot can join chats on its own","When flatmates discuss duties or menu, FlatRota Bot may join with the correct duty and date. It will not reply to every message.")
+    +toggleRow("chatVoice","Voice messages","Show the mic button beside the message box so you can record voice messages.")
+    +toggleRow("chatShowMedia","Show photos and GIFs automatically","Turn off to save data — photos, GIFs and videos then load only when you tap them.")
+    +segRow("chatWallpaper","Chat wallpaper","The background colour of this chat screen.",[["plain","Plain"],["pine","Pine"],["cream","Cream"],["dots","Dots"]])
+    +segRow("chatFont","Message size","How big message text looks in chat.",[["small","Small"],["medium","Medium"],["large","Large"]])
+    +segRow("chatPhotoQuality","Photo quality","Photos are made smaller before sending, so they upload fast. Data saver uses the least internet.",[["saver","Data saver"],["balanced","Balanced"],["high","High"]])
+    +'<div class="chat-set-row" style="flex-direction:column;align-items:stretch"><div class="cs-main"><div class="cs-title">My reminders</div><div class="cs-sub">Reminders appear in chat around the set time. You can cancel yours here.</div></div><div id="chatRemList">'+chatReminderListHTML()+'</div></div>'
+    +'<div class="ov-btns" style="margin-top:14px"><button type="button" class="primary" id="chatSetClose">Done</button></div>'
+    +'</div>';
+  document.body.appendChild(ov);
+  ov.addEventListener("click",function(e){if(e.target===ov)ov.remove()});
+  document.getElementById("chatSetClose").addEventListener("click",function(){ov.remove()});
+  ov.querySelectorAll("[data-rem-cancel]").forEach(function(b){
+    b.addEventListener("click",function(){chatCancelReminder(b.getAttribute("data-rem-cancel"));openChatSettings()});
+  });
+  ov.querySelectorAll("[data-chat-pref]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var k=b.getAttribute("data-chat-pref");
+      setPref(k,!getPrefs()[k]);chatApplyLook();openChatSettings();renderChat(false);
+    });
+  });
+  ov.querySelectorAll("[data-chat-seg]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var parts=b.getAttribute("data-chat-seg").split(":");
+      setPref(parts[0],parts[1]);chatApplyLook();openChatSettings();renderChat(false);
+    });
+  });
+}
+
 /* Guide tour */
 var TOUR_STEPS=[
  {t:"Your turns",x:"The first card shows this Sunday's bathroom duty, this week's groceries and the monthly kitchen duty. Every card says who does it and on which date, in a full sentence."},
  {t:"Today's food",x:"The Food button at the bottom shows today's dish and the full week menu. The person whose groceries week it is adds the menu; if they are busy, anyone can help edit it."},
  {t:"Ratings and rewards",x:"After a duty is done, flatmates rate it from 1 to 5. Tap a number, then tap again to send. Good ratings earn reward points; at 3 points a bathroom turn moves ahead."},
- {t:"Swap or shift a duty",x:"Tap Swap at the bottom. Away from the flat? Mark your away dates and duties shift by themselves, with your turn back when you return. Some other work that day? Request a swap — nothing changes until the other person accepts."},
- {t:"More options and settings",x:"The button at the top right opens contacts, reminder email and Settings. The bottom buttons are Home, Food, Swap, History and Profile."}
+ {t:"Flat chat",x:"Tap Message at the bottom to talk with all flatmates in one group chat. Send stickers, GIFs and photos, mention someone with @, or ask @flatrota who has duty today. Chat settings are behind the gear button inside chat."},
+ {t:"Swap or shift a duty",x:"Tap the menu button at the top right, then Swap or shift a duty. Away from the flat? Mark your away dates and duties shift by themselves, with your turn back when you return. Some other work that day? Request a swap — nothing changes until the other person accepts."},
+ {t:"More options and settings",x:"The button at the top right opens Swap or shift a duty, contacts, reminder email and Settings. The bottom buttons are Home, Food, Message, History and Profile."}
 ];
 var tourStep=0,tourMode="full";
 function showTour(mode){
@@ -1758,7 +3021,7 @@ function showTour(mode){
   document.getElementById("tourOv").hidden=false;paintTour();
 }
 function paintTour(){
-  var steps=tourMode==="new"?[{t:"What's new",x:"The bottom buttons are Home, Food, Swap, History and Profile. Away from the flat? Tap Swap and mark your away dates — duties shift by themselves and your turn comes back when you return. All duties now sit in one simple card — who, which date, and one button."}]:TOUR_STEPS;
+  var steps=tourMode==="new"?[{t:"What's new",x:"New: tap Message at the bottom for one group chat with all flatmates. The bottom buttons are now Home, Food, Message, History and Profile. Swap or shift a duty has moved to the menu button at the top right — nothing is removed."}]:TOUR_STEPS;
   var s=steps[tourStep];
   document.getElementById("tourTitle").textContent=s.t+"  ("+(tourStep+1)+" of "+steps.length+")";
   document.getElementById("tourText").textContent=s.x;
@@ -1768,13 +3031,13 @@ function paintTour(){
 }
 function endTour(){
   document.getElementById("tourOv").hidden=true;
-  if(selected){try{localStorage.setItem("tourSeen_"+selected,"4")}catch(e){}}
+  if(selected){try{localStorage.setItem("tourSeen_"+selected,"5")}catch(e){}}
 }
 function maybeTour(){
   try{if(typeof missingCase==="function"&&missingCase())return}catch(e){}
   if(!selected||showFirst)return;
   var seen=null;try{seen=localStorage.getItem("tourSeen_"+selected)}catch(e){}
-  if(seen==="4")return;
+  if(seen==="5")return;
   if(!document.getElementById("emailGate").hidden)return;
   showTour(seen?"new":"full");
 }
@@ -1783,7 +3046,7 @@ function maybeTour(){
    Stored on this phone per person: prefs_<name>. Nothing is hard-coded
    for one flat — every user turns features/widgets on or off for
    themselves only. */
-var PREF_DEFAULTS={bath:true,groc:true,kitchen:true,ratings:true,announceBtn:true,cookmaid:true,festival:true,
+var PREF_DEFAULTS={bath:true,groc:true,kitchen:true,ratings:true,announceBtn:true,cookmaid:true,festival:true,chat:true,chatSounds:true,chatWallpaper:"plain",chatFont:"medium",chatBotWelcome:true,chatMentionBadge:true,chatShowMedia:true,chatPhotoQuality:"balanced",chatBotJoin:true,chatVoice:true,
   theme:"auto",order:"turns",wDish:true,wMonth:true,wAnnounce:true};
 var prefsCache={};
 function getPrefs(){
@@ -1814,6 +3077,7 @@ function applyPrefs(){
   if(!p.wAnnounce)show("annStack",false);
   if(!p.cookmaid)show("absentLine",false);
   showAlways("menuCard",p.wDish);
+  var bnChat=document.getElementById("bnChat");if(bnChat)bnChat.hidden=!p.chat;
   showAlways("weeksToggle",p.wMonth);
   if(!p.wMonth)show("weeksList",false);
   /* Home order: turns card vs menu card */
@@ -1896,6 +3160,8 @@ function renderSettings(){
     +toggleRow("announceBtn","Make an announcement button","The button to post your own message for everyone. It stays until you remove it.")
     +toggleRow("cookmaid","Cook and maid line","Shows on home only on days the cook or maid is not coming.")
     +toggleRow("festival","Festival themes","Colours and decorations around festivals, like Christmas and Diwali.")
+    +toggleRow("chat","Flat chat (Message button)","One group chat for all flatmates, from the Message button at the bottom. Turning this off hides the button only for you.")
+    +toggleRow("chatSounds","Chat sounds","A soft sound when you send a message, and when a new message from someone else arrives while the app is open.")
     +'</div>';
   /* Dashboard */
   html+='<div class="prof-sec" id="setSecDash"><h3>My home page</h3><p>How your home page looks. Changes apply straight away.</p>'
@@ -2011,6 +3277,7 @@ function loadAdmin(){
       if(k==="swap_request"){try{swapRequest=v?JSON.parse(v):null}catch(e){swapRequest=null}}
       if(k==="dish_requests"){try{var dr=JSON.parse(v||"[]");if(Array.isArray(dr))dishRequests=dr}catch(e){}}
     });
+    if(typeof checkSwapPopup==="function")checkSwapPopup();
   }).catch(function(){});
 }
 function openAdmin(){
@@ -2538,7 +3805,7 @@ function acceptSwap(){
 var ssSwapDuty=null, ssSwapTo=null, ssAwayOpen=false, ssAwayFrom="", ssAwayTo="", ssSavedNote="", ssUndoAway=null;
 function openSwapShift(){
   if(!selected)return;
-  viewMode="swapshift";setNavState("swap");pushView("#swap","Swap or shift a duty");profileOpen=true;document.body.classList.add("profile-open");
+  viewMode="swapshift";setNavState("");pushView("#swap","Swap or shift a duty");profileOpen=true;document.body.classList.add("profile-open");
   var pv=document.getElementById("profileView");pv.hidden=false;
   document.getElementById("pvTitle").textContent="Swap or shift a duty";
   renderSwapShift();window.scrollTo(0,0);
@@ -3920,6 +5187,7 @@ function render(){
   else if(profileOpen&&viewMode==="history")renderHistory();
   else if(profileOpen&&viewMode==="swapshift")renderSwapShift();
   else if(profileOpen&&viewMode==="contacts")openContacts();
+  else if(profileOpen&&viewMode==="chat")renderChat(false);
   applyPrefs();
   maybeTour();
 }
@@ -4073,7 +5341,8 @@ window.addEventListener("popstate",function(){
   var h=location.hash;
   if(h==="#history"&&selected){profileOpen=true;viewMode="history";document.body.classList.add("profile-open");document.getElementById("profileView").hidden=false;document.getElementById("pvTitle").textContent="History";renderHistory();setNavState("history");document.title="History · Flat Rota"}
   else if(h==="#profile"&&selected){profileOpen=true;viewMode="profile";document.body.classList.add("profile-open");document.getElementById("profileView").hidden=false;document.getElementById("pvTitle").textContent="Profile";renderProfile();setNavState("profile");document.title="Profile · Flat Rota"}
-  else if(h==="#swap"&&selected){profileOpen=true;viewMode="swapshift";document.body.classList.add("profile-open");document.getElementById("profileView").hidden=false;document.getElementById("pvTitle").textContent="Swap or shift a duty";renderSwapShift();setNavState("swap");document.title="Swap or shift a duty · Flat Rota"}
+  else if(h==="#swap"&&selected){profileOpen=true;viewMode="swapshift";document.body.classList.add("profile-open");document.getElementById("profileView").hidden=false;document.getElementById("pvTitle").textContent="Swap or shift a duty";renderSwapShift();setNavState("");document.title="Swap or shift a duty · Flat Rota"}
+  else if(h==="#chat"&&selected){openChat()}
   else if(profileOpen){profileOpen=false;document.body.classList.remove("profile-open");document.getElementById("profileView").hidden=true;setNavState("home");document.title="Flat Rota";window.scrollTo(0,0)}
 });
 var _rt=document.getElementById("retryBtnTop");
@@ -4082,6 +5351,7 @@ render();
 if(selected&&location.hash==="#history")openHistory();
 else if(selected&&location.hash==="#profile")openProfile();
 else if(selected&&location.hash==="#swap")openSwapShift();
+else if(selected&&location.hash==="#chat")openChat();
 refreshLive();
 })();
 
@@ -4093,7 +5363,7 @@ document.querySelectorAll("#bottomNav button").forEach(function(b){b.addEventLis
   function closeSub(){var pv=document.getElementById("profileView");if(pv&&!pv.hidden){var bk=document.getElementById("pvBack");if(bk)bk.click()}}
   if(k==="home"){closeSub();window.scrollTo({top:0,behavior:"smooth"})}
   else if(k==="menu"){closeSub();setTimeout(function(){var m=document.getElementById("menuCard");if(m)m.scrollIntoView({behavior:"smooth",block:"start"})},60)}
-  else if(k==="swap")document.getElementById("miSwapShift").click();
+  else if(k==="chat")document.getElementById("miChat").click();
   else if(k==="history")document.getElementById("miHistory").click();
   else if(k==="profile")document.getElementById("miProfile").click();
 })});
