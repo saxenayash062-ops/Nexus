@@ -1,5 +1,10 @@
 # Flat Rota Changelog
 
+## 2026-12-24-flat-chat-3
+- Generative-UI bot cards: duty/menu/week/reminder/swap answers as
+  interactive cards in chat (payload card field, all profiles),
+  buttons route through existing actions/approval rules.
+
 ## 2026-12-24-flat-chat-2
 - Chat interface redesign (best-of messaging apps): Telegram-style header
   with group avatar/member ring row + search, WhatsApp bubble grouping/

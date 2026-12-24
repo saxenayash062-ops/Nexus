@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"/>
 <meta http-equiv="Pragma" content="no-cache"/>
 <meta http-equiv="Expires" content="0"/>
-<meta name="app-version" content="2026-12-24-flat-chat-2"/>
+<meta name="app-version" content="2026-12-24-flat-chat-3"/>
 <meta name="description" content="Flat Rota — bathroom, groceries, menu and kitchen turns for your flat, sorted in seconds."/><meta name="theme-color" content="#0B3D2E"/><meta property="og:title" content="Flat Rota"/><meta property="og:description" content="Your flat duties, menu and turns — sorted in seconds."/><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2724%27 fill=%27%230B3D2E%27/%3E%3Cpath d=%27M28 52 50 30l22 22v22H58V58H42v16H28z%27 fill=%27%23FFF7E6%27/%3E%3C/svg%3E"/><link rel="manifest" href="manifest.json"/>
 <title>Flat Rota</title>
 <script id="hatch-space-target">
@@ -1274,6 +1274,19 @@ html[data-theme-pref="dark"] .chat-row.mine .chat-bubble{background:linear-gradi
 @keyframes reactBurst{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(var(--bx),var(--by)) scale(.2);opacity:0}}
 .react-burst{position:absolute;left:50%;top:50%;width:6px;height:6px;border-radius:50%;pointer-events:none;animation:reactBurst .55s ease-out both;z-index:6}
 .chat-bubble{-webkit-touch-callout:none}
+/* Generative-UI bot cards */
+.bot-card{margin-top:9px;background:linear-gradient(160deg,color-mix(in srgb,var(--teal-soft,#E7F2EC) 72%,var(--card)),var(--card));border:1px solid color-mix(in srgb,var(--gold,#C79A3B) 42%,var(--line));border-radius:16px;padding:12px 13px;box-shadow:var(--shadow-sm);min-width:min(260px,68vw)}
+.bot-card-kicker{font-size:10.5px;font-weight:900;letter-spacing:.09em;text-transform:uppercase;color:var(--teal-dark,#0B3D2E);opacity:.75}
+.bot-card-title{font-size:16.5px;font-weight:900;line-height:1.25;margin:2px 0 8px;color:var(--ink)}
+.bot-card-rows{display:grid;gap:5px}
+.bot-card-row{display:flex;justify-content:space-between;gap:14px;font-size:13px;line-height:1.35}
+.bot-card-row span{color:var(--muted);font-weight:700}
+.bot-card-row b{color:var(--ink);font-weight:850;text-align:right}
+.bot-card .chat-actions{margin-top:11px}
+.bot-card .chat-actions button{background:var(--teal,#0B3D2E);color:#FAF7F3;border-color:transparent;min-height:38px}
+.bot-card .chat-actions button.ghost{background:var(--card);color:var(--teal-dark,#0B3D2E);border-color:var(--line)}
+.bot-card .chat-actions button:active{transform:scale(.96)}
+
 body.chat-open .pv-head{display:none}
 .chat-hero{margin-top:2px}
 @media(prefers-reduced-motion:reduce){.chat-react-row button,.chat-reactions span.pop,.react-burst{animation:none}.chat-react-row button{transition:none}}
@@ -2095,9 +2108,9 @@ function chatParsePayload(msg){
     try{var o=JSON.parse(msg);if(o&&(typeof o.text==="string"||o.type))
       return{type:o.type||"text",text:(o.text||"").trim(),mentions:Array.isArray(o.mentions)?o.mentions:chatMentionsIn(o.text||""),
         replyTo:o.replyTo||null,url:o.url||"",sticker:o.sticker||"",actions:Array.isArray(o.actions)?o.actions:[],
-        target:o.target||null,emoji:o.emoji||"",fileName:o.fileName||"",fileSize:o.fileSize||0,reminder:o.reminder||null,duration:o.duration||0};}catch(e){}
+        target:o.target||null,emoji:o.emoji||"",fileName:o.fileName||"",fileSize:o.fileSize||0,reminder:o.reminder||null,duration:o.duration||0,card:(o.card&&typeof o.card==="object")?o.card:null};}catch(e){}
   }
-  return{type:"text",text:msg,mentions:chatMentionsIn(msg),replyTo:null,url:"",sticker:"",actions:[],target:null,emoji:"",fileName:"",fileSize:0,reminder:null,duration:0};
+  return{type:"text",text:msg,mentions:chatMentionsIn(msg),replyTo:null,url:"",sticker:"",actions:[],target:null,emoji:"",fileName:"",fileSize:0,reminder:null,duration:0,card:null};
 }
 function loadChat(){
   return gvizLoad("Chat").then(function(resp){
@@ -2114,7 +2127,7 @@ function loadChat(){
         else{var pd=new Date(raw.replace(" ","T"));if(!isNaN(pd.getTime()))d=pd}
         var rec={name:name,at:d?d.getTime():0,type:parsed.type,text:parsed.text,mentions:parsed.mentions,
           replyTo:parsed.replyTo,url:parsed.url,sticker:parsed.sticker,actions:parsed.actions,
-          target:parsed.target,emoji:parsed.emoji,fileName:parsed.fileName,fileSize:parsed.fileSize,reminder:parsed.reminder,duration:parsed.duration};
+          target:parsed.target,emoji:parsed.emoji,fileName:parsed.fileName,fileSize:parsed.fileSize,reminder:parsed.reminder,duration:parsed.duration,card:parsed.card};
         if(parsed.type==="reaction")reactions.push(rec);
         else if(parsed.type==="reminder"||parsed.type==="reminder-cancel"||parsed.type==="reminder-fired")reminders.push(rec);
         else rows.push(rec);
@@ -2141,7 +2154,7 @@ function loadChat(){
 function chatAllMessages(){
   var all=chatRows.map(function(r){var o=Object.assign({},r);o.pending=false;return o});
   chatPending().forEach(function(p){all.push({name:p.name,type:p.type||"text",text:p.text||"",mentions:p.mentions||chatMentionsIn(p.text||""),
-    replyTo:p.replyTo||null,url:p.url||"",sticker:p.sticker||"",actions:p.actions||[],fileName:p.fileName||"",fileSize:p.fileSize||0,at:p.at,pending:true})});
+    replyTo:p.replyTo||null,url:p.url||"",sticker:p.sticker||"",actions:p.actions||[],card:p.card||null,fileName:p.fileName||"",fileSize:p.fileSize||0,at:p.at,pending:true})});
   chatPendingMedia.forEach(function(p){all.push(p)});
   all.sort(function(a,b){return a.at-b.at});
   return all;
@@ -2241,6 +2254,19 @@ function closeChatExtras(){
   clearInterval(chatPollTimer);chatPollTimer=null;chatPanel="";chatReactFor=null;
   var ov=document.getElementById("chatSetOverlay");if(ov)ov.remove();
 }
+function botCardHTML(card,actions){
+  if(!card||typeof card!=="object")return "";
+  var rows=Array.isArray(card.rows)?card.rows.slice(0,8):[];
+  var h='<div class="bot-card"><div class="bot-card-kicker">'+esc(card.kicker||"Flat Rota")+'</div>'
+    +'<div class="bot-card-title">'+esc(card.title||"")+'</div>'
+    +'<div class="bot-card-rows">'+rows.map(function(r){
+        return '<div class="bot-card-row"><span>'+esc(r.label||"")+'</span><b>'+esc(r.value||"")+'</b></div>'}).join("")+'</div>';
+  if(actions&&actions.length){
+    h+='<div class="chat-actions">'+actions.map(function(a,i){
+      return '<button type="button" class="'+(i===0?"":"ghost")+'" data-bot-action="'+esc(a.id)+'">'+esc(a.label)+'</button>'}).join("")+'</div>';
+  }
+  return h+'</div>';
+}
 function chatBotWelcomeHTML(){
   if(!getPrefs().chatBotWelcome)return"";
   var seen=false;try{seen=localStorage.getItem("chatBotWelcomed_"+selected)==="1"}catch(e){}
@@ -2324,8 +2350,9 @@ function renderChat(scrollBottom){
       }else{
         inner+='<div class="chat-text">'+chatTextHTML(m.text)+'</div>';
       }
+      if(m.card)inner+=botCardHTML(m.card,m.actions);
       inner+=stamp;
-      if(m.actions&&m.actions.length){
+      if(!m.card&&m.actions&&m.actions.length){
         inner+='<div class="chat-actions">'+m.actions.map(function(a){
           return '<button type="button" data-bot-action="'+esc(a.id)+'">'+esc(a.label)+'</button>'}).join("")+'</div>';
       }
@@ -2753,8 +2780,10 @@ function chatBotAnswer(question){
   }
   if(/my reminders|reminders dikhao|list reminders/.test(q)){
     var mine=chatActiveReminders().filter(function(r){return r.who===selected||r.by===selected});
-    return{text:mine.length?("Tumhare reminders ye rahe:\n"+mine.map(function(r){return "• "+chatReminderLbl(r)}).join("\n")+"\nCancel karna hai toh chat settings (gear button) mein My reminders se kar sakte ho.")
+    return{text:mine.length?"Tumhare reminders ye rahe, sir. Cancel karna hai toh chat settings mein My reminders se kar sakte ho."
       :"Abhi tumhara koi reminder nahi hai. Bolna ho toh aise bolo: @flatrota remind me tomorrow 10am to order groceries.",
+      card:mine.length?{kicker:"My reminders",title:mine.length+" reminder"+(mine.length>1?"s":"")+" set",
+        rows:mine.slice(0,6).map(function(r){return{label:dn(r.who),value:chatReminderLbl(r)}})}:null,
       actions:[{id:"open-chat-settings",label:"Chat settings"}]};
   }
   if(/(swap|shift|exchange)/.test(q)&&/(my|meri|mera|duty|bathroom|groceries|kitchen)/.test(q)){
@@ -2798,30 +2827,56 @@ function chatBotAnswer(question){
       actions:[{id:"exec:remindduty:"+otherPerson+":"+selected,label:"Yes, remind "+dn(otherPerson)},{id:"exec:cancel",label:"Cancel"}]};
   }
 
+  if(/week|overview|summary|poora|saari duty|all duties/.test(q)){
+    return{text:"Ye raha is week ka pura hisaab, sir. Koi duty miss hui toh main yaad dila dunga 😄",
+      card:{kicker:"Week overview",title:"Week of "+chatBotDateLbl(w.monday),rows:[
+        {label:"Bathroom",value:dn(w.bath)+" · "+chatBotDateLbl(bathDutyDate(w))+" · "+(w.bathStatus||"Pending")},
+        {label:"Groceries",value:dn(w.groc)+" · "+chatBotDateLbl(addDays(w.monday,-1))+" · "+(w.grocStatus||"Pending")},
+        {label:"Menu by",value:dn(w.groc)},
+        {label:"Next bathroom",value:dn(nw.bath)+" · "+chatBotDateLbl(bathDutyDate(nw))},
+        {label:"Next groceries",value:dn(nw.groc)+" · "+chatBotDateLbl(addDays(nw.monday,-1))}]},
+      actions:[{id:"open-home",label:"Open Home"},{id:"open-menu",label:"Open Food"}]};
+  }
   /* --- Information questions (live data only) --- */
   if(/bathroom|clean/.test(q)){
     var bd=bathDutyDate(w);
     var line=(w.bathStatus||"Pending")==="Done"?botLine("done"):botLine("pending");
-    return{text:who(w.bath)+(w.bath===selected?" ko":" ko")+" bathroom clean karna hai "+chatBotDateLbl(bd)+" ko. Status: "+(w.bathStatus||"Pending")+". Agli turn "+dn(nw.bath)+" ki hai "+chatBotDateLbl(bathDutyDate(nw))+" ko. "+line,
-      actions:[{id:"open-home",label:"Open Home"},{id:"open-swap",label:"Swap or shift"}]};
+    return{text:who(w.bath)+" ko bathroom clean karna hai "+chatBotDateLbl(bd)+" ko. "+line,
+      card:{kicker:"Bathroom duty",title:dn(w.bath)+" — "+chatBotDateLbl(bd),rows:[
+        {label:"Person",value:dn(w.bath)},{label:"Date",value:chatBotDateLbl(bd)},
+        {label:"Status",value:(w.bathStatus||"Pending")},
+        {label:"Next turn",value:dn(nw.bath)+" · "+chatBotDateLbl(bathDutyDate(nw))}]},
+      actions:(w.bath===selected?[{id:"exec:done:Bathroom:"+selected,label:"Mark done"}]
+        :[{id:"exec:remindduty:"+w.bath+":"+selected,label:"Remind "+dn(w.bath)}])
+        .concat([{id:"open-swap",label:"Swap or shift"},{id:"open-home",label:"Open Home"}])};
   }
   if(/grocer|order|sabzi|rashan/.test(q)){
-    return{text:who(w.groc)+" groceries order karega "+chatBotDateLbl(addDays(w.monday,-1))+" ko, week of "+chatBotDateLbl(w.monday)+" ke liye. Status: "+(w.grocStatus||"Pending")+". Agli turn "+dn(nw.groc)+" ki hai "+chatBotDateLbl(addDays(nw.monday,-1))+" ko.",
-      actions:[{id:"open-menu",label:"Open Food"},{id:"open-swap",label:"Swap or shift"}]};
+    return{text:who(w.groc)+" groceries order karega "+chatBotDateLbl(addDays(w.monday,-1))+" ko.",
+      card:{kicker:"Groceries duty",title:dn(w.groc)+" — "+chatBotDateLbl(addDays(w.monday,-1)),rows:[
+        {label:"Person",value:dn(w.groc)},{label:"Order by",value:chatBotDateLbl(addDays(w.monday,-1))},
+        {label:"For week of",value:chatBotDateLbl(w.monday)},{label:"Status",value:(w.grocStatus||"Pending")},
+        {label:"Next turn",value:dn(nw.groc)+" · "+chatBotDateLbl(addDays(nw.monday,-1))}]},
+      actions:(w.groc===selected?[{id:"exec:done:Groceries:"+selected,label:"Mark done"}]
+        :[{id:"exec:remindduty:"+w.groc+":"+selected,label:"Remind "+dn(w.groc)}])
+        .concat([{id:"open-menu",label:"Open Food"},{id:"open-swap",label:"Swap or shift"}])};
   }
   if(/menu|food|eat|dish|cook|khana/.test(q)){
     var menu=w.menu||[];
     var today=todayIdx<6?menu[todayIdx]:"";
     var weekTxt=DAYS.map(function(d,i){return d.slice(0,3)+": "+(menu[i]||"not set")}).join(" · ");
     var missing=!menu.some(function(x){return x});
-    return{text:(todayIdx===6?"Aaj Sunday hai, cook ki chhutti. Khud kuch bana lo ya order kar lo 😄":today?"Aaj ka khana hai: "+today+". Pet khush, dil khush 😄":"Aaj ka dish abhi set nahi hai. "+dn(w.groc)+" is week ka menu add karega. "+(missing?botLine("menuMissing"):""))
-      +" Poora week — "+weekTxt+".",
+    return{text:(todayIdx===6?"Aaj Sunday hai, cook ki chhutti. Khud kuch bana lo ya order kar lo 😄":today?"Aaj ka khana hai: "+today+". Pet khush, dil khush 😄":"Aaj ka dish abhi set nahi hai. "+dn(w.groc)+" is week ka menu add karega. "+(missing?botLine("menuMissing"):"")),
+      card:{kicker:"This week's menu",title:todayIdx<6&&today?DAYS[todayIdx]+": "+today:"Menu — week of "+chatBotDateLbl(w.monday),
+        rows:DAYS.map(function(d,i){return{label:d.slice(0,3),value:menu[i]||"not set"}})},
       actions:[{id:"open-menu",label:"Open Food"}]};
   }
   if(/kitchen/.test(q)){
     var kd=kitchenDuty();
     if(!kd)return{text:"Kitchen organising duty abhi is flat mein off hai sir.",actions:[{id:"open-home",label:"Open Home"}]};
-    return{text:who(kd.person)+" kitchen organise karega "+chatBotDateLbl(kd.date)+" ko. Status: "+(kd.done?"Done":"Pending")+".",
+    return{text:who(kd.person)+" kitchen organise karega "+chatBotDateLbl(kd.date)+" ko.",
+      card:{kicker:"Kitchen duty",title:dn(kd.person)+" — "+chatBotDateLbl(kd.date),rows:[
+        {label:"Person",value:dn(kd.person)},{label:"Date",value:chatBotDateLbl(kd.date)},
+        {label:"Status",value:kd.done?"Done":"Pending"}]},
       actions:[{id:"open-home",label:"Open Home"}]};
   }
   if(/swap|shift|away|leave|travel/.test(q)){
@@ -2848,7 +2903,10 @@ function chatBotSwapAsk(task,otherPerson){
     return{text:"Tumhari "+task.toLowerCase()+" duty "+chatBotDateLbl(duty.date)+" ko hai. Kiske saath swap karna hai? Choose karo, main request bhej dunga — unki approval ke bina kuch change nahi hoga.",
       actions:others.map(function(p){return{id:"exec:swapreq:"+task+":"+p+":"+selected,label:"Swap with "+dn(p)}})};
   }
-  return{text:"Confirm karo sir: tumhari "+task.toLowerCase()+" duty ("+chatBotDateLbl(duty.date)+") ke liye "+dn(otherPerson)+" ko swap request bheju? "+dn(otherPerson)+" Approve karega tabhi duty change hogi, Reject kiya toh kuch nahi badlega.",
+  return{text:"Confirm karo sir — "+dn(otherPerson)+" Approve karega tabhi duty change hogi, Reject kiya toh kuch nahi badlega.",
+    card:{kicker:"Swap approval request",title:task+" duty — "+chatBotDateLbl(duty.date),rows:[
+      {label:"From",value:dn(selected)},{label:"To",value:dn(otherPerson)},
+      {label:"Duty date",value:chatBotDateLbl(duty.date)},{label:"Approval",value:dn(otherPerson)+" decides"}]},
     actions:[{id:"exec:swapreq:"+task+":"+otherPerson+":"+selected,label:"Yes, send swap request"},{id:"exec:cancel",label:"Cancel"}]};
 }
 function chatBotExec(spec){
@@ -2915,11 +2973,11 @@ function chatBotExec(spec){
     return;
   }
 }
-function chatBotPost(text,actions){
+function chatBotPost(text,actions,card){
   chatBotTyping=false;
-  var payload={type:"bot",text:text,mentions:chatMentionsIn(text),replyTo:null,actions:actions||[]};
+  var payload={type:"bot",text:text,mentions:chatMentionsIn(text),replyTo:null,actions:actions||[],card:card||null};
   var pend=chatPending();
-  pend.push({name:CHAT_BOT,type:"bot",text:text,mentions:payload.mentions,replyTo:null,url:"",sticker:"",actions:actions||[],fileName:"",fileSize:0,at:Date.now()});
+  pend.push({name:CHAT_BOT,type:"bot",text:text,mentions:payload.mentions,replyTo:null,url:"",sticker:"",actions:actions||[],card:card||null,fileName:"",fileSize:0,at:Date.now()});
   chatPendingSave(pend);
   if(profileOpen&&viewMode==="chat")renderChat(true);
   sendToSheet(CHAT_BOT,"Chat","Group",JSON.stringify(payload)).then(function(){setTimeout(loadChat,4000)}).catch(function(){});
@@ -2933,7 +2991,7 @@ function chatBotMaybeJoin(text){
   if(Date.now()-lastBot<3*60*1000)return;
   try{localStorage.setItem("chatBotLastJoin",String(Date.now()))}catch(e){}
   var ans=chatBotAnswer(text);
-  chatBotPost(botLine("join")+"\n"+ans.text,ans.actions);
+  chatBotPost(botLine("join")+"\n"+ans.text,ans.actions,ans.card);
 }
 /* Approval popup for swap requests (affected user decides) */
 function checkSwapPopup(){
@@ -3055,7 +3113,9 @@ function chatParseReminder(q,otherPerson){
   var whatM=/(?:to|for)\s+(.+)$/.exec(q);
   var what=whatM?whatM[1].replace(/\?+$/,"").trim():"your flat duty";
   var rem={who:who,what:what,at:at};
-  return{text:"Confirm karo sir: "+chatReminderLbl(rem)+" — reminder chat mein usi time ke aas-paas aayega. Set kar du?",
+  return{text:"Confirm karo sir — reminder chat mein usi time ke aas-paas aayega, phone notification bhi jayega agar notifications on hain. Set kar du?",
+    card:{kicker:"Reminder",title:rem.what,rows:[
+      {label:"Who",value:dn(rem.who)},{label:"When",value:chatReminderLbl(rem)}]},
     actions:[{id:"exec:reminder:"+encodeURIComponent(JSON.stringify(rem))+":"+selected,label:"Yes, set reminder"},{id:"exec:cancel",label:"Cancel"}]};
 }
 function chatPaintReminderPanel(wrap){
@@ -3185,7 +3245,7 @@ function chatPlayVoice(btn){
 }
 function chatBotReply(question){
   var ans=chatBotAnswer(question);
-  chatBotPost(ans.text,ans.actions);
+  chatBotPost(ans.text,ans.actions,ans.card);
 }
 function chatBotAction(id){
   if(id.indexOf("exec:")===0){chatBotExec(id.slice(5));return}

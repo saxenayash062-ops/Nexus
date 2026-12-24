@@ -6,7 +6,7 @@
  * file and the sheet. Version: see CHANGELOG.md.
  */
 var CONFIG = {
-  version: '2026-12-24-flat-chat-2',
+  version: '2026-12-24-flat-chat-3',
   timezone: 'Asia/Kolkata',
   appUrl: 'https://saxenayash062-ops.github.io/Nexus/rota/',
   formId: '1HRNkireqLvJCJN_bSvyMBUc3NaJ8TmW59TIY0NOY4lU',
