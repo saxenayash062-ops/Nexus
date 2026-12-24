@@ -128,3 +128,8 @@
 
 ## 2026-12-24-flat-partial-1
 - Remaining 69-findings partial batch: dish-request eligibility/echo, reward dedupe, shift ordering, History averages by duty date, kitchen on Swap page + same-day callouts, Food heading/back-to-today, clear-away empty state, Save-name hint/disable, pre-app attendance wording, menu-first order, date bounds/name attrs, editor labels/save-disable, empty dish placeholders, rem/44px targets, small-phone compaction, Updated stamp, skip link/aria, parallel sheet loads + cache, month name/away range, week-strip Sunday duty marker, dish normalisation, Home swap preselect, swap warnings, duplicate-action reduction.
+
+## 2026-12-24-flat-premium-1
+- Premium settings redesign: chat settings grouped/labelled (Sound, FlatRota Bot, Media, Notifications, Appearance, Reminders) with icons, opaque sheet, close button; main Settings/Profile/Admin sections as grouped cards; smaller pine/cream toggles (fixed 44px min-height making them giant circles), premium pine/gold buttons and segmented controls.
+- Glitch root cause: every toggle re-created the settings sheet and re-rendered chat (ghost/double layers, scroll jump). Toggles/segments now update in place; sheets/modals/drawer opaque isolated, no backdrop blur compositing.
+- Bot direct actions: change name opens name editor focused; sound/wallpaper/notifications/theme/media/reminders open exact section, no steps text.
