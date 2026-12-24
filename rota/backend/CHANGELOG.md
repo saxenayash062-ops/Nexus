@@ -147,3 +147,18 @@
   offline queue + persistence, 3s poll fallback. Needs one-time
   Firestore database + rules publish in Firebase console (free);
   see SETUP.md section E and firestore.rules security note.
+
+## 2026-12-24-flat-bot-2
+- Real-failure fixes: "Setiing option for menu" opens menu editor
+  directly; "how to delete profile" opens delete-account confirm
+  directly. Typo tolerance + synonym groups + fuzzy matching.
+- General bot understanding (NLP.js approach implemented locally,
+  see BOT-NLP.md): intent classifier, entity extraction, confidence
+  threshold with clarifying chips. Library not bundled (111KB+
+  English model, no Hinglish) — documented honestly.
+- Bot replies only when @flatrota is mentioned; auto-join off by
+  default (one-time reset, re-enable in chat settings).
+- Tone mostly normal/helpful; humour only sometimes where it fits;
+  no repeated openers. Settings/delete/help are straight.
+- Long-press menu compact premium pill: only Reply / Copy / Delete
+  (own) + reaction bar. Save/Info/Ask bot/Pin removed from menu.
