@@ -32,7 +32,7 @@ for(const theme of ['light','dark']){
   return {navVisible:getComputedStyle(nav).display!=='none'&&r.bottom<=innerHeight+2&&r.top<innerHeight,navTop:r.top,
    testVisible:/\btest\b|ZXQ/.test(document.getElementById('profileBody').textContent),
    version:document.querySelector('meta[name="app-version"]').content}});
- ok(`${plat} ${theme} list nav+no-test`,st.navVisible&&!st.testVisible&&/ghost-root-1/.test(st.version),JSON.stringify(st));
+ ok(`${plat} ${theme} list nav+no-test`,st.navVisible&&!st.testVisible&&/neu-depth-1/.test(st.version),JSON.stringify(st));
  await page.locator('[data-nina-open="group"]').click();await page.waitForTimeout(700);
  // scroll simulation up/down repeatedly, trigger poll renders mid-scroll
  const scrollRes=await page.evaluate(async()=>{
