@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-25-flat-keyboard-audit-2
+- Visual audit 48 screenshots fixes: Admin gate 320px row overflow,
+  History tabs overlap/count clip 320px, History Changes card text
+  escape (nowrap date/tag), announcement composer scroll-into-view +
+  label state, festival ghost back-arrow on sub-screens, bottom-nav
+  active state Settings/Swap/Admin/Contacts = Profile, chat header
+  wrap, History menu "Wed: Wed:" duplicate, swap accept null guard.
+
 ## 2026-12-25-flat-keyboard-audit-1
 - Device-keyboard WhatsApp-like fix Android+iOS: interactive-widget
   resizes-content, chat shell follows visualViewport top+height,
