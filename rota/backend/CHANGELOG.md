@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026-12-25-flat-keyboard-audit-1
+- Device-keyboard WhatsApp-like fix Android+iOS: interactive-widget
+  resizes-content, chat shell follows visualViewport top+height,
+  composer anchored to visual-viewport bottom (nav offset when closed,
+  flush above keyboard when open), baseline full-height keyboard
+  detection, body scroll-lock chat only, messages own scroll
+  overscroll-contain, nav hidden keyboard open, no window scroll jump.
+- Deep audit fixes: Share handler one-time (was leaking/multi-fire,
+  dead without tour), chat jump-to-latest scrolls message container
+  (was dead + listener leak), duplicate Change-date box wrong-date
+  risk + double-send guard, bot action JSON parse guards, chat media
+  URL scheme whitelist, nav quick-menu click retry, CSS.escape
+  fallback, premium polish (left-aligned intros, compact notification
+  banner, greeting wrap, 44px targets).
+
 ## 2026-12-24-flat-firebase-1
 - Firebase project `flat-rota-ac441` public web config + Web Push
   public key wired into `PUSH_CONFIG` (rota/index.html). App now
