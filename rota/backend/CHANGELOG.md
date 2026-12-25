@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-25-flat-production-1
+- Reel production checklist applied sensibly (see PRODUCTION.md):
+  debounce/throttle helpers, chat-search debounce, refresh in-flight
+  dedupe + latency measure, WebP photo upload (JPEG fallback), chat
+  burst rate-limit, cleanText input sanitising, client error log +
+  Settings App health, Settings backup/export JSON, SW stale-while-
+  revalidate static assets, media aspect-ratio layout-shift guard,
+  cache first-paint. Argon2/RBAC/SQL/Redis/Brotli/scaling documented
+  not-applicable with equivalents and triggers.
+
 ## 2026-12-25-flat-keyboard-audit-2
 - Visual audit 48 screenshots fixes: Admin gate 320px row overflow,
   History tabs overlap/count clip 320px, History Changes card text

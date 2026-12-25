@@ -4,7 +4,7 @@
    stale cache; cache is only an offline fallback. Push payloads are
    standard Web Push JSON: {title, body, url, tag}. Every push shows a
    visible notification (required on iOS). */
-var SW_VERSION = "2026-12-25-flat-keyboard-audit-2";
+var SW_VERSION = "2026-12-25-flat-production-1";
 var CACHE = "flat-rota-" + SW_VERSION;
 
 self.addEventListener("install", function (event) {
@@ -26,6 +26,20 @@ self.addEventListener("fetch", function (event) {
   if (req.method !== "GET") return;
   var url = new URL(req.url);
   if (url.origin !== self.location.origin) return; // sheet/GIF/media: network only
+  /* App shell: network-first (never stale). Static assets (icons,
+     manifest): stale-while-revalidate for instant repeat loads. */
+  var isShell = url.pathname.endsWith("/") || url.pathname.endsWith("index.html");
+  if (!isShell) {
+    event.respondWith(caches.match(req).then(function (hit) {
+      var net = fetch(req).then(function (res) {
+        var copy = res.clone();
+        caches.open(CACHE).then(function (c) { c.put(req, copy); });
+        return res;
+      }).catch(function () { return hit; });
+      return hit || net;
+    }));
+    return;
+  }
   event.respondWith(
     fetch(req).then(function (res) {
       var copy = res.clone();
