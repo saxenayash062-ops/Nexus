@@ -4,7 +4,7 @@
    stale cache; cache is only an offline fallback. Push payloads are
    standard Web Push JSON: {title, body, url, tag}. Every push shows a
    visible notification (required on iOS). */
-var SW_VERSION = "2026-12-25-flat-ghost-3";
+var SW_VERSION = "2026-12-25-flat-ghost-4";
 var CACHE = "flat-rota-" + SW_VERSION;
 
 self.addEventListener("install", function (event) {
@@ -41,7 +41,7 @@ self.addEventListener("fetch", function (event) {
     return;
   }
   event.respondWith(
-    fetch(req).then(function (res) {
+    fetch(req,{cache:"no-store"}).then(function (res) {
       var copy = res.clone();
       caches.open(CACHE).then(function (c) { c.put(req, copy); });
       return res;
