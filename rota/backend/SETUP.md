@@ -12,10 +12,10 @@ any other account.
 - The live app is https://saxenayash062-ops.github.io/Nexus/rota/
 - The Muse five-minute processor is still the live engine until the
   Apps Script test checklist below passes.
-- `CONFIG.cutover` must stay `false` until duty actions are ported and
-  verified. The current `applyDutyAction_` in `Main.gs` is deliberately
-  a labelled stub; flipping cutover before porting it would stop duty
-  actions being applied.
+- `CONFIG.cutover` must stay `false` until shadow diffs are zero and
+  the owner approves. `applyDutyAction_` is ported (DutyEngine.gs,
+  25 Dec 2026) and runs in SHADOW mode pre-cutover: it logs
+  would-apply ops to BackendLogs and writes nothing.
 - Firebase project `flat-rota-ac441` created 24 Dec 2026; its public
   web config + Web Push public key are wired into `PUSH_CONFIG` in
   `rota/index.html` (version `2026-12-24-flat-firebase-1`). The app
@@ -36,7 +36,7 @@ any other account.
 3. Choose **Extensions → Apps Script**.
 4. Name the project `Flat Rota Backend` if Google asks.
 5. Create/paste these files from `rota/backend/`, with exactly these
-   names: `Config`, `Data`, `Duties`, `Chat`, `Bot`, `Reminders`,
+   names: `Config`, `Data`, `Duties`, `DutyEngine`, `Chat`, `Bot`, `Reminders`,
    `Approvals`, `Email`, `Notifications`, `Main`.
    `Email.gs` is now a no-op: email alerts were removed on 24 Dec 2026.
 6. In the function dropdown choose **`setup`**, then **Run**.
@@ -64,16 +64,14 @@ Do these in order. Keep the Muse processor running during all tests.
    must appear; no email must be sent.
 3. Ask `@flatrota` a duty question with the app closed on other
    phones. Exactly one bot reply must appear; no duplicate reply.
-4. Verify the live `Tracker` column order against `Duties.gs` before
-   trusting duty answers: A Week Monday, B Bathroom person,
-   C Bathroom status, D Groceries person, E Groceries status,
-   F Menu, G Kitchen person. If the live order differs, fix `Duties.gs`
-   first and retest.
-5. Port `applyDutyAction_` from the processor rules as one reviewed
-   unit: Done/Passed/Menu/Remind/Rate/Admin, away-makeup, scores,
-   history notes, one-reminder-per-person-per-duty-per-day,
-   DeleteAccount/leave reassignment, announcement clearing, reminder
-   cancellation, push-subscription removal, and Admin restore.
+4. Tracker column order verified live 25 Dec 2026: A Week label,
+   B Groceries person, C Groceries status, D-I Menu Mon-Sat,
+   J Bathroom label, K Bathroom person, L Bathroom status,
+   M Monday, N Bathroom date override. Duties.gs/DutyEngine.gs match.
+5. `applyDutyAction_` ported 25 Dec 2026 (DutyEngine.gs). Sync
+   DutyEngine + Main + Duties + Config into Apps Script, then compare
+   BackendLogs `DutyEngineShadow` plans against processor results
+   for several days. Zero diffs required before cutover.
 6. Test duty actions only with reversible/mock-safe actions first.
    Do not change Sunday 27 Dec 2026 real duties during setup testing.
 7. Only after chat, reminder, bot, Tracker order, and duty actions all

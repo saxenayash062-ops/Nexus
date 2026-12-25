@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026-12-25-duty-engine-shadow-1
+- DutyEngine.gs: deterministic port of processor-body.txt as a pure
+  planner (planDutyAction_) + executor (applyDutyPlan_). Covers
+  Done/Passed/Undo/Menu/Remind (one-per-day dedupe)/Rate/BillPaid/
+  Forgot/Reschedule/Admin/Email/DeleteAccount/Reward, scores,
+  activity/Notes rows, past-duty guard, away-makeup effective queue.
+- SHADOW MODE: CONFIG.cutover stays false; Main.gs logs would-apply
+  ops (DutyEngineShadow) and writes nothing for duty actions. Muse
+  processor remains applier. Cutover only after zero shadow diffs
+  over several days + owner approval.
+- Duties.gs Tracker schema corrected to live order (B/C groceries,
+  D-I menu, K/L bathroom, M Monday, N date override); currentWeek_
+  now uses effective persons.
+- Tests: test-duty-engine.js 13/13; replay of 93 historical duty
+  actions against current Tracker snapshot: 0 errors, 0 unknown.
+
 ## 2026-12-25-flat-production-1
 - Reel production checklist applied sensibly (see PRODUCTION.md):
   debounce/throttle helpers, chat-search debounce, refresh in-flight

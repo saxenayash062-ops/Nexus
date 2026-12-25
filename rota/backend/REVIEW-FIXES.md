@@ -58,21 +58,22 @@ that can break the live app for flatmates.
      production, bot matrix). Do it as its own batch with the owner
      awake, never bundled with a feature change.
 
-7. **applyDutyAction_ port (backend cutover)**
-   - Current state: `backend/Main.gs` stub logs only;
-     `CONFIG.cutover=false`, Muse processor still applies duty
-     actions. This is deliberate — do not flip cutover with the stub.
-   - Port plan, in order:
-     a. Port from `processor-body.txt` one action family at a time:
-        Done/Passed → Menu → Remind (one-per-day dedupe) → Rate →
-        Admin/settings → swap/away-makeup effective-person logic.
-     b. Reuse existing backend modules (Duties.gs, Data.gs,
-        Approvals.gs); keep processed-response markers idempotent.
-     c. Shadow mode: run ported code with cutover=false, log
-        would-apply diffs vs processor results for several days.
-     d. Mock tests: duplicate response, away shift Sun, reminder
-        dedupe same sender/day, Done already-done, leave/restore.
-     e. Flip `CONFIG.cutover=true` only after shadow diffs are zero
-        and owner approves; keep processor audit-only for one week.
-     f. Rollback: cutover=false restores processor path; markers
-        prevent double-apply either way.
+7. **applyDutyAction_ port (backend cutover) — SHADOW LIVE IN CODE
+   25 Dec 2026 (duty-engine-shadow-1), cutover NOT flipped**
+   - `backend/DutyEngine.gs`: pure planner `planDutyAction_` ported
+     from `processor-body.txt` (all action families, scores,
+     activity/Notes, past-duty guard, away-makeup queue) +
+     `applyDutyPlan_` executor. `Main.gs` pre-cutover now shadow-logs
+     would-apply ops (`DutyEngineShadow` in BackendLogs), writes
+     nothing; Muse processor remains applier.
+   - Evidence: `test-duty-engine.js` 13/13 (done/pass/undo/menu/
+     remind-dedupe/rate/forgot/reschedule/admin-guard/bill/email/
+     delete/away-makeup); replay of 93 historical duty actions vs
+     current Tracker snapshot: 0 errors, 0 unknown actions. Replay is
+     against today's sheet, not historical state, so it proves
+     coverage/robustness, not zero diffs.
+   - Remaining before cutover: sync DutyEngine.gs + Main.gs +
+     Duties.gs + Config.gs into the Apps Script project, watch
+     BackendLogs shadow plans vs processor results for several days,
+     flip `CONFIG.cutover=true` only at zero diffs + owner approval;
+     processor audit-only one week after. Rollback: cutover=false.

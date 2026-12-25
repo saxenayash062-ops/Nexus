@@ -83,19 +83,29 @@ function processFormActions_() {
         Utilities.formatDate(resp.getTimestamp(), CONFIG.timezone, 'yyyy-MM-dd HH:mm')
       ]);
     } else if (!CONFIG.cutover) {
-      log_('info', 'Main', 'Pre-cutover: would apply ' + action + '/' + task + ' from ' + name);
+      // Shadow mode (25 Dec 2026): deterministic DutyEngine plans the
+      // action and logs would-apply ops; nothing is written. The Muse
+      // processor remains the applier until zero shadow diffs + owner
+      // approval flips CONFIG.cutover.
+      shadowDutyAction_(name, action, task, value,
+        Utilities.formatDate(resp.getTimestamp(), CONFIG.timezone, 'yyyy-MM-dd'));
       return; // leave unprocessed for the Muse processor
     } else {
-      applyDutyAction_(name, action, task, value);
+      applyDutyAction_(name, action, task, value,
+        Utilities.formatDate(resp.getTimestamp(), CONFIG.timezone, 'yyyy-MM-dd'));
     }
     done[id] = true; changed = true;
   });
   if (changed) stateSet_('processed-responses', Object.keys(done).slice(-2000).join(','));
 }
 
-function applyDutyAction_(name, action, task, value) {
-  // Ported at cutover from processor-body.txt (scores, history,
-  // away-makeup, one-reminder-per-day). Kept as one labelled place
-  // so the port is reviewed as a whole, never half-applied.
-  log_('warn', 'Main', 'applyDutyAction_ not yet ported: ' + action + '/' + task + ' from ' + name);
+function applyDutyAction_(name, action, task, value, responseDate) {
+  // Deterministic port in DutyEngine.gs (planDutyAction_ pure planner
+  // + applyDutyPlan_ executor). Reached only when CONFIG.cutover=true,
+  // which requires zero shadow diffs and owner approval.
+  var plan = planDutyAction_(deLoadState_(),
+    { name: name, action: action, task: task, value: value, responseDate: responseDate });
+  applyDutyPlan_(plan);
+  log_('info', 'Main', 'Applied ' + action + '/' + task + ' from ' + name +
+    ' (' + plan.ops.length + ' ops)');
 }

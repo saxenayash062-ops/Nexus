@@ -41,7 +41,8 @@ Version: 2026-12-24-flat-bugfix-2
 |---|---|
 | Config.gs | All flat-specific values in one labelled place |
 | Data.gs | Sheet reads/writes, processed markers, logs |
-| Duties.gs | Current-week duty data from Tracker |
+| Duties.gs | Current-week duty data from Tracker (effective persons) |
+| DutyEngine.gs | Deterministic duty-action planner + executor; shadow mode until cutover |
 | Chat.gs | Chat tab append/read |
 | Bot.gs | @flatrota autonomous replies + intervention (dedupe, cooldown) |
 | Reminders.gs | Fire due reminders (bot chat + push, once only; no email) |
