@@ -4,11 +4,18 @@
    stale cache; cache is only an offline fallback. Push payloads are
    standard Web Push JSON: {title, body, url, tag}. Every push shows a
    visible notification (required on iOS). */
-var SW_VERSION = "2026-12-28-soft-bento-2";
+var SW_VERSION = "2026-12-28-soft-bento-3";
 var CACHE = "flat-rota-" + SW_VERSION;
 
+var PRECACHE = ["./", "./index.html", "./app.css?v=" + SW_VERSION,
+  "./app.js?v=" + SW_VERSION, "./manifest.json", "./icon.svg",
+  "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", function (event) {
-  self.skipWaiting();
+  event.waitUntil(caches.open(CACHE).then(function (c) {
+    return Promise.all(PRECACHE.map(function (u) {
+      return c.add(u).catch(function () { /* one miss must not block install */ });
+    }));
+  }).then(function () { return self.skipWaiting(); }));
 });
 
 self.addEventListener("activate", function (event) {
