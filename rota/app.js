@@ -81,9 +81,12 @@ function gvizLoad(sheetName,noHeaders){return new Promise(function(resolve){
 })}
 function sheetCache(sheetName){try{var o=JSON.parse(localStorage.getItem("rotaSheetCache:"+sheetName)||"null");return o&&o.v?o.v:null}catch(e){return null}}
 function paintUpdatedStamp(){var el=document.getElementById("updatedStamp");if(!el)return;
-  if(!lastUpdatedAt){el.textContent="";return}
+  if(!lastUpdatedAt){var pend0=Object.keys(pendingStore).length;
+    el.innerHTML=!navigator.onLine?'<span class="sync-chip offline" role="status">'+(pend0?"Pending sync \u2014 offline":"Offline")+'</span>':"";return}
   var t=new Intl.DateTimeFormat("en-IN",{timeZone:"Asia/Kolkata",hour:"2-digit",minute:"2-digit",hour12:false}).format(lastUpdatedAt);
-  el.innerHTML="Updated "+t+(Object.keys(pendingStore).length?' <span class="sync-chip" role="status">Saving\u2026</span>':"");}
+  var pend=Object.keys(pendingStore).length,off=!navigator.onLine;
+  el.innerHTML="Updated "+t+(off?' <span class="sync-chip offline" role="status">'+(pend?"Pending sync \u2014 offline":"Offline")+'</span>':(pend?' <span class="sync-chip" role="status">Saving\u2026</span>':""));}
+window.addEventListener("offline",paintUpdatedStamp);window.addEventListener("online",paintUpdatedStamp);
 function cellVal(row,i){if(!row||!row.c||!row.c[i])return"";var c=row.c[i];return c.v==null?"":String(c.v)}
 function parseGvizDate(v){
   var iso=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(v||""));
@@ -2441,7 +2444,7 @@ function chatReminderLbl(r){
 }
 function chatReminderListHTML(){
   var mine=chatActiveReminders().filter(function(r){return r.who===selected||r.by===selected});
-  if(!mine.length)return '<p style="color:var(--muted);font-size:13px;font-weight:650">No reminders yet. Use the bell button in chat, or ask @flatrota to remind you.</p>';
+  if(!mine.length)return '<p style="color:var(--muted);font-size:13px;font-weight:650">No reminders yet. Use the bell button in chat, or ask @flatrota for a reminder.</p>';
   return mine.map(function(r){
     return '<div class="rem-list-row"><span>'+esc(chatReminderLbl(r))+'</span><button type="button" data-rem-cancel="'+esc(r.id)+'">Cancel</button></div>';
   }).join("");
@@ -2501,7 +2504,7 @@ function chatPaintReminderPanel(wrap){
     +'<p style="color:var(--muted);font-size:13px;font-weight:650;line-height:1.5;margin:0 0 10px">FlatRota Bot will post the reminder in this chat around that time, and send a phone notification if notifications are on.</p>'
     +'<div class="rem-form">'
     +'<label>Who should be reminded?<select id="remWho">'+PEOPLE.map(function(p){
-        return '<option value="'+p+'"'+(p===selected?" selected":"")+'>'+esc(dn(p))+(p===selected?" (you)":"")+'</option>'}).join("")+'</select></label>'
+        return '<option value="'+p+'"'+(p===selected?" selected":"")+'>'+esc(dn(p))+""+'</option>'}).join("")+'</select></label>'
     +'<label>What should the reminder say?<input id="remWhat" type="text" maxlength="120" placeholder="e.g. Order groceries"></label>'
     +'<label>Date<input id="remDate" type="date" value="'+today+'"></label>'
     +'<label>Time<input id="remTime" type="time" value="10:00"></label>'
@@ -2911,7 +2914,7 @@ function openChatSettings(section){
     +'<div class="chat-set-row" style="flex-direction:column;align-items:stretch"><div class="cs-main"><div class="cs-title">Who gets notifications</div><div class="cs-sub" id="pushMemberStates">Checking each flatmate…</div></div></div>'
     +toggleRow("notifSound","Notification sound","A distinct sound for mentions, reminders and swap approvals inside the app. Phone notification sound is controlled by phone settings.")
     +segRow("notifSoundChoice","Notification sound style","Tap a style to hear it. Silent means no in-app alert sound.",[["chime","Chime"],["pop","Pop"],["bell","Bell"],["silent","Silent"]])
-    +toggleRow("pushMention","Notify when mentioned","Someone writes @"+(selected||"you")+" in flat chat.")
+    +toggleRow("pushMention","Notify when mentioned","Someone mentions the selected profile in flat chat.")
     +toggleRow("pushReminder","Notify for my reminders","A reminder set with @flatrota or the bell button is due.")
     +toggleRow("pushDuty","Notify for my duties","Bathroom, groceries or kitchen duty is near, or a turn shifted.")
     +toggleRow("pushSwap","Notify for swap approvals","A duty shift request needs Approve or Reject.")
@@ -3133,7 +3136,7 @@ function renderSettings(){
     +toggleRow("cookmaid","Cook and maid line","Shows on home only on days the cook or maid is not coming.")
     +toggleRow("festival","Festival themes","Colours and decorations around festivals, like Christmas and Diwali.")
     +toggleRow("navPill","Floating pill navigation","The bottom bar floats as a pill and shrinks on scroll. Tap a tab to change screen. Turn off for the old flat bar.")
-    +toggleRow("chat","Flat chat (Message button)","One group chat for all flatmates, from the Message button at the bottom. Turning this off hides the button only for you.")
+    +toggleRow("chat","Flat chat (Message button)","One group chat for all flatmates, from the Message button at the bottom. Turning this off hides the button in this profile only.")
     +toggleRow("chatSounds","Chat sounds","A soft sound when a message is sent, and when a new message from someone else arrives while the app is open.")
     +toggleRow("pushMention","Phone notification when mentioned","A mention with @ arrives in flat chat. Turn notifications on inside chat settings (gear button).")
     +toggleRow("pushReminder","Phone notification for reminders","A reminder set in chat is due.")
@@ -3702,7 +3705,7 @@ function renderKitchen(){
     if(!kd.done&&shiftOf(kd.person)&&shiftOf(kd.person).off.length){
       var woName=weekOffNames(kd.person);
       if(isWeekOff(kd.person,kd.date)){
-        kTxt+=" "+woName+" is "+(selected===kd.person?"your":dn(kd.person)+"'s")+" week off, so kitchen duty is set for "+lbl+".";
+        kTxt+=" "+woName+" is "+(selected===kd.person?"the":dn(kd.person)+"'s")+" week off, so kitchen duty is set for "+lbl+".";
       }else{
         var sug=suggestedKitchenDate(kd.person,kd.date);
         if(sug)kTxt+=" "+dn(kd.person)+"'s"+" week off is "+woName+". Suggested kitchen day: "+fmtDay(sug)+" "+monthShort(sug)+".";
@@ -4303,7 +4306,7 @@ function festivalOn(date){var iso=isoDay(date);for(var i=0;i<FESTIVALS.length;i+
 function fillEditor(ed,wk){
   var head=ed.wrap.querySelector(".ed-head");
   if(!head){head=document.createElement("p");head.className="tile-sub ed-head";ed.wrap.insertBefore(head,ed.wrap.firstChild)}
-  head.textContent=((wk.menu&&wk.menu.some(function(x){return x}))?"Editing ":"Add ")+(selected===wk.groc?"your":dn(wk.groc)+"\u2019s")+" menu for "+weekRangeLbl(wk.monday)+". Fill Monday to Friday; Saturday is optional."+(wk.monday.getTime()===curMon.getTime()&&todayIdx>0?" Past days cannot be changed here.":"");
+  head.textContent=((wk.menu&&wk.menu.some(function(x){return x}))?"Editing ":"Add ")+(selected===wk.groc?"the":dn(wk.groc)+"\u2019s")+" menu for "+weekRangeLbl(wk.monday)+". Fill Monday to Friday; Saturday is optional."+(wk.monday.getTime()===curMon.getTime()&&todayIdx>0?" Past days cannot be changed here.":"");
   if(ed.edRef)ed.edRef.orig=ed.inputs.map(function(inp,i){return (wk.menu&&wk.menu[i])||""});
   ed._orig=ed.inputs.map(function(inp){return inp.dataset.dirty?inp.value:((wk.menu&&wk.menu[ed.inputs.indexOf(inp)])||"")});
   ed.inputs.forEach(function(inp,i){
@@ -4445,7 +4448,7 @@ var DISH_IMGS=[
 ];
 var DISH_IMG_FALLBACK="__DISHIMG_3e1cf0d60ad2__";
 var __dishLoading=null;function dishImg(name){var n=String(name||"").toLowerCase();for(var i=0;i<DISH_IMGS.length;i++){if(n.indexOf(DISH_IMGS[i][0])!==-1)return DISH_IMGS[i][1]}return DISH_IMG_FALLBACK}
-function resolveDishImg(src,img){if(!src||src.indexOf("__DISHIMG_")!==0){img.src=src;return}var key=src.slice(10,-2);if(window.__DISH_IMGS&&window.__DISH_IMGS[key]){img.src=window.__DISH_IMGS[key];return}var sc=document.createElement("script");sc.src="assets/dishes/"+key+".js?v=2026-12-28-soft-bento-3";sc.onload=function(){if(window.__DISH_IMGS&&window.__DISH_IMGS[key])img.src=window.__DISH_IMGS[key];else img.remove()};sc.onerror=function(){img.remove()};document.head.appendChild(sc)}
+function resolveDishImg(src,img){if(!src||src.indexOf("__DISHIMG_")!==0){img.src=src;return}var key=src.slice(10,-2);if(window.__DISH_IMGS&&window.__DISH_IMGS[key]){img.src=window.__DISH_IMGS[key];if(img.complete&&img.naturalWidth)img.classList.add("loaded");return}var sc=document.createElement("script");sc.src="assets/dishes/"+key+".js?v=2026-12-28-soft-bento-4";sc.onload=function(){if(window.__DISH_IMGS&&window.__DISH_IMGS[key]){img.src=window.__DISH_IMGS[key];if(img.complete&&img.naturalWidth)img.classList.add("loaded")}else img.remove()};sc.onerror=function(){img.remove()};document.head.appendChild(sc)}
 function renderFullMenu(w){
   var holder=document.getElementById("fullMenuHolder");
   var btn=document.getElementById("fullMenuBtn");
@@ -4459,7 +4462,7 @@ function renderFullMenu(w){
     var isToday=i===todayIdx;
     var row=document.createElement("div");row.className="fm-row"+(isToday?" is-today":"");
     var pic=document.createElement("span");pic.className="fm-pic";
-    if(!dish){pic.className="fm-pic empty-pic";pic.textContent=SHORT[i]}else{var img=document.createElement("img");resolveDishImg(dishImg(dish),img);img.alt="";img.loading="lazy";img.addEventListener("error",function(){img.remove()});pic.appendChild(img)}
+    if(!dish){pic.className="fm-pic empty-pic";pic.textContent=SHORT[i]}else{var img=document.createElement("img");resolveDishImg(dishImg(dish),img);img.alt="";img.loading="lazy";img.addEventListener("load",function(){img.classList.add("loaded")});img.addEventListener("error",function(){img.remove()});pic.appendChild(img)}
     row.appendChild(pic);
     var text=document.createElement("div");text.className="fm-text";
     var day=document.createElement("div");day.className="fm-day";day.textContent=SHORT[i]+" "+fmt(addDays(w.monday,i));
@@ -4594,7 +4597,7 @@ function renderMenuCard(){
   else if(w.menu&&w.menu.some(function(x){return x})){document.getElementById("dishName").textContent="Nothing planned for "+DAYS[selectedDay];var nd=-1;for(var di2=selectedDay+1;di2<6;di2++){if(w.menu[di2]){nd=di2;break}}document.getElementById("dishSub").textContent=nd===-1?"No later day is planned in this menu.":DAYS[nd]+": "+w.menu[nd]}
   else{document.getElementById("dishName").textContent="No dish added yet";document.getElementById("dishSub").textContent=DAYS[selectedDay]+" · "+fmt(addDays(w.monday,selectedDay))+" · "+(selected===w.groc?"Menu to be added for "+weekRangeLbl(w.monday)+".":dn(w.groc)+" adds the menu for "+weekRangeLbl(w.monday)+".")}
   var pic=document.getElementById("dishPic");
-  if(dish){pic.hidden=false;pic.className="dish-pic";pic.innerHTML="";var pim=document.createElement("img");resolveDishImg(dishImg(dish),pim);pim.alt="";pim.loading="lazy";pim.addEventListener("error",function(){pim.remove()});pic.appendChild(pim)}
+  if(dish){pic.hidden=false;pic.className="dish-pic";pic.innerHTML="";var pim=document.createElement("img");resolveDishImg(dishImg(dish),pim);pim.alt="";pim.loading="lazy";pim.addEventListener("load",function(){pim.classList.add("loaded")});pim.addEventListener("error",function(){pim.remove()});pic.appendChild(pim)}
   else{pic.hidden=false;pic.className="dish-pic empty-pic";pic.textContent=selectedDay<0?"Sun":SHORT[selectedDay]}
   renderFullMenu(w);
   var eb=document.getElementById("menuEditBtn");document.getElementById("menuEditBtnLabel").textContent=isSun?(nextMenuOpen?"Cancel":((menuAllBlank(w)?"Add ":"Edit ")+(selected===w.groc?"menu":dn(w.groc)+"\u2019s menu")+" · "+weekRangeLbl(w.monday))):(menuOpen?"Cancel":(menuAllBlank(w)?"Add menu":"Edit menu ("+(selected===w.groc?"this week":dn(w.groc)+"\u2019s week")+")"));eb.setAttribute("aria-expanded",(isSun?nextMenuOpen:menuOpen)?"true":"false");
@@ -4957,7 +4960,7 @@ function renderActions(){
   if(liveError){wrap.innerHTML='<div class="action-row"><span class="a-label">Actions are paused until live status loads.<small>Use Retry at the top of the page.</small></span></div>';document.getElementById("calmLine").hidden=true;return}
   if(swapRequest&&swapRequest.task!=="Kitchen"&&selected===swapRequest.to){
     any=true;
-    html+='<div class="action-row"><p class="a-confirm">'+esc(dn(swapRequest.from))+' asked to swap their '+esc(swapRequest.task.toLowerCase())+' duty ('+esc(swapRequest.dateLabel||"")+') with you.</p><button class="btn-small yes" data-swap-accept="1">Accept swap</button><button class="btn-small no" data-swap-decline="1">Decline</button></div>';
+    html+='<div class="action-row"><p class="a-confirm">'+esc(dn(swapRequest.from))+' asked to swap their '+esc(swapRequest.task.toLowerCase())+' duty ('+esc(swapRequest.dateLabel||"")+') in return.</p><button class="btn-small yes" data-swap-accept="1">Accept swap</button><button class="btn-small no" data-swap-decline="1">Decline</button></div>';
   }
   ["groc","bath","grocNext"].forEach(function(prefix){
     var info=taskInfo(prefix);if(!selected||info.assignee!==selected)return;
