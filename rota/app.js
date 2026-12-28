@@ -548,7 +548,7 @@ function attendanceHTML(){
       +'<div class="date-pair"><label>From<input type="date" id="'+which+'From" aria-label="'+label+' away from"></label><label>To<input type="date" id="'+which+'To" aria-label="'+label+' away to"></label>'
       +'<button class="adm-btn primary" data-absent-range="'+which+'" type="button">Save '+label.toLowerCase()+' away dates</button></div>';
   }
-  return note+block("cook","Cook")+block("maid","Maid");
+  return note+block("cook","Cook");
 }
 function bindAttendance(body,rerender){
   body.querySelectorAll("[data-absent-undo]").forEach(function(b){b.addEventListener("click",function(){var w=b.dataset.absentUndo;var cur=w==="cook"?cookAbsent:maidAbsent;var today=isoDay(now.date);var next=String(cur||"").split(",").map(function(x){return x.trim()}).filter(function(x){return x&&x!==today}).join(",");if(w==="cook")cookAbsent=next;else maidAbsent=next;settingSend(w+"_absent",next,"Absence removed");closeProfile();render()})});
@@ -3098,7 +3098,7 @@ function renderSettings(){
       +options.map(function(o){return '<button type="button" data-seg="'+key+':'+o[0]+'" class="'+(p[key]===o[0]?"on":"")+'" aria-pressed="'+(p[key]===o[0]?"true":"false")+'">'+o[1]+'</button>'}).join("")
       +'</div></div>';
   }
-  var html='<section class="card"><div class="hist-hero"><p>Some choices apply only on this phone. A few — name, away dates, cook and maid — are for the whole flat and are marked so.</p></div>'+'<div class="set-nav"><button type="button" data-setnav="setSecProfile">My profile</button><button type="button" data-setnav="setSecShift">Shift</button><button type="button" data-setnav="setSecFeatures">Features</button><button type="button" data-setnav="setSecDash">Home page</button><button type="button" data-setnav="setSecCook">Cook and maid</button></div>';
+  var html='<section class="card"><div class="hist-hero"><p>Some choices apply only on this phone. A few — name, away dates and cook — are for the whole flat and are marked so.</p></div>'+'<div class="set-nav"><button type="button" data-setnav="setSecProfile">My profile</button><button type="button" data-setnav="setSecShift">Shift</button><button type="button" data-setnav="setSecFeatures">Features</button><button type="button" data-setnav="setSecDash">Home page</button><button type="button" data-setnav="setSecCook">Cook</button></div>';
   /* My profile */
   html+='<div class="prof-sec" id="setSecProfile"><h3>My profile — for the whole flat</h3><p>Display name is seen by everyone. Away dates shift duties for everyone.</p>'
     +'<div class="set-row" style="flex-direction:column;align-items:stretch"><div class="set-main"><div class="set-title">Display name</div><div class="set-sub">The name everyone sees in the app.</div></div>'
@@ -3133,7 +3133,7 @@ function renderSettings(){
     +toggleRow("kitchen","Kitchen organise","The once-a-month kitchen organising duty.")
     +toggleRow("ratings","Ratings","Rate a duty after it is done. Averages are in My profile.")
     +toggleRow("announceBtn","Make an announcement button","The button to post a message for everyone. It stays until removed.")
-    +toggleRow("cookmaid","Cook and maid line","Shows on home only on days the cook or maid is not coming.")
+    +toggleRow("cookmaid","Cook line","Shows on home only on days the cook is not coming.")
     +toggleRow("festival","Festival themes","Colours and decorations around festivals, like Christmas and Diwali.")
     +toggleRow("navPill","Floating pill navigation","The bottom bar floats as a pill and shrinks on scroll. Tap a tab to change screen. Turn off for the old flat bar.")
     +toggleRow("chat","Flat chat (Message button)","One group chat for all flatmates, from the Message button at the bottom. Turning this off hides the button in this profile only.")
@@ -3152,7 +3152,7 @@ function renderSettings(){
     +toggleRow("wAnnounce","Announcements","Messages posted for everyone, at the top of home.")
     +'</div>';
   /* Cook and maid — controls live only here */
-  html+='<div class="prof-sec" id="setSecCook"><h3>Cook and maid — for the whole flat</h3><p>Marking the cook or maid absent tells everyone. Both are assumed present unless marked absent. A mark for today can be undone.</p>'
+  html+='<div class="prof-sec" id="setSecCook"><h3>Cook — for the whole flat</h3><p>Marking the cook absent tells everyone. The cook is assumed present unless marked absent. A mark for today can be undone.</p>'
     +attendanceHTML()+'</div>';
   /* Data, backup/export, diagnostics */
   html+='<div class="prof-sec" id="setSecData"><h3>Data and app health</h3><p>App health shows how fast the last update loaded on this phone. Privacy note: flat data lives in a Google Sheet that anyone with the sheet link can read, so never put passwords, bank details or secrets in chat, menu or notes. Bot chat is private in the app, but its messages are stored in that same sheet.</p>'
@@ -3322,7 +3322,7 @@ function renderAdmin(){
   var cur=rawMergedWeek(currentWeekData()), prev=rawMergedWeek(weeks[0]);
   var curEff=mergedWeek(currentWeekData());
   var html='<section class="card"><div class="hist-hero"><h2>Master control</h2><p>Pick a tile. Changes apply for everyone within minutes.</p></div>';
-  var ADM_TILES=[["force","Force update","Push changes live for everyone"],["themes","Themes","Try or set festival themes"],["duties","Duties","Change person, done, reset"],["flat","Flat settings","Duties on/off, who is included"],["contacts","Contacts","Important numbers, one-tap call"],["announce","Announcement","Message for everyone"],["people","People & shifts","Shift, week off, away, names"],["emails","Reminder emails","Who gets email reminders"]];
+  var ADM_TILES=[["force","Force update","Push changes live for everyone"],["themes","Themes","Try or set festival themes"],["duties","Duties","Change person, done, reset"],["flat","Flat settings","Duties on/off, who is included"],["contacts","Contacts","Important numbers, one-tap call"],["announce","Announcement","Message for everyone"],["people","People","Away dates, names, rewards"],["emails","Reminder emails","Who gets email reminders"]];
   html+='<div class="adm-tiles">'+ADM_TILES.map(function(t){return '<button type="button" class="adm-tile'+(adminSection===t[0]?" on":"")+'" data-adm-tile="'+t[0]+'">'+t[1]+'<small>'+t[2]+'</small></button>'}).join("")+'</div>';
 
   html+=leftPeopleAdminHTML();html+='<div class="adm-sec"><h3>Force update now</h3><p>Push every change live for all users right now. No waiting.</p>'
@@ -3410,14 +3410,14 @@ function renderAdmin(){
   html+='<div class="adm-dates"><input class="adm-input" id="contactName" placeholder="Name" aria-label="Contact name"><input class="adm-input" id="contactRole" placeholder="Role" aria-label="Contact role"><input class="adm-input" id="contactPhone" placeholder="Phone" aria-label="Contact phone"></div>'
     +'<button class="adm-btn primary" id="contactAdd" type="button">Add contact</button></div>';
   /* People & rewards */
-  html+='<div class="adm-sec"><h3>People &amp; shifts</h3><p>Shift, week off, away dates, reward points and pending ratings. Manual changes, no need to ask anyone.</p>';
+  html+='<div class="adm-sec"><h3>People</h3><p>Away dates, reward points and pending ratings. Manual changes, no need to ask anyone.</p>';
   PEOPLE.forEach(function(p){
     var aw=awayRange(p);
     html+='<div class="adm-row"><div class="a-main"><div class="a-title">'+esc(dn(p))+'</div><div class="a-sub">'
       +(aw?("Away "+fmtDay(aw.from)+" "+monthShort(aw.from)+" \u2013 "+fmtDay(aw.to)+" "+monthShort(aw.to)):"Not away")
       +' \u00b7 Reward points '+rewardProgress(p)+'/3 \u00b7 Pending ratings '+pendingRatingCount(p)+'</div></div></div>';
   });
-  html+='<p style="margin-top:10px">Manual controls: pick a person, change anything, tap Save. It applies for everyone. Each person can also set their own shift, week off and away dates in Settings &amp; features.</p>';
+  html+='<p style="margin-top:10px">Manual controls: pick a person, change anything, tap Save. It applies for everyone. Each person can also set their own away dates in Settings &amp; features.</p>';
   var admP=window.__admPerson||PEOPLE[0];
   var admSh=shiftOf(admP)||{type:"",start:"",end:"",off:[]};
   var admDraft=window.__admShiftDraft;
@@ -3433,8 +3433,8 @@ function renderAdmin(){
     +'</select></div>'
     +'<div class="date-pair"><label>Shift starts<input type="time" id="admShiftStart" value="'+esc(admDraft.start||"")+'" aria-label="Shift start"></label>'
     +'<label>Shift ends<input type="time" id="admShiftEnd" value="'+esc(admDraft.end||"")+'" aria-label="Shift end"></label></div>'
-    +'<div class="a-title" style="margin-top:6px">Week off</div><div class="a-sub">Tap the weekly off day or days. Kitchen duty is suggested on the week off. Bathroom stays Sunday.</div>'
-    +'<div class="day-chips" role="group" aria-label="Week off days">'
+    +'<div class="a-title" style="display:none">Week off</div><div class="a-sub" style="display:none">Tap the weekly off day or days. Kitchen duty is suggested on the week off. Bathroom stays Sunday.</div>'
+    +'<div class="day-chips" style="display:none" role="group" aria-label="Week off days">'
     +[[1,"Mon"],[2,"Tue"],[3,"Wed"],[4,"Thu"],[5,"Fri"],[6,"Sat"],[0,"Sun"]].map(function(d){var on=admDraft.off.indexOf(d[0])!==-1;return '<button type="button" data-adm-offday="'+d[0]+'" class="'+(on?"on":"")+'" aria-pressed="'+(on?"true":"false")+'">'+d[1]+'</button>'}).join("")
     +'</div>'
     +'<div class="ov-btns"><button type="button" id="admShiftClear">Clear shift</button><button type="button" class="primary" id="admShiftSave">Save shift and week off</button></div>'
@@ -4215,9 +4215,9 @@ function renderHistory(){
   html+='</div>';
 
   /* Cook and maid */
-  html+='<div class="hist-sec"><div class="hist-sec-head"><span class="hs-ic">'+ICON_HOME+'</span><div><h3>Cook and maid</h3><p>Days they did not come. Every other day, they were present.</p></div></div>';
+  html+='<div class="hist-sec"><div class="hist-sec-head"><span class="hs-ic">'+ICON_HOME+'</span><div><h3>Cook</h3><p>Days the cook did not come. Every other day, the cook was present.</p></div></div>';
   var anyAbsent=false;
-  [["cook","Cook"],["maid","Maid"]].forEach(function(pair){
+  [["cook","Cook"]].forEach(function(pair){
     var set=absentDates(pair[0]==="cook"?cookAbsent:maidAbsent);
     var days=Object.keys(set).map(function(kk){return parseGvizDate(kk)}).filter(function(d){return inMonth(d)&&d.getTime()<=now.date.getTime()}).sort(function(a,b){return a-b});
     if(!days.length){var curM=(mY===now.date.getUTCFullYear()&&mM===now.date.getUTCMonth());html+=sentence(curM?("So far in "+monthName+", the "+pair[1].toLowerCase()+" has not been marked absent."):("No absence was recorded for the "+pair[1].toLowerCase()+" in "+monthName+". Days before the flat started using Flat Rota are not counted."));return}
@@ -5210,7 +5210,7 @@ function render(){
     function annCovers(who){return annLow.indexOf(who)!==-1&&/(leave|not come|not coming|absent|off|holiday)/.test(annLow)}
     var absentMsgs=[];
     if(isAbsentToday("cook")&&!annCovers("cook"))absentMsgs.push("Cook is not coming today");
-    if(isAbsentToday("maid")&&!annCovers("maid"))absentMsgs.push("Maid is not coming today");
+    
     al.hidden=!absentMsgs.length;al.textContent=absentMsgs.join(" \u00b7 ")}
   var gate=document.getElementById("emailGate");
   if(gate){var needGate=false; /* email removed as alert channel (Yash, 24 Dec 2026) */
