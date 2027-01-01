@@ -4576,6 +4576,7 @@ function renderDishRequests(){
 function renderMenuCard(){
   renderDishRequests();
   var isSun=todayIdx===6;
+  if(!isSun&&(selectedDay<0||selectedDay>5))selectedDay=todayIdx;
   var w=isSun?mergedWeek(weeks[2]):mergedWeek(currentWeekData());
   document.getElementById("menuCardTitle").textContent=isSun?(selectedDay<0?"Sunday \u00b7 rest day":"Next week\u2019s food \u00b7 "+SHORT[selectedDay]+" "+fmt(addDays(w.monday,selectedDay))):(selectedDay===todayIdx?"Today\u2019s food":"Food \u00b7 "+SHORT[selectedDay]+" "+fmt(addDays(w.monday,selectedDay)));
   var btBtn=document.getElementById("backTodayBtn");

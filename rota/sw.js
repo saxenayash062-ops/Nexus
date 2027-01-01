@@ -4,7 +4,7 @@
    stale cache; cache is only an offline fallback. Push payloads are
    standard Web Push JSON: {title, body, url, tag}. Every push shows a
    visible notification (required on iOS). */
-var SW_VERSION = "2027-01-01-final-1";
+var SW_VERSION = "2027-01-01-final-2";
 var CACHE = "flat-rota-" + SW_VERSION;
 
 var PRECACHE = ["./", "./index.html", "./app.css?v=" + SW_VERSION,
