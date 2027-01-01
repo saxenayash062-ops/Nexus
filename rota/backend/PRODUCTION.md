@@ -43,3 +43,25 @@ apply yet; equivalents are noted so nothing is silently skipped.
   realtime cache. Revisit only with own backend at selling time.
 - Server rate-limit/WAF: no server. Firestore rules + client guard +
   processor dedupe are the current layer; add App Check with login.
+
+## Backend status — 1 Jan 2027 (final fix batch, version 2027-01-01-final-1)
+- Live path today: static GitHub Pages app + Google Sheet/Form bridge.
+  The app works on this bridge; no backend activation in this batch.
+- Modules present in rota/backend/: Config, Main, DutyEngine, Duties,
+  Data, Daily, Chat, Bot, Approvals, Email, Notifications, Reminders
+  (.gs) + firestore.rules + ARCHITECTURE/SETUP/CHANGELOG docs.
+- Cutover state: NOT activated. Config.gs carries no cutover=true
+  (flag absent = shadow/off); DutyEngine stays shadow-logging only.
+- Exact blockers before activation:
+  1. 10/10 rating on the approved new website (Yash's gate).
+  2. Yash's explicit approval to activate.
+  3. Firebase service-account secret pasted into Apps Script
+     properties by owner (never in repo/client code).
+  4. Zero shadow diffs over several days (SETUP.md checklist).
+- Activation steps (when gates pass): paste secret in Apps Script
+  properties → sync .gs modules → run SETUP.md test checklist →
+  set CONFIG.cutover=true → one controlled check → processor
+  audit-only for one week. Rollback: cutover=false.
+- Processor note: scheduled processor checks were stopped 31 Dec
+  2026, so form-bridge submissions (e.g. menu) wait in the form
+  responses until the processor/backend runs again.

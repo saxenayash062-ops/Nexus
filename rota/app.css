@@ -28,3 +28,43 @@ html body #bottomNav button.on,html body #bottomNav button[aria-current="page"]{
 .notif-allow,.allow-btn,button.primary{background:var(--focus-orange)!important;border-color:var(--focus-orange)!important;color:#fff!important}
 
 html body.nav-pill #bottomNav,html body #bottomNav{top:auto!important;left:0!important;right:0!important;bottom:0!important;width:100%!important;max-width:none!important;margin:0!important;border-radius:0!important;border:0!important;border-top:1px solid rgba(17,17,19,.08)!important;box-shadow:none!important;transform:none!important}
+
+/* ===== Final layer (1 Jan 2027, Yash approved restart) =====
+   affectUI trace rows + liquid-glass nav + loading gate.
+   Messaging/chat selectors untouched. No shift, no maid. */
+:root{--final-accent:#ff5e00;--final-ok:#1d9e75;--final-wait:#e8a13a;--final-line:rgba(17,17,19,.09)}
+/* Trace-style duty rows: status dot on the left rail, quiet divider */
+.tile{position:relative}
+.tile::before{content:"";position:absolute;left:14px;top:50%;width:9px;height:9px;border-radius:50%;background:var(--final-wait);transform:translateY(-50%);box-shadow:0 0 0 4px rgba(232,161,58,.16)}
+.tile .tile-row{padding-left:26px}
+.tile:has(.pill-done)::before,.tile:has([class*="done"])::before{background:var(--final-ok);box-shadow:0 0 0 4px rgba(29,158,117,.16)}
+.duty-row,.smart-row{position:relative}
+.duty-row::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--final-wait);margin-right:10px;vertical-align:middle;box-shadow:0 0 0 3px rgba(232,161,58,.15)}
+/* Liquid-glass bottom nav pill feel, still fixed + safe-area */
+#bottomNav{background:rgba(255,255,255,.72)!important;backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);border-top:1px solid rgba(255,255,255,.65)!important;box-shadow:0 -8px 32px rgba(17,17,19,.08),inset 0 1px 0 rgba(255,255,255,.8)!important;padding-bottom:env(safe-area-inset-bottom,0)!important}
+#bottomNav button{min-height:52px;min-width:44px;border-radius:16px;transition:transform .16s cubic-bezier(.22,1,.36,1),color .16s ease}
+#bottomNav button.on{background:rgba(17,17,19,.06)!important}
+/* 44px targets + calm press */
+button,.pill-btn,.quiet-btn,.next-link,.chip,.day-chips button,.drawer-item{min-height:44px}
+button:active,.pill-btn:active,.chip:active,.tile:active{transform:scale(.97)}
+button,.pill-btn,.chip,.tile{transition:transform .16s cubic-bezier(.22,1,.36,1)}
+:focus-visible{outline:3px solid rgba(36,86,230,.55)!important;outline-offset:2px;border-radius:10px}
+/* Refined staggered rise */
+@keyframes riseIn{from{opacity:0;transform:translateY(14px) scale(.995)}to{opacity:1;transform:none}}
+main>section,main>.actions,main>.toggle-btn{animation:riseIn .6s cubic-bezier(.22,1,.36,1) both}
+/* Loading gate (finding 182): no names before sheet data lands */
+.live-loading-note{margin:0 2px 10px;font-size:13px;font-weight:700;letter-spacing:.02em;color:#8a8a86;display:flex;align-items:center;gap:8px}
+.live-loading-note::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--final-accent);animation:finalPulse 1.1s ease-in-out infinite}
+@keyframes finalPulse{50%{opacity:.3;transform:scale(.8)}}
+body.rota-loading .tile-main,body.rota-loading .tile-sub,body.rota-loading .tile-avatar,body.rota-loading #bathPill,body.rota-loading #grocPill,body.rota-loading #kitchenPill,body.rota-loading #actionRows{visibility:hidden}
+body.rota-loading .tile{background-image:linear-gradient(100deg,transparent 30%,rgba(17,17,19,.05) 50%,transparent 70%);background-size:200% 100%;animation:finalShimmer 1.3s linear infinite}
+@keyframes finalShimmer{to{background-position:-200% 0}}
+/* Dark */
+@media(prefers-color-scheme:dark){:root:not([data-theme-pref="light"]) #bottomNav{background:rgba(23,23,26,.72)!important;border-top-color:rgba(255,255,255,.12)!important;box-shadow:0 -8px 32px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.08)!important}:root:not([data-theme-pref="light"]) #bottomNav button.on{background:rgba(255,255,255,.09)!important}:root:not([data-theme-pref="light"]) body.rota-loading .tile{background-image:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.06) 50%,transparent 70%)}}
+html[data-theme="dark"] #bottomNav,:root[data-theme-pref="dark"] #bottomNav{background:rgba(23,23,26,.72)!important;border-top-color:rgba(255,255,255,.12)!important}
+html[data-theme="dark"] #bottomNav button.on,:root[data-theme-pref="dark"] #bottomNav button.on{background:rgba(255,255,255,.09)!important}
+@media(prefers-reduced-transparency:reduce){#bottomNav{background:#fff!important;backdrop-filter:none;-webkit-backdrop-filter:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}button:active,.tile:active{transform:none}}
+
+/* final: nav clearance */
+main{padding-bottom:96px!important}

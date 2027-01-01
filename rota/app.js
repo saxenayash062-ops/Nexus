@@ -5128,6 +5128,7 @@ function render(){
   var isWidget=document.documentElement.dataset.hatchView==="widget";
   document.getElementById("firstView").hidden=!showFirst||isWidget;document.body.classList.toggle("first-open",showFirst);
   document.getElementById("appView").hidden=showFirst||isWidget;
+  document.body.classList.toggle("rota-loading",!liveLoaded&&!showFirst);var _lln=document.getElementById("liveLoadingNote");if(_lln)_lln.hidden=liveLoaded||showFirst;
   if(showFirst){applyThemePref();return;}
   var w=mergedWeek(currentWeekData());
   /* Greeting */
